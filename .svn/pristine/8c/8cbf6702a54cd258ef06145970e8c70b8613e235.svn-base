@@ -1,0 +1,173 @@
+<!-- index_store.lbi -->
+<div class="index-store-outer w-full max-w-[1280px] mx-auto relative font-sans">
+  <div class="pc-viewport">
+    <!-- 左右箭咀（有 ≥2 張才顯示；無自動輪播） -->
+    <button class="nav nav-prev" type="button" aria-label="{$lang.syg}">‹</button>
+    <button class="nav nav-next" type="button" aria-label="{$lang.xyg}">›</button>
+
+    <div id="store-list-inner" class="flex gap-3">
+      <!--{foreach from=$store_list item=store}-->
+      <div class="store-card bg-white rounded-xl p-2 shadow-md hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex gap-3 items-center">
+          <div class="w-[32%] max-w-[160px] flex-shrink-0">
+            <img src="/{$store.image}" alt="{$store.name}" class="w-full aspect-square object-cover rounded-xl shadow" />
+          </div>
+          <div class="flex-1 flex flex-col gap-1 text-[#4a3e36] text-sm">
+            <div class="bg-[#fffaf4] rounded-md px-3 py-1 shadow-inner">
+              <span class="font-semibold text-[#a86f52]">{$lang.dz}：</span>{$store.address}
+            </div>
+            <div class="bg-[#fffaf4] rounded-md px-3 py-1 shadow-inner">
+              <span class="font-semibold text-[#a86f52]">{$lang.yysj}：</span>{$store.hours}
+            </div>
+            <div class="bg-[#fffaf4] rounded-md px-3 py-1 shadow-inner">
+              <span class="font-semibold text-[#a86f52]">{$lang.dh}：</span>{$store.tel}
+            </div>
+            <div class="bg-[#fffaf4] rounded-md px-3 py-1 shadow-inner">
+              <span class="font-semibold text-[#a86f52]">WeChat：</span>{$store.wechat}
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<style>
+/* 隱藏捲軸 */
+#store-list-inner{ scrollbar-width:none }
+#store-list-inner::-webkit-scrollbar{ display:none }
+
+/* ===== 手機 (<=640px)：一屏一張 + 箭咀 ===== */
+@media (max-width:640px){
+  .pc-viewport{ position:relative; max-width:100% }
+  .index-store-outer{ overflow:visible }
+
+  #store-list-inner{
+    display:flex; flex-direction:row; flex-wrap:nowrap; gap:12px;
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; touch-action:pan-x; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; scroll-padding:12px; padding:0 12px 10px;
+  }
+  #store-list-inner>.store-card{
+    flex:0 0 90vw; max-width:520px;
+    scroll-snap-align:start; scroll-snap-stop:always;
+  }
+
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:36px; height:36px; line-height:36px; text-align:center;
+    border-radius:9999px; border:1px solid #e6d6cd; background:rgba(255,250,247,.95);
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-size:20px; color:#a86f52; cursor:pointer; z-index:10; display:none;
+  }
+  .nav-prev{ left:6px } .nav-next{ right:6px }
+  .index-store-outer.has-arrows .nav{ display:inline-flex; align-items:center; justify-content:center }
+  .nav[disabled]{ opacity:.4; cursor:not-allowed }
+}
+
+/* ===== iPad (641–1024px)：寬度 = 最大屏寬 1/2 的 96% ⇒ 48vw ===== */
+@media (min-width:641px) and (max-width:1024px){
+  .pc-viewport{ --card-w:48vw; max-width:var(--card-w); margin:0 auto; position:relative }
+  #store-list-inner{
+    display:flex; flex-direction:column; gap:12px;
+    max-width:var(--card-w); margin:0 auto; overflow:hidden;
+  }
+  #store-list-inner>.store-card{ flex:0 0 auto; width:100%; max-width:var(--card-w) }
+
+  #store-list-inner.pc-carousel{
+    flex-direction:row; flex-wrap:nowrap;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity; padding-bottom:8px;
+  }
+  #store-list-inner.pc-carousel>.store-card{
+    flex:0 0 var(--card-w); max-width:var(--card-w); scroll-snap-align:start;
+  }
+
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; line-height:40px; text-align:center;
+    border-radius:9999px; border:1px solid #e6d6cd; background:#fffaf7;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-size:22px; color:#a86f52; cursor:pointer; z-index:10; display:none;
+  }
+  .nav-prev{ left:-20px } .nav-next{ right:-20px }
+  .index-store-outer.has-arrows .nav{ display:inline-flex; align-items:center; justify-content:center }
+  .nav[disabled]{ opacity:.4; cursor:not-allowed }
+}
+
+/* ===== PC (>=1025px)：寬度 = 1280×0.5×0.96 ⇒ 614px ===== */
+@media (min-width:1025px){
+  .pc-viewport{ --card-w:614px; max-width:var(--card-w); margin:0 auto; position:relative }
+  #store-list-inner{
+    display:flex; flex-direction:column; gap:12px;
+    max-width:var(--card-w); margin:0 auto; overflow:hidden;
+  }
+  #store-list-inner>.store-card{ flex:0 0 auto; width:100%; max-width:var(--card-w) }
+
+  #store-list-inner.pc-carousel{
+    flex-direction:row; flex-wrap:nowrap;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    scroll-sap-type:x proximity; padding-bottom:8px;
+  }
+  #store-list-inner.pc-carousel>.store-card{
+    flex:0 0 var(--card-w); max-width:var(--card-w); scroll-snap-align:start;
+  }
+
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; line-height:40px; text-align:center;
+    border-radius:9999px; border:1px solid #e6d6cd; background:#fffaf7;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-size:22px; color:#a86f52; cursor:pointer; z-index:10; display:none;
+  }
+  .nav-prev{ left:-20px } .nav-next{ right:-20px }
+  .index-store-outer.has-arrows .nav{ display:inline-flex; align-items:center; justify-content:center }
+  .nav[disabled]{ opacity:.4; cursor:not-allowed }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var outer = document.querySelector('.index-store-outer');
+  var container = document.getElementById('store-list-inner');
+  if(!container) return;
+
+  var items = container.querySelectorAll('.store-card');
+
+  /* 只要 ≥2 張：手機/iPad/PC 都顯示箭咀 */
+  if (items.length > 1) outer.classList.add('has-arrows');
+
+  /* iPad/PC：≥2 張才切為橫向走馬（手機本身就可橫向滑） */
+  var isTablet = window.matchMedia('(min-width: 641px) and (max-width: 1024px)').matches;
+  var isDesktop = window.matchMedia('(min-width: 1025px)').matches;
+  if ((isTablet || isDesktop) && items.length > 1){
+    container.classList.add('pc-carousel');
+  }
+
+  var viewport = document.querySelector('.pc-viewport');
+  var prevBtn = viewport.querySelector('.nav-prev');
+  var nextBtn = viewport.querySelector('.nav-next');
+
+  function getStep(){
+    var first = container.querySelector('.store-card');
+    var gap = parseInt(getComputedStyle(container).gap || '12', 10) || 12;
+    return (first ? first.offsetWidth : 614) + gap; // PC 614px，iPad 自適應 48vw
+  }
+  function updateNav(){
+    var maxScroll = container.scrollWidth - container.clientWidth - 1;
+    prevBtn.disabled = container.scrollLeft <= 0;
+    nextBtn.disabled = container.scrollLeft >= maxScroll;
+  }
+  function scrollByStep(dir){
+    container.scrollBy({ left: dir * getStep(), behavior: 'smooth' });
+    setTimeout(updateNav, 280);
+  }
+
+  prevBtn.addEventListener('click', ()=>scrollByStep(-1));
+  nextBtn.addEventListener('click', ()=>scrollByStep( 1));
+  container.addEventListener('scroll', updateNav, { passive:true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+});
+</script>

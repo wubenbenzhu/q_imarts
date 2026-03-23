@@ -1,0 +1,494 @@
+<?php
+
+/**
+ * ECSHOP 会员等级管理程序
+ * ============================================================================
+ * * 版权所有 2005-2012 上海商派网络科技有限公司，并保留所有权利。
+ * 网站地址: http://www.ecshop.com；
+ * ----------------------------------------------------------------------------
+ * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和
+ * 使用；不允许对程序代码以任何形式任何目的的再发布。
+ * ============================================================================
+ * $Author: liubo $
+ * $Id: user_rank.php 17217 2011-01-19 06:29:08Z liubo $
+*/
+
+define('IN_ECS', true);
+
+require(dirname(__FILE__) . '/includes/init.php');
+
+$exc = new exchange($ecs->table("user_rank"), $db, 'rank_id', 'rank_name');
+$exc_user = new exchange($ecs->table("users"), $db, 'user_rank', 'user_rank');
+
+/*------------------------------------------------------ */
+//-- 会员等级列表
+/*------------------------------------------------------ */
+
+if ($_REQUEST['act'] == 'list')
+{
+    $ranks = array();
+    $ranks = $db->getAll("SELECT * FROM " .$ecs->table('user_rank')." where dl_pd=1 ");
+
+    $smarty->assign('ur_here',      '代理等級');
+    $smarty->assign('action_link',  array('text' => '添加代理等級', 'href'=>'user_rankdl.php?act=add'));
+    $smarty->assign('full_page',    1);
+
+    $smarty->assign('user_ranks',   $ranks);
+
+    assign_query_info();
+    $smarty->display('user_rankdl.htm');
+}
+elseif($_REQUEST['act'] == 'insert_pro_test'){
+	$goods_id = empty($_GET['goods_id'])? 0 : intval($_GET['goods_id']);
+	$rank = empty($_GET['rank'])? 0 : intval($_GET['rank']);
+	if(empty($rank)){
+		make_json_error('會員等級错误');
+	}
+	$sql = "select goods_id from ".$ecs->table('goods')." where goods_id > ".$goods_id;
+	$goods_id = $GLOBALS['db']->getOne($sql);
+	if(empty($goods_id)){
+		make_json_error('补全完成');
+	}
+	$res['goods_id'] = $goods_id;
+	$sql = "select * from ".$ecs->table('area');
+	$area_list = $GLOBALS['db']->getAll($sql);
+	foreach ($area_list as $key=>$value)
+	{
+		if(!empty($value['AreaExchangeRateId'])&&$value['AreaExchangeRateId']!='')
+		{
+		$sql = "select code from ".$ecs->table('currencies')." WHERE default_currency=1 and area_exchange_rate_id=".$value['AreaExchangeRateId'];
+		$code = $GLOBALS['db']->getOne($sql);
+		if(!empty($code)&&$code!='')
+		{
+			$price = array(
+					'goods_id' => $goods_id,
+					'product_sn' => 0,
+					'num' => 0,
+					'price' => -1,
+					'price_type'=>'user_price',
+					'fen_cheng'=>0,
+					'fencheng_type' => 0,
+					'areaid' =>$value['areaid'],
+					'areaid_rate'=>$value['AreaExchangeRateId'],
+					'price_code' =>$code,
+					'achievements'=>0,
+					'achievements_type'=>0,
+					'hd_id'=>$rank,
+					'min_amount'=>0,
+					'max_amount'=>0
+			
+			);
+			$sql = " select count(*) from ".$ecs->table('price_area')." where areaid=".$value['areaid']." and hd_id=".$rank." and price_type='user_price' and goods_id=$goods_id";
+			$pan = $GLOBALS['db']->getOne($sql);
+			
+			if(empty($pan))
+			{
+				
+				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price, 'INSERT');
+			}
+		}
+		}
+	}
+	$sql = "select * from ".$ecs->table('area_exchange_rate');
+	$rate1 = $GLOBALS['db']->getAll($sql);
+	
+	foreach ($rate1 as $k=>$v)
+	{
+		$sql = "select code from ".$ecs->table('currencies')." WHERE default_currency=1 and area_exchange_rate_id=".$v['area_exchange_rate_id'];
+		$code = $GLOBALS['db']->getOne($sql);
+		if(!empty($code)&&$code!='')
+		{
+			$price = array(
+					'goods_id' => $goods_id,
+					'product_sn' => 0,
+					'num' => 0,
+					'price' => -1,
+					'price_type'=>'user_price',
+					'fen_cheng'=>0,
+					'fencheng_type' => 0,
+					'areaid' =>0,
+					'areaid_rate'=>$v['area_exchange_rate_id'],
+					'price_code' =>$code,
+					'achievements'=>0,
+					'achievements_type'=>0,
+					'hd_id'=>$rank,
+					'min_amount'=>0,
+					'max_amount'=>0
+						
+			);
+			$sql = " select count(*) from ".$ecs->table('price_area')." where areaid=0 and goods_id=$goods_id and price_type='user_price' and areaid_rate=".$v['area_exchange_rate_id']." and hd_id=".$rank;
+			$pan = $GLOBALS['db']->getOne($sql);
+			if(empty($pan))
+			{
+			$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price, 'INSERT');
+			}
+		}
+	}
+	if(empty($goods_id)){
+		make_json_error('补全完成');
+	}
+	$res['goods_id'] = $goods_id;
+	make_json_result($res);
+}
+/*------------------------------------------------------ */
+//-- 翻页，排序
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'query')
+{
+    $ranks = array();
+    $ranks = $db->getAll("SELECT * FROM " .$ecs->table('user_rank')." where dl_pd=1 ");
+
+    $smarty->assign('user_ranks',   $ranks);
+    make_json_result($smarty->fetch('user_rankdl.htm'));
+}
+
+/*------------------------------------------------------ */
+//-- 添加会员等级
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'add')
+{
+    admin_priv('user_rank');
+
+    $rank['rank_id']      = 0;
+    $rank['rank_special'] = 0;
+    $rank['show_price']   = 1;
+    $rank['min_points']   = 0;
+    $rank['max_points']   = 0;
+    $rank['discount']     = 100;
+
+    $form_action          = 'insert';
+
+    $smarty->assign('rank',        $rank);
+    $smarty->assign('ur_here',     '添加代理等級');
+    $smarty->assign('action_link', array('text' => "代理等級", 'href'=>'user_rankdl.php?act=list'));
+   
+    $smarty->assign('form_action', $form_action);
+
+    assign_query_info();
+    $smarty->display('user_rankdl_info.htm');
+}
+
+/*------------------------------------------------------ */
+//-- 增加会员等级到数据库
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'insert')
+{
+    admin_priv('user_rank');
+
+    $special_rank =  isset($_POST['special_rank']) ? intval($_POST['special_rank']) : 0;
+
+
+    $sql = "INSERT INTO " .$ecs->table('user_rank') ."( ".
+                "rank_name, min_points, max_points, discount, special_rank, show_price,dl_discount,tj_fl,fl_sz,cz_sx,dl_pd".
+            ") VALUES (".
+                "'$_POST[rank_name]', '0', '0', ".
+                "'$_POST[discount]', '$special_rank', '" .intval($_POST['show_price']). "','".$_POST[dl_discount]."','".$_POST[tj_fl]."','".$_POST[fl_sz]."','".$_POST[cz_sx]."','".$_POST['dl_pd']."')";
+    $db->query($sql);
+
+    
+
+
+    /* 管理员日志 */
+    admin_log(trim($_POST['rank_name']), 'add', 'user_rank');
+    clear_cache_files();
+
+    $lnk[] = array('text' => '返回列表',    'href'=>'user_rankdl.php?act=list');
+    $lnk[] = array('text' => '繼續添加', 'href'=>'user_rankdl.php?act=add');
+    sys_msg($_LANG['add_rank_success'], 0, $lnk);
+}
+
+/*------------------------------------------------------ */
+//-- 删除会员等级
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'remove')
+{
+    check_authz_json('user_rank');
+
+    $rank_id = intval($_GET['id']);
+
+    if ($exc->drop($rank_id))
+    {
+        /* 更新会员表的等级字段 */
+        $exc_user->edit("user_rank = 0", $rank_id);
+
+        //删除价格表数据
+
+        $sql = 'DELETE FROM ' . $ecs->table('price_area') . " WHERE price_type='user_price' and hd_id = '$rank_id'";
+
+        $db->query($sql);
+
+        $rank_name = $exc->get_name($rank_id);
+        admin_log(addslashes($rank_name), 'remove', 'user_rank');
+        clear_cache_files();
+    }
+
+    $url = 'user_rankdl.php?act=query&' . str_replace('act=remove', '', $_SERVER['QUERY_STRING']);
+
+    ecs_header("Location: $url\n");
+    exit;
+
+}
+/*
+ *  编辑会员等级名称
+ */
+elseif ($_REQUEST['act'] == 'edit_name')
+{
+    $id = intval($_REQUEST['id']);
+    $val = empty($_REQUEST['val']) ? '' : json_str_iconv(trim($_REQUEST['val']));
+    check_authz_json('user_rank');
+    if ($exc->is_only('rank_name', $val, $id))
+    {
+        if ($exc->edit("rank_name = '$val'", $id))
+        {
+            /* 管理员日志 */
+            admin_log($val, 'edit', 'user_rank');
+            clear_cache_files();
+            make_json_result(stripcslashes($val));
+        }
+        else
+        {
+            make_json_error($db->error());
+        }
+    }
+    else
+    {
+        make_json_error(sprintf($_LANG['rank_name_exists'], htmlspecialchars($val)));
+    }
+}
+
+/*
+ *  ajax编辑积分下限
+ */
+elseif ($_REQUEST['act'] == 'edit_min_points')
+{
+    check_authz_json('user_rank');
+
+    $rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+    $val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+    $rank = $db->getRow("SELECT max_points, special_rank FROM " . $ecs->table('user_rank') . " WHERE rank_id = '$rank_id'");
+    if ($val >= $rank['max_points'] && $rank['special_rank'] == 0)
+    {
+        make_json_error($_LANG['js_languages']['integral_max_small']);
+    }
+
+    if ($rank['special_rank'] ==0 && !$exc->is_only('min_points', $val, $rank_id))
+    {
+        make_json_error(sprintf($_LANG['integral_min_exists'], $val));
+    }
+
+    if ($exc->edit("min_points = '$val'", $rank_id))
+    {
+        $rank_name = $exc->get_name($rank_id);
+        admin_log(addslashes($rank_name), 'edit', 'user_rank');
+        make_json_result($val);
+    }
+    else
+    {
+        make_json_error($db->error());
+    }
+}
+
+/*
+ *  ajax修改积分上限
+ */
+elseif ($_REQUEST['act'] == 'edit_max_points')
+{
+     check_authz_json('user_rank');
+
+    $rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+    $val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+    $rank = $db->getRow("SELECT min_points, special_rank FROM " . $ecs->table('user_rank') . " WHERE rank_id = '$rank_id'");
+
+    if ($val <= $rank['min_points'] && $rank['special_rank'] == 0)
+    {
+        make_json_error($_LANG['js_languages']['integral_max_small']);
+    }
+
+    if ($rank['special_rank'] ==0 && !$exc->is_only('max_points', $val, $rank_id))
+    {
+        make_json_error(sprintf($_LANG['integral_max_exists'], $val));
+    }
+    if ($exc->edit("max_points = '$val'", $rank_id))
+    {
+        $rank_name = $exc->get_name($rank_id);
+        admin_log(addslashes($rank_name), 'edit', 'user_rank');
+        make_json_result($val);
+    }
+    else
+    {
+        make_json_error($db->error());
+    }
+}
+
+/*
+ *  修改折扣率
+ */
+elseif ($_REQUEST['act'] == 'edit_discount')
+{
+    check_authz_json('user_rank');
+
+    $rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+    $val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+    if ($val < 1 || $val > 100)
+    {
+        make_json_error($_LANG['js_languages']['discount_invalid']);
+    }
+
+    if ($exc->edit("discount = '$val'", $rank_id))
+    {
+        $rank_name = $exc->get_name($rank_id);
+         admin_log(addslashes($rank_name), 'edit', 'user_rank');
+         clear_cache_files();
+         make_json_result($val);
+    }
+    else
+    {
+        make_json_error($val);
+    }
+}
+/*
+ *  修改充值上限
+*/
+elseif ($_REQUEST['act'] == 'edit_cz_sx')
+{
+	check_authz_json('user_rank');
+
+	$rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+	$val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+
+
+	if ($exc->edit("cz_sx = '$val'", $rank_id))
+	{
+		$rank_name = $exc->get_name($rank_id);
+		admin_log(addslashes($rank_name), 'edit', 'user_rank');
+		clear_cache_files();
+		make_json_result($val);
+	}
+	else
+	{
+		make_json_error($val);
+	}
+}
+/*
+ *  修改代理商品折扣率
+*/
+elseif ($_REQUEST['act'] == 'edit_dl_discount')
+{
+	check_authz_json('user_rank');
+
+	$rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+	$val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+
+
+	if ($exc->edit("dl_discount = '$val'", $rank_id))
+	{
+		$rank_name = $exc->get_name($rank_id);
+		admin_log(addslashes($rank_name), 'edit', 'user_rank');
+		clear_cache_files();
+		make_json_result($val);
+	}
+	else
+	{
+		make_json_error($val);
+	}
+}
+/*
+ *  修改同級返利
+*/
+elseif ($_REQUEST['act'] == 'edit_tj_fl')
+{
+	check_authz_json('user_rank');
+
+	$rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+	$val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+
+
+	if ($exc->edit("tj_fl = '$val'", $rank_id))
+	{
+		$rank_name = $exc->get_name($rank_id);
+		admin_log(addslashes($rank_name), 'edit', 'user_rank');
+		clear_cache_files();
+		make_json_result($val);
+	}
+	else
+	{
+		make_json_error($val);
+	}
+}
+/*
+ *  修改訂單返利
+*/
+elseif ($_REQUEST['act'] == 'edit_fl_sz')
+{
+	check_authz_json('user_rank');
+
+	$rank_id = empty($_REQUEST['id']) ? 0 : intval($_REQUEST['id']);
+	$val = empty($_REQUEST['val']) ? 0 : intval($_REQUEST['val']);
+
+
+
+	if ($exc->edit("fl_sz = '$val'", $rank_id))
+	{
+		$rank_name = $exc->get_name($rank_id);
+		admin_log(addslashes($rank_name), 'edit', 'user_rank');
+		clear_cache_files();
+		make_json_result($val);
+	}
+	else
+	{
+		make_json_error($val);
+	}
+}
+/*------------------------------------------------------ */
+//-- 切换是否是特殊会员组
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_special')
+{
+    check_authz_json('user_rank');
+
+    $rank_id       = intval($_POST['id']);
+    $is_special    = intval($_POST['val']);
+
+    if ($exc->edit("special_rank = '$is_special'", $rank_id))
+    {
+        $rank_name = $exc->get_name($rank_id);
+        admin_log(addslashes($rank_name), 'edit', 'user_rank');
+        make_json_result($is_special);
+    }
+    else
+    {
+        make_json_error($db->error());
+    }
+}
+/*------------------------------------------------------ */
+//-- 切换是否显示价格
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_showprice')
+{
+    check_authz_json('user_rank');
+
+    $rank_id       = intval($_POST['id']);
+    $is_show    = intval($_POST['val']);
+
+    if ($exc->edit("show_price = '$is_show'", $rank_id))
+    {
+        $rank_name = $exc->get_name($rank_id);
+        admin_log(addslashes($rank_name), 'edit', 'user_rank');
+        clear_cache_files();
+        make_json_result($is_show);
+    }
+    else
+    {
+        make_json_error($db->error());
+    }
+}
+
+?>

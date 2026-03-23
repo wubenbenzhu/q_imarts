@@ -1,0 +1,185 @@
+{if $full_page}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>{$lang.cp_home}{if $ur_here} - {$ur_here} {/if}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="styles/general.css" rel="stylesheet" type="text/css" />
+<link href="styles/main.css" rel="stylesheet" type="text/css" />
+{insert_scripts files="../js/json2.js,transport.js,common.js"}
+
+<script language="JavaScript">
+<!--
+// 这里把JS用到的所有语言都赋值到这里
+{foreach from=$lang.js_languages key=key item=item}
+var {$key} = "{$item}";
+{/foreach}
+//-->
+</script>
+</head>
+<body>
+
+<h1>
+{if $action_link}
+<span class="action-span"><a href="{$action_link.href}">{$action_link.text}</a></span>
+{/if}
+{if $action_link2}
+<span class="action-span"><a href="{$action_link2.href}">{$action_link2.text}</a>&nbsp;&nbsp;</span>
+{/if}
+<!-- ecmoban by Leah S-->
+{if $check_failure}
+<span class="action-span"><a href="{$check_failure.href}" style=" color:  #ff6600">{$check_failure.text}</a></span>
+{/if}
+{if $already_check}
+<span class="action-span"><a href="{$already_check.href}" style=" color: #009999">{$already_check.text}</a></span>
+{/if}
+{if $not_check}
+<span class="action-span"><a href="{$not_check.href}" style=" color:#ff3300">{$not_check.text}</a></span>
+{/if}
+<!-- ecmoban by Leah E-->
+<span class="action-span1"><a href="index.php?act=main">{$lang.cp_home}</a> </span><span id="search_id" class="action-span1">- 采集文章 </span>
+<div style="clear:both"></div>
+</h1>
+
+
+<form action="infocurl.php" method="post">
+<table>
+	<tr>
+    <td class="label">采集關鍵字：</td>
+    <td ><input type="text" name="keyword" /><strong style="color:red;">采集数据数量大用的時間可能比較長</strong></td> 
+    </tr>
+    <tr>
+    <td class="label">采集目標網站:</td>
+    <td>
+    <select name="url">
+    <option value="http://womany.net/">女人迷womany.net</option>
+    </select>
+	</td>
+    </tr>
+     <tr>
+    <td class="label">單獨填寫采集URL:</td>
+    <td>
+    <input type="text" name="urls" size="45" /><strong style="color:red;">不填寫則根據keysword采集</strong>
+	</td>
+    </tr>
+    <tr>
+    <td>
+    </td>
+    <td>
+    <input type="hidden" name="act" value="start"  />
+		<input type="submit" value="提交"  />
+    </td>
+    </tr>
+</table>
+</form>
+{/if}
+<form action="infocurl.php" method="post">
+<div class="list-div" id="listDiv">
+<table cellspacing='1' cellpadding='3' id='list-table'>
+  <tbody><tr>
+    <th><input onclick="listTable.selectAll(this, &quot;checkboxes&quot;)" type="checkbox">
+      <a href="javascript:listTable.sort('article_id');">編號</a><img src="images/sort_desc.gif"></th>
+    <th><a href="javascript:listTable.sort('title');">文章標題</a></th>
+    <th><a href="javascript:listTable.sort('cat_id');">源文章地址</a></th>
+    <th><a href="javascript:listTable.sort('cat_id');">keyword</a></th>
+    
+  </tr>
+  {foreach from=$article_list item=list}
+    <tr>
+      <td><span><input  name="checkboxes[]" type="checkbox" value="{$list.article_id}" />{$list.article_id}</span></td>
+    <td class="first-cell">
+    <span onclick="javascript:listTable.edit(this, 'edit_title', {$list.article_id})">{$list.title|escape:html}</span></td>
+    <td align="left"><span><a href="{$list.link}" target="_blank">{$list.link}</a></span></td>
+    <td align="left"><span>{$list.keywords}</td>
+
+   
+   </tr>
+
+  {/foreach}
+ 
+      <tr>&nbsp;
+    <td align="right" nowrap="true" colspan="8">{include file="page.htm"}</td>
+  </tr>
+</tbody></table>
+</div> {if $full_page}
+  <input type="hidden" name="act" value="batch" />
+  <select name="type" id="selAction">
+    <option value="0">选中加入文章列表</option>
+    <!--  <option value="1">全部入库</option>-->
+
+  </select>
+
+
+  <input type="submit" value="{$lang.button_submit}" id="btnSubmit" name="btnSubmit" class="button" />
+</form>
+</body>
+</html>
+<script type="text/javascript" language="JavaScript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+	/**
+   * @param: bool ext 其他条件：用于转移分类
+   */
+  function confirmSubmit(frm, ext)
+  {
+      if (frm.elements['type'].value == 'button_remove')
+      {
+          return confirm(drop_confirm);
+      }
+      else if (frm.elements['type'].value == 'not_on_sale')
+      {
+          return confirm(batch_no_on_sale);
+      }
+      else if (frm.elements['type'].value == 'move_to')
+      {
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['target_cat'].value != 0;
+      }
+      else if (frm.elements['type'].value == '')
+      {
+          return false;
+      }
+      else
+      {
+          return true;
+      }
+  }
+	 function changeAction()
+  {
+		
+      var frm = document.forms['listForm'];
+
+      // 切换分类列表的显示
+      frm.elements['target_cat'].style.display = frm.elements['type'].value == 'move_to' ? '' : 'none';
+
+      if (!document.getElementById('btnSubmit').disabled &&
+          confirmSubmit(frm, false))
+      {
+          frm.submit();
+      }
+  }
+
+ /* 搜索文章 */
+ function searchArticle()
+ {
+    listTable.filter.keyword = Utils.trim(document.forms['searchForm'].elements['keyword'].value);
+    listTable.filter.cat_id = parseInt(document.forms['searchForm'].elements['cat_id'].value);
+    listTable.filter.page = 1;
+    listTable.loadList();
+ }
+
+ {/literal}
+</script>
+{/if}

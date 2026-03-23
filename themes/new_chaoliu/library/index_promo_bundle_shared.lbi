@@ -1,0 +1,64 @@
+<!-- QUNMARA 🔥 捆綁優惠展示區塊（圖片與外框同寬版） -->
+<link rel="stylesheet" href="/themes/new_chaoliu/css/swiper-bundle.css" />
+<style>
+  .promo-card--bundle .promo-save-block { display: block; width: 100%; text-align: center !important; margin: 8px 0 6px; font-size: 16px; font-weight: 600; color: #2d7a4a; }
+  .promo-card--bundle .promo-save-block .promo-price-save { font-size: 18px !important; font-weight: 700 !important; }
+</style>
+<div class="bg-[#fdf4eb] py-6 px-4 rounded-xl">
+  <div class="promo-block-title">{$lang.kbyh}</div>
+
+  <div class="swiper bundle-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$bundle_list item=bundle}-->
+      <div class="swiper-slide w-[85%] sm:w-[250px]">
+        <div class="promo-card--bundle bg-[#fdf4eb] rounded-xl shadow-md overflow-hidden mx-auto font-sans flex flex-col max-w-[380px] transition duration-200">
+
+          <!-- 圖片區：全寬正方形 -->
+          <a href="{$bundle.url}" class="block" title="{$bundle.name|escape}{if $bundle.keywords} - {$bundle.keywords}{/if}">
+            <img loading="lazy"
+              src="./{$bundle.goods_thumb}"
+              alt="{$bundle.name|escape}{if $bundle.keywords} - {$bundle.keywords}{/if}"
+              loading="lazy"
+              class="w-full aspect-square object-cover transition duration-300 hover:scale-105 hover:shadow-lg"
+            />
+          </a>
+
+          <!-- 文字區：節省價置中放大，原價＋捆綁價放底部 -->
+          <div class="promo-card-body promo-card-body--bundle">
+            <p class="promo-card-name truncate" title="{$bundle.name|escape}">{$bundle.name|truncate:12:"…"}</p>
+            <p class="promo-card-keyword truncate" title="{$bundle.item_names|escape}">{$bundle.item_names|truncate:14:"…"}</p>
+            <div class="promo-save-block">{$lang.yhjssss}：<span class="promo-price-save">{$bundle.save_amount}</span></div>
+            <div class="promo-price-row promo-price-row--bottom">
+              <span class="promo-price-original">{$lang.yj} {$bundle.original_price}</span>
+              <span class="promo-price-current">{$lang.kbj}：{$bundle.bundle_price}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.bundle-swiper', {
+    spaceBetween: 12,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      0: {
+        slidesPerView: 'auto',
+        freeMode: false
+      },
+      768: {
+        slidesPerView: 1,
+        freeMode: false
+      }
+    }
+  });
+</script>

@@ -1,0 +1,69 @@
+<!-- 📄 library/search_panels.no-promos.lbi｜右側結果面板（不含優惠；Masonry 瀑布流） -->
+<!-- 期望變數：$tab, $mixed_results, $product_results, $article_results, $page_* , $has_more_* , $*_count -->
+<!-- All 混合（僅產品＋文章） -->
+<div id="tab-all" class="tab-panel {if $tab!='all'}hidden{/if}" role="tabpanel" aria-labelledby="tabbtn-all" {if $tab!='all'}hidden{/if}>
+  {if $total_count==0}
+    <div class="panel-empty">找不到與「<span>{$search_query|escape}</span>」相符的結果。</div>
+  {else}
+    <div class="masonry">
+      <!--{foreach from=$mixed_results item=row}-->
+        <!--{if $row.type!='promo'}-->
+          <div class="masonry-item">
+            <!--{if $row.type=='goods'}-->
+              {include file="library/goods_card.lbi" goods=$row}
+            <!--{elseif $row.type=='article'}-->
+              {include file="library/articles_card.lbi" article=$row}
+            <!--{/if}-->
+          </div>
+        <!--{/if}-->
+      <!--{/foreach}-->
+    </div>
+    <div class="load-more">
+      {if isset($has_more_all) && !$has_more_all}
+        <span class="load-more-end">已到底</span>
+      {else}
+        <button class="load-more-btn" data-type="all" data-page="{$page_all+1|default:2}" onclick="loadMore(this)">載入更多</button>
+      {/if}
+    </div>
+  {/if}
+</div>
+
+<!-- Goods 產品 -->
+<div id="tab-goods" class="tab-panel {if $tab!='goods'}hidden{/if}" role="tabpanel" aria-labelledby="tabbtn-goods" {if $tab!='goods'}hidden{/if}>
+  {if $product_count==0}
+    <div class="panel-empty">目前沒有符合條件的產品。</div>
+  {else}
+    <div class="masonry">
+      <!--{foreach from=$product_results item=goods}-->
+        <div class="masonry-item">{include file="library/goods_card.lbi" goods=$goods}</div>
+      <!--{/foreach}-->
+    </div>
+    <div class="load-more">
+      {if isset($has_more_goods) && !$has_more_goods}
+        <span class="load-more-end">已到底</span>
+      {else}
+        <button class="load-more-btn" data-type="goods" data-page="{$page_goods+1|default:2}" onclick="loadMore(this)">載入更多產品</button>
+      {/if}
+    </div>
+  {/if}
+</div>
+
+<!-- Articles 文章 -->
+<div id="tab-articles" class="tab-panel {if $tab!='articles'}hidden{/if}" role="tabpanel" aria-labelledby="tabbtn-articles" {if $tab!='articles'}hidden{/if}>
+  {if $article_count==0}
+    <div class="panel-empty">目前沒有符合條件的文章。</div>
+  {else}
+    <div class="masonry">
+      <!--{foreach from=$article_results item=article}-->
+        <div class="masonry-item">{include file="library/articles_card.lbi" article=$article}</div>
+      <!--{/foreach}-->
+    </div>
+    <div class="load-more">
+      {if isset($has_more_articles) && !$has_more_articles}
+        <span class="load-more-end">已到底</span>
+      {else}
+        <button class="load-more-btn" data-type="articles" data-page="{$page_articles+1|default:2}" onclick="loadMore(this)">載入更多文章</button>
+      {/if}
+    </div>
+  {/if}
+</div>

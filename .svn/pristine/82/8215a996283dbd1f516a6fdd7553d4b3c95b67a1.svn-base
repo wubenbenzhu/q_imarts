@@ -1,0 +1,81 @@
+<!-- $Id: ads_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+<style type="text/css">
+<!--
+.thumbnail span{position:relative;z-index:0;}
+.thumbnail:hover{background-color:transparent;z-index:50;}
+.thumbnail span{}
+.thumbnail span img{border-width:0;padding:2px;position:absolute;background-color:#FFFFE0;left:-1000px;border:1px dashed gray;visibility:hidden;color:#000;text-decoration:none;padding:5px;  width: 300px;height: 300px;}
+.thumbnail:hover img{visibility:visible;top:-30px;left:0px;}
+p{margin-top:200px}
+-->
+</style>
+{if $full_page}
+{include file="pageheader.htm"}
+<script type="text/javascript" src="../js/utils.js"></script><script type="text/javascript" src="js/listtable.js"></script>
+
+<div class="form-div">
+
+</div>
+
+<form method="post" action="" name="listForm">
+<!-- start ads list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>模版名</th>
+    <th>域名</th>
+    <th>顯示地區</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$ads_list item=list}
+  <tr>
+    <td class="first-cell">
+    <span onclick="javascript:listTable.edit(this, 'edit_ad_name', {$list.id})">
+    
+    {$list.name|escape:html}
+   
+    </span>
+    </td>
+     <td align="left"><span>{$list.url_yu|escape:html}</span></td>
+    <td align="center">{$list.rate_list}</td>
+    <td align="center"><span>
+    
+      <a href="templates.php?act=edit&id={$list.id}" title="{$lang.edit}"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+         </td>
+  </tr>
+  {foreachelse}
+    <tr><td class="no-records" colspan="10">{$lang.no_ads}</td></tr>
+  {/foreach}
+  
+</table>
+
+{if $full_page}
+</div>
+<!-- end ad_position list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    //startCheckOrder();
+  }
+  function searchAd(){
+	  listTable.filter['pid'] = document.forms['searchForm'].elements['pid'].value;
+	  listTable.filter['rate_areaid'] = document.forms['searchForm'].elements['rate_areaid'].value;
+	  listTable.filter.page = 1;
+      listTable.loadList();
+  }
+  {/literal}
+</script>
+{include file="pagefooter.htm"}
+{/if}

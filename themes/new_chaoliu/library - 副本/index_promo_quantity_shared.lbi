@@ -1,0 +1,60 @@
+<!-- QUNMARA 📦 件數優惠展示區塊（圖片與外框同寬版） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+<div class="bg-[#fdf4eb] py-6 px-4 rounded-xl">
+  <div class="promo-block-title">{$lang.jsyh}</div>
+
+  <div class="swiper quantity-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$volume_goods_list item=volume}-->
+      <div class="swiper-slide w-[85%] sm:w-[250px]">
+        <div class="promo-card--bundle bg-[#fdf4eb] rounded-xl shadow-md overflow-hidden mx-auto font-sans flex flex-col max-w-[380px] transition duration-200">
+          
+          <!-- 商品圖片（全寬） -->
+          <a href="{$volume.url}" class="block" title="{$volume.name|escape}{if $volume.keywords} - {$volume.keywords}{/if}">
+            <img loading="lazy"
+              src="/{$volume.goods_thumb}"
+              alt="{$volume.name|escape}{if $volume.keywords} - {$volume.keywords}{/if}"
+              loading="lazy"
+              class="w-full aspect-square object-cover transition duration-300 hover:scale-105 hover:shadow-lg"
+            />
+          </a>
+
+          <!-- 商品資訊：節省價獨立置中，底排原價＋售價 -->
+          <div class="promo-card-body promo-card-body--bundle">
+            <p class="promo-card-name truncate" title="{$volume.name|escape}">{$volume.name|truncate:12:"…"}</p>
+            <p class="promo-card-keyword truncate" title="{$volume.keywords|escape}">{$volume.keywords|truncate:14:"…"}</p>
+            <div class="promo-save-block">{$lang.yhjssss}：<span class="promo-price-save">{$volume.save_amount}</span></div>
+            <div class="promo-price-row promo-price-row--bottom">
+              <span class="promo-price-original">{$lang.yj}：{$volume.shop_price}</span>
+              <span class="promo-price-current">{$lang.yhjss}：{$volume.volume_price}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.quantity-swiper', {
+    spaceBetween: 12,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      0: {
+        slidesPerView: 'auto',
+        freeMode: true
+      },
+      768: {
+        slidesPerView: 1,
+        freeMode: false
+      }
+    }
+  });
+</script>

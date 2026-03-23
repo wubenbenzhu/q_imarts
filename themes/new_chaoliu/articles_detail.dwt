@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+{include file="head.dwt"}
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+{insert_scripts files='json2.js,common.js,transport.js'}
+<script src="https://cdn.tailwindcss.com"></script>
+<body >
+<!-- articles_editors_waterfall.dwt -->
+<!-- pageheader -->
+{include file="library/page_header.lbi"}
+
+<!-- Breadcrumb -->
+{include file="library/breadcrumb.lbi"}
+
+ <!-- waterfall-->
+
+
+
+<!-- 📄 articles_editors_waterfall.lbi -->
+<div class="max-w-[1280px] mx-auto px-2">
+
+  <!-- ✅ 手機 + iPad 顯示的 Filter 區塊 -->
+  <div class="block lg:hidden mb-4">
+    {include file="library/editors_filter_mobile.lbi"}
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-2">
+
+    <!-- ✅ 只在桌機顯示 Sidebar（1024px 以上） -->
+    <div class="hidden lg:block w-full lg:w-1/4">
+      {include file="library/editors_sidebar.lbi"}
+    </div>
+
+    <!-- ✅ 文章瀑布流 -->
+    <div class="w-full lg:w-3/4" id="article-shadow-host" >
+      {include file="library/articles_detail.lbi" article=$article}
+    </div>
+
+
+<!-- 作者浮窗 -->
+<div id="editorModal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white rounded-xl shadow-lg w-11/12 max-w-md p-6 relative">
+    <button onclick="closeEditorModal()" class="absolute top-2 right-3 text-[#888] text-xl font-bold">×</button>
+    <div id="editorModalContent">
+      <p class="text-center text-sm text-gray-400">載入中...</p>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+
+<!-- pagefooter -->
+{include file="library/page_footer.lbi"}
+
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+
+</body>
+</html>

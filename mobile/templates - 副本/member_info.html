@@ -1,0 +1,12 @@
+{if $user_info}
+<div class="user-bar">
+				<a href="./user.php?act=logout" class="pull-right"><i class="iconfont icon-out"></i></a>
+				<a href="./user.php"><i class="iconfont icon-user"></i> 個人中心</a>
+</div>
+{else}
+<div class="user-bar">
+	<a href="./user.php?act=login" ><i class="iconfont icon-user"></i> 登錄 / 註冊</a>
+</div>
+{/if}
+
+											

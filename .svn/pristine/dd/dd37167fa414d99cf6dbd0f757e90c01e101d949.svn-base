@@ -1,0 +1,81 @@
+<!-- Event snippet for 付款 conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-803678297/n0D5COakpZABENnQnP8C',
+      'transaction_id': ''
+  });
+</script>
+<!-- #BeginLibraryItem "/library/facebook_Purchase.lbi" --><!-- #EndLibraryItem -->
+<script>
+	var id = {$order.order_sn};
+	var total = {$total.amount_formated};
+	fbq('track', 'Purchase' ,{content_ids: id,currency: "HKD", value: total});
+
+</script>
+  <div class="container1400" style="padding: 25px;margin-top: 30px;"> 
+        <div class="gap">
+          <div class="submit-order-box">
+            <div class="complete-title">{$lang.remember_order_number}<span class="red">{$order.order_sn}</span></div>
+            <div class="content">
+                
+              <table class="complete-table">
+              <!--{if $order.shipping_name}-->
+                <tr>
+                  <td class="text-right"> {$lang.select_shipping}:</td>
+                  <td width="70%">
+                    <b>{$order.shipping_name}</b>
+                  </td>
+                </tr>
+              <!-- {/if} -->
+                <tr>
+                  <td class="text-right">{$lang.select_payment}:</td>
+                  <td><b>{$order.pay_name}</b></td>
+                </tr>
+                <tr>
+                  <td class="text-right">{$lang.order_amount}:</td>
+                  <td><b> <!--{if $total.dl_pd eq 1}-->{$total.amount_dl_formated}+{$total.amount_fdl_formated}<!--{else}-->{$total.amount_formated}<!--{/if}--></b></td>
+                </tr>
+                {if $order.pay_desc}
+                <tr>
+                  <td class="text-right">{$bzzz}：</td>
+                  <td><b> {$order.pay_desc}</b></td>
+                </tr>
+                {/if}
+                {if $order.zfbsm}
+                <tr>
+                <td class="text-right">{$ewmm}：</td>
+                <td><img loading="lazy" src="{$order.zfbsm}"/></td>
+                </tr>
+                {/if}
+                {if $pay_online}
+                <tr>
+                  <td class="text-right">{$ljfk}:</td>
+                  <td><b> {$pay_online}</b></td>
+                </tr>
+                {/if}
+              </table>
+            </div>
+          </div>
+          <!--{if $virtual_card}-->
+        <div style="text-align:center;overflow:hidden;border:1px solid #E2C822;background:#FFF9D7;margin:10px;padding:10px 50px 30px;"> 
+          <!--{foreach from=$virtual_card item=vgoods}-->
+          <h3 style="color:#2359B1; font-size:12px;">{$vgoods.goods_name}</h3>
+          <!--{foreach from=$vgoods.info item=card}-->
+          <ul style="list-style:none;padding:0;margin:0;clear:both">
+            <!--{if $card.card_sn}-->
+            <li style="margin-right:50px;float:left;"> <strong>{$lang.card_sn}:</strong><span style="color:red;">{$card.card_sn}</span> </li>
+            <!--{/if}--> 
+            <!--{if $card.card_password}-->
+            <li style="margin-right:50px;float:left;"> <strong>{$lang.card_password}:</strong><span style="color:red;">{$card.card_password}</span> </li>
+            <!--{/if}--> 
+            <!--{if $card.end_date}-->
+            <li style="float:left;"> <strong>{$lang.end_date}:</strong>{$card.end_date} </li>
+            <!--{/if}-->
+          </ul>
+          <!--{/foreach}--> 
+          <!--{/foreach}--> 
+        </div>
+        <!--{/if}-->
+        <p class="text-center">{$order_submit_back}</p>
+        </div>
+      </div>

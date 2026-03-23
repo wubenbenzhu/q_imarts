@@ -1,0 +1,61 @@
+<!-- QUNMARA ⏰ 限時特價展示區塊（圖片與外框同寬版） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+<div class="bg-[#fdf4eb] py-6 px-4 rounded-xl">
+  <div class="promo-block-title">{$lang.xstj}</div>
+
+  <div class="swiper limited-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$promotion_goods_list item=promo}-->
+      <div class="swiper-slide w-[85%] sm:w-[250px]">
+        <div class="promo-card--bundle bg-[#fdf4eb] rounded-xl shadow-md overflow-hidden mx-auto font-sans flex flex-col max-w-[380px] transition duration-200">
+
+          <!-- 圖片全寬 -->
+          <a href="{$promo.url}" class="block" title="{$promo.name|escape}{if $promo.keywords} - {$promo.keywords}{/if}">
+            <img  loading="lazy"
+              src="/{$promo.goods_thumb}"
+              alt="{$promo.name|escape}{if $promo.keywords} - {$promo.keywords}{/if}"
+              loading="lazy"
+              class="w-full aspect-square object-cover transition duration-300 hover:scale-105 hover:shadow-lg"
+            />
+          </a>
+
+          <!-- 內容區：節省價獨立置中，底排原價＋限時價 -->
+          <div class="promo-card-body promo-card-body--bundle">
+            <p class="promo-card-name truncate" title="{$promo.name|escape}">{$promo.name|truncate:12:"…"}</p>
+            <p class="promo-card-keyword truncate" title="{$promo.keywords|escape}">{$promo.keywords|truncate:14:"…"}</p>
+            <div class="promo-save-block">{$lang.yhjssss}：<span class="promo-price-save">{$promo.save_amount}</span></div>
+            <div class="promo-price-row promo-price-row--bottom">
+              <span class="promo-price-original">{$lang.yj}：{$promo.market_price}</span>
+              <span class="promo-price-current">{$lang.tjjj}：{$promo.promote_price}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.limited-swiper', {
+    spaceBetween: 12,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      0: {
+        slidesPerView: 'auto',
+        freeMode: true
+      },
+      768: {
+        slidesPerView: 1,
+        freeMode: false
+      }
+    }
+  });
+</script>

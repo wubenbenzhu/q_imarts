@@ -1,0 +1,74 @@
+<script type="text/javascript">
+/**
+ * 同时生成手机号和邮箱的SHA-256哈希值（符合Meta规范）
+ * @param {string} email 用户邮箱（需清理格式）
+ * @param {string} phone 用户电话（需清理格式）
+ * @returns {Promise<{em: string, ph: string}>} 哈希后的对象
+ */
+async function generateMetaHashes(email, phone) {
+  // 1. 邮箱预处理：转小写 + 去空格
+  var cleanEmail = email ? email.trim().toLowerCase() : '';
+  
+  // 2. 电话预处理：去除非数字字符
+  var cleanPhone = phone ? phone.replace(/\D/g, '') : '';
+
+  try {
+    // 3. 并行计算哈希
+    const [emHash, phHash] = await Promise.all([
+      hashValue(cleanEmail),
+      hashValue(cleanPhone)
+    ]);
+
+    return { em: emHash, ph: phHash };
+  } catch (error) {
+    console.error('哈希生成失败:', error);
+    return { em: '', ph: '' };
+  }
+}
+
+/**
+ * 通用SHA-256哈希函数
+ * @param {string} value 待哈希值
+ * @returns {Promise<string>} 64位小写哈希
+ */
+async function hashValue(value) {
+  if (!value) return '';
+  const encoder = new TextEncoder();
+  var data = encoder.encode(value);
+  var hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  var hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+
+  
+  
+  // 用户注册成功时调用
+async function trackRegistration(userEmail, userPhone) {
+    const hashes = await generateMetaHashes(userEmail, userPhone);
+	console.log(eventID);
+	console.log(JSON.stringify({
+    user_data: {
+      em: hashes.em,
+      ph: hashes.ph
+    },
+	 content_name: '註冊',       
+     currency: '{$fbHB}',                  
+     value:  0,       
+     event_id: eventID // 事件去重ID
+  }));
+	
+  fbq('track', 'CompleteRegistration', {
+    user_data: {
+      em: hashes.em,
+      ph: hashes.ph
+    },
+	 content_name: '註冊',       
+     currency: '{$fbHB}',                  
+     value:  0       
+  }, {eventID:eventID});
+}
+
+
+</script>
+  

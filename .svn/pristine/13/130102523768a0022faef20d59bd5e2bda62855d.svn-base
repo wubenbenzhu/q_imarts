@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		{insert_scripts files='./../js/json2.js,../js/common.js,../js/transport.js,../themes/new_chaoliu/js/layer/layer.js'}
+        
+	</head>
+
+	<body>
+		{include file='head.html'}
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<div class="banner-box">
+					<div class="swiper-container">
+						<div class="swiper-wrapper">
+							<!--{foreach from=$ad_hds item=index}-->
+					        <div class="swiper-slide"><a href="{$index.ad_link}"><img src="{$index.ad_code}"></a></div>
+					        <!--{/foreach}--> 
+						</div>
+
+					</div>
+				</div>
+				<!-- banner-box -->
+				 <br /> 
+				<div class="container">
+					<div class="little-ad">
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+								<!--{foreach from=$ad_hdnew item=ad_hdnews name=ad}-->
+								<div class="swiper-slide">
+									<a href="{$ad_hdnews.ad_link}" class="cover" style="background-image:url('{$ad_hdnews.ad_code}') ;"></a>
+								</div>
+								<!--{/foreach}--> 
+							</div>
+						</div>
+					</div>
+					<br />
+					<!--{if $bonus_img}-->
+					<div class="discount-list">
+						<div class="index-title">
+							<i class="iconfont icon-discount"></i> 折價券
+						</div>
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+                                <!--{foreach from=$bonus_img item=bonus_img name=bonus_img}-->
+								<div class="swiper-slide">
+									<div class="discount-box">
+										<div class="content">
+											<a href="./discount_list.php?id={$bonus_img.type_id}" class="title">{$bonus_img.type_name}</a>
+											<div class="num"><span>$</span>{$bonus_img.type_money}</div>
+											<div class="time">{$bonus_img.send_start_date}~{$bonus_img.send_end_date}限量發送</div>
+										</div>
+										<!-- content -->
+
+										<div class="cover" style="background-image:url(../{$bonus_img.bonus_img}) ;">
+											{if $bonus_img.is_receive == 1}
+							                <div class="btn" style="background:#888;" >已領取</div>
+							                {else}
+							                <a {if $bonus_img.send_by == 3}href="user.php?act=user_bonus&id={$bonus_img.type_id}"{else}href="user.php?act=receive_bonus&id={$bonus_img.type_id}"{/if}><div class="btn" >領取</div></a>
+							                {/if}
+							                <div class="info">買滿{$bonus_img.min_goods_amount}</div>
+										</div>
+										<!-- cover -->
+									</div>
+									<!-- discount-box -->
+								</div>
+                                <!--{/foreach}--> 		
+
+							</div>
+						</div>
+					</div>
+					<!--{/if}-->
+
+					 {if $smarty.session.area_rate_id == 1}
+            {include file='./static_html/activity_1.html'}
+            {/if}
+            {if $smarty.session.area_rate_id == 4}
+            {include file='./static_html/activity_4.html'}
+            {/if}
+					<!-- activity-list -->
+					
+ 					{include file='library/top10.lbi'}
+				<br />
+					<!-- 自定义广告 A4 -->
+					
+					<div class="order-ad-banner">
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+								<!--{foreach from=$index_js item=index}-->
+								<div class="swiper-slide">
+				              		<a href="{$index.LINK}"><img src="../{$index.ITEM_URL}"/></a>
+				              	</div>
+								<!--{/foreach}-->
+							</div>
+						</div>
+					</div>
+					<br />
+					
+					<div class="ad-list">
+						<!-- {if $ad_hd2} -->
+						<div class="normal-ad">
+							<!-- 普通广告位 -->
+							<div class="swiper-container">
+								<div class="swiper-wrapper">
+									<!--{foreach from=$ad_hd2 item=hd name=name}-->
+									<div class="swiper-slide">
+										<a href="{$hd.ad_link}" style="background-image:url(../{$hd.ad_code})"></a>
+									</div>
+									<!--{/foreach}-->
+								</div>
+
+							</div>
+						</div>
+						<br />
+						<!--{/if}-->
+						
+						<!-- {if $act_list} -->
+						<div class="facebook-ad">
+							<!-- FACEBOOK广告位 -->
+							<div class="swiper-container">
+								<div class="swiper-wrapper">
+                                    <!--{foreach from=$act_list item=act name=name}-->
+					                <div class="swiper-slide">
+					                  <a href="{$act.price_thumb_link}" style="background-image:url(../data/actlogo/{$act.price_thumb})"></a>
+					                </div>
+					                <!--{/foreach}-->
+									
+								</div>
+							</div>
+						</div>
+						<!--{/if}-->
+
+					</div>
+				    <br />
+					<!--{foreach from=$ad_hdf item=adf}-->
+					<div class="text-center">
+						<a href="{$adf.ad_link}">
+							<img src="./../{$adf.ad_code}" />
+						</a>
+					</div> 
+                     <br> 
+					<!--{/foreach}-->
+				</div><!-- container-->
+				
+				<div class="container">
+					<div class="video-list" id="show_v">
+						<div class="index-title">
+							<a href="./video.php" class="pull-right"><small>查看更多</small></a>
+							<i class="iconfont icon-video"></i> 最新視頻
+						</div>
+						<div class="list" id="video_value">
+                        
+						</div>
+					</div>
+					<br />
+					{include file='library/recommend_new.lbi'}	
+					
+					{include file='library/select_order.lbi'}	
+					
+					<br />
+					<div class="like-share-list">
+						<div class="index-title text-center">
+							<p class="h2">#ICMARTS</p>
+							<div>分享您對潮流生活百貨的喜愛</div>
+						</div>
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+								<!--{foreach from=$icart_list item=art}-->
+								<div class="swiper-slide" onClick="article_modal({$art.id})">
+									<div class="square-box" style="background-image:url('../{$art.img}');"></div>
+								</div>
+								<!--{/foreach}-->
+							</div>					
+						</div>
+					</div>
+
+					<br />
+					<!--{if $artciles_list}--> 
+					<div class="facebook-article-list">
+						
+						<div class="index-title text-center">
+							FACEBOOK 精選文章
+						</div>
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+								<!--{foreach from=$artciles_list item=art_list}-->
+								<div class="swiper-slide" onClick="article_modal({$art.id})">
+									<div class="square-box" style="background-image: url('../{$art_list.img}');"></div>
+								</div>
+								<!--{/foreach}-->
+							</div>							
+						</div>
+					</div>
+					<!--{/if}-->
+				</div>
+                
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+                
+		<div class="mask-modal addcart-modal">
+			<i class="iconfont icon-close"></i>
+			<div class="content"  id="show_good">
+				
+			</div>
+			<!-- content -->
+            <script>
+			$(document).on('click','.stock-info .title',function(){
+				$(this).closest('.stock-info').toggleClass('active');
+			});
+            </script>
+		</div>
+		<!-- 弹出框 -->
+		<input type="hidden" name="goods_id" id="goods_id" />
+		<div class="mask-modal article-modal">
+			<i class="iconfont icon-close"></i>
+			<div class="content" id="article_show">
+				
+			</div>
+			<!-- content -->
+		</div>
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	<!--  只是首页添加  -->
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/index.js"></script>
+	<script>
+		$(document).ready(function() {
+			//展开弹出框
+			
+			//文章弹出框
+			$('body').on('click','.square-box',function(){
+			  	openModal($('.article-modal'));
+			})
+			
+			//产品规格切换
+			$('body').on('click','.type-list span',function(){
+			    if($(this).hasClass('active')){
+			      	$(this).removeClass('active');
+			    }else if(!$(this).hasClass('disable')){
+			      	$(this).closest('.type-list').find('span').removeClass('active');
+			      	$(this).addClass('active');
+			    }
+			})
+		})
+		onload = function()
+		  {
+			  show_video();
+		  }
+		  
+		function show_video(){
+			Ajax.call('article.php', 'act=show_video', videoResponse, 'GET', 'JSON');	
+		}
+		function videoResponse(res)
+	  	{   
+			if(res.show)
+			{
+				document.getElementById("show_v").style.display = '';
+				document.getElementById("video_value").innerHTML = res.result;
+			}else{
+				document.getElementById("show_v").style.display = 'none';
+			}
+	  	}
+	</script>
+
+	<!-- facebook文章弹出框结束 -->
+	<script language="javascript">
+	  //展开弹出框
+	  function article_modal(obj)
+	  {
+		  Ajax.call('article.php', 'act=art_show&id=' + obj , artModalResponse, 'GET', 'JSON');	
+		   openModal($('.article-modal')); 
+	  }
+	  function artModalResponse(res)
+	  {   
+		 document.getElementById("article_show").innerHTML = res.result;
+		
+		 window.instgrm.Embeds.process();
+	  }
+
+	    $(document).on('touchend','.index-order .tab-nav .item',function(){
+			var tid =$(this).attr('data-id');
+			if(!$(this).hasClass('active')){
+				$('.tab-nav .item').removeClass('active');
+				$(this).addClass('active');
+				$('.tab-box').removeClass('active');
+				$(tid).addClass('active');
+			}
+			
+		})
+	</script>
+
+</html>

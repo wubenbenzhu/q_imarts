@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+        <meta name="Keywords" content="{$keywords}" />
+    	<meta name="Description" content="{$description}" />
+			<meta name="facebook-domain-verification" content="ypkowv66dgq0gccmsq42u0xsolsrm6" />
+		<!-- 响应式或手机页面 -->
+		<title>{$page_title}</title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+        {insert_scripts files='./../js/json2.js,./../js/jquery.js,../js/common.js,./js/shopping_flow.js,./../js/transport.js'}
+		<script language="javascript">
+		function delete_cart(recid,goods_name,goods_id)
+  {
+  if (confirm('{$lang.drop_goods_confirm}')){
+  
+  
+  gtag('event', 'remove_from_cart', {
+  "items": [
+    {
+      "id": goods_id,
+      "name": goods_name,
+      "list_name": "Search Results",
+      "brand": "Google",
+      "category": "Apparel/T-Shirts",
+      "variant": "Black",
+      "list_position": 1,
+      "quantity": 2,
+      "price": '2.0'
+    }
+  ]
+});
+   location.href='flow.php?step=drop_goods&id='+recid;
+   
+   }
+  }
+		</script>
+	</head>
+
+	<body>
+		{include file='head.html'}
+        <!-- {if $step eq "cart"} --> 
+        
+        {insert_scripts files='./../js/showdiv.js'}
+		<div class="main-wrapper" style="padding-top:60px;"  >
+			<div class="slideout-mask">
+			<!-- 修改部分 添加標題 -->
+				<div class="account-set">
+					<div class="title">我的購物車</div>
+				</div>
+				<!-- end 修改部分 添加標題 -->
+            	<form id="formCart" name="formCart" method="post" action="flow.php">
+				<div class="shopcart">
+                <!-- {foreach from=$goods_list item=goods key=goods_key} -->
+                {if $goods.act_name_p eq 1}
+                <div class="shopcart-box shopcart-activity">
+						<a href="#"  class="name"></a>
+							<span class="pull-right">
+								<small>合計</small>
+								<span class="price">{if $goods.package_goods_list_goods ==1}{$goods.market_price}{else}{$goods.goods_price}{/if} </span>
+								<a onClick="delete_cart({$goods.rec_id},'{$goods.goods_name}',{$goods.goods_id})"><span class="delete btn" >刪除</span></a>
+							</span>
+							<i class="iconfont icon-activity"></i> {$goods.goods_name} {if $goods.huo_name}
+							<div class="shop_item">
+    <span class="shop_tips">{$goods.huo_name}</span>
+</div>{/if}
+
+						
+					</div>
+
+                {else}
+                {if $goods.act_name_p eq 2}
+                <div class="shopcart-box shopcart-activity-product ">
+                {else}
+					<div class="shopcart-box">
+                    {/if}
+						<a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="goods.php?id={$goods.goods_id}"{/if} class="cover" {if $goods.goods_id neq 0}style="background-image:url('./../{$goods.goods_thumb}')"{/if}></a>
+						<div class="content">
+							<a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="goods.php?id={$goods.goods_id}"{/if} class="title">{$goods.goods_name}{if $goods.act_name}({$goods.act_name}){/if}{if $goods.m_pd}[{$goods.m_pd}]{/if}</a>
+							{if $goods.extension_id>0|| ($goods.song_num || $goods.act_name_p eq 4)|| $goods.zk_type eq 2||$goods.zk_type eq 1}
+							{elseif $goods.huo_name}
+							<div class="shop_item">
+    <span class="shop_tips">{$goods.huo_name}</span>
+</div>{/if}
+							<div class="type"><span class="num pull-right">x{$goods.goods_number}</span>{$goods.goods_attr}</div>
+							<div class="pull-right">
+								{if $goods.extension_code != 'package_buy_all' && $goods.extension_code !='package_buy' }<span class="edit btn" onClick="addcart_modal({$goods.goods_id},{$goods.rec_id})">編輯</span>{/if}
+								<a onClick="delete_cart({$goods.rec_id},'{$goods.goods_name}',{$goods.goods_id})"><span class="delete btn" >刪除</span></a>
+							</div>
+                             {if $goods.act_name_p eq 2}
+                             <div class="price">原價 ：{$goods.market_price}<span class="original-price"></span></div>
+                             {else}
+							<div class="price">{if $goods.package_goods_list_goods ==1}{$goods.market_price}{else}{$goods.goods_price}{/if} <span class="original-price"></span></div>{/if}
+						</div>
+						{if $goods.extension_id>0}
+							<div class="shopcart-discount"><i class="iconfont icon-activity"></i> &nbsp;此產品參與團購商品優惠價</div>{/if}
+                        {if $goods.song_num || $goods.act_name_p eq 4}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> 此產品享有專屬活動優惠價 </div>{/if}
+                        {if $goods.zk_type eq 2}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> 此產品享有專屬訂單滿減折扣優惠價</div>{/if}
+                      {if $goods.zk_type eq 1}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> 此產品享有專屬訂單滿減優惠價</div>{/if}
+					</div>
+                     {/if}
+                <!-- {/foreach} -->
+				</div>
+			
+				<br />
+				<div class="shopcart-info">
+					
+					<div class="content" style="float:right;width: auto;">
+						<small>總金額(未含運費)</small> <span class="main-color"><!--{if $dl_pd eq 1}-->{$di_total}+{$fdl_total}<!--{else}-->{$shopping_money}<!--{/if}--></span>
+					</div>
+					<div style="float:left">
+					<a href="flow.php?step=checkout" class="btn pull-right">立即結算({$total_num})</a></div>
+				</div>
+				<div class="menu_bottom_box">
+    
+     <div class="menu_bottom_text">
+          <div class="menu_bottom_margin"><img src="https://www.qunmara.com/images/home.png"></div>
+          <div class="menu_bottom_margin"><a href="./index.php" style="color:#fff;">首頁</a></div>
+      </div>
+      
+      
+      <div class="menu_bottom_text">
+          <div class="menu_bottom_margin"><img src="https://www.qunmara.com/images/libiao.png"></div>
+          <div class="menu_bottom_margin"><a href="./catalog.php?id=178" style="color:#fff;">列表</a></div>
+      </div>
+      
+      
+      <div class="menu_bottom_text">
+          <div class="menu_bottom_margin"><img src="https://www.qunmara.com/images/cart.png"></div>
+          <div class="menu_bottom_margin"><a href="./flow.php" style="color:#fff;">購物車</a></div>
+      </div>
+      
+      <div class="menu_bottom_text">
+          <div class="menu_bottom_margin"><img src="https://www.qunmara.com/images/my.png"></div>
+          <div class="menu_bottom_margin">{if $user_info}<a href="./user.php" style="color:#fff;">{else}<a href="./user.php?act=login" style="color:#fff;">{/if}我的</a></div>
+      </div>
+
+</div>
+               </form>
+				
+			
+			</div><!-- slideout-mask -->
+		</div>
+		
+		
+		<!-- main-wrapper1 -->
+		<div class="mask-modal addcart-modal">
+        <input type="hidden" name="goods_id" id="goods_id" />
+			<i class="iconfont icon-close"></i>
+			<div class="content" id="show_good">
+
+			</div>
+			<!-- content -->
+            <script>
+			$(document).on('click','.stock-info .title',function(){
+				$(this).closest('.stock-info').toggleClass('active');
+			});
+            </script>
+		</div>
+		<!-- 弹出框 -->
+        <script>
+		$(document).ready(function() {
+			
+			//展开弹出框
+			$(document).on('touchend','.btn.edit',function(){
+				//openModal($('.addcart-modal'));
+			})
+			
+			//产品规格切换
+			$('body').on('click','.type-list span',function(){
+			    if($(this).hasClass('active')){
+			      	$(this).removeClass('active');
+			    }else if(!$(this).hasClass('disable')){
+			      	$(this).closest('.type-list').find('span').removeClass('active');
+			      	$(this).addClass('active');
+			    }
+			})	
+		})
+		
+		function addcart_modal(id,obj)
+		  {
+			  document.getElementById("goods_id").value=id;
+			  Ajax.call('goods.php', 'act=flow_goods&id=' + obj , show_goodsResponse, 'GET', 'JSON');	
+			  openModal($('.addcart-modal')); 
+		  }
+		  function show_goodsResponse(res)
+		  {   
+			 document.getElementById("show_good").innerHTML = res.result;
+		  }
+		  
+		  function onjian()
+		  {
+			  var value = Number(document.getElementById('g_num').value);
+			  if(value>=2)
+			  {
+				value = value-1;
+			  }
+			  document.getElementById('g_num').value = value;
+		  }
+		  function onjia()
+		  {
+			  var value = Number(document.getElementById('g_num').value);
+			 
+				value = value+1;
+			  
+			  document.getElementById('g_num').value = value;
+		  }
+		  
+		  
+		  
+		  /**
+		 * 点选可选属性或改变数量时修改商品价格的函数
+		 */
+		function changePrice(d)
+		{
+			 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+		  
+		  var spec_arr = new Array();
+		  var j = 0;
+		  var t = 1;
+		  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+		  {
+		
+			var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+		
+			if (prefix == 'jiushuxing_')
+			{
+			  spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+			
+			  
+			  if(spec_arr[j] == "")
+				{
+					t = 0;
+				}
+				j++ ;
+			}
+			
+		  }
+		  if(t == 1)
+		  {
+			 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+		  {
+		   
+		  }
+		}
+		  
+		 document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+		  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+		  var goodsId = document.getElementById('goods_id').value;
+		  
+		Ajax.call('goods.php', 'act=page_list&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr, changePriceResponse, 'GET', 'JSON');
+		 $("#ljgm").val("立即購買");
+			  $("#jrgc").val("加入購物車");
+		}
+		/**
+		 * 接收返回的信息
+		 */
+		function changePriceResponse(res)
+		{
+			
+		  if (res.err_msg.length > 0)
+		  {
+			alert(res.err_msg);
+		  }
+		  else
+		  {
+			  
+				document.getElementById("goods_price").innerHTML=res.result;
+			
+				document.getElementById('goods_attr_id').value = res.g_att;
+				document.getElementById('suxing').innerHTML = res.message_t;
+			if(res.pan==0)
+			{
+				document.getElementById("jrgc").style.background = "#ddd9d8";
+				document.getElementById("jrgc").disabled = "disabled";
+			}
+			
+			
+		  }
+		   
+		   
+			 // $("#jrgc").val("加入購物車");
+		}
+		
+		function changeP(b, c, v,t,d,lx,jiage) {
+			document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+			var frm=document.forms['ECS_FORMBUY'];
+			var cur_id="";
+			var spec_id="";
+			document.getElementById('spec_value_' + c).checked=true;
+			
+		
+			
+		var area_rate_code_t = document.getElementById('area_rate_code_t').value;
+			spec_id=b.substr(5);
+			if(jiage.length>3)
+			jiage1 = jiage.substr(3,jiage.length);
+			
+			if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+			{
+				if(jiage1=='$0.00')
+				{
+				v = v;
+				}else
+				{
+					
+				}
+			}else{
+				v = v;
+				}
+			document.getElementById('value_' + spec_id).innerHTML=v;
+			chea_attr_value();
+			changePrice(d);
+		
+		}
+		function chea_attr_value(){
+			var i=0;
+			{foreach from=$specification item=spec key=spec_key}
+				var val = document.getElementById("value_{$spec_key}").innerHTML;
+				val   =   val.replace(/\s+/g,"");  
+				if(val.length == 0){
+					i=1;
+				}
+			{/foreach}
+		
+			if(i){
+				
+			
+				document.getElementById("jrgc").disabled = "disabled";
+			}else{
+				
+			
+				document.getElementById("jrgc").disabled = "";
+			}
+		}
+	</script>
+        <!-- {/if} --> 
+        <!-- {if $step eq "checkout"} 开始订单确认界面 -->
+
+<script>
+	
+</script>
+
+        <div class="main-wrapper" style="padding-top:60px;" >
+			<div class="slideout-mask">
+            <form action="flow.php" method="post" name="theForm" id="theForm" onSubmit="return checkOrderForm(this)" >
+				<!-- {foreach from=$consignee item=consignee_t} 循环地址 -->
+                {if $consignee_t.css == 1}
+                    <div class="submit-address address-box">
+                        <div class="content" id="add_content">
+                            <div class="name">
+                                {$consignee_t.consignee|escape}<span class="tel">{$consignee_t.tel}</span>
+                                {if $consignee_t.address_id eq $consignee_t.defult}<span class="label">默認</span>{/if}
+                            </div>
+                            <div class="address-info">{$consignee_t.country|escape}/{$consignee_t.province|escape}/{$consignee_t.city|escape}/{$consignee_t.district|escape} {$consignee_t.address|escape}</div>
+                        </div>
+                        <span class="iconfont icon-right"></span>
+                    </div>
+                {/if}
+                <!-- {/foreach} -->
+				<br />
+
+				<div class="submit-shopcart">
+                <!-- {foreach from=$goods_list item=goods} -->
+                {if $goods.act_name_p eq 2}
+                    <div class="shopcart-box shopcart-activity-product">
+						<a href="goods.php?id={$goods.goods_id}" class="cover" style="background-image:url(./../{$goods.goods_thumb})"></a>
+						<div class="content">
+							<a href="product-info.html" class="title">{$goods.goods_name}</a>
+                            <input type="hidden" value="{$goods.goods_number}" id="spnum_{$goods.goods_id}" />
+							<div class="type"><span class="num pull-right">x{$goods.goods_number}</span>{$goods.goods_attr}</div>
+							
+							<div class="price">原價{$goods.yuan_shop_price}</div>
+						</div>
+					</div>
+                    
+                {elseif $goods.act_name_p eq 1}
+               <div class="shopcart-box shopcart-activity">
+						<div  class="name">
+							<span class="pull-right">
+								
+								<small>合計</small>
+                                 <input type="hidden" value="{$goods.goods_number}" id="spnum_{$goods.goods_id}" />
+								<span class="price">{$goods.formated_yuan_shop_price}</span>
+							</span>
+							<i class="iconfont icon-activity"></i> {$goods.goods_name} 
+						</div>
+					</div>
+                {else}
+                    <div class="shopcart-box">
+						<div class="cover" style="background-image: url('./../{$goods.goods_thumb}');"></div>
+						<div class="content">
+							<div class="title">{$goods.goods_name}{if $goods.m_pd neq ''}[{$goods.m_pd}]{/if}</div>
+							<div class="type"><span class="num pull-right">x{$goods.goods_number}</span>{$goods.goods_attr}</div>
+                            {if $goods.zk_type eq 2}<div class="price">折後{$goods.zk_shop_price} <span class="original-price">{$goods.formated_goods_price}</span></div>{/if}
+                            {if $goods.zk_type neq 2}<div class="price">{$goods.formated_goods_price} <span class="original-price">{$goods.formated_yuan_shop_price}</span></div>{/if}
+						</div>
+						 {if $goods.song_num || $goods.act_name_p eq 4}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> 此產品享有專屬活動優惠價 </div>{/if}
+                         {if $goods.zk_type eq 2}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> 此產品享有專屬訂單滿減折扣優惠價</div>{/if}
+                     {if $goods.zk_type eq 1}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> 此產品享有專屬訂單滿減優惠價</div>{/if}
+					</div>
+
+                {/if}
+					
+                <!-- {/foreach} -->
+				</div>
+                
+				<!-- {if $favourable_list} 优惠活动 -->
+                <!-- {foreach from=$favourable_list item=favourable} -->
+                <!-- {if $favourable.act_type eq 0} -->
+				<div class="submit-gift" data-max-length="1">
+					<div class="title"><i class="iconfont icon-gift"></i> 你的訂單满足：{$favourable.act_name}(贈品)</div>
+                    <!-- {foreach from=$favourable.gift item=gift name=name key=goods_key} -->
+                    <!--{if $gift.gift_num > 0}-->
+					<div class="gift-box">
+						<div class="radio-box">
+							<input type="checkbox" value="{$gift.id}" name="gift[{$favourable.act_id}][]" />
+							<span class="choose">√</span>
+						</div> 
+						<a href="goods.php?id={$gift.id}" target="_blank" class="cover" style="background-image: url('./../{$gift.goods_thumb}');"></a>
+						<div class="content">
+							<div class="name">{$gift.name}</div>
+							<input type="hidden" name="goods_attr[{$favourable.act_id}][{$gift.id}]" id="goods_attr_{$favourable.act_id}_{$gift.id}" value="{$gift.goods_attr_id}">
+                            <input type="hidden" name="{$favourable.act_id}_spec_{$gift.id}" id="{$favourable.act_id}_spec_{$gift.id}_{$goods_key}" value="{$gift.id}_{$goods_key}"/>
+                             <div id="{$favourable.act_id}_{$gift.id}_div">
+                             <!-- {foreach from=$gift.goods_spe item=spec1 key=spec_key1} -->
+                                <select name="{$favourable.act_id}_spec_{$gift.id}_{$spec_key1}_{$goods_key}" id="{$favourable.act_id}_spec_{$gift.id}_{$spec_key1}_id_{$goods_key}" onChange="change({$gift.id},'{$favourable.act_id}_spec_{$gift.id}_{$spec_key1}_id_{$goods_key}',{$favourable.act_id},{$spec_key1},11,{$goods_key})">
+                               <!-- {foreach from=$spec1.values item=value key=key} -->
+                                {if $value.xianshi==1}<option value="{$gift.id}_{$value.id}_{$goods_key}" {if $value.css == 1} selected="selected" {/if}>{$value.label}</option>{/if}
+                                <!--{/foreach}-->
+                                </select>
+                             <!--{/foreach}-->
+                             </div>
+                             <!-- {foreach from=$gift.goods_spe item=spec1 key=spec_key1} -->
+                              <input type="hidden" name="_{$favourable.act_id}_{$gift.id}_jiu_{$goods_key}" id="{$favourable.act_id}_{$gift.id}_{$spec_key1}_jiu_{$goods_key}" value=""/>
+                              <!--{/foreach}-->
+						</div>
+					</div>
+                    <!-- {/if} -->
+					<!-- {/foreach} -->
+				</div>
+                <!-- {/if} -->
+                <!-- {/foreach} -->
+				<!-- {/if} -->
+                
+                <!-- {foreach from=$fuhe item=val  name=name1 } -->
+				<div class="submit-gift" data-max-length="2">
+					<div class="title"><i class="iconfont icon-gift"></i> 你的訂單满足({$val.act_name}),您還有{$val.zum}件贈品未選擇加入購物車。</div>
+                    <!-- {foreach from=$val.gift item=gift name=name key=goods_key} -->
+					<div class="gift-box">
+						<div class="radio-box">
+							<input type="checkbox" value="{$gift.id}" name="gift[{$val.act_id}][]" />
+							<span class="choose">√</span>
+						</div> 
+						<a href="goods.php?id={$gift.id}" target="_blank" class="cover" style="background-image: url('./../{$gift.thumb}');"></a>
+						<div class="content">
+							<div class="name">{$gift.name}</div>
+							<input type="hidden" name="goods_attr[{$val.act_id}][{$gift.id}]" id="goods_attr_{$val.act_id}_{$gift.id}" value="{$gift.goods_attr_id}">
+                            <input type="hidden" name="{$val.act_id}_spec_{$gift.id}" id="{$val.act_id}_spec_{$gift.id}_{$goods_key}" value="{$gift.id}_{$goods_key}"/>
+                             <div id="{$val.act_id}_{$gift.id}_div">
+                             <!-- {foreach from=$gift.attr item=spec1 key=spec_key1} -->
+                                <select name="{$favourable.act_id}_spec_{$gift.id}_{$spec_key1}_{$goods_key}" id="{$val.act_id}_spec_{$gift.id}_{$spec_key1}_id_{$goods_key}" onChange="change({$gift.id},'{$val.act_id}_spec_{$gift.id}_{$spec_key1}_id_{$goods_key}',{$val.act_id},{$spec_key1},11,{$goods_key})">
+                               <!-- {foreach from=$spec1.values item=value key=key} -->
+                                {if $value.xianshi==1}<option value="{$gift.id}_{$value.id}_{$goods_key}" {if $value.css == 1} selected="selected" {/if}>{$value.label}</option>{/if}
+                                <!--{/foreach}-->
+                                </select>
+                             <!--{/foreach}-->
+                             </div>
+                             <!-- {foreach from=$gift.attr item=spec1 key=spec_key1} -->
+                              <input type="hidden" name="_{$val.act_id}_{$gift.id}_jiu_{$goods_key}" id="{$val.act_id}_{$gift.id}_{$spec_key1}_jiu_{$goods_key}" value=""/>
+                              <!--{/foreach}-->
+						</div>
+					</div>
+					<!-- {/foreach} -->
+					
+				</div>
+                <!-- {/foreach} -->
+
+				<br />
+				<div class="submit-confirm">
+					<div class="btn btn-block">下一步</div>
+				</div>
+				<br />
+                
+				<div class="submit-order-modal" id="order-info-modal">
+					<h3 class="modal-title"><span class="pull-left iconfont icon-left"></span>可選信息</h3>
+					<div class="submit-order-content">
+						<div class="submit-order-box">
+							<div class="title">優惠券</div>
+
+							<div class="select-modal-box text-right">
+								<div class="btn pull-right" onClick="validateBonus(document.getElementById('bonus_sn').value)">確定</div>
+								<div class="input">
+									<input name="bonus_sn" id="bonus_sn" type="text" class="input-block" placeholder="請輸入現金券序列號" value="{$order.bonus_sn}"/>
+								</div>
+
+							</div>
+                            {if $bonus_list}
+                            <div class="select-modal-box {if $order.bonus_id == 0}active{/if}">
+                                <div class="name">
+                                    <div class="radio-box">
+                                        <input type="radio" name="bonus" id="bonus_0" value="0" {if $order.bonus_id == 0}checked{/if}/>
+                                        <span class="choose">√</span>
+                                    </div> 
+                                    不使用現金券
+                                </div>
+                            </div>
+                            {/if}
+                            <!-- {foreach from=$bonus_list item=bonus} -->
+							<div class="select-modal-box {if $order.bonus_id == $bonus.bonus_id}active{/if}">
+								<div class="name">
+									<div class="radio-box">
+										<input type="radio" name="bonus" id="bonus_{$bonus.bonus_id}" value="{$bonus.bonus_id}" {if $order.bonus_id eq $bonus.bonus_id}checked{/if}/>
+										<span class="choose">√</span>
+									</div>
+									{$bonus.type_name}
+								</div>
+								<div class="desc">
+									<p>{$bonus.bonus_money_formated}</p>
+									<p>{bonus.bonus_desc}</p>
+								</div>
+							</div>
+                            <!-- {/foreach} -->
+						</div>
+                        {if $allow_use_surplus&&1<>1}
+                        <div class="submit-order-box">
+                            {if $allow_use_surplus}
+                           <div class="title">使用餘額</div>
+                           <div class="select-modal-box text-right">
+                                <div class="btn pull-right" onClick="changeSurplus();">確定</div>
+                                <div class="input">
+                                    {$lang.use_surplus}({$your_surplus|default:0})：<input name="surplus" id="ECS_SURPLUS" type="text" value="{$order.surplus|default:0}" {if $disable_surplus}disabled="disabled"{/if} class="input-block"  style="width:30%" placeholder="請輸入使用餘額" />
+                                </div>
+                            </div>
+                            {/if}
+                            {if $allow_use_dlfc}
+                            <div class="select-modal-box text-right">
+                                <div class="title">使用獎金</div>
+                                <div class="btn pull-right" onClick="changeSurplus()">確定</div>
+                                <div class="input">
+                                    獎金({$dlfc_surplus|default:0})：<input name="surplus_dlfc" id="ECS_SURPLUS_DLFC" type="text" value="{$order.dlfc_surplus|default:0}" {if $disable_surplus_dlfc}disabled="disabled"{/if} class="input-block" style="width:30%" placeholder="請輸入使用獎金" />
+                                </div>
+                            </div>
+                            {/if}
+						</div>
+                        {/if}
+						<div class="submit-order-box">
+							<div class="title">訂單附言</div>
+							<div class="gap">
+								<textarea name="postscript" id="postscript" class="input-block" rows="5" placeholder="請輸入您的附言">{$order.postscript|escape}</textarea>
+							</div>
+						</div>
+					</div>
+					<div class="btn submit-order-btn">下一步</div>
+				</div>
+				<div class="submit-order-modal" id="distribution-modal">
+					<h3 class="modal-title"><span class="pull-left iconfont icon-left"></span>支付方式</h3>
+					<div class="submit-order-content">
+						<div class="submit-order-box">
+							<!-- {foreach from=$payment_list item=payment} --> 
+							<div class="select-modal-box {if $order.pay_id eq $payment.pay_id}active{/if}">
+							<div class="name">
+								<span class="pull-right">{if $payment.pay_fee != 0}{$payment.format_pay_fee}{/if}</span>
+								<div class="radio-box">
+									<input type="radio"   name="payment" value="{$payment.pay_id}" id="payment_{$payment.pay_id}" {if $order.pay_id eq $payment.pay_id}checked{/if} />
+									<span class="choose">√</span>
+								</div> 
+								<span id="p_name_{$payment.pay_id}">{$payment.pay_name}</span>
+							</div>
+							<div class="desc">
+								{$payment.pay_desc}
+                                {if $payment.pay_code eq 'cod'}
+                                <p class="expressTips">(快件到達自取點或成功聯絡客戶的當天起計 6 天內為免費保管期，若因客戶原 因未能於免費保管期內自取或成功派送，第 7 天開始收取貨物保管附加費，取 件/派件當天均須收費。）</p>
+                                {/if}
+							</div>
+						</div>
+                    		<!-- {/foreach} -->
+						</div>
+					</div>
+					<div class="btn submit-order-btn">下一步</div>
+				</div>
+				<div class="submit-order-modal" id="payment-modal">
+                <h3 class="modal-title"><span class="pull-left iconfont icon-left"></span>配送方式</h3>
+					<div class="submit-order-content">
+						<div class="submit-order-box">
+						<!--{if $shipping_list}-->
+						<!--{else}-->
+						<h3><a href="flow.php?step=consignee&id=0">重新填寫地址</a></h3>						<!--{/if}-->
+							<!-- {foreach from=$shipping_list item=shipping name=name} 循环配送方式 -->
+							<div class="select-modal-box {if $order.shipping_id eq $shipping.shipping_id}active{/if}" {if $shipping.shipping_id == 2}{if $moren eq 1 || $smarty.session.flow_order.pay_id eq 8}id="areaid_xsss"  {if $areaidp ==4 || $xs_dm eq 0 } style="display:none" {/if}{else}id="areaid_xsss" {if $areaidp ==4 || $xs_dm eq 0 } style="display:none" {/if}{/if}{else} {if $xs_dm == 1}style="display:none"{/if}{if $smarty.foreach.name.iteration eq 1}id="one_tr" {/if}{/if}>
+							<div class="name">
+								<span class="pull-right">{if $shipping.shipping_fee != 0}{$shipping.format_shipping_fee}{/if}</span>
+								<div class="radio-box">
+									<input type="radio" name="shipping" id="shipping_{$shipping.shipping_id}" value="{$shipping.shipping_id}" {if $order.shipping_id eq $shipping.shipping_id}checked{/if}/>
+									<span class="choose">√</span> 
+								</div> 
+								<span id="p_shipping_{$shipping.shipping_id}">{$shipping.shipping_name}</span>
+							</div>
+							<div class="desc" style="display:none">
+								{$shipping.shipping_desc}
+                                {if $shipping.shipping_id == 5}
+                                <p class="expressTips">E(快件到達自取點或成功聯絡客戶的當天起計 6 天內為免費保管期，若因客戶原 因未能於免費保管期內自取或成功派送，第 7 天開始收取貨物保管附加費，取 件/派件當天均須收費。</p>
+                                  <p>自取點</p>
+                                  <div id='sf_list_all' {if $smarty.session.flow_order.pay_id eq 9}style="display:none;"{/if}>
+                                  
+                                  
+                                   <!-- {foreach from=$sf_list.list item=sf} -->
+                 
+                  <input type="radio"  value="{$sf.id}" name="sf" checked="checked">{$sf.sf_name} 點碼:{$sf.code}  {$sf.address}<font style="color:red;">({$sf.businesshours}) </font><br />
+                 
+                  <!-- {/foreach} -->
+             <!-- {foreach from=$consignee item=consignee_t} 循环地址 -->
+             {if $consignee_t.css == 1}
+                  <a href="flow.php?step=consignee&id={$consignee_t.address_id}"/>重新選擇自取點</a>
+                  {else}
+                   <a href="flow.php?step=consignee"/>重新選擇自取點</a>
+                  {/if}
+                  <!-- {/foreach} -->
+                                  </div>
+                                  <div id='sf_list_sf' {if $smarty.session.flow_order.pay_id != 9}style="display:none;"{/if}>
+                                   {if $sf_list.list_sf }
+                  {else}
+                   <input type="radio" value="0" name="sf" checked/>
+                 {if $sf_list.list_sf }本人所填寫之地址已是商業地址。註：如果收貨地址不是商業地址請從以下選擇適當站點。{else}<span style="color:red">該地區沒有順豐代收款自取點，選擇當前選項則默認填寫地址收貨</span>{/if}<br />
+                  {/if}
+                                  <!-- {foreach from=$sf_list.list_sf item=sf} -->
+                   <!--{if $sf.sf_name neq '速遞寶智能自取櫃'}-->
+                  <input type="radio"  value="{$sf.id}" name="sf" checked="checked" >{$sf.sf_name} 點碼:{$sf.code}  {$sf.address}<font style="color:red;">({$sf.businesshours}) </font><br />
+               	 <!--{/if}-->
+                  <!-- {/foreach} -->
+                  <!-- {foreach from=$consignee item=consignee_t} 循环地址 -->
+             {if $consignee_t.css == 1}
+                  <a href="flow.php?step=consignee&id={$consignee_t.address_id}"/>重新選擇自取點</a>
+                  {else}
+                   <a href="flow.php?step=consignee"/>重新選擇自取點</a>
+                  {/if}
+                  <!-- {/foreach} -->
+                                  </div>
+                                {/if}
+                                {if $shipping.shipping_id == 15}
+								 <!-- {foreach from=$sf_list.list_sf_letao item=sf} -->
+                 
+                  <input type="radio"  value="{$sf.id}" name="sf_letao" checked="checked" style="display:none">{$sf.sf_name} 點碼:{$sf.code}  {$sf.address}<font style="color:red;">({$sf.businesshours}) </font><br />
+                 
+                  <!-- {/foreach} -->
+								{/if}
+                                {if $shipping.shipping_id == 2}
+                                <!-- {foreach from=$arealist item=area name=name} -->
+                                  <br><input type="radio"  value="{$area.areaid}" name="areaname" {if $smarty.foreach.name.iteration eq 1}checked{/if}>{$area.areaname}
+                                <!-- {/foreach} -->
+                                {/if}
+                                
+							</div>
+						</div>
+                     		<!-- {/foreach} -->
+						</div>
+					
+					
+						<br />
+                        <div id="ECS_ORDERTOTAL">
+                			{include file='order_total.html'}
+                		</div>
+					</div>
+					<input name="need_insure" id="ECS_NEEDINSURE" type="checkbox" style="display:none"  onclick="selectInsure(this.checked)" value="1" {if $order.need_insure}checked="true"{/if} {if $insure_disabled}disabled="true"{/if}  />
+                    <input type="hidden" name="step" value="done" />
+					
+					<input name="need_insure" id="ECS_NEEDINSURE" type="checkbox"  onclick="selectInsure(this.checked)" value="1"  style="display:none"/>
+                    <input type="submit" value="提交訂單" class="btn submit-order-btn" id="tijiaobutton">
+					<input type="hidden" id="fcftj" value="0"/>
+				</div>
+
+				<div class="submit-address-modal">
+					<h3 class="modal-title"><span class="pull-left iconfont icon-left"></span>收貨地址</h3>
+					<div class="submit-address-list">
+                    <!-- {foreach from=$consignee item=consignee_t} 循环地址 -->
+						<div class="address-box">
+							<div class="content">
+								<div class="name">
+									{$consignee_t.consignee|escape} 
+									<span class="tel">{$consignee_t.tel}</span>
+								</div>
+								<div class="address-info">{$consignee_t.country|escape}/{$consignee_t.province|escape}/{$consignee_t.city|escape}/{$consignee_t.district|escape} {$consignee_t.address|escape}</div>
+							</div>
+							<div class="tool">
+                            	{if $consignee_t.address_id}
+								<div class="radio-box" onClick="change_address({$consignee_t.address_id})">
+									<input type="radio" value="{$consignee_t.address_id}" name="address_id" {if $consignee_t.css == 1} checked {else} {if $consignee_t.address_id == 0}checked{/if}{/if} />
+									<span class="choose">√</span>
+								</div> 
+                                {/if}
+								{if $consignee_t.address_id eq $consignee_t.defult}<label for="radio1">默認地址</label>{/if}
+								<div class="pull-right">
+									<a href="flow.php?step=consignee&id={$consignee_t.address_id}"><span class="btn">編輯</span></a>
+								</div>
+							</div>
+						</div>
+					<!-- {/foreach} -->	
+					</div>
+					<a href="flow.php?step=consignee" class="btn add-address-btn">新增地址</a>
+				</div>
+			</form>
+				{include file='foot.html'}
+
+			</div>
+			<!-- slideout-mask -->
+		</div>
+        <script>
+		$(document).ready(function() {
+
+			//展开地址弹出框
+			$(document).on('touchend', '.submit-address .icon-right', function() {
+				$('.submit-address-modal').addClass('show');
+			})
+
+			//關閉地址弹出框
+			$(document).on('touchend', '.submit-address-modal .icon-left', function() {
+				$('.submit-address-modal').removeClass('show');
+			})
+			
+
+			//展开選擇弹出框
+			$(document).on('touchend', '.show-payment', function() {
+				$('.select-modal.payment').addClass('show');
+			})
+			$(document).on('touchend', '.show-discount', function() {
+				$('.select-modal.discount').addClass('show');
+			})
+
+			//選擇弹出框選中事件
+			$(document).on('touchend', '.select-modal-box', function() {
+				$(this).closest('.submit-order-box').find('.select-modal-box').removeClass('active');
+				$(this).find('.radio-box').find('input').prop('checked','')
+				$(this).addClass('active');
+				$(this).find('.radio-box').find('input').prop('checked','checked');
+				
+				var input_name = $(this).find('input').attr("name");
+				if(input_name == 'payment' || input_name == 'shipping' || input_name == 'bonus')
+				{
+					selectradio(input_name,$(this).find('input').val())
+				}
+			})
+			
+			//第一個彈出框
+			$(document).on('click', '.submit-confirm .btn', function() {
+				$('#order-info-modal').addClass('show');
+			})
+			$(document).on('touchend', '#order-info-modal .icon-left', function() {
+				$('#order-info-modal').removeClass('show');
+			})
+			$(document).on('click', '#order-info-modal .submit-order-btn', function() {
+				$('#order-info-modal').removeClass('show');
+				$('#distribution-modal').addClass('show');
+			})
+			
+			//第二個彈出框
+			$(document).on('click', '#distribution-modal .submit-order-btn', function() {
+			var list= $('input:radio[name="payment"]:checked').val();
+            if(list==null){
+                alert("請選擇支付方式!");
+                return false;
+            }
+            else{
+               $('#distribution-modal').removeClass('show');
+				$('#payment-modal').addClass('show');
+            }           
+				
+			})
+			$(document).on('touchend', '#distribution-modal .icon-left', function() {
+				$('#distribution-modal').removeClass('show');
+				$('#order-info-modal').addClass('show');
+			})
+			
+			//第三個彈出框
+			$(document).on('touchend', '#payment-modal .icon-left', function() {
+				$('#payment-modal').removeClass('show');
+				$('#distribution-modal').addClass('show');
+			})
+
+		})
+		
+		function change_address(id){
+			
+			$(this).find('input').prop('checked','checked');
+
+			var callback = function(res)
+			{
+			  if (res.error > 0)
+			  {
+				alert(res.message);
+			  }else{
+				  //document.getElementById("bonus_value").innerHTML = res.name; 
+				  document.getElementById('add_content').innerHTML = res.content;
+				  $('.submit-address-modal').removeClass('show');
+			  }
+			}
+			Ajax.call('flow.php?step=select_consignee', "id=" + id, callback, "GET", "JSON");
+		}
+		
+		function selectradio(name_id,id)
+		{
+			if(name_id == 'payment'){
+				
+  
+  if(id == 9)
+  {
+	 
+		document.getElementById('sf_list_all').style.display = 'none';
+		document.getElementById('sf_list_sf').style.display = '';
+		var oRadio = document.getElementsByName('sf');
+		for(var i=0;i<oRadio.length;i++) //循环
+		{
+				if(oRadio[i].value==0) //比较值
+				{
+				 oRadio[i].checked=true; //修改选中状态
+				 break; //停止循环
+				}
+		}
+  }else{
+	  document.getElementById('sf_list_all').style.display = '';
+	  document.getElementById('sf_list_sf').style.display = 'none';
+	  var oRadio = document.getElementsByName('sf');
+		for(var i=0;i<oRadio.length;i++) //循环
+		{
+				if(oRadio[i].value==0) //比较值
+				{
+				 oRadio[i].checked=true; //修改选中状态
+				 break; //停止循环
+				}
+		}
+  }
+			}
+			else if(name_id == 'shipping'){
+				selectShipping(id);
+			}
+			else if(name_id == 'bonus'){
+				changeBonus(id);
+			}
+		}
+	</script>
+    <script type="text/javascript">
+	function change(goods_id,selectid,act_id,spec_key1,value_id,goods_key)
+	{
+		
+		var selectvalue = document.getElementById(selectid).value;
+		var a = act_id+'_'+goods_id+'_'+spec_key1+'_jiu'+'_'+goods_key;
+		var name = '_'+act_id+'_'+goods_id+'_jiu'+'_'+goods_key;
+		var inputs = document.getElementsByName(name);
+		var numgoods = goods_id.toString().length;
+		numgoods = numgoods+1;
+		var valueid = selectvalue.substr(numgoods);
+		var valueid=valueid.substring(0,valueid.length-2);
+		
+		var spec_arr = new Array();
+		 var j = 0;
+		var pan = 0;
+	
+		document.getElementById(a).value = valueid+'_'+spec_key1;
+		for(i=0;i<inputs.length;i++)
+		{
+			 spec_arr[j] = inputs[i].value;
+			 j++ ;
+			if(inputs[i].value == "")
+			{
+				pan = 1;
+			}
+		}
+		if(pan == 0)
+		{
+			for(i=0;i<inputs.length;i++)
+			{
+				//inputs[i].value = '';
+			}
+		}
+	
+		Ajax.call('./../goods.php', 'act=price_libao_flow&id=' + goods_id + '&xuanze=' + valueid+ '&mxuanze=' + spec_arr+'&pid='+act_id+'&goodskey='+goods_key, changePriceResponse, 'GET', 'JSON');
+	}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	var id = res.pid+'_'+res.goods_id+'_div';
+	document.getElementById(id).innerHTML = res.mes;
+	
+	var at_id = 'goods_attr_'+res.pid+'_'+res.goods_id; //订单提交页面赠品
+	if(document.getElementById(at_id)){
+ 		document.getElementById(at_id).value=res.goods_attr_id;
+	}
+  }
+
+}
+	</script>
+        <!-- {/if} --> 
+        <!-- {if $step eq "consignee"} --> 
+          <!-- 开始收货人信息填写界面 --> 
+		  <script>
+	fbq('track', 'AddPaymentInfo',{content_ids: 666,currency: "HKD",});
+
+</script>
+         {insert_scripts files='region.js,../js/utils.js'} 
+         
+         <script type="text/javascript">
+        {foreach from=$lang.flow_js item=item key=key}
+          var {$key} = "{$item}";
+        {/foreach}
+		function dzxz()
+		{
+		
+			var shdz = document.getElementById("shdz");
+			var indexs = shdz.selectedIndex;  //选中项的索引
+		    var z = shdz.options[indexs].value;
+			if(z==1)//順豐
+			{
+				document.getElementById('sfzqd').style.display = '';
+				document.getElementById('sfqtsss').style.display = '';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('zqdptl').style.display = 'none' ;
+				document.getElementById('zqdpeb').style.display = 'none' ;
+			}else if(z==2)//自己地址
+			{
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = '';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('sfqtsss').style.display = 'none';
+				document.getElementById('zqdptl').style.display = 'none' ;
+				document.getElementById('zqdpeb').style.display = 'none' ;
+			}else if(z==3)
+			{
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('sfqt').style.display = '';
+				document.getElementById('sfqtss').style.display = '';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('sfqtsss').style.display = 'none';
+				document.getElementById('zqdptl').style.display = 'none' ;
+				document.getElementById('zqdpeb').style.display = 'none' ;
+			}else if(z==4)
+			{
+				document.getElementById('zqdp').style.display = '';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtsss').style.display = 'none';
+				document.getElementById('zqdptl').style.display = 'none' ;
+				document.getElementById('zqdpeb').style.display = 'none' ;
+			}else if(z==5)
+			{
+				document.getElementById('zqdptl').style.display = '' ;
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtsss').style.display = 'none';
+				document.getElementById('zqdpeb').style.display = 'none' ;
+			}
+			else if(z==6)
+			{
+				document.getElementById('zqdpeb').style.display = '' ;
+				document.getElementById('zqdptl').style.display = 'none' ;
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtsss').style.display = 'none';
+			}
+			else
+			{
+				document.getElementById('zqdpeb').style.display = 'none' ;
+				document.getElementById('zqdptl').style.display = 'none' ;
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtsss').style.display = 'none';
+			}
+		}
+		
+		function changenr()
+	{
+		var address = document.getElementById('address_').value;
+		document.getElementById('address1').value = address;
+		document.getElementById('address2').value =  address;
+	}
+	function changenr1()
+	{
+		var address = document.getElementById('address1').value;
+		document.getElementById('address_').value = address;
+		document.getElementById('address2').value =  address;
+	}
+	function changenr2()
+	{
+	
+		var address = document.getElementById('address2').value;
+		document.getElementById('address1').value = address;
+		document.getElementById('address_').value =  address;
+	}
+		function sf_find()
+	{
+		var se_sf = document.getElementById('se_sf').value;
+		Ajax.call('flow.php', 'step=select_sf&se_sf='+se_sf, show_sf, 'GET', 'JSON');  
+	}
+	function show_sf(res)
+	{
+		document.getElementById('fds').innerHTML = res.mess;
+		
+	}
+	function sf_finds()
+	{
+		var se_sf = document.getElementById('se_sff').value;
+		Ajax.call('flow.php', 'step=select_sfs&se_sf='+se_sf, show_sfs, 'GET', 'JSON');  
+	}
+	function show_sfs(res)
+	{
+		document.getElementById('ds').innerHTML = res.mess;
+		
+	}
+	function tzye(dq)
+	{
+		var consignee = document.getElementById('consignee_').value;
+		var tel = document.getElementById('tel_').value;
+		var zipcode = document.getElementById('zipcode_').value;
+		var email = document.getElementById('email_').value;
+		var address = document.getElementById('address_').value;
+		var shdz = document.getElementById("shdz");
+		var indexs = shdz.selectedIndex;  //选中项的索引
+		var z = shdz.options[indexs].value;
+		
+		var selCountries = document.getElementById('selCountries_').value;
+		var cindexs = selCountries.selectedIndex; 
+		if(cindexs)
+		{
+			var cvalue = selCountries.options[cindexs].value;
+		}else
+		{
+			var cvalue = 0;
+		}
+		var selProvinces= document.getElementById('selProvinces_').value;
+		var pindexs = selProvinces.selectedIndex; 
+		if(pvalue)
+		{
+			var pvalue = selProvinces.options[pindexs].value;
+		}else
+		{
+			var pvalue = 0;
+		}
+		var selCities = document.getElementById('selCities_').value;
+		var tindexs = selCities.selectedIndex; 
+		if(tindexs)
+		{
+			var tvalue = selCities.options[tindexs].value;
+		}else
+		{
+			var tvalue = 0;
+		}
+		if(dq==852)
+		{
+			window.location = "./flow.php?step=consignee&direct_shopping=1&rate_id=4&consignee="+consignee+"&tel="+tel+"&zipcode="+zipcode+"&email="+email+"&address="+address+"&shdz="+z+"&selCountries="
+								+cvalue+"&selProvinces_="+pvalue+"&selCities="+tvalue;
+		}
+		if(dq==853)
+		{
+			window.location = "./flow.php?step=consignee&direct_shopping=1&rate_id=1&consignee="+consignee+"&tel="+tel+"&zipcode="+zipcode+"&email="+email+"&address="+address+"&shdz="+z+"&selCountries="
+								+cvalue+"&selProvinces_="+pvalue+"&selCities="+tvalue;
+		}
+		
+	}
+	function show_sf(res)
+	{
+		document.getElementById('fds').innerHTML = res.mess;
+		
+	}
+		
+		function checkConsignee1(frm)
+{
+  var msg = new Array();
+  var err = false;
+ 
+  if (frm.elements['country'] && frm.elements['country'].value == 0)
+  {
+    msg.push(country_not_null);
+    err = true;
+  }
+
+  if (frm.elements['province'] && frm.elements['province'].value == 0 && frm.elements['province'].length > 1)
+  {
+    err = true;
+    msg.push(province_not_null);
+  }
+
+  if (frm.elements['city'] && frm.elements['city'].value == 0 && frm.elements['city'].length > 1)
+  {
+    err = true;
+    msg.push(city_not_null);
+  }
+
+  if (frm.elements['district'] && frm.elements['district'].length > 1)
+  {
+    if (frm.elements['district'].value == 0)
+    {
+      err = true;
+      msg.push(district_not_null);
+    }
+  }
+
+  if (Utils.isEmpty(frm.elements['consignee'].value))
+  {
+    err = true;
+    msg.push(consignee_not_null);
+  }
+
+  /*if ( ! Utils.isEmail(frm.elements['email'].value))
+  {
+    err = true;
+    msg.push(invalid_email);
+  }*/
+
+  var shdz = document.getElementById("shdz");
+	var indexs = shdz.selectedIndex;  //选中项的索引
+  var z = shdz.options[indexs].value;
+  if(z==1)//判斷有沒選擇
+  {
+	  var radios = document.getElementsByName("sf");
+	  var p = 0;
+	  for ( var i = 0; i < radios.length; i++) {
+
+		  if (radios[i].checked==true) {
+			  p= 1;
+		   }
+	  }
+	  if(p==0)
+	  {
+		  err = true;
+		    msg.push('請選擇順豐站'); 
+	  }
+  }else if(z==2)//判斷地址有沒填寫
+ {
+	  if (frm.elements['address'] && Utils.isEmpty(frm.elements['address'].value))
+	  {
+	    err = true;
+	    msg.push(address_not_null);
+	  }
+ }else if(z==3)//判斷有沒選擇
+ {
+	 var radios1 = document.getElementsByName("fsf");
+	  var p1 = 0;
+	  for ( var i = 0; i < radios1.length; i++) {
+
+		  if (radios1[i].checked==true) {
+			  p1= 1;
+		   }
+	  }
+	  if(p1==0)
+	  {
+		  err = true;
+		    msg.push('請選擇順豐自取點'); 
+	  }
+ }else if(z==5)//判斷有沒選擇
+ {
+	 if (Utils.isEmpty(frm.elements['letao_address_one'].value))
+	  {
+	    err = true;
+	    msg.push('請填寫你的站點！');
+	  }
+ }else if(z==6)//判斷有沒選擇
+ {
+	 if (Utils.isEmpty(frm.elements['ebuy_address_one'].value))
+	  {
+	    err = true;
+	    msg.push('請填寫你的站點！');
+	  }
+ }
+  
+  
+  
+
+  if (frm.elements['zipcode'] && frm.elements['zipcode'].value.length > 0 && (!Utils.isNumber(frm.elements['zipcode'].value)))
+  {
+    err = true;
+    msg.push(zip_not_num);
+  }
+
+  if (Utils.isEmpty(frm.elements['tel'].value))
+  {
+    err = true;
+    msg.push(tele_not_null);
+  }
+  else
+  {
+    if (!Utils.isTel(frm.elements['tel'].value))
+    {
+      err = true;
+      msg.push(tele_invaild);
+    }
+  }
+
+  if (frm.elements['mobile'] && frm.elements['mobile'].value.length > 0 && (!Utils.isTel(frm.elements['mobile'].value)))
+  {
+    err = true;
+    msg.push(mobile_invaild);
+  }
+
+  if (err)
+  {
+    message = msg.join("\n");
+    alert(message);
+  }
+  return ! err;
+}
+function check_tel_order(t)
+	{
+	
+		if(t.length>0){
+			var callback = function(result)
+			{
+			  if(result)
+			  {
+				  
+				  var address = document.getElementById('address_').value;
+				  if(address_!=='')
+				  {
+				  	document.getElementById('address_').value = result;
+				  }
+			  }
+			}
+			Ajax.call('user.php?act=is_tel_address', 'tel=' + t, callback, 'GET', 'JSON');
+		}
+	}
+  </script>
+       <div class="main-wrapper" style="padding-top:60px;"  >
+			<div class="slideout-mask">	
+            <form action="flow.php" method="post" name="theForm" id="theForm" onSubmit="return checkConsignee1(this)">	
+				<div class="address-edit-modal show" >
+                
+					<input type="hidden" name="online_sale_z" value="{$online_sale_z}" id="online_sale_z"/>
+                    
+                    <!-- 修改部分 -->
+					<div class="account-set">
+						<div class="title"><a href="flow.php?step=checkout"><i class="iconfont icon-left"></i></a> 收貨地址 <small>(帶<span class="main-color">*</span>為必填項)</small></div>
+						<div class="content">
+							<div class="input-content">
+								<div class="name">收貨人姓名<span class="main-color">*</span></div>
+								<div class="input"><input type="text" name="consignee" id="consignee_{$sn}" value="{$consignee.consignee|escape}" placeholder="請輸入收貨人姓名" /></div>
+							</div>
+                            
+                   <div class="input-content">
+								<div class="name">區號<span class="main-color">*</span></div>
+								<div class="select input"><select class="address-select" id="dqcontent" name="dqcontent" {if $consignee.user_id==0}onChange="tzye(this.value)"{/if}>
+                   <option value="86">中國大陸</option>
+                   <option value="852" {if $dq_rate eq 4}selected{/if}>香港區</option>
+                   <option value="853" {if $dq_rate neq 4}selected{/if}>澳門區</option>
+                    
+                   </select> </div>
+							</div>
+						<div class="input-content">
+								<div class="name">手機<span class="main-color">*</span></div>
+								<div class="input"><input type="text" name="tel" id="tel_{$sn}" value="{$consignee.tel|escape}" onBlur="check_tel_order(this.value);" placeholder="請輸入手機" /></div>
+							</div>
+
+							<div class="input-content" style="display:none">
+								<div class="name">郵政編碼<span class="main-color"></span></div>
+								<div class="input"><input type="text" name="zipcode" id="zipcode_{$sn}" value="{$consignee.zipcode|escape}"  placeholder="請輸入郵政編碼" /></div>
+							</div>
+
+							<div class="input-content">
+								<div class="name">電子郵件<span class="main-color"></span></div>
+								<div class="input"><input type="text" name="email" id="email_{$sn}" value="{if $consignee.email }{$consignee.email|escape} {else}{$email}{/if}" placeholder="請輸入電子郵件" />
+                                </div>
+								訂單信息及跟進情況會直接發送到妳所填寫的電子郵件
+							</div>
+							<div class="input-content">
+								<div class="name">配送區域<span class="main-color">*</span></div>
+								<div class="select input">
+									<select name="country" class="address-select" id="selCountries_{$sn}" onChange="region.changed(this, 1, 'selProvinces_{$sn}')">
+                                  <option value="0">{$lang.please_select}{$name_of_region[0]}</option>
+                                  <!-- {foreach from=$country_list item=country} -->
+                                 
+                                  <option value="{$country.region_id}"  >{$country.region_name}</option>
+                                 
+                                  <!-- {/foreach} -->
+                                </select>
+                                <select name="province" class="address-select" id="selProvinces_{$sn}" onChange="region.changed(this, 2, 'selCities_{$sn}')">
+                                <option value="0">{$lang.please_select}{$name_of_region[1]}</option>
+                                <!-- {foreach from=$province_list.$sn item=province} -->
+                                <option value="{$province.region_id}" {if $consignee.province eq $province.region_id}selected{/if}>{$province.region_name}</option>
+                                <!-- {/foreach} -->
+                              </select>
+                              <select name="city" class="address-select" id="selCities_{$sn}" onChange="region.changed(this, 3, 'selDistricts_{$sn}')">
+                                <option value="0">{$lang.please_select}{$name_of_region[2]}</option>
+                                <!-- {foreach from=$city_list.$sn item=city} -->
+                                <option value="{$city.region_id}" {if $consignee.city eq $city.region_id}selected{/if}>{$city.region_name}</option>
+                                <!-- {/foreach} -->
+                              </select>
+                              <select name="district" class="address-select" id="selDistricts_{$sn}" {if !$district_list.$sn}style="display:none"{/if}>
+                                <option value="0">{$lang.please_select}{$name_of_region[3]}</option>
+                                <!-- {foreach from=$district_list.$sn item=district} -->
+                                <option value="{$district.region_id}" {if $consignee.district eq $district.region_id}selected{/if}>{$district.region_name}</option>
+                                <!-- {/foreach} -->
+                              </select>
+									
+								</div>
+							</div>
+
+							<div class="input-content">
+                   <div class="name">地址選擇： <span class="main-color">*</span></div>
+                   <div class="select input">
+                    <select name="shdz" id="shdz" class="address-select" onChange="dzxz()">
+                    	<option value="2" {if $address_type eq 2}selected{/if}>自己地址</option>
+                    	<option value="1" {if $address_type eq 1}selected{/if}>順豐站</option>
+                        <option value="3" {if $address_type eq 3}selected{/if}>順豐自取點</option>
+                         <option value="4" {if $address_type eq 4}selected{/if}{if $online_sale_z neq 0}style="display:none"{/if} {if $men_qisong eq 0}style="display:none"{/if}>門市地址</option>
+					<option value="5" {if $address_type eq 5}selected{/if} {if $area_rate_id eq 4}style="display:none"{/if}>樂淘</option>
+                       <option value="6" {if $address_type eq 6}selected{/if} {if $area_rate_id eq 4}style="display:none"{/if}>EBUY</option>
+                    </select>
+                    </div>
+                  </div>
+                  
+                  <div class="input-content" id="xxdz" {if $address_type neq 2}style="display:none"{/if}>
+								<div class="name">詳細地址：<span class="main-color"></span></div>
+								<div class="input"><input type="text" name="address" id="address_" onBlur="changenr()" value="{$consignee.address|escape}" placeholder="請輸入詳細地址" /></div>
+							</div>
+                  <div class="input-content" {if $address_type neq 1}style="display:none"{/if}  id="sfqtsss">
+								<div class="name"><span class="main-color"></span></div>
+								<div class="radio input">輸入站點碼查找：<input type="text" class="u-input" name="se_sff" id="se_sff" />
+                                <br/>
+                                 <button type="button" class="btn" onClick="sf_finds()" id="ttt" name="tttt">查找</button>
+                                </div>
+                               
+							</div>   
+                  <div class="input-content" {if $address_type neq 1}style="display:none"{/if} id="sfzqd">
+								<div class="name">順豐站：<span class="main-color"></span></div>
+								<div style="overflow: hidden;"><span id="ds">{$ds}</span></div>
+							</div>
+                   <div class="input-content" {if $address_type neq 3}style="display:none"{/if}  id="sfqtss">
+								<div class="name"><span class="main-color"></span></div>
+								<div class="radio input">輸入站點碼查找：<input type="text" class="u-input" name="se_sf" id="se_sf" />
+                                <br/>
+                                 <button type="button" class="btn" onClick="sf_find()" id="ttt" name="tttt">查找</button>
+                                </div>
+							</div>          
+                  <div class="input-content" {if $address_type neq 3}style="display:none"{/if}  id="sfqt">
+								<div class="name">順豐自取點：<span class="main-color"></span></div>
+								<div  style="overflow: hidden;"><span id="fds" >{$fds}</span></div>
+							</div>          
+ <div class="input-content" {if $address_type neq 4}style="display:none"{/if}  id="zqdp">
+								<div class="name">取貨店鋪：<span class="main-color"></span></div>
+								<div  style="overflow: hidden;" class="select input"><span id="zqct" ><select name="areaname" class="address-select" id="areaname" >
+                  
+                    <!-- {foreach from=$arealist item=area} -->
+                    <option value="{$area.areaid}" >{$area.areaname}</option>
+                    <!-- {/foreach} -->
+                  </select></span></div>
+							</div>     
+							<div class="u-form-row" {if $address_type neq 5}style="display:none"{/if}  id="zqdptl">
+                    <div><label class="label-title">樂淘：</label></div>
+
+                    <div class="aomen_zhandian">
+                       <div class="letao_title">澳門站點：</div>
+                       <div><input type="text" name="letao_address_one" id="letao_address_one" class="letao_input" placeholder="請填寫你的站點！"></div>
+                       <div style="display:none">
+                          <span id="letao" class="line_height">{$letao}</span>
+                          <em class="keynote">*</em>
+                       </div>
+                    </div>
+                    
+ 
+                   <div class="neidi_zhandian">
+                   <div class="letao_title">內地站點：</div>  
+                   <div class="neidi_box" id="sfqtsss">
+                        <div class="input-content">
+				<div class="name">電話：<span class="main-color"></span></div>
+				<div class="input"><input type="text" name="letao_moblie" id="letao_moblie" value="" placeholder="請輸入電話"></div>
+						</div>
+                        <div class="input-content">
+				<div class="name" style="display:none">賬號：<span class="main-color"></span></div>
+				<div class="input" style="display:none"><input type="text" name="zipcode" id="zipcode_" value="" placeholder="請輸入賬號"></div>
+						</div>
+                        <div><input type="text" name="letao_address_tow" id="letao_address_tow" class="letao_input" placeholder="請填寫國內代收件地址！"></div>
+                   </div><br/>
+                   
+                   <div style="display:none">
+                          <span id="letao"  class="line_height">{$letao}</span>
+                          <em class="keynote">*</em>
+                  </div>
+				  </div>
+             
+</div>
+				  
+				  <div class="u-form-row" {if $address_type neq 6}style="display:none"{/if}  id="zqdpeb">
+                  <div style="display:none">
+                    <label class="label-title">EBUY：</label>
+                     <span id="ebuy">{$ebuy}</span>
+                    <em class="keynote">*</em>
+					</div>
+					 <div><label class="label-title">EBUY：</label></div>
+
+                    <div class="aomen_zhandian">
+                       <div class="letao_title">澳門站點：</div>
+                       <div><input type="text" name="ebuy_address_one" id="ebuy_address_one" class="letao_input" placeholder="請填寫你的站點！"></div>
+                       <div style="display:none">
+                          <span id="letao" class="line_height">{$letao}</span>
+                          <em class="keynote">*</em>
+                       </div>
+                    </div>
+                    
+ 
+                   <div class="neidi_zhandian">
+                   <div class="letao_title">內地站點：</div>  
+                   <div class="neidi_box" id="sfqtsss">
+                        <div class="input-content">
+				<div class="name">電話：<span class="main-color"></span></div>
+				<div class="input"><input type="text" name="ebuy_moblie" id="ebuy_moblie" value="" placeholder="請輸入電話"></div>
+						</div>
+                        <div class="input-content">
+				<div class="name" style="display:none">賬號：<span class="main-color"></span></div>
+				<div class="input" style="display:none"><input type="text" name="zipcode" id="zipcode_" value="" placeholder="請輸入賬號"></div>
+						</div>
+                        <div><input type="text" name="ebuy_address_tow" id="ebuy_address_tow"class="letao_input" placeholder="請填寫國內代收件地址！"></div>
+                   </div><br/>
+					
+                  </div> 
+				  </div>
+							<br />
+							<div class="text-center">
+							
+                                <!--<div class="btn btn-md">保存</div>-->
+                                <input type="submit" value="下一步" class="btn btn-md">
+                                <!-- {if $smarty.session.user_id gt 0 and $consignee.address_id gt 0} -->
+                                  <!-- 如果登录了，显示删除按钮 -->
+                                  <input name="button" type="button" onClick="if (confirm('{$lang.drop_consignee_confirm}')) location.href='flow.php?step=drop_consignee&amp;id={$consignee.address_id}'"  class="btn btn-md" value="{$lang.drop}" />
+                                  <!-- {/if} -->
+                                  <input type="hidden" name="step" value="consignee" />
+                                  <input type="hidden" name="act" value="checkout" />
+                                  <input name="address_id" type="hidden" value="{$consignee.address_id}" />
+							</div>
+						</div>
+					</div>
+					<!-- end 修改部分 -->
+                    
+                    
+				</div>
+            </form>
+                {include file='foot.html'}
+			</div>
+		</div>
+        <!-- {/if} --> 
+        <!-- {if $step eq "done"} --> 
+             <!-- Event snippet for 付款 conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-803678297/n0D5COakpZABENnQnP8C',
+      'transaction_id': ''
+  });
+</script>
+<script>
+
+	var id = {$order.order_sn};
+	var total = {$total.amount_formated};
+	fbq('track', 'Purchase' ,{content_ids: id,currency: "HKD", value: total});
+
+</script>
+        <div class="main-wrapper" style="padding-top:60px;" >
+			<div class="slideout-mask">	
+            
+      <div class="complete-box">
+					<div class="title">感謝您在本店購物！您的訂單已提交成功</div>
+					<div class="content">
+						<h4 class="complete-order">您的訂單號:{$order.order_sn}</h4>
+						<br />
+                        <!--{if $order.shipping_name}-->
+						<div class="name">配送方式為</div>
+						<div class="text">{$order.shipping_name}</div>
+						<br />
+                        <!--{/if}-->
+						<div class="name">支付方式為</div>
+						<div class="text">{$order.pay_name}</div>
+						<br />
+                         <!--{if $order.pay_desc}-->
+						<div class="name">備註：</div>
+						<div class="text">{$order.pay_desc}</div>
+						<br />
+                        <!--{/if}-->
+                        <!--{if $order.zfbsm}-->
+						<div class="name">二維碼：</div>
+						<div class="text"><img src="{$order.zfbsm}"/></div>
+						<br />
+                        <!--{/if}-->
+						<div class="name">應付款金額為</div>
+						<div class="text"><!--{if $total.dl_pd eq 1}-->{$total.amount_dl_formated}+{$total.amount_fdl_formated}<!--{else}-->{$total.amount_formated}<!--{/if}--></div>
+                         {if $pay_online}
+                          <br/>
+                         <div class="name">立即付款:</div>
+                         <div class="text">{$pay_online}</div>
+                         {/if}
+					</div>
+				</div>
+				<br />
+				<div class="text-center">{$order_submit_back}</div>
+				<br />
+      
+      
+            {include file='foot.html'}
+			</div>
+		</div>
+  		<!-- {/if} -->
+        <!-- {if $step eq "login"} --> 
+        <div class="main-wrapper" style="padding-top:60px" >
+			<div class="slideout-mask">
+            <form action="flow.php?step=login" method="post" name="loginForm" id="loginForm" onSubmit="return checkLoginForm(this)">
+				
+				<div class="account-set login">
+					<div class="title">用戶登錄 </div>
+					<div class="content">
+						<div class="input-content">
+							<div class="name">用戶名</div>
+							<div class="input"><input type="text" name="username" placeholder="填寫用戶名或郵箱" /></div>
+						</div>
+						
+						<div class="input-content">
+							<div class="name">
+								密碼 
+							</div>
+							<div class="input"><input type="password" name="password" placeholder="請輸入密碼" /></div>
+						</div>	
+						<div style="padding-left: 2.5rem;"> 
+							<div>
+								<input type="checkbox" value="1" name="remember" id="remember">  
+	                  			<label for="remember">記住密碼</label>
+	                  			<a href="user.php?act=get_password" class="pull-right">忘記密碼</a> 
+                  			</div>
+						</div>
+              			<br />
+						<div class="text-center">
+                            <input type="submit" class="btn" name="login"  value="登錄" />
+                  			<input type="button" class="btn" value="{$lang.direct_shopping}" onClick="location.href='flow.php?step=consignee&amp;direct_shopping=1'" />
+                  			<input name="act" type="hidden" value="signin" />
+						</div>
+						<br />
+						<div class="text-center">
+							沒用戶賬號請 <a href="./user.php?act=register" class="main-color">註冊賬號</a>
+						</div>
+						<br />
+						<hr />
+						<br />
+						<div class="text-center">
+							<a href="{$facebookurl}"><img src="http://www.qunmara.com/mobile/images/btnFBLogin.gif"/></a>
+						</div>
+						
+					</div>	
+				</div>
+			</form>
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div>
+        <!-- {/if} -->
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+
+</html>

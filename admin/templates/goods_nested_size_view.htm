@@ -1,0 +1,728 @@
+{include file="pageheader.htm"}
+
+<style type="text/css">
+.nested-goods-size-matrix .nested-ro-inp[readonly] {
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: text;
+  vertical-align: middle;
+}
+.nested-goods-size-matrix .nested-ro-inp.nested-ro-inp-editing,
+.nested-goods-size-matrix .nested-ro-inp:not([readonly]) {
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: text;
+}
+.nested-goods-size-matrix textarea.nested-m-measure-json {
+  border: 1px solid #eee;
+  background: #fafafa;
+  resize: vertical;
+}
+/* 資料列隔行淺灰，方便橫向對齊閱讀（第 1 列為表頭，不套用） */
+.nested-goods-size-matrix tr:nth-child(even) td {
+  background-color: #eef0f4;
+}
+.nested-goods-size-matrix tr:nth-child(even) td .nested-m-measure-json {
+  background-color: #e8eaef;
+}
+/* 本頁內文較一般後台列表加大 4px（約 12px→16px） */
+.nested-goods-size-view-page .nested-goods-size-matrix {
+  font-size: 16px;
+}
+.nested-goods-size-view-page .nested-goods-size-matrix input.nested-ro-inp,
+.nested-goods-size-view-page .nested-goods-size-matrix input.nested-m-inp {
+  font-size: 16px;
+}
+.nested-size-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #7a8aa8;
+  background: #eef3ff;
+  color: #1a2b4d;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  vertical-align: middle;
+}
+.nested-size-help-btn:hover {
+  background: #dfe8ff;
+  border-color: #5a6a88;
+}
+.nested-size-help-panel {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #c5d0e0;
+  border-radius: 6px;
+  background: #fafbff;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 900px;
+}
+.nested-size-help-panel.is-open {
+  display: block;
+}
+</style>
+
+<div class="nested-goods-size-view-page" style="max-width:1280px;margin:0 auto;padding:0 8px;text-align:left;">
+
+<div style="margin:8px 0;">
+  <a href="{$back_goods_edit.href}">&laquo; {$back_goods_edit.text}</a>
+</div>
+
+{if $row_count eq 0 or $nested_measure_rows_count eq 0}
+<div class="nested-size-view-help-wrap" style="margin:6px 0 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+  {if $row_count gt 0 and $nested_measure_rows_count eq 0}
+  <button type="button" id="nestedSizeViewHelpBtn" class="nested-size-help-btn" aria-expanded="false" aria-controls="nestedSizeViewHelpPanel" title="{$lang.nested_size_help_toggle_title|escape:html}">?</button>
+  <button type="button" id="nestedSaveRowsHintHelpBtn" class="nested-size-help-btn" aria-expanded="false" aria-controls="nestedSaveRowsHintHelpPanel" title="{$lang.nested_size_help_save_rows_hint_title|escape:html}">?</button>
+  {else}
+  <button type="button" id="nestedSizeViewHelpBtn" class="nested-size-help-btn" aria-expanded="false" aria-controls="nestedSizeViewHelpPanel" title="{$lang.nested_size_help_toggle_title|escape:html}">?</button>
+  {/if}
+</div>
+{if $row_count gt 0 and $nested_measure_rows_count eq 0}
+<div id="nestedSizeViewHelpPanel" class="nested-size-help-panel" role="region" aria-labelledby="nestedSizeViewHelpBtn">
+  <p style="color:#555;margin:0;line-height:1.55;">{$lang.nested_size_goods_view_edit_hint}</p>
+</div>
+<div id="nestedSaveRowsHintHelpPanel" class="nested-size-help-panel" role="region" aria-labelledby="nestedSaveRowsHintHelpBtn">
+  <p style="color:#555;margin:0;line-height:1.55;">{$lang.nested_size_goods_rows_save_hint}</p>
+</div>
+{else}
+<div id="nestedSizeViewHelpPanel" class="nested-size-help-panel" role="region" aria-labelledby="nestedSizeViewHelpBtn">
+  <p style="color:#555;margin:0;line-height:1.55;">{$lang.nested_size_goods_view_edit_hint}</p>
+</div>
+{/if}
+{/if}
+<script type="text/javascript">
+(function () {
+  function bindHelpToggle(btnId, panelId) {
+    var btn = document.getElementById(btnId);
+    var panel = document.getElementById(panelId);
+    if (!btn || !panel) {
+      return;
+    }
+    btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  function init() {
+    bindHelpToggle('nestedSizeViewHelpBtn', 'nestedSizeViewHelpPanel');
+    bindHelpToggle('nestedMeasureHintHelpBtn', 'nestedMeasureHintHelpPanel');
+    bindHelpToggle('nestedSaveRowsHintHelpBtn', 'nestedSaveRowsHintHelpPanel');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+{if !$nested_measure_def_storage_ok}
+<p style="color:#a00;margin:8px 0;padding:10px;background:#fff5f5;border:1px solid #fcc;font-size:12px;line-height:1.55;">{$lang.nested_size_measure_def_storage_sql_hint}</p>
+{/if}
+
+{if $nested_gen_flash}
+  {if $nested_gen_flash.ok}
+  <p style="color:#080;margin:8px 0;padding:8px;background:#f0fff0;border:1px solid #aca;">{$lang.nested_size_gen_flash_ok}</p>
+  {else}
+  <p style="color:#a00;margin:8px 0;padding:8px;background:#fff5f5;border:1px solid #fcc;">{$lang.nested_size_gen_flash_err}{if $nested_gen_flash.msg}：{$nested_gen_flash.msg|escape}{/if}</p>
+  {/if}
+{/if}
+{if $nested_size_save_flash}
+  {if $nested_size_save_flash == 'measure_regen'}
+  <p style="color:#080;margin:8px 0;padding:8px;background:#f0fff0;border:1px solid #aca;">{$lang.nested_size_goods_rows_save_ok_measure_regen}</p>
+  {else}
+  <p style="color:#080;margin:8px 0;padding:8px;background:#f0fff0;border:1px solid #aca;">{$lang.nested_size_goods_rows_save_ok}</p>
+  {/if}
+{/if}
+
+<div class="main-div">
+  {if $row_count eq 0 or $nested_measure_rows_count eq 0}
+  <p style="font-size:17px;line-height:1.45;"><strong>{$goods.goods_name|escape}</strong>（ID: {$goods.goods_id}，{$lang.lab_goods_sn}: {$goods.goods_sn|escape}）</p>
+  {/if}
+  {if $row_count eq 0 or $nested_measure_rows_count eq 0}
+  <p style="color:#666;font-size:12px;">
+    {$lang.nested_size_goods_rows_count}：<strong>{$row_count}</strong>
+    {if $goods.nested_size_confirmed}
+      <span style="color:#080;">{$lang.nested_size_goods_rows_confirmed}</span>
+    {else}
+      <span style="color:#a60;">{$lang.nested_size_goods_rows_unconfirmed}</span>
+    {/if}
+  </p>
+  {/if}
+
+  {if $row_count gt 0 and $nested_measure_rows_count gt 0}
+  <div id="nestedSizeMeasurePanel" style="margin:12px 0;padding:10px;border:1px solid #ccc;background:#fafafa;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <strong style="font-size:17px;">{$lang.nested_size_view_measure_title}</strong>
+      <button type="button" id="nestedMeasureHintHelpBtn" class="nested-size-help-btn" aria-expanded="false" aria-controls="nestedMeasureHintHelpPanel" title="{$lang.nested_size_help_measure_hint_title|escape:html}">?</button>
+      <button type="button" id="nestedSizeViewHelpBtn" class="nested-size-help-btn" aria-expanded="false" aria-controls="nestedSizeViewHelpPanel" title="{$lang.nested_size_help_toggle_title|escape:html}">?</button>
+      <button type="button" id="nestedSaveRowsHintHelpBtn" class="nested-size-help-btn" aria-expanded="false" aria-controls="nestedSaveRowsHintHelpPanel" title="{$lang.nested_size_help_save_rows_hint_title|escape:html}">?</button>
+      {if $goods.goods_type gt 0}
+      <button type="button" class="button" id="nestedOpenTypeParamsBtn" style="margin-left:4px;font-size:14px;" onclick="window.open('nested_size_goods_type.php?act=edit&amp;goods_type_id={$goods.goods_type}', 'nsTypeParam', 'width=1100,height=820,scrollbars=yes,resizable=yes');" title="{$lang.nested_size_view_open_type_params_title|escape:html}">{$lang.nested_size_view_open_type_params_btn}</button>
+      {/if}
+    </div>
+    <div id="nestedMeasureHintHelpPanel" class="nested-size-help-panel" role="region" aria-labelledby="nestedMeasureHintHelpBtn">
+      <p style="color:#555;margin:0;line-height:1.55;">{$lang.nested_size_view_measure_hint}</p>
+    </div>
+    <div id="nestedSizeViewHelpPanel" class="nested-size-help-panel" role="region" aria-labelledby="nestedSizeViewHelpBtn">
+      <p style="color:#555;margin:0;line-height:1.55;">{$lang.nested_size_goods_view_edit_hint}</p>
+    </div>
+    <div id="nestedSaveRowsHintHelpPanel" class="nested-size-help-panel" role="region" aria-labelledby="nestedSaveRowsHintHelpBtn">
+      <p style="color:#555;margin:0;line-height:1.55;">{$lang.nested_size_goods_rows_save_hint}</p>
+    </div>
+    <form method="post" action="goods_nested_size.php" id="nestedMeasureRegenForm" data-regen-confirm="{$lang.nested_size_view_measure_regen_confirm|escape:html}">
+      <input type="hidden" name="act" value="regenerate_with_measure" />
+      <input type="hidden" name="goods_id" value="{$goods.goods_id}" />
+      <table cellspacing="0" cellpadding="4" style="margin:8px 0;border-collapse:collapse;font-size:16px;">
+        <tr>
+          <th align="left" style="padding:4px 12px 4px 0;">{$lang.nested_size_view_measure_col_label}</th>
+          <th align="left" style="padding:4px 12px 4px 0;">{$lang.nested_size_view_measure_col_start}</th>
+          <th align="left" style="padding:4px 12px 4px 0;">{$lang.nested_size_view_measure_col_step}</th>
+          <th align="left" style="padding:4px 12px 4px 0;">{$lang.nested_size_view_measure_col_offset}</th>
+        </tr>
+        {foreach from=$nested_measure_rows item=mr}
+        <tr>
+          <td>{$mr.label|escape}</td>
+          <td><input type="text" name="measure_def[{$mr.id}][start]" value="{$mr.start|escape}" size="10" class="nested-m-inp" /></td>
+          <td><input type="text" name="measure_def[{$mr.id}][step]" value="{$mr.step|escape}" size="10" class="nested-m-inp" /></td>
+          <td><input type="text" name="measure_def[{$mr.id}][offset]" value="{$mr.offset|escape}" size="10" class="nested-m-inp" /></td>
+        </tr>
+        {/foreach}
+      </table>
+    </form>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:8px;">
+        <span style="font-size:17px;line-height:1.4;flex:1;min-width:0;"><strong>{$goods.goods_name|escape}</strong>（ID: {$goods.goods_id}，{$lang.lab_goods_sn}: {$goods.goods_sn|escape}）</span>
+        <span style="font-size:16px;color:#666;white-space:nowrap;flex-shrink:0;">
+          {$lang.nested_size_goods_rows_count}：<strong style="color:#333;">{$row_count}</strong>
+          {if $goods.nested_size_confirmed}
+            <span style="color:#080;">{$lang.nested_size_goods_rows_confirmed}</span>
+          {else}
+            <span style="color:#a60;">{$lang.nested_size_goods_rows_unconfirmed}</span>
+          {/if}
+        </span>
+        <input type="submit" class="button" value="{$lang.nested_size_view_measure_submit}" form="nestedMeasureRegenForm" style="flex-shrink:0;font-size:17px;" />
+        <input type="submit" class="button" value="{$lang.nested_size_goods_rows_save_submit}" form="nestedRowsSaveForm" style="flex-shrink:0;font-size:17px;" />
+      </div>
+  </div>
+  {/if}
+
+  {if $row_count eq 0}
+    <p style="color:#888;">{$lang.nested_size_goods_rows_empty}</p>
+  {else}
+  <form method="post" action="goods_nested_size.php" id="nestedRowsSaveForm">
+    <input type="hidden" name="act" value="save_rows" />
+    <input type="hidden" name="goods_id" value="{$goods.goods_id}" />
+    <div id="nestedSaveFormMeasureDefClone" style="display:none" aria-hidden="true"></div>
+    {if $goods.nested_size_confirmed}
+    <p style="color:#555;font-size:12px;margin:0 0 8px 0;line-height:1.55;padding:8px;background:#f7f9fc;border:1px solid #e2e8f0;border-radius:4px;">{$lang.nested_size_goods_rows_save_after_confirmed_note}</p>
+    {/if}
+  <div style="overflow-x:auto;width:100%;">
+  <table cellspacing="1" cellpadding="6" class="list_table nested-goods-size-matrix" style="width:100%;">
+    <tr>
+      <th>sort</th>
+      {foreach from=$nested_axis_headers item=hname}
+      <th>{$hname|escape}</th>
+      {/foreach}
+      <th data-measure-group="under_bust" style="text-align:center;{if !$nested_show_measure_ub}display:none;{/if}">{$nested_th_x_range|escape}</th>
+      <th data-measure-group="xiongwei" style="text-align:center;{if !$nested_show_measure_xw}display:none;{/if}">{$nested_th_s_range|escape}</th>
+      {foreach from=$nested_measure_extra_keys item=ek}
+      <th data-measure-group="extra_{$ek.id}" style="text-align:center;{if !$ek.active}display:none;{/if}">{$ek.label|escape}</th>
+      {/foreach}
+      {if $has_measure_json && $show_raw_measure_json}
+      <th>measure_json</th>
+      {/if}
+    </tr>
+    {foreach from=$rows item=r}
+    <tr data-tier-ub="{if isset($r.nested_tier_ub)}{$r.nested_tier_ub}{else}0{/if}" data-tier-xw="{if isset($r.nested_tier_xw)}{$r.nested_tier_xw}{else}0{/if}">
+      <td>{$r.sort_order}</td>
+      {foreach from=$nested_axis_headers item=hname name=axcol}
+      <td>
+        {if $smarty.foreach.axcol.iteration eq 1}{if $r.val_band}{$r.val_band|escape}{else}—{/if}
+        {elseif $smarty.foreach.axcol.iteration eq 2}{if $r.val_cup}{$r.val_cup|escape}{else}—{/if}
+        {else}{if $r.val_style}{$r.val_style|escape}{else}—{/if}
+        {/if}
+      </td>
+      {/foreach}
+      <td class="nested-m-ub-range" data-measure-group="under_bust" style="text-align:center;{if !$nested_show_measure_ub}display:none;{/if}">
+        <input type="text" class="nested-ro-inp nested-inp-x-start" name="row[{$r.id}][x_start]" value="{$r.in_x_start|escape}" readonly="readonly" size="5" maxlength="16" style="text-align:center;width:3.8em;" title="{$nested_th_x_range|escape}（起）" />
+        <span> – </span>
+        <input type="text" class="nested-ro-inp nested-inp-x-end" name="row[{$r.id}][x_end]" value="{$r.in_x_end|escape}" readonly="readonly" size="5" maxlength="16" style="text-align:center;width:3.8em;" title="{$nested_th_x_range|escape}（迄）" />
+      </td>
+      <td class="nested-m-xw-range" data-measure-group="xiongwei" style="text-align:center;{if !$nested_show_measure_xw}display:none;{/if}">
+        <input type="text" class="nested-ro-inp nested-inp-s-start" name="row[{$r.id}][s_start]" value="{$r.in_s_start|escape}" readonly="readonly" size="5" maxlength="16" style="text-align:center;width:3.8em;" title="{$nested_th_s_range|escape}（起）" />
+        <span> – </span>
+        <input type="text" class="nested-ro-inp nested-inp-s-end" name="row[{$r.id}][s_end]" value="{$r.in_s_end|escape}" readonly="readonly" size="5" maxlength="16" style="text-align:center;width:3.8em;" title="{$nested_th_s_range|escape}（迄）" />
+      </td>
+      {foreach from=$r.mj_rows item=mjr}
+      <td data-nested-extra="{$mjr.id|escape}" data-measure-group="extra_{$mjr.id}" style="text-align:center;{if !$mjr.active}display:none;{/if}">
+        <input type="text" class="nested-ro-inp nested-inp-mj-min" name="row[{$r.id}][mj][{$mjr.id}][min]" value="{$mjr.min|escape}" readonly="readonly" size="5" maxlength="16" style="text-align:center;width:3.8em;" />
+        <span> – </span>
+        <input type="text" class="nested-ro-inp nested-inp-mj-max" name="row[{$r.id}][mj][{$mjr.id}][max]" value="{$mjr.max|escape}" readonly="readonly" size="5" maxlength="16" style="text-align:center;width:3.8em;" />
+      </td>
+      {/foreach}
+      {if $has_measure_json && $show_raw_measure_json}
+      <td style="max-width:280px;font-size:11px;text-align:left;">
+        <textarea class="nested-m-measure-json" readonly="readonly" rows="2" style="width:100%;max-width:260px;font-size:11px;box-sizing:border-box;">{$r.measure_json|escape}</textarea>
+      </td>
+      {/if}
+    </tr>
+    {/foreach}
+  </table>
+  </div>
+    {if $nested_measure_rows_count eq 0}
+    <p style="margin:12px 0;"><input type="submit" class="button" value="{$lang.nested_size_goods_rows_save_submit}" /></p>
+    {/if}
+  </form>
+  {/if}
+</div>
+
+</div>
+
+{if $row_count gt 0}
+<script type="text/javascript">
+(function () {
+  window.nestedRoResetAll = function (root) {
+    var q = root && root.querySelectorAll
+      ? root.querySelectorAll('.nested-ro-inp')
+      : document.querySelectorAll('.nested-goods-size-matrix .nested-ro-inp');
+    for (var i = 0; i < q.length; i++) {
+      q[i].readOnly = true;
+      q[i].classList.remove('nested-ro-inp-editing');
+    }
+  };
+
+  function nestedRoBindMatrix() {
+    var table = document.querySelector('.nested-goods-size-matrix');
+    if (!table) {
+      return;
+    }
+    var els = table.querySelectorAll('.nested-ro-inp');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el._nestedRoBound) {
+        continue;
+      }
+      el._nestedRoBound = true;
+      el.addEventListener('mousedown', function () {
+        if (this.readOnly) {
+          this.removeAttribute('readonly');
+          this.classList.add('nested-ro-inp-editing');
+        }
+      });
+      el.addEventListener('blur', function () {
+        this.setAttribute('readonly', 'readonly');
+        this.classList.remove('nested-ro-inp-editing');
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', nestedRoBindMatrix);
+  } else {
+    nestedRoBindMatrix();
+  }
+})();
+</script>
+{/if}
+
+{if $row_count gt 0 and $nested_measure_rows_count gt 0}
+<script type="text/javascript">
+(function () {
+  function nestedCopyMeasureDefIntoSaveForm() {
+    var regen = document.getElementById('nestedMeasureRegenForm');
+    var saveForm = document.getElementById('nestedRowsSaveForm');
+    var box = document.getElementById('nestedSaveFormMeasureDefClone');
+    if (!regen || !saveForm || !box) {
+      return;
+    }
+    box.innerHTML = '';
+    var inputs = regen.querySelectorAll('input[name^="measure_def["]');
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var h = document.createElement('input');
+      h.type = 'hidden';
+      h.name = inp.name;
+      h.value = inp.value;
+      box.appendChild(h);
+    }
+  }
+  function nestedBindSaveFormMeasureDef() {
+    var saveForm = document.getElementById('nestedRowsSaveForm');
+    if (!saveForm) {
+      return;
+    }
+    saveForm.addEventListener('submit', function () {
+      nestedCopyMeasureDefIntoSaveForm();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', nestedBindSaveFormMeasureDef);
+  } else {
+    nestedBindSaveFormMeasureDef();
+  }
+})();
+</script>
+{/if}
+
+{if $row_count gt 0 and $nested_measure_rows_count gt 0}
+<script type="text/javascript">
+(function () {
+  var measureKeys = {$nested_measure_keys_json};
+  var extraIds = {$nested_measure_extra_ids_json};
+  var hardDefaults = {$nested_measure_hard_defaults_json};
+  var ubInKeys = {if $nested_measure_has_ub_key}true{else}false{/if};
+  var xwInKeys = {if $nested_measure_has_xw_key}true{else}false{/if};
+  var hasMj = {if $has_measure_json}true{else}false{/if};
+  var showRawMj = {if $has_measure_json && $show_raw_measure_json}true{else}false{/if};
+
+  function nestedMeasureMergeDefaults(parsed, keys, defaults) {
+    var out = {};
+    for (var i = 0; i < keys.length; i++) {
+      var mk = keys[i];
+      var p = parsed[mk] && typeof parsed[mk] === 'object' ? parsed[mk] : {};
+      out[mk] = {
+        start: p.start != null ? p.start : null,
+        step: p.step != null ? p.step : null,
+        offset: p.offset != null ? p.offset : null
+      };
+      var d = defaults[mk];
+      if (!d || typeof d !== 'object') {
+        continue;
+      }
+      if (out[mk].start == null && d.start != null) {
+        out[mk].start = parseFloat(d.start);
+      }
+      if (out[mk].step == null && d.step != null) {
+        out[mk].step = parseFloat(d.step);
+      }
+      if (out[mk].offset == null && d.offset != null) {
+        out[mk].offset = parseFloat(d.offset);
+      }
+    }
+    return out;
+  }
+
+  function parseInputs(form, keys) {
+    var raw = {};
+    for (var i = 0; i < keys.length; i++) {
+      var mk = keys[i];
+      var sEl = form.querySelector('input[name="measure_def[' + mk + '][start]"]');
+      var pEl = form.querySelector('input[name="measure_def[' + mk + '][step]"]');
+      var oEl = form.querySelector('input[name="measure_def[' + mk + '][offset]"]');
+      var sv = sEl && String(sEl.value).replace(/^\s+|\s+$/g, '') !== ''
+        ? parseFloat(String(sEl.value).replace(',', '.')) : null;
+      var pv = pEl && String(pEl.value).replace(/^\s+|\s+$/g, '') !== ''
+        ? parseFloat(String(pEl.value).replace(',', '.')) : null;
+      var ov = oEl && String(oEl.value).replace(/^\s+|\s+$/g, '') !== ''
+        ? parseFloat(String(oEl.value).replace(',', '.')) : null;
+      if (sv !== null && isNaN(sv)) {
+        sv = null;
+      }
+      if (pv !== null && isNaN(pv)) {
+        pv = null;
+      }
+      if (ov !== null && isNaN(ov)) {
+        ov = null;
+      }
+      raw[mk] = { start: sv, step: pv, offset: ov };
+    }
+    return raw;
+  }
+
+  function tierGapFromStep(step) {
+    var st = Math.abs(parseFloat(step));
+    if (isNaN(st) || st < 1e-12) {
+      return 1;
+    }
+    var d;
+    for (d = 0; d <= 8; d++) {
+      var k = Math.pow(10, d);
+      var r = Math.round(st * k);
+      var tol = 1e-5 * Math.max(1, st);
+      if (Math.abs(st - r / k) < tol) {
+        return Math.pow(10, -d);
+      }
+    }
+    return 0.01;
+  }
+
+  function tieredRange(start, step, tier) {
+    tier = Math.max(0, parseInt(tier, 10) || 0);
+    if (start == null || step == null) {
+      return { lo: null, hi: null };
+    }
+    var a = parseFloat(start);
+    var st = parseFloat(step);
+    if (isNaN(a) || isNaN(st) || Math.abs(a) < 1e-9 || Math.abs(st) < 1e-9) {
+      return { lo: null, hi: null };
+    }
+    var gap = tierGapFromStep(st);
+    var lo = a + tier * (st + gap);
+    var hi = lo + st;
+    return { lo: lo, hi: hi };
+  }
+
+  function rowMeasuresFromDefTiered(mdef, keys, tierUb, tierXw) {
+    if (tierXw == null || tierXw === '') {
+      tierXw = tierUb;
+    }
+    var xStart = null;
+    var xEnd = null;
+    var sStart = null;
+    var sEnd = null;
+    var mj = {};
+    function applyOffset(lo, hi, offRaw) {
+      var off = offRaw != null && offRaw !== '' ? parseFloat(offRaw) : 0;
+      if (isNaN(off)) {
+        off = 0;
+      }
+      if (lo == null || hi == null) {
+        return { lo: lo, hi: hi };
+      }
+      return { lo: lo + off, hi: hi + off };
+    }
+    for (var i = 0; i < keys.length; i++) {
+      var mk = keys[i];
+      var def = mdef[mk];
+      if (!def || typeof def !== 'object') {
+        continue;
+      }
+      var start = def.start;
+      var step = def.step;
+      if (start == null || step == null) {
+        continue;
+      }
+      var a = parseFloat(start);
+      var st = parseFloat(step);
+      if (isNaN(a) || isNaN(st)) {
+        continue;
+      }
+      if (Math.abs(a) < 1e-9 || Math.abs(st) < 1e-9) {
+        continue;
+      }
+      var offRaw = def.offset;
+      if (mk === 'under_bust') {
+        var xr = tieredRange(start, step, tierUb);
+        var xr2 = applyOffset(xr.lo, xr.hi, offRaw);
+        xStart = xr2.lo;
+        xEnd = xr2.hi;
+      } else if (mk === 'xiongwei') {
+        var tu0 = Math.max(0, parseInt(tierUb, 10) || 0);
+        var offXw = offRaw != null && offRaw !== '' ? parseFloat(offRaw) : 0;
+        if (isNaN(offXw)) {
+          offXw = 0;
+        }
+        var adjStartXw = parseFloat(start) + tu0 * offXw;
+        var sr = tieredRange(adjStartXw, step, tierXw);
+        sStart = sr.lo;
+        sEnd = sr.hi;
+      } else {
+        var er = tieredRange(start, step, tierUb);
+        var er2 = applyOffset(er.lo, er.hi, offRaw);
+        if (er2.lo != null && er2.hi != null) {
+          mj[mk] = { min: er2.lo, max: er2.hi };
+        }
+      }
+    }
+    var mjStr = '';
+    var k0;
+    for (k0 in mj) {
+      if (mj.hasOwnProperty(k0)) {
+        mjStr = JSON.stringify(mj);
+        break;
+      }
+    }
+    return {
+      x_start: xStart,
+      x_end: xEnd,
+      s_start: sStart,
+      s_end: sEnd,
+      measure_json: mjStr,
+      mj: mj
+    };
+  }
+
+  function fmtNumDisplay(v) {
+    if (v === null || v === undefined || (typeof v === 'number' && isNaN(v))) {
+      return '';
+    }
+    var s = String(v).replace(/^\s+|\s+$/g, '');
+    if (s === '') {
+      return '';
+    }
+    var n = parseFloat(s.replace(',', '.'));
+    if (isNaN(n) || Math.abs(n) < 1e-9) {
+      return '';
+    }
+    if (Math.abs(n - Math.round(n)) < 1e-6) {
+      return String(Math.round(n));
+    }
+    var fs = n.toFixed(4);
+    fs = fs.replace(/\.?0+$/, '');
+    return fs;
+  }
+
+  function fmtRange(lo, hi) {
+    var a = fmtNumDisplay(lo);
+    var b = fmtNumDisplay(hi);
+    if (a === '' || b === '') {
+      return '';
+    }
+    return a + ' – ' + b;
+  }
+
+  function setGroupVisible(group, visible) {
+    var els = document.querySelectorAll('[data-measure-group="' + group + '"]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].style.display = visible ? '' : 'none';
+    }
+  }
+
+  function measureKeyInList(mk) {
+    return measureKeys.indexOf(mk) >= 0;
+  }
+
+  function nestedMeasureGroupActive(merged, mk) {
+    if (!measureKeyInList(mk) || !merged[mk] || typeof merged[mk] !== 'object') {
+      return false;
+    }
+    var st = merged[mk].start;
+    var sp = merged[mk].step;
+    if (st == null || sp == null) {
+      return false;
+    }
+    var a = parseFloat(st);
+    var b = parseFloat(sp);
+    if (isNaN(a) || isNaN(b)) {
+      return false;
+    }
+    if (Math.abs(a) < 1e-9 || Math.abs(b) < 1e-9) {
+      return false;
+    }
+    return true;
+  }
+
+  function refreshPreview() {
+    var form = document.getElementById('nestedMeasureRegenForm');
+    if (!form) {
+      return;
+    }
+    var parsed = parseInputs(form, measureKeys);
+    var merged = nestedMeasureMergeDefaults(parsed, measureKeys, hardDefaults);
+    var table = document.querySelector('.nested-goods-size-matrix');
+    if (table) {
+      var trs = table.querySelectorAll('tr');
+      for (var ri = 1; ri < trs.length; ri++) {
+        var tr = trs[ri];
+        var tUb = tr.getAttribute('data-tier-ub');
+        var tXw = tr.getAttribute('data-tier-xw');
+        var m = rowMeasuresFromDefTiered(merged, measureKeys, tUb, tXw);
+        var ixs = tr.querySelector('.nested-inp-x-start');
+        var ixe = tr.querySelector('.nested-inp-x-end');
+        var iss = tr.querySelector('.nested-inp-s-start');
+        var ise = tr.querySelector('.nested-inp-s-end');
+        if (ixs && ixe) {
+          ixs.value = fmtNumDisplay(m.x_start) || '';
+          ixe.value = fmtNumDisplay(m.x_end) || '';
+        }
+        if (iss && ise) {
+          iss.value = fmtNumDisplay(m.s_start) || '';
+          ise.value = fmtNumDisplay(m.s_end) || '';
+        }
+        if (showRawMj) {
+          var elMj = tr.querySelector('textarea.nested-m-measure-json');
+          if (elMj) {
+            elMj.value = m.measure_json ? m.measure_json : '';
+          }
+        }
+        if (extraIds && extraIds.length) {
+          for (var j = 0; j < extraIds.length; j++) {
+            var ek = extraIds[j];
+            var cell = tr.querySelector('td[data-nested-extra="' + ek + '"]');
+            if (!cell) {
+              continue;
+            }
+            var imin = cell.querySelector('.nested-inp-mj-min');
+            var imax = cell.querySelector('.nested-inp-mj-max');
+            if (imin && imax) {
+              if (m.mj && m.mj[ek]) {
+                imin.value = fmtNumDisplay(m.mj[ek].min) || '';
+                imax.value = fmtNumDisplay(m.mj[ek].max) || '';
+              } else {
+                imin.value = '';
+                imax.value = '';
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (table && typeof window.nestedRoResetAll === 'function') {
+      window.nestedRoResetAll(table);
+    }
+
+    var showUb = !ubInKeys || nestedMeasureGroupActive(merged, 'under_bust');
+    var showXw = !xwInKeys || nestedMeasureGroupActive(merged, 'xiongwei');
+    setGroupVisible('under_bust', showUb);
+    setGroupVisible('xiongwei', showXw);
+    if (extraIds && extraIds.length) {
+      for (var k = 0; k < extraIds.length; k++) {
+        var eid = extraIds[k];
+        setGroupVisible('extra_' + eid, nestedMeasureGroupActive(merged, eid));
+      }
+    }
+  }
+
+  function init() {
+    var form = document.getElementById('nestedMeasureRegenForm');
+    if (!form) {
+      return;
+    }
+    form.addEventListener('input', refreshPreview);
+    form.addEventListener('change', refreshPreview);
+    form.addEventListener('submit', function (e) {
+      var msg = form.getAttribute('data-regen-confirm');
+      if (msg && !window.confirm(msg)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+{/if}
+
+{* 自商品列表 window.open 開啟時：關閉本頁、返回或送出表單離開本頁時刷新父視窗（商品列表） *}
+<script type="text/javascript">
+(function () {
+  window.addEventListener('pagehide', function (ev) {
+    if (ev.persisted) {
+      return;
+    }
+    try {
+      if (window.opener && !window.opener.closed) {
+        window.opener.location.reload();
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+
+{include file="pagefooter.htm"}

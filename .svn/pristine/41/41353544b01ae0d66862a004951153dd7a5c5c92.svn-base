@@ -1,0 +1,301 @@
+<footer>
+					<div class="share-bar text-center">
+						<span class="icon icon-wechat"></span>
+						<a href="https://www.facebook.com/icmarts/" target="_blank"><span class="icon icon-facebook"></span></a>
+						<a href="{$whatsapp}" target="_blank"><span class="icon icon-whatsapp"></span></a>
+						<a href="#" target="_blank"><span class="iconfont icon-instagram"></span></a>
+					</div>
+					<br />
+					<div class="box">
+                    <!-- {foreach from=$helps item=help_cat name=name} -->
+						<div {if $smarty.foreach.name.iteration eq 1}class="box-w25"{/if}{if $smarty.foreach.name.iteration eq 2}class="box-w40"{/if}{if $smarty.foreach.name.iteration eq 3}class="box-w35"{/if}>
+							<div class="title">{$help_cat.cat_name}</div>
+							<br />
+							<div class="content">
+                            <!-- {foreach from=$help_cat.article item=item} -->
+		                    	<a href="{$item.url}">{$item.short_title}</a>
+                            <!-- {/foreach} -->
+							</div>
+						</div>
+                    <!-- {/foreach} -->
+					</div>
+					
+					<div class="copyright text-center">
+						<small>Copyright ©2018 潮流生活百貨<script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_1255897253'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s95.cnzz.com/z_stat.php%3Fid%3D1255897253%26show%3Dpic' type='text/javascript'%3E%3C/script%3E"));</script> </small>
+					</div>
+					<div class="pc-moblie text-center" >
+						<a href="http://www.qunmara.com/?pc=1">電腦版</a> | <a href="#">手機版</a>
+					</div>
+				</footer>
+  
+    
+    <div class="search-modal" >
+    <div class="search-content">
+        <div class="tab-box index-order">
+        
+        <div class="tab-nav">
+		<div class="item active"  data-id="#tab-box6">繼續付款</div>
+		<div class="item"  data-id="#tab-box7">訂單查詢</div>
+		<div class="item"  data-id="#tab-box8">下載vip卡</div>
+	</div>
+	<div class="tab-container">		
+
+		<div class="tab-box active" id="tab-box6">
+			<div class="order-search">
+			    <form action="reg.php"  method="post"> 
+				<div class="pull-left">
+					<select name="code2" id="code2">
+				      <option value="852">香港</option>
+				      <option value="853">澳門</option>
+				      <option value="86">內地</option>
+				    </select>
+				</div>
+				<div id="btn_tel2"><button class="btn pull-right">繼續付款</button></div>
+				<div class="input">
+				    <input class="input" type="text" id="mobile2" name="mobile2" placeholder="手機號碼" onChange="check_payment()">
+				    <input type="hidden" name="unpay" value="1">
+				</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="tab-box" id="tab-box7">
+			<div class="order-search">
+			<form  action="reg.php"  method="post" name="formUser" >
+				<div class="pull-left">
+					<select name="code" id="code">
+				        <option value="852">香港</option>
+				        <option value="853">澳門</option>
+				        <option value="86">內地</option>
+				    </select>
+				</div>
+				<div class="input" id="pull_tel">
+				    <input type="text" id="mobile" name="mobile" placeholder="手機號碼" >
+				</div>
+				<div id="btn_tel"><button type="submit" class="btn pull-right">訂單查詢</button></div>
+				<div class="input" id="pull_mc" style="display:none;">
+				    <input type="text" id="mobile_code" name="mobile_code" placeholder="輸入驗證碼">
+				    <input type="hidden" name="send_code" id="send_code" value="{$send_code}">
+				</div>
+				<div class="input" id="pull_paw" style="display:none;">
+				    <input type="password" id="password" name="password" placeholder="輸入密碼">
+				</div>
+			 </form>
+			</div>
+		</div>
+
+		<div class="tab-box" id="tab-box8">
+			<div class="order-search">
+				<div class="pull-left">
+					<select id="code1" name="code1">
+				        <option value="852">香港</option>
+				        <option value="853">澳門</option>
+				        <option value="86">內地</option>
+				    </select>
+				</div>
+				<div id="down"><button class="btn pull-right" onClick="check_uservip()">查詢</button></div>
+				<div class="input">
+				    <input type="text" id="mobile_vip" name="mobile_vip" placeholder="手機號碼">
+				</div>
+			</div>
+		</div>
+	</div>
+        </div>
+        <br />
+        <br />
+        <div class="text-center">
+            <div class="iconfont icon-close"></div>
+        </div>
+						
+    </div>
+</div>
+
+
+<script language="javascript">
+function check_user()
+	{
+		var code = document.getElementById("code").value;
+		var mobile = document.getElementById("mobile").value;
+		
+		if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			
+			Ajax.call('user.php', 'act=chuange_mobile&mobile=' + mobile + '&code='+ code, changeUserResponse, 'GET', 'JSON');
+		}
+		
+	}
+function changeUserResponse(res)
+{
+	if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	if (res.qty2 > 0)
+	{
+		//document.getElementById('pull_code').style.display = '';
+		//document.getElementById('pull_tel').style.display = '';
+		document.getElementById('pull_paw').style.display = 'none';
+		document.getElementById('pull_mc').style.display = '';
+		//document.getElementById('pull_ty').style.display = 'none';
+		document.getElementById('btn_tel').innerHTML = '<a href="user.php?act=fboath&type=facebook"><img src="{$ecs_html_path}/img/facebook.png"/></a>';
+		
+	}
+	else if(res.qty>0)//手機號有註冊用戶
+	{
+		//document.getElementById('pull_code').style.display = 'none';
+		//document.getElementById('pull_tel').style.display = 'none';
+		document.getElementById('pull_paw').style.display = '';
+		document.getElementById('pull_mc').style.display = 'none';
+		//document.getElementById('pull_ty').style.display = 'none';
+		document.getElementById('btn_tel').innerHTML = '<button type="submit" class="btn pull-right">訂單查詢</button>';
+		
+	}else if(res.qty1>0)
+	{
+		//document.getElementById('pull_code').style.display = 'none';
+		//document.getElementById('pull_tel').style.display = 'none';
+		document.getElementById('pull_paw').style.display = 'none';
+		document.getElementById('pull_mc').style.display = '';
+		//document.getElementById('pull_ty').style.display = '';
+		document.getElementById('btn_tel').innerHTML = '<button type="submit" class="btn pull-right">訂單查詢</button>';
+		
+		//髮驗證碼
+		var send_code = document.getElementById('send_code').value;
+		get_mobile_code(send_code);
+	}
+	else
+	{
+		//document.getElementById('pull_code').style.display = '';
+		//document.getElementById('pull_tel').style.display = '';
+		document.getElementById('pull_paw').style.display = 'none';
+		document.getElementById('pull_mc').style.display = '';
+		//document.getElementById('pull_ty').style.display = 'none';
+		document.getElementById('btn_tel').innerHTML = '<button class="btn pull-right">沒有訂單</button>';
+		
+	}
+	
+  }      
+}
+function check_in()
+  {
+	  
+	  var mobile = document.getElementById("mobile").value;
+	  var mobile_code = document.getElementById("mobile_code").value;
+	  var password = document.getElementById("password").value;
+	  var code = document.getElementById("code").value;
+
+	  if(mobile == "手機號碼"||mobile.length==0)
+	  {
+		   alert('填寫手機號碼');
+		   return false;
+	  }
+	  var password_style = document.getElementById("pull_paw").style.display;
+	  var mobile_code_style = document.getElementById("pull_mc").style.display;
+	 
+	  if((mobile_code == ""||mobile_code.length==0)&&(password_style=="none"))
+	  {
+		  alert('填寫驗證碼');
+		  return false;
+	  }
+	  if((password == ""||password.length==0)&&(mobile_code_style=="none"))
+	  {
+		  alert('填寫登錄密碼');
+		  return false;
+	  }
+	  return true;
+}
+
+function get_mobile_code(send_code1){
+	
+		var mobile = document.getElementById("mobile").value;
+		if(mobile == '手機號碼')
+		{
+			alert('請填寫手機號碼');
+			return false;
+		}
+		
+        $.post('./sms.php', {mobile:jQuery.trim($('#mobile').val()),code:jQuery.trim($('#code').val()),send_code:send_code1}, function(msg) {
+            alert(jQuery.trim(unescape(msg)));
+			if(msg=='提交成功'){
+				//RemainTime();
+			}
+        });
+	}
+	
+function check_uservip()
+	{
+		var mobile = document.getElementById("mobile_vip").value;
+		
+		if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=vip_mobile&mobile=' + mobile, changePricevipResponse, 'GET', 'JSON');
+		}
+	}
+	function changePricevipResponse(res)
+	{
+		if (res.err_msg.length > 0)
+		  {
+			alert(res.err_msg);
+		  }
+		  else
+		  {
+				document.getElementById("down").innerHTML='<a href="'+res.qty2+'" download="Coupon"><button class="btn pull-right">下載</button></a>';
+		  }
+	}
+
+    function check_payment()
+	{
+		var code = document.getElementById("code2").value;
+		var mobile = document.getElementById("mobile2").value;
+		
+		if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile2&mobile=' + mobile + '&code='+ code, changeUserResponse2, 'GET', 'JSON');
+		}
+		
+	}
+
+	function changeUserResponse2(res)
+	{
+        if (res.err_msg.length > 0)
+		{
+		    alert(res.err_msg);
+	    }
+		else
+		{
+			if (res.qty > 0)
+			{   
+			    document.getElementById('btn_tel2').innerHTML = '<button type="submit" class="btn pull-right">繼續付款</button>';
+			}	
+			else
+			{
+			    document.getElementById('btn_tel2').innerHTML = '<button type="submit" class="btn pull-right">沒有訂單</button>';
+			}
+		}
+	}
+</script> 
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?34f7306219893378ea844868191ad365";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>

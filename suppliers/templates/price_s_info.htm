@@ -1,0 +1,87 @@
+<!-- $Id: ads_info.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+<div class="main-div">
+<form action="price_thumb_s.php" method="post" name="theForm" enctype="multipart/form-data" onsubmit="return validate()">
+  <table width="100%" id="general-table">
+    <tr>
+      <td  class="label">
+        <a href="javascript:showNotice('NameNotic');" title="{$lang.form_notice}">
+        <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.ad_name}</td>
+      <td>
+        <input type="text" name="ad_name" value="{$ads.ad_name}" size="35" />
+        <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="NameNotic">{$lang.ad_name_notic}</span>
+      </td>
+    </tr>
+    <tr>
+      <td  class="label">{$lang.start_date}</td>
+      <td>
+        <input name="start_time" type="text" id="start_time" size="22" value='{$ads.start_time}' readonly="readonly" /><input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('start_time', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">{$lang.end_date}</td>
+      <td>
+        <input name="end_time" type="text" id="end_time" size="22" value='{$ads.end_time}' readonly="readonly" /><input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('end_time', '%Y-%m-%d', false, false, 'selbtn2');" value="{$lang.btn_select}" class="button"/>
+      </td>
+    </tr>
+    <tr>
+      <td  class="label">{$lang.enabled}</td>
+      <td>
+        <input type="radio" name="enabled" value="1" {if $ads.enabled eq 1} checked="true" {/if} />{$lang.is_enabled}
+        <input type="radio" name="enabled" value="0" {if $ads.enabled eq 0} checked="true" {/if} />{$lang.no_enabled}
+      </td>
+    </tr>
+    <tr>
+       <td class="label">&nbsp;</td>
+       <td>
+        <input type="submit" value="{$lang.button_submit}" class="button" />
+        <input type="reset" value="{$lang.button_reset}" class="button" />
+        <input type="hidden" name="act" value="{$form_act}" />
+        <input type="hidden" name="id" value="{$ads.id}" />
+        <input type="hidden" name="type_thumb" value="{$type_thumb}" />
+      </td>
+    </tr>
+ </table>
+
+</form>
+</div>
+{insert_scripts files="../js/utils.js,validator.js"}
+<script language="JavaScript">
+  document.forms['theForm'].elements['ad_name'].focus();
+  <!--
+  var MediaList = new Array('0', '1', '2', '3');
+  {literal}
+  function showMedia(AdMediaType)
+  {
+    for (I = 0; I < MediaList.length; I ++)
+    {
+      if (MediaList[I] == AdMediaType)
+        document.getElementById(AdMediaType).style.display = "";
+      else
+        document.getElementById(MediaList[I]).style.display = "none";
+    }
+  }
+
+  /**
+   * 检查表单输入的数据
+   */
+  function validate()
+  {
+    validator = new Validator("theForm");
+    validator.required("ad_name",     ad_name_empty);
+    return validator.passed();
+  }
+
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+    document.forms['theForm'].reset();
+  }
+
+  //-->
+  {/literal}
+</script>
+{include file="pagefooter.htm"}

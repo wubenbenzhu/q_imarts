@@ -1,0 +1,423 @@
+<?php
+
+/**
+ * ECSHOP mobile前台公共函数
+ * ============================================================================
+ * * 版权所有 2005-2012 上海商派网络科技有限公司，并保留所有权利。
+ * 网站地址: http://www.ecshop.com；
+ * ----------------------------------------------------------------------------
+ * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和
+ * 使用；不允许对程序代码以任何形式任何目的的再发布。
+ * ============================================================================
+ * $Author: liuhui $
+ * $Id: init.php 15013 2008-10-23 09:31:42Z liuhui $
+*/
+
+if (!defined('IN_ECS'))
+{
+    die('Hacking attempt');
+}
+define('ECS_WAP', true);
+
+error_reporting(E_ALL);
+
+if (__FILE__ == '')
+{
+    die('Fatal error code: 0');
+}
+/*
+ 取得当前ecshop所在的根目录 */
+define('ROOT_PATH', str_replace('mobile/includes/init.php', '', str_replace('\\', '/', __FILE__)));
+
+/* 初始化设置 */
+@ini_set('memory_limit',          '64M');
+@ini_set('session.cache_expire',  180);
+@ini_set('session.use_cookies',   1);
+@ini_set('session.auto_start',    0);
+@ini_set('display_errors',        0);
+
+
+
+
+
+if (DIRECTORY_SEPARATOR == '\\')
+{
+    @ini_set('include_path',      '.;' . ROOT_PATH);
+}
+else
+{
+    @ini_set('include_path',      '.:' . ROOT_PATH);
+}
+
+if (file_exists(ROOT_PATH . 'data/config.php'))
+{
+    include(ROOT_PATH . 'data/config.php');
+}
+else
+{
+    include(ROOT_PATH . 'includes/config.php');
+}
+
+if (defined('DEBUG_MODE') == false)
+{
+    define('DEBUG_MODE', 7);
+}
+
+if (PHP_VERSION >= '5.1' && !empty($timezone))
+{
+    date_default_timezone_set($timezone);
+}
+
+$php_self = isset($_SERVER['PHP_SELF']) ? $_SERVER['PHP_SELF'] : $_SERVER['SCRIPT_NAME'];
+if ('/' == substr($php_self, -1))
+{
+    $php_self .= 'index.php';
+}
+define('PHP_SELF', $php_self);
+
+/*require(ROOT_PATH . 'includes/cls_ecshop.php');
+require(ROOT_PATH . 'includes/lib_goods.php');
+require(ROOT_PATH . 'includes/lib_base.php');
+require(ROOT_PATH . 'includes/lib_common.php');
+require(ROOT_PATH . 'includes/lib_time.php');
+require(ROOT_PATH . 'includes/lib_main.php');
+
+require(ROOT_PATH . 'includes/inc_constant.php');
+require(ROOT_PATH . 'includes/cls_error.php');*/
+
+
+
+
+
+require(ROOT_PATH . 'includes/inc_constant.php');
+require(ROOT_PATH . 'includes/cls_ecshop.php');
+require(ROOT_PATH . 'includes/cls_error.php');
+require(ROOT_PATH . 'includes/lib_time.php');
+require(ROOT_PATH . 'includes/lib_base.php');
+require(ROOT_PATH . 'includes/lib_common.php');
+require(ROOT_PATH . 'includes/lib_main.php');
+require(ROOT_PATH . 'includes/lib_insert.php');
+require(ROOT_PATH . 'includes/lib_goods.php');
+require(ROOT_PATH . 'includes/lib_article.php');
+require(ROOT_PATH . 'mobile/includes/lib_main.php');
+
+/* 对用户传入的变量进行转义操作。
+if (!get_magic_quotes_gpc())
+{
+    if (!empty($_GET))
+    {
+        $_GET  = addslashes_deep($_GET);
+    }
+    if (!empty($_POST))
+    {
+        $_POST = addslashes_deep($_POST);
+    }
+
+    $_COOKIE   = addslashes_deep($_COOKIE);
+    $_REQUEST  = addslashes_deep($_REQUEST);
+}*/
+
+/* 创建 ECSHOP 对象 */
+$ecs = new ECS($db_name, $prefix);
+define('DATA_DIR', $ecs->data_dir());
+define('IMAGE_DIR', $ecs->image_dir());
+
+
+
+
+/* 初始化数据库类 */
+require(ROOT_PATH . 'includes/cls_mysqli.php');
+$db = new cls_mysqli($db_host, $db_user, $db_pass, $db_name);
+$db_host = $db_user = $db_pass = $db_name = NULL;
+
+/* 创建错误处理对象 */
+$err = new ecs_error('message.html');
+
+
+/* 载入系统参数 */
+$_CFG = load_config();
+
+/* 载入语言文件 */
+//require(ROOT_PATH . 'languages/' . $_CFG['lang'] . '/common.php');
+
+/* 初始化session */
+require(ROOT_PATH . 'includes/cls_session.php');
+//$sess = new cls_session($db, $ecs->table('sessions'), $ecs->table('sessions_data'), 'ecsid');
+$sess = new cls_session($db, $ecs->table('sessions'), $ecs->table('sessions_data'));
+define('SESS_ID', $sess->get_session_id());
+
+if(isset($_REQUEST['l'])&&$_REQUEST['l']=='zh-en')
+{
+	//英文版
+	$_SESSION['lang_s'] = 'zh-en';
+}elseif(isset($_REQUEST['l'])&&$_REQUEST['l']=='zh-tw')
+{
+	$_SESSION['lang_s'] = 'zh-tw';
+}
+elseif(isset($_SESSION['lang_s']))
+{
+	
+}else
+{
+	$_SESSION['lang_s'] = 'zh-tw';
+	//中文版
+}
+
+$_SESSION['yuming']      = get_url_domain();//不同域名访问设置
+if (!defined('INIT_NO_SMARTY'))
+{
+    header('Cache-control: private');
+    header('Content-type: text/html; charset=utf-8');
+
+    /* 创建 Smarty 对象。*/
+    require(ROOT_PATH . 'includes/cls_template.php');
+    $smarty = new cls_template;
+
+    $smarty->cache_lifetime = $_CFG['cache_time'];
+    $smarty->template_dir   = ROOT_PATH . 'mobile/templates';
+    $smarty->cache_dir      = ROOT_PATH . 'temp/caches';
+    $smarty->compile_dir    = ROOT_PATH . 'temp/compiled/mobile';
+
+    if ((DEBUG_MODE & 2) == 2)
+    {
+        $smarty->direct_output = true;
+        $smarty->force_compile = true;
+    }
+    else
+    {
+        $smarty->direct_output = false;
+        $smarty->force_compile = false;
+    }
+    $smarty->assign('ecs_mobile_path', 'templates');
+
+    require(ROOT_PATH . 'includes/lib_currency.php');//货币管理接收文件
+}
+
+if (!defined('INIT_NO_USERS'))
+{
+
+    /* 会员信息 */
+    $user =& init_users();
+
+    if (!isset($_SESSION['user_id']))
+    {
+        /* 获取投放站点的名称 */
+        $site_name = isset($_GET['from'])   ? $_GET['from'] : '';
+        $from_ad   = !empty($_GET['ad_id']) ? intval($_GET['ad_id']) : 0;
+
+        $_SESSION['from_ad'] = $from_ad; // 用户点击的广告ID
+        $_SESSION['referer'] = stripslashes($site_name); // 用户来源
+
+        unset($site_name);
+
+        if (!defined('INGORE_VISIT_STATS'))
+        {
+            visit_stats();
+        }
+    }
+
+    if (empty($_SESSION['user_id']))
+    {
+        if ($user->get_cookie())
+        {
+            /* 如果会员已经登录并且还没有获得会员的帐户余额、积分以及优惠券 */
+            if ($_SESSION['user_id'] > 0)
+            {
+                update_user_info();
+            }
+        }
+        else
+        {
+            $_SESSION['user_id']     = 0;
+            $_SESSION['user_name']   = '';
+            $_SESSION['email']       = '';
+            $_SESSION['user_rank']   = 0;
+            $_SESSION['discount']    = 1.00;
+            if (!isset($_SESSION['login_fail']))
+            {
+                $_SESSION['login_fail'] = 0;
+            }
+        }
+    }
+
+    /* 设置推荐会员 */
+    if (isset($_GET['u']))
+    {
+        set_affiliate();
+    }
+
+    /* session 不存在，检查cookie */
+    if (!empty($_COOKIE['ECS']['user_id']) && !empty($_COOKIE['ECS']['password']))
+    {
+        // 找到了cookie, 验证cookie信息
+        $sql = 'SELECT user_id, user_name, password ' .
+                ' FROM ' .$ecs->table('users') .
+                " WHERE user_id = '" . intval($_COOKIE['ECS']['user_id']) . "' AND password = '" .$_COOKIE['ECS']['password']. "'";
+
+        $row = $db->GetRow($sql);
+
+        if (!$row)
+        {
+            // 没有找到这个记录
+           $time = time() - 3600;
+           setcookie("ECS[user_id]",  '', $time, '/');
+           setcookie("ECS[password]", '', $time, '/');
+        }
+        else
+        {
+            $_SESSION['user_id'] = $row['user_id'];
+            $_SESSION['user_name'] = $row['user_name'];
+            update_user_info();
+        }
+    }
+
+    if(!empty($_COOKIE['rate_id']) && empty($_SESSION['area_rate_id_user'])){
+        $_SESSION['area_rate_id'] = $_COOKIE['rate_id'];
+        $_SESSION['area_rate_id_user'] = $_COOKIE['rate_id'];
+    }
+
+   
+    if(!empty($_SESSION['user_id'])){
+        /*更新地区ID*/
+        $sql="select  a.AreaExchangeRateId from ".$ecs->table('area')." as a, ".$ecs->table('users')." as u where a.areaid = u.areaid and ".
+            " u.user_id = ".$_SESSION['user_id'];
+     
+        $area_rate_id = $db->getOne($sql);
+        if($area_rate_id)
+        {
+	        $_SESSION['area_rate_id'] = $area_rate_id;
+            $_SESSION['area_rate_id_user'] = $area_rate_id;
+	        $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$area_rate_id;
+	        $symbol= $db->getOne($sql);
+	        
+	        $_SESSION['area_rate_code']= $symbol;
+            $_SESSION['area_rate_code_user']= $symbol;
+        }else        	
+        {
+        	
+            $rate_id = @$_GET['rate_id'];
+            if(!empty($rate_id)){
+                $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$rate_id;
+                $symbol= $db->getOne($sql);
+                $_SESSION['area_rate_id']=$rate_id;
+                $_SESSION['area_rate_code']= $symbol;
+                $_SESSION['area_rate_id_user']=$rate_id;
+                $_SESSION['area_rate_code_user']= $symbol;
+                $sql = "select areaid from ".$ecs->table('area')." where AreaExchangeRateId = ".$rate_id." order by areaid LIMIT 0 , 1";
+                $aid = $db->getOne($sql);
+                $sql = "update ".$ecs->table('users')." set areaid = ".$aid." where user_id = ".$_SESSION['user_id'];
+                $db->query($sql);
+            }else{
+                $sql = " SELECT value FROM ".$ecs->table('shop_config')." WHERE id=123";
+                $area_rate_id = $db->getOne($sql);
+                $_SESSION['area_rate_id'] = $area_rate_id;
+				
+                $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$area_rate_id;
+                $symbol= $db->getOne($sql);
+
+                $_SESSION['area_rate_code']= $symbol;
+            }
+
+        }
+        /*购物车地区清除*/
+        $sql = "DELETE FROM ".$GLOBALS['ecs']->table("cart")." where session_id = '" . SESS_ID . "' and areaid  != ".$_SESSION['area_rate_id'];
+
+        //$GLOBALS['db']->query($sql);
+    }elseif(empty($_SESSION['area_rate_id_user'])){
+    	
+            $sql = " SELECT value FROM ".$ecs->table('shop_config')." WHERE id=123";
+            $area_rate_id = $db->getOne($sql);
+            $_SESSION['area_rate_id'] = $area_rate_id;
+            $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$area_rate_id;
+            $symbol= $db->getOne($sql);
+
+            $_SESSION['area_rate_code']= $symbol;
+    }
+	
+    if(empty($_SESSION['rate_id_old']) || $_SESSION['rate_id_old'] !=  $_SESSION['area_rate_id']){
+        if(empty($_SESSION['rate_id_old'])){
+            $_SESSION['rate_id_old'] = $_SESSION['area_rate_id'];
+        }else{
+            $_SESSION['rate_id_old'] = $_SESSION['area_rate_id'];
+            //更新购物车价格
+            update_cart_price($_SESSION['area_rate_id']);
+            //清空
+            $sql = "DELETE FROM " . $GLOBALS['ecs']->table('cart') .
+                " WHERE session_id = '" . SESS_ID . "'";
+            // $GLOBALS['db']->query($sql);
+        }
+        setcookie("rate_id",  $_SESSION['area_rate_id'], time()+3600*24*24*24, '/');//,'.qunmara.com'
+    }
+
+    if(!empty($_SESSION['area_rate_id_user'])){
+        $_SESSION['area_rate_id'] = $_SESSION['area_rate_id_user'];
+        $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".intval($_SESSION['area_rate_id_user']);
+        $symbol= $db->getOne($sql);
+        $_SESSION['area_rate_code']= $symbol;
+    }
+
+    
+    //var_dump($_SESSION);
+    if (isset($smarty))
+    {
+        $smarty->assign('ecs_session', $_SESSION);
+    }
+}
+
+if ((DEBUG_MODE & 1) == 1)
+{
+    error_reporting(E_ALL ^ (E_NOTICE | E_WARNING)); 
+	if (!empty($_REQUEST['l']))
+{
+$_SESSION['l']=$_REQUEST['l'];
+}
+if (!empty($_SESSION['l']))
+{
+switch($_SESSION['l'])
+{
+case 'zh-cn':
+$_CFG['lang']="zh_cn";
+break;
+case 'zh-tw':
+$_CFG['lang']="zh_tw";
+break;
+case 'zh-en':
+$_CFG['lang']="en_us";
+break;
+}
+}else
+{
+	$_CFG['lang']="zh_tw";
+}
+require(ROOT_PATH . 'languages/' . $_CFG['lang'] . '/common.php');
+
+$smarty->assign('lang', $_LANG);
+
+}
+else
+{
+    error_reporting(E_ALL ^ E_NOTICE);
+}
+if ((DEBUG_MODE & 4) == 4)
+{
+    include(ROOT_PATH . 'includes/lib.debug.php');
+}
+
+/* 判断是否支持gzip模式 */
+if (gzip_enabled())
+{
+    ob_start('ob_gzhandler');
+}
+
+/* wap头文件 */
+//if (substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], '/')) != '/user.php')
+//{}
+header("Content-Type:text/html; charset=utf-8");
+
+if (empty($_CFG['wap_config']))
+{
+    echo "<meta http-equiv='Content-Type' content='text/html; charset=utf-8' /><title>ECShop_mobile</title></head><body><p align='left'>对不起,{$_CFG['shop_name']}暂时没有开启手机购物功能</p></body></html>";
+    exit();
+}
+
+?>

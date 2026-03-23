@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		{include file='head.html'}
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<div class="discount-page">
+				
+					<div class="discount-box">
+						<div class="content">
+							<a href="./discount_list.php?id={$bouns.type_id}" class="title">{$bouns.type_name}</a>
+							<div class="num"><span>$</span>{$bouns.type_money}</div>
+							<div class="time">{$bouns.send_start_date}~{$bouns.send_end_date}限量發送</div>
+						</div>
+						<!-- content -->
+
+						<div class="cover" style="background-image:url(../{$bouns.bonus_img}) ;">
+											{if $bouns.is_receive == 1}
+							                <div class="btn" style="background:#888;" >已領取</div>
+							                {else}
+							                <a {if $bouns.send_by == 3}href="user.php?act=user_bonus&id={$bouns.type_id}"{else}href="user.php?act=receive_bonus&id={$bouns.type_id}"{/if}><div class="btn" >領取</div></a>
+							                {/if}
+							                <div class="info">買滿{$bouns.min_goods_amount}</div>
+										</div>
+						<!-- cover -->
+					</div><!-- discount-box -->
+					<div class="discount-page-info">
+						<div class="title">領取期限</div>
+		                <div class="content">{$bouns.send_start_date} ~ {$bouns.send_end_date}</div>
+		                
+		                
+		                <div class="title">使用期限</div>
+		                <div class="content">{$bouns.use_start_date} ~ {$bouns.use_end_date}</div>
+		                
+		                
+		                <div class="title">使用通路</div>
+		                <div class="content">{$bouns.use_type}</div>
+		                
+		                
+		                <div class="title">活動說明</div>
+		                <div class="content">
+		                 <p>{$bouns.bonus_desc}</p>
+						<p>買滿{$bouns.min_goods_amount}使用</p>
+						<p>(使用範圍及期限請參考折價券規則說明)</p>
+		                </div>
+		                
+		                <div class="title">注意事項</div>
+		                <div class="content">
+		                  <p>{$bouns.bonus_need}</p>
+                  <p>每檔折價券活動的數量均為限時限量，領完為止。</p>
+		                </div>
+		                
+		                <div class="title">使用規則</div>
+		                <div class="content">
+		                   {$bouns.bonus_use_desc}
+		                </div>
+					</div>
+				</div>
+				<br />
+				
+				<div class="gap-lr">
+					<div class="index-title">折價券</div>
+				</div>
+				<div class="discount-list">
+					<div class="swiper-container">
+						<div class="swiper-wrapper">
+						 <!--{foreach from=$bonus_img item=bonus_img name=bonus_img}-->
+							<div class="swiper-slide">
+								<div class="discount-box">
+									<div class="content">
+										<a href="./discount_list.php?id={$bonus_img.type_id}" class="title">{$bonus_img.type_name}</a>
+										<div class="num"><span>$</span>{$bonus_img.type_money}</div>
+										<div class="time">{$bonus_img.send_start_date}~{$bonus_img.send_end_date}限量發送</div>
+									</div>
+									<!-- content -->
+
+									<div class="cover" style="background-image:url(../{$bonus_img.bonus_img}) ;">
+											{if $bonus_img.is_receive == 1}
+							                <div class="btn" style="background:#888;" >已領取</div>
+							                {else}
+							                <a {if $bonus_img.send_by == 3}href="user.php?act=user_bonus&id={$bonus_img.type_id}"{else}href="user.php?act=receive_bonus&id={$bonus_img.type_id}"{/if}><div class="btn" >領取</div></a>
+							                {/if}
+							                <div class="info">買滿{$bonus_img.min_goods_amount}</div>
+										</div>
+									<!-- cover -->
+								</div>
+								<!-- discount-box -->
+							</div>
+						<!--{/foreach}--> 	
+
+						</div>
+					</div>
+				</div><!-- discount-list -->
+				
+				
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function(){
+		  //折价券
+		  var discount = new Swiper('.discount-list .swiper-container',{
+		    slideClass: 'swiper-slide',
+		    autoHeight: true,
+		    slidesPerView: 'auto',
+		    spaceBetween: 10,
+		    autoplay:false
+		    
+		  });
+		})
+	</script>
+
+</html>

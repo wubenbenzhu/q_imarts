@@ -1,0 +1,203 @@
+<!-- 📄 library/_search_filters_only.lbi｜左側篩選內容（純 CSS，與 search.css 風格一致） -->
+<div class="filters-block">
+  <!-- 熱門搜尋詞 -->
+  <div class="filter-group">
+    <h3>熱門搜尋詞</h3>
+    <div class="filter-tags">
+      <!--{foreach from=$popular_keywords item=kw}-->
+      <a href="search.php?keywords={$kw|escape:url}" class="chip"># {$kw}</a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 產品關鍵字 -->
+  <div class="filter-group">
+    <h3>產品關鍵字</h3>
+    <div class="filter-tags">
+      <!--{foreach from=$goods_keywords item=kw}-->
+      <a href="search.php?keywords={$kw|escape:url}&type=goods" class="chip">{$kw}</a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 類別關鍵字 -->
+  <div class="filter-group">
+    <h3>類別關鍵字</h3>
+    <div class="filter-tags">
+      <!--{foreach from=$category_keywords item=kw}-->
+      <a href="search.php?keywords={$kw|escape:url}&type=category" class="chip">{$kw}</a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 文章關鍵字 -->
+  <div class="filter-group">
+    <h3>文章關鍵字</h3>
+    <div class="filter-tags">
+      <!--{foreach from=$article_keywords item=kw}-->
+      <a href="search.php?keywords={$kw|escape:url}&type=article" class="chip">{$kw}</a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 產品分類樹 -->
+  <div class="filter-group">
+    <h3>產品分類</h3>
+    <ul class="category-tree">
+      <!--{foreach from=$category_tree item=cat}-->
+      <li>
+        <a href="search.php?cat_id={$cat.id}">{$cat.name}</a>
+        <!--{if $cat.children}-->
+        <ul>
+          <!--{foreach from=$cat.children item=sub}-->
+          <li><a href="search.php?cat_id={$sub.id}">{$sub.name}</a></li>
+          <!--{/foreach}-->
+        </ul>
+        <!--{/if}-->
+      </li>
+      <!--{/foreach}-->
+    </ul>
+  </div>
+
+  <!-- 屬性篩選（checkbox chips） -->
+  <div class="filter-group">
+    <h3>屬性篩選</h3>
+    <!--{foreach from=$filters item=filter}-->
+    <details>
+      <summary>{$filter.label}</summary>
+      <div class="chip-options">
+        <!--{foreach from=$filter.options item=opt}-->
+        <label class="chip-option">
+          <input type="checkbox" name="f[{$filter.key}][]" value="{$opt.value|escape}" {if $opt.selected}checked{/if} onchange="submitSearchFilters()" />
+          <span>{$opt.text}</span>
+        </label>
+        <!--{/foreach}-->
+      </div>
+    </details>
+    <!--{/foreach}-->
+  </div>
+
+  <!-- 熱門 TAG（若無，顯示熱門關鍵字） -->
+  <!--{if $tag_cloud|@count > 0}-->
+  <div class="filter-group">
+    <h3>熱門 TAG</h3>
+    <div class="filter-tags">
+      <!--{foreach from=$tag_cloud item=tag}-->
+      <a href="search.php?tag={$tag.tag|escape:url}" class="chip"># {$tag.tag} ({$tag.count})</a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+  <!--{else}-->
+  <div class="filter-group">
+    <h3>熱門關鍵字</h3>
+    <div class="filter-tags">
+      <!--{foreach from=$popular_keywords item=kw}-->
+      <a href="search.php?keywords={$kw|escape:url}" class="chip"># {$kw}</a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+  <!--{/if}-->
+
+  <!-- 時間範圍（radio） -->
+  <div class="filter-group">
+    <h3>時間範圍</h3>
+    <div class="radio-group">
+      <label class="radio"><input type="radio" name="date_range" value="7d" onchange="submitSearchFilters()" {if $date_range=='7d'}checked{/if}> 最近 7 天</label>
+      <label class="radio"><input type="radio" name="date_range" value="30d" onchange="submitSearchFilters()" {if $date_range=='30d'}checked{/if}> 最近 30 天</label>
+      <label class="radio"><input type="radio" name="date_range" value="365d" onchange="submitSearchFilters()" {if $date_range=='365d'}checked{/if}> 最近 1 年</label>
+    </div>
+  </div>
+
+  <!-- 最新文章 -->
+  <div class="filter-group">
+    <h3>最新文章</h3>
+    <ul class="list-compact">
+      <!--{foreach from=$latest_articles item=a}-->
+      <li><a href="{$a.url}">{$a.title}</a></li>
+      <!--{/foreach}-->
+    </ul>
+  </div>
+
+  <!-- 最新優惠 -->
+  <div class="filter-group">
+    <h3>最新優惠</h3>
+    <ul class="list-compact">
+	<!--{if $package_pan eq 0}-->
+	 <li><a href="package.php">熱銷組合</a></li>
+	<!--{/if}--> 
+	<!--{if $promote_pan eq 0}--> 
+	 <li><a href="promote.php">{$cx_title}</a></li>
+	<!--{/if}--> 
+	<!--{if $volume_pan  > 0}-->
+	 <li><a href="volume.php">{$jsyh_title}</a></li>
+	<!--{/if}--> 
+	<!--{if $group_pan > 0}-->
+	 <li><a href="group_buy.php">團購</a></li>
+	<!--{/if}--> 
+      <!--{foreach from=$activity_show_all item=activity_lists}-->
+      <li><a href="activity_son.php?step=show_goods&id={$activity_lists.act_id}">{$activity_lists.act_name}</a></li>
+      <!--{/foreach}-->
+    </ul>
+  </div>
+
+  <!-- 熱賣商品 -->
+  <div class="filter-group">
+    <h3>熱賣商品</h3>
+    <ul class="hot-goods">
+      <!--{foreach from=$hot_goods item=g}-->
+      <li>
+        <a href="{$g.url}" class="thumb" aria-label="{$g.short_style_name}"><img loading="lazy" src="/{$g.thumb}" alt="{$g.short_style_name}" /></a>
+        <a href="{$g.url}" class="name">{$g.short_style_name}</a>
+      </li>
+      <!--{/foreach}-->
+    </ul>
+  </div>
+</div>
+
+<style>
+/* ===== 左側篩選基礎樣式（與 search.css 同調） ===== */
+.filters-block{ display:flex; flex-direction:column; gap:14px; }
+.filter-group h3{ font-size:14px; font-weight:700; color:#5a2e1f; margin:0 0 6px 0; }
+
+/* 關鍵字 Chips */
+.filter-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{ display:inline-block; padding:4px 10px; border:1px solid #e5e7eb; border-radius:999px; font-size:12px; color:#5a2e1f; text-decoration:none; background:#fff; }
+.chip:hover{ background:#fff3ec; border-color:#efd9cf; }
+.chip:focus{ outline:2px solid #c88b6e; outline-offset:2px; }
+
+/* 屬性 Chips（checkbox） */
+.chip-options{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip-option{ display:inline-flex; align-items:center; gap:6px; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:12px; background:#fff; cursor:pointer; }
+.chip-option input{ appearance:none; width:14px; height:14px; border:1px solid #cfcfcf; border-radius:3px; display:inline-block; position:relative; }
+.chip-option input:checked{ background:#c88b6e; border-color:#c88b6e; }
+.chip-option input:checked::after{ content:""; position:absolute; inset:3px; background:#fff; border-radius:2px; }
+.chip-option:hover{ background:#fff6f0; border-color:#efd9cf; }
+
+/* details 區塊 */
+.filter-group details{ border:1px solid #f0e6e0; border-radius:10px; background:#fff; padding:8px 10px; }
+.filter-group details+details{ margin-top:8px; }
+.filter-group summary{ cursor:pointer; user-select:none; color:#5a2e1f; }
+
+/* 分類樹 */
+.category-tree{ list-style:none; padding-left:0; margin:0; }
+.category-tree>li{ margin:4px 0; }
+.category-tree a{ color:#5a2e1f; text-decoration:none; font-size:14px; }
+.category-tree a:hover{ text-decoration:underline; }
+.category-tree li ul{ padding-left:12px; border-left:1px solid #eee; margin-top:4px; }
+
+/* Radio 群組 */
+.radio-group{ display:flex; flex-direction:column; gap:6px; font-size:13px; color:#5a2e1f; }
+.radio input{ margin-right:6px; }
+
+/* 文章 / 優惠清單（精簡） */
+.list-compact{ list-style:none; padding-left:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.list-compact a{ color:#5a2e1f; text-decoration:none; font-size:13px; display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.list-compact a:hover{ text-decoration:underline; }
+
+/* 熱賣商品 */
+.hot-goods{ list-style:none; padding-left:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+.hot-goods li{ display:flex; align-items:center; gap:8px; }
+.hot-goods .thumb img{ width:44px; height:44px; object-fit:cover; border-radius:8px; background:#f5f2ef; }
+.hot-goods .name{ font-size:13px; color:#5a2e1f; text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.hot-goods .name:hover{ text-decoration:underline; }
+</style>

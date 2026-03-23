@@ -1,0 +1,76 @@
+<!-- $Id: privilege_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+
+<div class="list-div" id="listDiv">
+{/if}
+{if $view eq 'area_list'}
+<table cellspacing='1' cellpadding='3' id='list-table'>
+  <tr>
+    <th>订货单号</th>
+    <th>订货总数量</th>
+    <th>实到总数量</th>
+    <th>店铺</th>
+    <th>状态</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$area_info item=list}
+  <tr>
+    <td class="first-cell" >{$sn}</td>
+    <td align="left">{$list.num}</td>
+    <td align="center">{$list.snum}</td>
+    <td align="center">{$list.areaname}</td>
+    <td align="center">{if $status eq 1}订货中{elseif $status eq 2}完成{elseif $status eq 0}无效{/if}</td>
+    <td align="center">
+ 	  <a href="indent.php?act=area_info&id={$sn}&areaid={$list.areaid}" title="{$lang.edit}"><img src="images/icon_edit.gif" border="0" height="16" width="16"></a>&nbsp;&nbsp;
+  </tr>
+  {/foreach}
+</table>
+{elseif $view eq 'area_info'}
+<table cellspacing='1' cellpadding='3' id='list-table'>
+	<tr>
+      <th colspan="20" scope="col">订货单号：{$sn}&nbsp;&nbsp;&nbsp;&nbsp;店铺：{$areaname}</th>
+    </tr>
+  <tr>
+    <th>商品名称</th>
+    <th>属性</th>
+    <th>货号</th>
+    <th>订货数量</th>
+    <th>实到数量</th>
+    <th>最后修改时间</th>
+    <th>状态</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$goods_list item=list}
+  <tr>
+    <td class="first-cell" >{$list.goods_name}</td>
+    <td class="first-cell" >{$list.goods_attr_name}</td>
+    <td align="left">{$list.product_sn}</td>
+    <td align="center"><span onclick="listTable.edit(this, 'edit_num', '{$list.d_id}')">{$list.num}</span></td>
+    <td align="center">{$list.snum}</td>
+    <td align="center">{if $list.up_time != 0}{$list.up_time}{else}{$list.add_time}{/if}</td>
+    <td align="center">{if $status eq 1}订货中{elseif $status eq 2}完成{elseif $status eq 0}无效{/if}</td>
+    <td align="center">
+      <a href="indent.php?act=drop_goods&id={$list.d_id}" onclick="if(confirm('{$lang.drop_confirm}')==false)return false;"  title="{$lang.remove}"><img src="images/icon_drop.gif" border="0" height="16" width="16"></a></td>
+</tr>
+{/foreach}
+</table>
+{/if}
+{if $full_page}
+</div>
+<script type="text/javascript" language="JavaScript">
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+  {/literal}
+</script>
+{include file="pagefooter.htm"}
+{/if}

@@ -1,0 +1,375 @@
+<!-- 📦 活動促銷主區塊：PC 4+顯示3.5張／3張則一行3張，上下 scrollbar，無箭頭 -->
+<style>
+  .index-promo-blocks-wrapper{
+    width:100%;
+    background-color:#fffaf8;
+    padding:40px 0 44px;
+    position:relative;
+  }
+  /* 區塊標題列：全屏 + 字體依屏寬縮放 */
+  .index-promo-blocks-header{
+    width:100%;
+    max-width:none;
+    margin:0 0 6px;
+    padding:0 16px;
+    box-sizing:border-box;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  @media (min-width:768px){ .index-promo-blocks-header{ padding:0 24px; } }
+  @media (min-width:1024px){ .index-promo-blocks-header{ padding:0 32px; } }
+  .index-promo-blocks-section-title{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:clamp(20px, 0.8vw + 16px, 32px);
+    font-weight:800;
+    letter-spacing:0.02em;
+    color:#8d6b5a;
+  }
+  .index-promo-blocks-header-arrow{
+    display:inline-flex;
+    align-items:center;
+    gap:clamp(6px, 0.5vw, 10px);
+    font-size:clamp(24px, 1.2vw + 18px, 36px);
+    font-weight:900;
+    color:rgba(141,107,90,0.55);
+    line-height:1;
+  }
+  .index-promo-blocks-header-arrow .hint-text{
+    font-size:clamp(12px, 0.45vw + 10px, 17px);
+    font-weight:600;
+    color:rgba(141,107,90,0.6);
+    letter-spacing:0.02em;
+    line-height:1;
+    display:inline-flex;
+    align-items:center;
+    position:relative;
+    top:4px;
+  }
+  .index-promo-blocks-header-arrow .arr{
+    display:inline-flex;
+    align-items:center;
+    line-height:1;
+  }
+  .index-promo-blocks-more-hint{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:absolute;
+    right:16px;
+    top:20px;
+    bottom:20px;
+    width:100px;
+    background:linear-gradient(90deg, transparent, rgba(255,250,248,0.9), #fffaf8);
+    pointer-events:none;
+  }
+  .index-promo-blocks-more-hint .arr{
+    font-size:32px;
+    font-weight:900;
+    color:rgba(141,107,90,0.6);
+    line-height:1;
+  }
+  .index-promo-count-3 .index-promo-blocks-more-hint{ display:none; }
+  @media (max-width:1028px){
+    .index-promo-blocks-header{ padding:0 8px; margin-bottom:6px; }
+    .index-promo-blocks-more-hint{ width:56px; top:0; bottom:0; right:8px; }
+  }
+  .index-promo-blocks-scroll-zone{
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:0 16px;
+    box-sizing:border-box;
+    position:relative;
+  }
+  @media (min-width:768px){ .index-promo-blocks-scroll-zone{ padding:0 24px; } }
+  @media (min-width:1024px){ .index-promo-blocks-scroll-zone{ padding:0 32px; } }
+  .index-promo-blocks-row{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:20px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .index-promo-blocks-row::-webkit-scrollbar{
+    display:none;
+  }
+  /* PC：頂部與底部自訂 scrollbar，同步捲動 */
+  @media (min-width:1029px){
+    .index-promo-blocks-scrollbar{
+      display:block;
+      height:8px;
+      margin:0 0 12px;
+      background:rgba(141,107,90,0.08);
+      border-radius:999px;
+      overflow:hidden;
+      cursor:pointer;
+      position:relative;
+    }
+    .index-promo-blocks-scrollbar-bottom{ margin:12px 0 0; }
+    .index-promo-blocks-scrollbar-thumb{
+      height:100%;
+      min-width:60px;
+      background:rgba(141,107,90,0.35);
+      border-radius:999px;
+      transition:background 0.2s;
+      cursor:grab;
+      flex-shrink:0;
+    }
+    .index-promo-blocks-scrollbar-thumb:hover{ background:rgba(141,107,90,0.5); }
+    .index-promo-blocks-scrollbar-thumb:active{ cursor:grabbing; }
+  }
+  @media (max-width:1028px){
+    .index-promo-blocks-scrollbar{ display:none !important; }
+    .index-promo-blocks-scroll-zone{ padding:0 8px; }
+  }
+  .index-promo-block-card{
+    flex:0 0 auto;
+    min-width:0;
+    background:#fdf7f4;
+    border-radius:18px;
+    box-shadow:0 4px 16px rgba(141,107,90,0.08);
+    padding:24px 20px 22px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    box-sizing:border-box;
+    border:1px solid rgba(141,107,90,0.06);
+    transition:box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .index-promo-block-card:hover{
+    box-shadow:0 8px 24px rgba(141,107,90,0.12);
+    border-color:rgba(141,107,90,0.12);
+  }
+  .index-promo-block-title{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    color:#8d6b5a;
+    margin:0 0 18px;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(141,107,90,0.14);
+    line-height:1.35;
+  }
+  .index-promo-block-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .index-promo-block-item{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:#3a2d28;
+    line-height:1.4;
+    margin:0;
+  }
+  .index-promo-block-item a{
+    color:inherit;
+    text-decoration:none;
+    display:block;
+  }
+  .index-promo-block-item a:hover{
+    color:#8d6b5a;
+  }
+  .index-promo-block-item .index-promo-block-name{
+    margin-top:10px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    min-height:2.8em;
+  }
+  .index-promo-block-item img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    transition:transform 0.3s ease-out, box-shadow 0.25s ease;
+  }
+  .index-promo-block-item a:hover img{
+    box-shadow:0 4px 14px rgba(141,107,90,0.15);
+    transform:scale(1.03);
+  }
+  .index-promo-block-item .index-promo-block-placeholder{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f0ebe8;
+    opacity:0.5;
+    border:1px dashed rgba(141,107,90,0.25);
+    border-radius:12px;
+  }
+  .index-promo-block-item .product-img-placeholder{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f0ebe8;
+    border-radius:12px;
+  }
+  .index-promo-block-more{
+    margin-top:20px;
+  }
+  .index-promo-block-more a{
+    display:inline-block;
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:#8d6b5a;
+    padding:10px 20px;
+    border:1.5px solid rgba(141,107,90,0.35);
+    border-radius:999px;
+    text-decoration:none;
+    transition:color 0.2s ease,background 0.2s ease,border-color 0.2s ease;
+  }
+  .index-promo-block-more a:hover{
+    color:#fff;
+    background:#8d6b5a;
+    border-color:#8d6b5a;
+  }
+  /* 手機：一行 1 個 */
+  @media (max-width:768px){
+    .index-promo-block-card{
+      width:calc(100% - 16px);
+      min-width:calc(100% - 16px);
+      padding:20px 16px 20px;
+    }
+    .index-promo-block-title{ font-size:18px; margin-bottom:14px; padding-bottom:10px; }
+    .index-promo-block-item .index-promo-block-name{ min-height:2.6em; }
+  }
+  /* iPad：一行 3 個 */
+  @media (min-width:769px) and (max-width:1028px){
+    .index-promo-block-card{
+      width:calc(33.333% - 14px);
+      min-width:calc(33.333% - 14px);
+    }
+  }
+  /* PC：4張以上→顯示3.5張，3張→一行3張 */
+  @media (min-width:1029px){
+    .index-promo-blocks-wrapper.index-promo-count-4plus .index-promo-block-card{
+      width:calc((100% - 60px) / 3.5);
+      min-width:calc((100% - 60px) / 3.5);
+    }
+    .index-promo-blocks-wrapper.index-promo-count-3 .index-promo-block-card{
+      width:calc((100% - 40px) / 3);
+      min-width:calc((100% - 40px) / 3);
+    }
+  }
+</style>
+
+<!--{assign var="promo_count" value=$favourable_blocks|@count|default:0}-->
+<div class="index-promo-blocks-wrapper {if $promo_count >= 4}index-promo-count-4plus{else}index-promo-count-3{/if}" id="indexPromoBlocksWrapper">
+  <div class="index-promo-blocks-header">
+    <h2 class="index-promo-blocks-section-title">{$lang.zzjxdyh}</h2>
+    <span class="index-promo-blocks-header-arrow" aria-hidden="true"><span class="hint-text">{$lang.hdckgd}</span><span class="arr">›</span></span>
+  </div>
+  <div class="index-promo-blocks-scroll-zone">
+    <!-- PC 頂部 scrollbar -->
+    <div class="index-promo-blocks-scrollbar index-promo-blocks-scrollbar-top" id="indexPromoScrollTop" role="scrollbar">
+      <div class="index-promo-blocks-scrollbar-thumb" id="indexPromoThumbTop"></div>
+    </div>
+    <div class="index-promo-blocks-row" id="indexPromoBlocksRow">
+
+    <!--{foreach from=$favourable_blocks item=block}-->
+    <div class="index-promo-block-card">
+      <!-- 活動標題 -->
+      <h3 class="index-promo-block-title">{$block.title|escape}</h3>
+
+      <!-- 商品 2x2 區塊 -->
+      <div class="index-promo-block-grid">
+        <!--{foreach from=$block.goods item=goods}-->
+        <div class="index-promo-block-item">
+          {if !$goods.empty}
+          <a href="{$goods.url}">
+            {if $goods.goods_thumb}<img src="/{$goods.goods_thumb}" alt="{$goods.goods_name|escape}" loading="lazy" />{else}<div class="product-img-placeholder" aria-hidden="true"></div>{/if}
+            <p class="index-promo-block-name">{$goods.goods_name|escape}</p>
+          </a>
+          {else}
+          <div class="index-promo-block-placeholder"></div>
+          {/if}
+        </div>
+        <!--{/foreach}-->
+      </div>
+
+      <!-- 查看更多 -->
+      <div class="index-promo-block-more">
+        <a href="/{$block.url}">查看更多活動</a>
+      </div>
+    </div>
+    <!--{/foreach}-->
+
+  </div>
+    <!-- PC 底部 scrollbar -->
+    <div class="index-promo-blocks-scrollbar index-promo-blocks-scrollbar-bottom" id="indexPromoScrollBottom" role="scrollbar">
+      <div class="index-promo-blocks-scrollbar-thumb" id="indexPromoThumbBottom"></div>
+    </div>
+    <!-- 右側漸層＋箭頭（4+活動時顯示） -->
+    <div class="index-promo-blocks-more-hint" aria-hidden="true"><span class="arr">›</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var row=document.getElementById('indexPromoBlocksRow');
+  var trackTop=document.getElementById('indexPromoScrollTop');
+  var trackBottom=document.getElementById('indexPromoScrollBottom');
+  var thumbTop=document.getElementById('indexPromoThumbTop');
+  var thumbBottom=document.getElementById('indexPromoThumbBottom');
+  if(!row)return;
+  function syncThumbs(){
+    if(!thumbTop||!thumbBottom)return;
+    var sw=row.scrollWidth, cw=row.clientWidth, sl=row.scrollLeft, maxScroll=sw-cw;
+    if(maxScroll<=0){ thumbTop.style.width='100%'; thumbBottom.style.width='100%'; thumbTop.style.transform=''; thumbBottom.style.transform=''; return; }
+    var ratio=cw/sw;
+    var trackW=row.offsetWidth;
+    var thumbW=Math.max(60, Math.floor(trackW*ratio));
+    var left=trackW>thumbW?sl*(trackW-thumbW)/maxScroll:0;
+    [thumbTop,thumbBottom].forEach(function(t){
+      t.style.width=thumbW+'px';
+      t.style.transform='translateX('+Math.round(left)+'px)';
+    });
+  }
+  function makeDraggable(thumb){
+    var startX, startLeft;
+    function onStart(e){
+      e.preventDefault();
+      startX=e.type.indexOf('touch')>=0?e.touches[0].clientX:e.clientX;
+      startLeft=row.scrollLeft;
+      document.addEventListener('mousemove',onMove);
+      document.addEventListener('mouseup',onEnd);
+      document.addEventListener('touchmove',onMove,{passive:false});
+      document.addEventListener('touchend',onEnd);
+    }
+    function onMove(e){
+      e.preventDefault();
+      var x=e.type.indexOf('touch')>=0?e.touches[0].clientX:e.clientX;
+      var dx=x-startX;
+      var trackW=row.offsetWidth;
+      var maxScroll=row.scrollWidth-row.clientWidth;
+      if(trackW>0) row.scrollLeft=Math.max(0,Math.min(maxScroll,startLeft+dx*(maxScroll/trackW)));
+    }
+    function onEnd(){ document.removeEventListener('mousemove',onMove); document.removeEventListener('mouseup',onEnd); document.removeEventListener('touchmove',onMove); document.removeEventListener('touchend',onEnd); }
+    thumb.addEventListener('mousedown',onStart); thumb.addEventListener('touchstart',onStart,{passive:true});
+  }
+  function trackClick(e,track){
+    if(e.target===thumbTop||e.target===thumbBottom)return;
+    var r=track.getBoundingClientRect();
+    var x=e.clientX-r.left;
+    var w=r.width;
+    var maxScroll=row.scrollWidth-row.clientWidth;
+    if(w>0) row.scrollLeft=Math.max(0,Math.min(maxScroll,(x/w)*maxScroll));
+  }
+  row.addEventListener('scroll',syncThumbs);
+  window.addEventListener('resize',syncThumbs);
+  if(trackTop){ trackTop.addEventListener('click',function(e){ trackClick(e,trackTop); }); makeDraggable(thumbTop); }
+  if(trackBottom){ trackBottom.addEventListener('click',function(e){ trackClick(e,trackBottom); }); makeDraggable(thumbBottom); }
+  setTimeout(syncThumbs,100);
+})();
+</script>

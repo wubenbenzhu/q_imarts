@@ -1,0 +1,65 @@
+<footer>
+    <div class="container">
+      <div class="footer-bg">
+        <div class="box">
+          <div class="box-w30">
+            <img src="{$ecs_tw_path}/img/Woman-code.jpg" alt="" style="display:none">
+            <div class="share-bar">
+							<a href="https://business.facebook.com/bracodes/" target="_blank"><span class="iconfont icon-facebook"></span></a>
+							
+							<a href="https://www.instagram.com/bracodeshk/" target="_blank"><span class="icon-instagram"></span></a>
+						</div>
+          </div>
+         
+          <!-- {foreach from=$helps item=help_cat name=name} -->
+            <div class="box-w15">
+              <div class="title"><!--{if $help_cat.cat_name=='服務保證'}--><a href="./article.php?id=611">{$help_cat.cat_name}</a><!--{else}-->{$help_cat.cat_name}<!--{/if}--></div>
+              <!-- {foreach from=$help_cat.article item=item} -->
+                  <p>
+                    <a href="{$item.url}">{$item.short_title}</a>
+                  </p>
+              <!-- {/foreach} -->
+            </div>
+          <!-- {/foreach} -->
+
+         
+          <div class="box-w40">
+    <div class="title">客服中心</div>
+	<p>客服專線：852 68189133
+</p><p>週一～週六 9:00~22:00 <script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_1274316764'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s22.cnzz.com/z_stat.php%3Fid%3D1274316764%26show%3Dpic' type='text/javascript'%3E%3C/script%3E"));</script>
+</p>
+</div>
+          
+        </div>
+      </div>
+    </div>
+    
+  </footer>
+  <script src="{$ecs_tw_path}/js/main.js"></script>
+  <link rel="stylesheet" href="{$ecs_tw_path}/js/swiper/swiper.min.css">
+  <script src="{$ecs_tw_path}/js/swiper/swiper.min.js"></script>
+  <script src="{$ecs_tw_path}/js/select-box.js"></script>
+  <script src="{$ecs_tw_path}/js/index.js"></script>
+
+
+
+
+
+
+<!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '143304010064425');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=143304010064425&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->

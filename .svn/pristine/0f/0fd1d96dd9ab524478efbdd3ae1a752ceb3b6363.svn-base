@@ -1,0 +1,72 @@
+<!-- $Id: goods_search.htm 16790 2009-11-10 08:56:15Z wangleisvn $ -->
+<div class="form-div">
+  <form action="javascript:searchGoods()" name="searchForm">
+    <img src="images/icon_search.gif" width="26" height="22" border="0" alt="SEARCH" />
+  
+    <!-- 分类 -->
+    <select name="suppliers_id" id="suppliers_id"><option value="0">選擇供應商</option>{html_options options=$suppliers_list_name selected=$smarty.get.suppliers_id}</select>
+      
+    <!-- 品牌 -->
+    <select name="area_id" id="area_id"><option value="0">選擇店鋪</option>{html_options options=$areaname_list}</select>
+
+    <input type="button" value="導入" class="button" onclick="ser_from();" />
+  </form>
+</div>
+
+{literal}
+<script language="JavaScript">
+    function searchGoods()
+    {
+{/literal}
+        {if $smarty.get.act neq "trash"}
+        listTable.filter['cat_id'] = document.forms['searchForm'].elements['cat_id'].value;
+        listTable.filter['brand_id'] = document.forms['searchForm'].elements['brand_id'].value;
+        listTable.filter['intro_type'] = document.forms['searchForm'].elements['intro_type'].value;
+        
+          {if $suppliers_exists eq 1}
+          listTable.filter['suppliers_id'] = document.forms['searchForm'].elements['suppliers_id'].value;
+          {/if}
+        listTable.filter['is_on_sale'] = document.forms['searchForm'].elements['is_on_sale'].value;
+		listTable.filter['bonus_type_id'] = document.forms['searchForm'].elements['bonus_type_id'].value;
+        {/if}
+{literal}
+        listTable.filter['keyword'] = Utils.trim(document.forms['searchForm'].elements['keyword'].value);
+        listTable.filter['page'] = 1;
+
+        listTable.loadList();
+    }
+	
+function  ser_from()
+{	
+	var suppliers_id = document.forms['searchForm'].elements['suppliers_id'].value;
+	document.getElementById("test_message").innerHTML = '';
+	//window.alert(suppliers_id);
+	
+	var area_id = document.forms['searchForm'].elements['area_id'].value;
+	//window.alert(area_id);
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+				   var text = document.getElementById("test_message").innerHTML;
+				   
+				   
+			      if(res.content.goods_id>0)
+			    	  {
+			    	  	Ajax.call('goods.php?is_ajax=1&act=product_ajax', "suppliers_id=" + suppliers_id+"&area_id="+area_id+"&goods_id="+res.content.goods_id, callback, "GET", "JSON");
+			    	  	document.getElementById("test_message").innerHTML = res.content.message+text;
+			    	  }else if(res.content.goods_id=-1)
+			    	  {
+			    		  document.getElementById("test_message").innerHTML = res.content.message+text;
+			    	  }
+		       }
+		   }
+           Ajax.call('goods.php?is_ajax=1&act=product_ajax', "suppliers_id=" + suppliers_id+"&area_id="+area_id+"&goods_id=0", callback, "GET", "JSON");
+          
+}
+</script>
+{/literal}

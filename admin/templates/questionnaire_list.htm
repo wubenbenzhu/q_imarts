@@ -1,0 +1,67 @@
+<!-- $Id: ads_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{if $full_page}
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script><script type="text/javascript" src="/admin/js/listtable.js"></script>
+
+<form method="post" action="" name="listForm">
+<!-- start ads list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>電話</th>
+    <th>email</th>
+    <th>名字</th>
+    <th>是否查看</th>
+    <th>想要的效果</th>
+    <th>改善的程度</th>
+    <th>备注</th>
+    <th>接受按摩推拿</th>
+    <th>力度</th>
+    <th>是否VIP</th>
+    <th>提交時間</th>
+  </tr>
+  {foreach from=$rate_list item=list}
+  <tr>
+    <td class="first-cell">{$list.tel}</td>
+    <td align="center"><span>{$list.email}</span></td>
+    <td align="center"><span>{$list.sex_name}</span></td>
+    <td align="center"><img src="images/{if $list.is_look}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_is_look', {$list.id})" /></td>
+    <td align="center"><span>{$list.desired_effect}</span></td>
+    <td align="center"><span>{$list.degree_of}</span></td>
+    <td align="center"><span>{$list.remarks}</span></td>
+    <td align="center"><span>{$list.is_sn}</span></td>
+    <td align="center"><span>{$list.sn_ld}</span></td>
+    <td align="center"><span>{$list.is_vip}</span></td>
+    <td align="center"><span>{$list.confirm_time}</span></td>
+  </tr>
+  {foreachelse}
+    <tr><td class="no-records" colspan="10">{$lang.no_ads}</td></tr>
+  {/foreach}
+  
+
+</table>
+
+{if $full_page}
+</div>
+<!-- end ad_position list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+  
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+  {/literal}
+</script>
+{include file="pagefooter.htm"}
+{/if}

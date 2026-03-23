@@ -1,0 +1,456 @@
+
+  <!-- Facebook Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='3.1';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '337415609781097');
+fbq('track', 'PageView');
+</script><noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=337415609781097&ev=PageView&noscript=1"
+/></noscript>
+<!-- DO NOT MODIFY -->
+<!-- End Facebook Pixel Code -->
+
+<div id="fb-root" ></div>
+<div class="fb-customerchat" page_id="355457898211" ref="messaging_postbacks" minimized="false" greeting_dialog_display="hide" ></div>
+<script>
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : '671841446213332',
+      cookie     : true,
+      xfbml      : true,
+      version    : 'v3.1'
+    });
+    FB.Canvas.setSize({ width: 120, height: 120 });
+    FB.AppEvents.logPageView();   
+      
+  };
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+
+  (function(d, s, id){
+     var js, fjs = d.getElementsByTagName(s)[0];
+     if (d.getElementById(id)) {return;}
+     js = d.createElement(s); js.id = id;
+     js.src = "https://connect.facebook.net/en_US/sdk.js";
+     fjs.parentNode.insertBefore(js, fjs);
+   }(document, 'script', 'facebook-jssdk'));
+   
+   (function(d, s, id){
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) {return;}
+      js = d.createElement(s); js.id = id;
+      js.src = "https://connect.facebook.com/en_US/messenger.Extensions.js";
+      fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'Messenger'));
+</script>
+
+<!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='3.1';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1456470394533806');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1456470394533806&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+
+<!-- Global site tag (gtag.js) - Google Ads: 803678297 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-152897998-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-152897998-1');
+</script>
+
+<script>
+    window.addEventListener('load', function(event){
+    document.querySelectorAll("a[href='https://api.whatsapp.com/send?phone=85268885187']").forEach(function(e){
+  e.addEventListener('click', function(e){
+gtag('event', "click", {
+  'event_category': "whatsapp",
+  });
+  });
+  });
+});
+    </script>
+	<script language="javascript" >
+function sdcm()
+{
+	var swvalue =  document.getElementById('swvalue').value;
+	var xwvalue = document.getElementById('xwvalue').value;
+	if(swvalue=='')
+	{
+		alert('填寫信息');
+		return false;
+	}
+	if(xwvalue=='')
+	{
+		alert('填寫信息');
+		return false;
+	}
+	var url=window.location.href;
+
+fileName=url.split("//")[1].split("/");
+
+file=fileName[fileName.length-1].split(".")[0];
+var id = fileName[fileName.length-1].split("=")[1];
+if(id>0)
+{
+}else
+{
+id=0
+}
+
+	Ajax.call('category.php', 'act=xwvalue_list&id=1&swvalue=' + swvalue+'&xwvalue='+xwvalue+'&goodspd='+file+"&goods_id="+id, sdcmResponse, 'GET', 'JSON');  
+}
+function sdcmResponse(res)
+{
+	if(res.goods_ct)
+	{
+	alert('錄入成功');
+		document.getElementById('ckiycs').style.display='';
+		document.getElementById('ckjy').innerHTML = res.goods_ct;
+	}else
+		{
+		 location.href = 'underwear.php';
+		}
+	
+}
+</script>
+<script language="javascript">
+	function checkSearchText1(obj)
+        {
+            var form = document.getElementById('searchForm1');
+			var keyword = document.getElementById('keyword1');
+			if(keyword == ''){
+                return false;
+			}
+                
+			form.submit();
+        }
+	</script>	
+  <a href="https://api.whatsapp.com/send?phone=85268885187{$dqurl}"  target="_blank" class="fixed-whatsapp"><i class="iconfont icon-whatsapp"></i></a>
+<div class="mobile-menu">
+			{insert name='member_info_mobile' }
+            
+			<div class="mobile-sort">
+            <div class="user-tool">
+					<div class="tool-item">
+						<a href="https://api.whatsapp.com/send?phone=85268885187" target="_blank" style="text-decoration:none;
+color:#000000;" ><i class="iconfont icon-whatsapp"></i>
+						<div class="text">聯繫客服</div></a>
+					</div>
+					<div class="tool-item showSearchModal" data-id="#tab-box7">
+						<i class="iconfont icon-order-search"></i>
+						<div class="text">訂單查詢</div>
+					</div>
+					<div class="tool-item showSearchModal" data-id="#tab-box6">
+						<i class="iconfont icon-fukuan"></i>
+						<div class="text">繼續付款</div>
+					</div>
+				</div>
+				<form class="user-search" id="searchForm1" name="searchForm1" method="get" action="search.php" >
+					<input type="text" name="keywords1"   id="keyword1" />
+					<i class="iconfont icon-search" onclick="return checkSearchText1(this);"></i>
+				</form>
+                
+				<a class="item" href="./">
+					<div class="title"><i class="iconfont icon-home"></i>首頁</div>
+				</a>
+				<div class="item {if $nav_show}active{/if}">
+					<i class="iconfont icon-down"></i>
+					<div class="title">所有產品 </div>
+					<div class="sort-list">
+						<a class="item" href="./catalog.php" style="display:none">
+							<div class="title">全部</div>
+						</a>
+                        <!-- {foreach name=nav_middle_list from=$navigator_list.middle item=nav} -->
+               			<?php $this->assign('cat_one', check_child_nav($GLOBALS['smarty']->_var['nav']['cid']));?>
+						<?php $this->assign('catchild', get_child_tree_nav($GLOBALS['smarty']->_var['nav']['cid']));?>
+                        <!--{if $cat_one&&$catchild}-->
+						<div class="item {if $nav.cid eq $navigator_active.top }active{/if}">
+							<i class="iconfont icon-down"></i>
+							
+                          
+						    <div class="title">{$nav.name}</div>
+							
+							    
+							<div class="sort-list">
+								<a class="item"  href="./catalog.php?id={$nav.cid}" style="display:none">
+									<div class="title">全部</div>
+								</a>
+								
+                                <!--{if $catchild}-->
+                                <!--{foreach from=$catchild item=cat name=cat}-->
+                                
+                                <!--{if $cat.cat_id}-->
+                                <div class="item {if $cat.id eq $navigator_active.central }active{/if}">
+									<i class="iconfont icon-down"></i>
+									<div class="title">{$cat.name}</div>
+									<div class="sort-list">
+										<!--{foreach from=$cat.cat_id item=cat_id name=cat_id}-->
+										<a class="item {if $cat_id.id eq $navigator_active.bottom }active{/if}" href="{$cat_id.url}">
+											<div class="title">{$cat_id.name}</div>
+										</a>
+										<!--{/foreach}-->  
+									</div>
+								</div>
+                                <!--{else}-->
+								<a class="item" href="./catalog.php?id={$cat.id}">
+									<div class="title">{$cat.name}</div>
+								</a>
+								<!--{/if}-->
+
+                                <!-- {/foreach} -->
+                                <!--{/if}--> 
+							</div>
+						</div>
+						 
+						    <!--{else}-->
+							 <!--{if $cat_one}-->
+						    <a class="item"  href="./catalog.php?id={$nav.cid}">
+								<div class="title">{$nav.name}</div>
+							</a>
+						    <!--{/if}-->
+                        <!--{/if}--> 
+                        <!-- {/foreach} -->
+					</div>
+				</div>
+
+
+				
+				<div class="item menu-activity">
+					<i class="iconfont icon-down"></i>
+					<div class="title">減價活動 </div>
+					<div class="sort-list">
+					<!--{if $package_pan eq 0}-->
+					<a class="item" href="package.php">
+									<div class="title">熱銷組合</div>
+								</a>
+						 <!--{/if}--> 
+						 <!--{if $promote_pan eq 0}--> 
+						<a class="item" href="promote.php">
+									<div class="title">{$cx_title}</div>
+								</a>
+						 <!--{/if}--> 
+						 <!--{if $volume_pan neq 0}-->
+						<a class="item" href="volume.php">
+									<div class="title">{$jsyh_title}</div>
+								</a>
+						 <!--{/if}--> 
+						 <!--{if $group_pan > 0}-->
+						<a class="item" href="group_buy.php">
+									<div class="title">團購</div>
+								</a>
+						 <!--{/if}--> 
+						  <!--{foreach from=$activity_show_all item=activity_lists}-->
+						<a class="item" href="activity_son.php?step=show_goods&id={$activity_lists.act_id}">
+									<div class="title">{$activity_lists.act_name}</div>
+								</a>
+						  <!--{/foreach}-->
+					</div>
+				</div>
+				
+				
+                <div class="item" style="display:none">
+					<i class="iconfont icon-down"></i>
+					<div class="title">網上必買 </div>
+					<div class="sort-list">
+						<a class="item" href="./catalog.php?online=1">
+							<div class="title">全部</div>
+						</a>
+						<!-- {foreach from=$cat_online item=caton} -->
+                        <div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">{$caton.name}</div>
+							<div class="sort-list">
+								<a class="item" href="./catalog.php?id={$caton.id}&online=1">
+									<div class="title">全部</div>
+								</a>
+                                <!--{if $caton.cat_id}-->
+                                <!-- {foreach from=$caton.cat_id item=ch_cat} -->
+								<a class="item" href="./catalog.php?id={$ch_cat.id}&online=1">
+									<div class="title">{$ch_cat.name}</div>
+								</a>
+                                <!-- {/foreach} -->
+                                <!--{/if}--> 
+							</div>
+						</div>
+                        <!-- {/foreach} -->
+
+					</div>
+				</div>
+               
+				<div class="item">
+					<i class="iconfont icon-down"></i>
+					<div class="title">VIP相關 </div>
+					<div class="sort-list">
+						<div class="item">
+							<div class="title showSearchModal" data-id="#tab-box8">VIP推廣卡下載</div>
+						</div>
+					</div>
+				</div>
+				<div class="item">
+					<i class="iconfont icon-down"></i>
+					<div class="title">门市地址</div>
+					<div class="sort-list">
+						<div class="item">
+							<!--{foreach from=$rate_area_list item=area}-->
+<a style="color: #333;" href="./article.php?id=2"><div class="title showSearchModal" >{$area.areaname}</div> </a><!-- {/foreach} -->
+						</div>
+					</div>
+				</div>
+
+                
+                <div class="item" style="display:none">
+					<i class="iconfont icon-down"></i>
+					<div class="title">門市必買 </div>
+					<div class="sort-list">
+						<a class="item" href="./catalog.php">
+							<div class="title">全部</div>
+						</a>
+						<!-- {foreach from=$all_cat item=caton} -->
+                        <div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">{$caton.name}</div>
+							<div class="sort-list">
+								<a class="item" href="{$caton.url}">
+									<div class="title">全部</div>
+								</a>
+                                <!--{if $caton.cat_id}-->
+                                <!-- {foreach from=$caton.cat_id item=ch_cat} -->
+								<a class="item" href="{$ch_cat.url}">
+									<div class="title">{$ch_cat.name}</div>
+								</a>
+                                <!-- {/foreach} -->
+                                <!--{/if}--> 
+							</div>
+						</div>
+                        <!-- {/foreach} -->
+
+					</div>
+				</div>
+			</div>
+		
+		</div>
+<div class="mobile-header">
+<div class="header_indexbox">
+			<div class="header_indexbox_left"><!--新加div-->
+			<i class="iconfont icon-menu pull-left"></i>
+			<a href="./" class="pull-left menu_logo"><img src="{$ecs_mobile_path}/img/logo.png"></a>
+    </div><!--新加div结束-->
+			<div class="header_indexbox_right content">
+			<div class="header_indexbox_address"><!--新加div2开始-->
+			<div class="menu address">
+					<i class="iconfont icon-local"></i>
+					<br><span style="font-size: .6rem;">區域轉換</span><!--新加代码-->
+					{insert name='rate_info_mobile' id = 'select'}
+					
+				</div>
+				</div>
+				<div class="header_indexbox_search"><!--新加div3开始-->
+             <div class="menu address">
+					<a href="search.php" class="menu">
+                    <i class="iconfont icon-search"></i></a>
+             </div>
+    </div><!--新加div3结束-->
+				<!-- 修改部分-->
+				<div class="header_indexbox_share"><!--新加div4开始--><div class="menu address"><a href="https://www.instagram.com/icmarts/" target="_blank" class="pull-left"><span class="icon1 instagramlogo"></span></a></div></div>
+			<div class="header_indexbox_share"><!--新加div4开始--><div class="menu address"><a href="https://www.facebook.com/icmarts/" target="_blank" class="pull-left"><span class="icon icon-facebook"></span>
+</a></div></div>
+				<!-- end 修改部分-->
+				<div class="header_indexbox_shopcar"><!--新加div6开始-->
+				<a href="flow.php" class="menu">
+					<i class="iconfont icon-shopcart"></i>
+					<span class="shopcart-num" id="cartGoodNum">{insert name='cart_info_mobile'}</span>
+				</a>
+			</div>
+			</div>
+		</div>
+		{if $ad_hdnew}
+		 <div class="classification_container">
+         
+          <div class="owl-carousel"  id="news-slider">
+            
+                <div class="post-slide" id="SelectSize">
+					<div class="post-img">
+						<a href="#"><img src="./../images/201609/thumb_img/960_thumb_G_1474527486972.jpg" alt=""></a>
+					</div>
+					<div class="post-content">
+						<h3 class="post-title"><a href="#">找出我的尺碼</a></h3>
+					</div>
+				</div>
+<!--{foreach from=$ad_hdnew item=ad_hdnews name=ad}-->
+				<div class="post-slide">
+					<div class="post-img">
+						<a href="{$ad_hdnews.ad_link}"><img src="{$ad_hdnews.ad_code}" alt=""></a>
+					</div>
+					<div class="post-content">
+						<h3 class="post-title"><a href="{$ad_hdnews.ad_link}">{$ad_hdnews.ad_name}</a></h3>
+					</div>
+				</div>
+<!--{/foreach}--> 
+				
+               
+                
+			</div>
+
+</div>
+{/if}
+		<!--{if $toubu neq 1}-->
+		<div class="top_serch_container" style="margin-top: 0px;" {if $ad_hdnew}id="SelectSize_div"{else}  {/if}>
+ {if $ad_hdnew}<button class="SelectSize_closebutton">X</button>{/if}
+
+    <div class="top_serch">
+    <div class="top_serch_span_box">
+    <span class="top_serch_span">輸入上下圖鎖定尺寸給你推薦尺碼</span>
+</div> 
+<div>
+    <input type="text" name="swvalue" id="swvalue" placeholder="輸入下圍" class="top_serch_input" {if $swvalue}value="{$swvalue}"{/if}>
+<input type="text"  name="xwvalue" id="xwvalue" placeholder="輸入上圍" class="top_serch_input" {if $xwvalue}value="{$xwvalue}"{/if}>
+<button class="top_serch_button" onClick="sdcm()">鎖定尺碼</button>
+</div><br/>
+ <span class="top_serch_span">選擇你想購買的內衣</span>
+ <form id="chimaForm" name="chimaForm" method="post" action="search_size.php?act=list" >
+<div class="mt-1">
+<select class="top_serch_input" id="chima" name="chima">
+    <!--{foreach from=$chima item=chima  name=cm}-->
+   <option value="{$chima}" {if $smarty.foreach.cm.index eq $chimat}selected="selected"{/if}  >{$chima}</option>
+   <!--{/foreach}-->
+   </select>
+<select class="top_serch_input" id="zhaobei" name="zhaobei">
+ <!--{foreach from=$zhaobei item=zhaobei  name=zb}-->
+<option value="{$zhaobei}"  {if $smarty.foreach.zb.index  eq $zhaobeit}selected="selected"{/if}>{$zhaobei}</option>
+ <!--{/foreach}-->
+</select>
+<input type="submit" value="搜索"  class="top_serch_button"/>
+</div>
+</form>
+</div>
+
+
+
+
+</div>
+<!--{/if}-->
+		</div>
+		

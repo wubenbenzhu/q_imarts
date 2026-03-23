@@ -1,0 +1,259 @@
+<!-- brand.lbi -->
+<!-- brand.lbi -->
+<section class="idx-brands-landscape">
+  {if $brand_title}
+    <div class="idx-brands-landscape__header">
+      <h2 class="idx-brands-landscape__title">{$lang.brand}</h2>
+    </div>
+  {/if}
+
+  <div class="idx-brands-landscape__container">
+    <!-- ⚠️ 確認使用 {$brands_count} -->
+    <div class="swiper idx-brands-swiper" id="idxBrandsSwiper" data-count="{$brands_count}">
+      <div class="swiper-wrapper" id="idxBrandsWrapper">
+        <!--{foreach from=$brands item=b}-->
+        <a class="swiper-slide brand-card" href="{$b.url}" title="{$b.brand_name|escape}" aria-label="{$b.brand_name|escape}">
+          <div class="brand-card__media">
+            <picture>
+              {if $b.image}
+                <source srcset="{$b.image}" type="image/webp" />
+              {/if}
+              <img class="brand-card__img"
+                   src="{if $b.image_fallback}{$b.image_fallback}{else}{$b.image}{/if}"
+                   alt="{$b.brand_name|escape}"
+                   loading="lazy" decoding="async" />
+            </picture>
+            <div class="brand-card__overlay">
+              <span class="brand-card__name">{$b.brand_name}</span>
+            </div>
+          </div>
+        </a>
+        <!--{/foreach}-->
+      </div>
+
+      <div class="swiper-pagination"></div>
+      <button class="swiper-button-prev" type="button" aria-label="{$lang.page_prev}"></button>
+      <button class="swiper-button-next" type="button" aria-label="{$lang.page_next}"></button>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 品牌區：高級版（與首頁區塊統一） */
+  .idx-brands-landscape{
+    background:#fffaf8;
+    padding:40px 0 48px;
+  }
+  .idx-brands-landscape__header{
+    width:100%;
+    max-width:none;
+    margin:0 0 clamp(16px, 1.2vw, 26px);
+    padding:0 16px 14px;
+    box-sizing:border-box;
+    border-bottom:1px solid rgba(141,107,90,0.12);
+  }
+  @media (min-width:768px){ .idx-brands-landscape__header{ padding:0 24px 14px; } }
+  @media (min-width:1024px){ .idx-brands-landscape__header{ padding:0 32px 14px; } }
+  .idx-brands-landscape__title{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:clamp(20px, 0.7vw + 14px, 28px);
+    font-weight:600;
+    letter-spacing:0.03em;
+    color:#8d6b5a;
+    line-height:1.3;
+    margin:0;
+  }
+  .idx-brands-landscape__container{
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:0 16px;
+    box-sizing:border-box;
+  }
+  @media (min-width:768px){ .idx-brands-landscape__container{ padding:0 32px; } }
+  @media (min-width:1024px){ .idx-brands-landscape__container{ padding:0 32px; } }
+  @media(max-width:767px){
+    .idx-brands-landscape{ padding:28px 0 36px; }
+  }
+
+  .idx-brands-landscape,
+  .idx-brands-swiper,
+  .idx-brands-swiper .swiper-wrapper{
+    direction:ltr !important;
+  }
+
+  .brand-card{
+    display:block;
+    transition:transform .28s ease;
+  }
+  .brand-card:hover{
+    transform:translateY(-4px);
+  }
+  .brand-card__media{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    background:#fdf7f4;
+    border:1px solid rgba(141,107,90,0.06);
+    box-shadow:0 4px 14px rgba(141,107,90,0.06);
+    width:160px;
+    height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:box-shadow .28s ease, border-color .28s ease;
+  }
+  .brand-card:hover .brand-card__media{
+    box-shadow:0 8px 24px rgba(141,107,90,0.12);
+    border-color:rgba(141,107,90,0.12);
+  }
+  @media(min-width:768px){
+    .brand-card__media{ width:240px; height:135px; }
+  }
+  @media(min-width:1280px){
+    .brand-card__media{ width:320px; height:180px; }
+  }
+
+  .brand-card__img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .3s ease-out;
+  }
+  .brand-card:hover .brand-card__img{
+    transform:scale(1.03);
+  }
+  .brand-card__overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,0.65));
+    color:#fff;
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    text-align:center;
+    padding:8px 10px;
+  }
+
+  .idx-brands-swiper .swiper-slide{
+    width:auto !important;
+    display:block;
+  }
+  .idx-brands-swiper .swiper-wrapper{
+    justify-content:flex-start;
+    align-items:center;
+  }
+  .idx-brands-swiper.is-compact .swiper-wrapper{
+    justify-content:center !important;
+    transform:translate3d(0,0,0) !important;
+  }
+  .idx-brands-swiper.is-compact .swiper-button-prev,
+  .idx-brands-swiper.is-compact .swiper-button-next,
+  .idx-brands-swiper.is-compact .swiper-pagination{
+    display:none !important;
+  }
+
+  /* 左右箭頭：Shopify 款半透明，不出界 */
+  .idx-brands-swiper .swiper-button-prev,
+  .idx-brands-swiper .swiper-button-next{
+    width:44px !important;
+    height:44px !important;
+    border-radius:50%;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.5);
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    color:#8d6b5a !important;
+    transition:background .25s ease, box-shadow .25s ease, transform .2s ease;
+  }
+  .idx-brands-swiper .swiper-button-prev:hover,
+  .idx-brands-swiper .swiper-button-next:hover{
+    background:rgba(255,255,255,0.92);
+    box-shadow:0 4px 20px rgba(0,0,0,0.12);
+    transform:scale(1.05);
+  }
+  .idx-brands-swiper .swiper-button-prev{ left:0 !important; }
+  .idx-brands-swiper .swiper-button-next{ right:0 !important; }
+  .idx-brands-swiper .swiper-button-prev::after,
+  .idx-brands-swiper .swiper-button-next::after{
+    font-size:14px;
+    font-weight:700;
+  }
+  .idx-brands-swiper .swiper-pagination-bullet{
+    background:rgba(141,107,90,0.35);
+    opacity:1;
+  }
+  .idx-brands-swiper .swiper-pagination-bullet-active{
+    background:#8d6b5a;
+    width:20px;
+    border-radius:999px;
+  }
+</style>
+
+<script>
+(function(){
+  var el = document.getElementById('idxBrandsSwiper');
+  if(!el || typeof Swiper==='undefined') return;
+
+  var count = parseInt(el.getAttribute('data-count')||'0',10) || 0;
+  var swiper;
+
+  function visible(){
+    var w = window.innerWidth;
+    if (w >= 1280) return 5;
+    if (w >= 768) return 3;
+    return 2;
+  }
+
+  function adjust(){
+    if (!swiper) {
+      console.warn('Swiper instance not initialized');
+      return;
+    }
+    var v = visible();
+
+    if (count <= v){
+      el.classList.add('is-compact');
+      try{
+        swiper.setTranslate(0);
+        swiper.slideTo(0, 0, false);
+      }catch(e){}
+      swiper.allowTouchMove = false;
+      // 数量不足时停止自动滚动
+      swiper.autoplay.stop();
+    }else{
+      el.classList.remove('is-compact');
+      swiper.allowTouchMove = true;
+      // 数量足够时开始自动滚动
+      swiper.autoplay.start();
+    }
+    swiper.update();
+  }
+
+  // 实例化 Swiper - 添加autoplay配置
+  try {
+    swiper = new Swiper(el,{
+      slidesPerView: 'auto',
+      spaceBetween: 12,
+      watchOverflow: true,
+      observer: true,
+      observeParents: true,
+      // 自动滚动配置
+      autoplay: {
+        delay: 3000, // 3秒切换一次
+        disableOnInteraction: false, // 用户交互后不停止自动滚动
+        pauseOnMouseEnter: true // 鼠标悬停时暂停（可选）
+      },
+      pagination: { el: el.querySelector('.swiper-pagination'), clickable: true },
+      navigation: { nextEl: el.querySelector('.swiper-button-next'), prevEl: el.querySelector('.swiper-button-prev') },
+      on: { afterInit: adjust, resize: adjust }
+    });
+  } catch (error) {
+    console.error('Swiper initialization failed:', error);
+  }
+})();
+</script>

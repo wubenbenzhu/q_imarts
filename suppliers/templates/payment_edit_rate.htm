@@ -1,0 +1,47 @@
+<!-- $Id: payment_edit.htm 14401 2008-04-15 02:41:32Z zhuwenyuan $ -->
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,validator.js"}
+<form action="payment.php" method="post">
+<div class="main-div">
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">{$lang.payment_name}</td>
+    <td><input name="pay_name" type="text" value="{$pay.pay_name|escape}" size="40" readonly="readonly" />
+    	
+    </td>
+  </tr>
+{foreach from=$rate item=rate key=key}
+<tr>
+<td class="label">{$rate.area_name}<input type="hidden" name="rate_id[]" id="rate_id" value="{$rate.area_exchange_rate_id}"></td>
+<td><textarea name="pay_desc[]" cols="60" rows="4">{$rate.desc|escape}</textarea></td>
+</tr>
+{/foreach}
+
+
+
+  
+  <tr align="center">
+    <td colspan="2">
+      <input type="hidden"  name="pay_id"       value="{$pay.pay_id}" />
+      <input type="hidden"  name="pay_code"     value="{$pay.pay_code}" />
+      <input type="hidden"  name="is_cod"       value="{$pay.is_cod}" />
+      <input type="hidden"  name="is_online"    value="{$pay.is_online}" />
+      <input type="submit" class="button" name="submit"       value="{$lang.button_submit}" />
+      <input type="reset" class="button"  name="Reset"        value="{$lang.button_reset}" />
+    </td>
+  </tr>
+</table>
+</div>
+</form>
+<script type="Text/Javascript" language="JavaScript">
+<!--
+{literal}
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+}
+{/literal}
+//-->
+</script>
+{include file="pagefooter.htm"}

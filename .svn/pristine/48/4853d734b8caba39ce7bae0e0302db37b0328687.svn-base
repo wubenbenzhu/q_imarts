@@ -1,0 +1,232 @@
+<style>
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #fffaf8;
+      margin: 0;
+      padding:0px;
+    }
+    .popup-box {
+      max-width: 420px;
+      margin: auto;
+      background: #fff6f0;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      width: 100%;
+      padding:10px;
+      margin-top:10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #c6a18d;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    .hidden {
+      display: none;
+    }
+    #message {
+      margin-top: 10px;
+      color: #c33;
+      font-size: 14px;
+    }
+    #countdown {
+      margin-top: 8px;
+      color: #999;
+    }
+    #account_hint {
+      margin-top: 10px;
+      color: #333;
+      font-size: 14px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 6px;
+    }
+  </style>
+<div class="sy-alert sy-alert-model animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="confirm" sy-mask="true" id="alert5">
+                                
+                              <div class="popup-box">
+  <h2>{$lang.sjhcsmm}</h2>
+
+  <!-- Step 1: Phone number -->
+  <div id="step_phones">
+    <label>{$lang.dqhmm}</label>
+    <select class="selectAddress" id="area_codes" name="area_codes">
+       <option value="853" selected="">853({$lang.amq})</option>
+                    <option value="852">852({$lang.xgq})</option>
+                    <option value="86">86({$lang.zgdl})</option>
+					<option value="886">886({$lang.twss})</option>
+					<option value="61">61({$lang.adly})</option>
+    </select>
+
+    <label>{$lang.dhmh}</label>
+    <input class="loginInput" type="text" id="phone_numbers" name="phone_numbers" placeholder="{$lang.qsrdhxx}" />
+
+    <button id="send_codes">{$lang.fsyzm}</button>
+  </div>
+
+  <!-- Step 2: Verification code -->
+  <div id="step_codes" class="hidden">
+    <div id="account_hints"></div>
+    <label>{$lang.qsryzm}</label>
+    <input type="text" id="verify_codes" placeholder="{$lang.qsrnsdyzm}" />
+    <div id="countdowns">60 {$lang.second}</div>
+    <button id="verify_code_btns">{$lang.qryzm}</button>
+  </div>
+
+  <!-- Step 3: Set new password -->
+  <div id="step_passwords" class="hidden">
+    <label>{$xmm}</label>
+    <input type="password" id="new_passwordss" placeholder="{$xmm}" />
+    <label>{$zcqrxmm}</label>
+    <input type="password" id="confirm_passwordss" placeholder="{$zcqrxmm}" />
+    <button id="submit_passwords">{$lang.tjxmm}</button>
+  </div>
+
+  <div id="messages"></div>
+</div>
+                                     
+                              <div class="model_close">
+                                        <div>
+                                          <button class="model_close_bt" onClick="syalert.syhide('alert5')">X</button>
+                                        </div>
+                              </div>
+                          </div>
+						  
+<script type="text/javascript">
+
+function validatePhone(area, phone) {
+ if (area === '852') return /^([5|6|9])d{7}$/.test(phone);
+  if (area === '86') return /^1[3-9]d{9}$/.test(phone);
+  if (area === '61') return /^4d{8}$/.test(phone);
+  return false;
+}
+
+let timerInterval;
+function startCountdown1() {
+  let time = 60;
+  const countdownEl = document.getElementById("countdowns");
+  const sendBtn = document.getElementById("send_codes");
+  sendBtn.disabled = true;
+
+  countdownEl.innerText = time + " {$lang.mhkcf}";
+  sendBtn.innerText = time + " {$lang.mhkcf}";
+
+  timerInterval = setInterval(() => {
+    time--;
+    countdownEl.innerText = time + " {$lang.mhkcf}";
+    sendBtn.innerText = time + " {$lang.mhkcf}";
+
+    if (time <= 0) {
+      clearInterval(timerInterval);
+      sendBtn.disabled = false;
+      sendBtn.innerText = "{$lang.czfsyzm}";
+      countdownEl.innerText = "";
+    }
+  }, 1000);
+}
+
+document.getElementById("send_codes").addEventListener("click", () => {
+  const area = document.getElementById("area_codes").value;
+  const phone = document.getElementById("phone_numbers").value.trim();
+  const fullPhone = area + phone;
+  const msgs = document.getElementById("messages");
+  const hint = document.getElementById("account_hints");
+
+  if (!validatePhone(area, phone)) {
+    msgs.innerText = "{$lang.dhhmgsc}";
+    return;
+  }
+    msgs.innerText = "{$lang.zzcxhy}";
+
+  setTimeout(() => {
+    // 使用ECShop的Ajax.call方法 [[39][40]]
+   Ajax.call(
+    'user.php?act=chuange_mobile_pass',
+    'code=' + encodeURIComponent(area) + '&mobile=' + encodeURIComponent(phone), // 新增email参数
+    function(result) {	
+	if (result.error==1) {
+	const userName = result.user_name; // 假設是查到的帳號
+		msgs.innerText = "{$lang.zzcxhy}";
+      hint.innerText = `{$lang.wmjwzh}${userName}{$lang.csmmss}`;
+      document.getElementById("step_codes").classList.remove("hidden");
+      startCountdown1();
+	  
+	  $.post('./sms.php', {mobile:jQuery.trim($('#phone_numbers').val()),code:jQuery.trim($('#area_codes').val())}, function(msg) {
+            alert(jQuery.trim(unescape(msg)));
+        });
+	  
+	}else
+	{
+		msgs.innerText = "{$lang.gdhwzc}";
+	}
+	}, 'POST', 'JSON');
+    
+  }, 800);
+});
+
+document.getElementById("verify_code_btns").addEventListener("click", () => {
+  const code = document.getElementById("verify_codes").value.trim();
+   // 使用ECShop的Ajax.call方法 [[39][40]]
+    Ajax.call('user.php?act=chuange_mobile_code', 'mobile_code=' + encodeURIComponent(code), function(result) {
+		if (result.error == 0) {
+			 clearInterval(timerInterval);
+			 document.getElementById("step_passwords").classList.remove("hidden");
+			 document.getElementById("messages").innerText = "{$lang.zzcgqsdmm}";
+		}else
+		{
+			document.getElementById("messages").innerText = "{$lang.zzmcwcx}";
+		}
+	}, 'POST', 'JSON');
+});
+
+document.getElementById("submit_passwords").addEventListener("click", () => {
+  const pw = document.getElementById("new_passwordss").value;
+  const confirms = document.getElementById("confirm_passwordss").value;
+   const code = document.getElementById("verify_codes").value.trim();
+  const phone = document.getElementById("phone_numbers").value.trim();
+
+  if (pw.length < 6) {
+    alert("{$lang.xmmcd}");
+    return;
+  }
+  if (pw !== confirms) {
+    alert("{$lang.qxxmmbyz}");
+    return;
+  }
+  
+ // 使用ECShop的Ajax方法[[10][22][31]]
+    Ajax.call(
+        'user.php?act=act_edit_password_yzm_ajax',
+        'old_password=' + encodeURIComponent(pw) + 
+        '&new_password=' + encodeURIComponent(confirms) + 
+		'&mobile=' + encodeURIComponent(phone) + 
+        '&code=' + encodeURIComponent(code),
+        function(result) {
+            if (result.error === 0) {
+               alert("{$lang.mmsdcfq}");
+  location.href = "/user.php?act=login";
+            } else {
+                
+            }
+        },
+        'POST',
+        'JSON'
+    );
+  
+});
+</script>

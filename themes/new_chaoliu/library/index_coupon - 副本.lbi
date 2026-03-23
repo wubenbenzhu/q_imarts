@@ -1,0 +1,327 @@
+{* file: library/index_coupon.lbi *}
+{if $coupons|@count gt 0 || $show_skeleton}
+{assign var=claim_url value=$claim_url|default:"claim_coupon.php"}
+
+<div class="idx-coupons idx-coupons--container" data-cb data-claim-url="user.php?act=act_add_bonus_new">
+  {if $block_title}<div class="idx-coupons__title">{$block_title|escape}</div>{/if}
+
+  <button class="idx-nav idx-nav--prev" type="button" aria-label="上一頁" data-cb-prev>&lsaquo;</button>
+
+  <div class="idx-coupons__viewport" data-cb-viewport>
+    <div class="idx-coupons__track" data-cb-track>
+
+      {if $coupons|@count gt 0}
+        {foreach from=$coupons item=c}
+          
+
+          <div class="idx-coupon{if $c.is_claimed} is-claimed{/if}" data-coupon-card data-coupon-id="{$c.coupon_id}">
+            <div class="idx-coupon__left">
+              <div class="idx-currency" aria-hidden="true">{$currency_symbol|escape}</div>
+              <div class="idx-amount">{$c.cur_money|escape}</div>
+              <div class="idx-title">{$c.type_name|escape}</div>
+
+              <div class="idx-meta">
+                {** 第1行：門檻 + 到期 **}
+                <div class="idx-meta__row idx-meta__row--info">
+                  <span>滿 {$c.min_order|escape}可使用；</span>
+                  <span>至 {$c.use_end|escape}</span>
+                </div>
+
+                {** 第2行：受眾 + 右側 CTA **}
+                <div class="idx-meta__row idx-meta__row--aud">
+                  {if $c.audience=='vip'}<span class="aud aud--vip">VIP 專享</span>
+                  {elseif $c.audience=='new'}<span class="aud aud--new">新客專享</span>
+                  {else}<span class="aud aud--all">所有會員</span>{/if}
+
+                  <div class="idx-meta__cta">
+                    {if $c.is_expired}
+                      <button class="idx-btn idx-btn--sm" type="button" disabled>已失效</button>
+                    {elseif $c.is_sold_out}
+                      <button class="idx-btn idx-btn--sm" type="button" disabled>已搶完</button>
+                    {elseif !$is_login}
+                      <button class="idx-btn idx-btn--sm js-need-login"
+                              type="button"
+                              data-login-url="user.php?act=login&back={$smarty.server.REQUEST_URI|escape:url}">
+                        立即領取
+                      </button>
+                    {elseif $c.claimed_by_me && $c.my_status=='used'}
+                      <button class="idx-btn idx-btn--sm" type="button" disabled>已使用</button>
+                    {elseif $c.is_claimed}
+                      <button class="idx-btn idx-btn--sm" type="button" disabled>已領取</button>
+                    {else}
+                      <button class="idx-btn idx-btn--sm js-claim"
+                              type="button"
+                              data-coupon-id="{$c.coupon_id}"
+                              data-csrf="{$csrf_token|escape}">
+                        立即領取
+                      </button>
+                    {/if}
+                  </div>
+                </div>
+              </div>
+
+              {if $c.brief}<div class="idx-coupon__desc">{$c.brief|escape}</div>{/if}
+            </div>
+
+            <div class="idx-coupon__right" data-qrbox>
+              {if $is_login && $c.is_claimed}
+                <div class="idx-code">
+                  <div class="idx-code__label">券碼</div>
+                  <div class="idx-code__val" data-code>{$c.my_code|escape}</div>
+                </div>
+                {if $c.my_qr_img}
+                  <img loading="lazy" decoding="async" src="{$c.my_qr_img|escape}" alt="{$c.type_name|escape} QR">
+                {/if}
+              {else}
+                <div class="idx-qr-placeholder" aria-hidden="true">成功領取後出現QR</div>
+                {if $c.soon_expire}<span class="idx-badge soon">即將到期</span>{/if}
+                {if $c.is_expired}<span class="idx-badge expired">已失效</span>{/if}
+              {/if}
+            </div>
+          </div>
+        {/foreach}
+
+     {elseif $show_skeleton}
+  {for $i=1 to=3}
+    <div class="idx-coupon is-skeleton" aria-hidden="true">
+      <div class="idx-coupon__left">
+        <div class="idx-currency">{$currency_symbol|escape}</div>
+        <div class="sk-bar"></div>
+        <div class="sk-bar"></div>
+        <div class="idx-meta">
+          <span class="sk-chip"></span>
+          <span class="sk-chip"></span>
+          <span class="sk-chip sk-vip"></span>
+        </div>
+      </div>
+      <div class="idx-coupon__right"><div class="sk-qr"></div></div>
+    </div>
+  {/for}
+{/if}
+
+
+    </div>
+  </div>
+
+  <button class="idx-nav idx-nav--next" type="button" aria-label="下一頁" data-cb-next>&rsaquo;</button>
+
+  {** 登入提示 Modal **}
+  <div class="idx-modal" data-login-modal aria-hidden="true">
+    <div class="idx-modal__backdrop" data-modal-close></div>
+    <div class="idx-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="idx-login-title">
+      <h3 id="idx-login-title" class="idx-modal__title">請先註冊／登入</h3>
+      <p class="idx-modal__text">登入後即可領取此優惠券。</p>
+      <div class="idx-modal__actions">
+        <a class="idx-btn idx-btn--primary" data-login-link
+           href="user.php?act=login&back={$smarty.server.REQUEST_URI|escape:url}">前往註冊／登入</a>
+        <button class="idx-btn idx-btn--ghost" type="button" data-modal-close>稍後再說</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* 容器 */
+.idx-coupons--container{max-width:1280px;margin:0 auto}
+.idx-coupons{--cb-gap:12px;--cb-card-min:320px;--cb-card-max:420px;--cb-border:#e9e3df;
+  position:relative;background:#fff8f5;padding:14px;border:1px solid var(--cb-border);border-radius:16px}
+.idx-coupons__title{font:700 18px/1.3 'DM Sans',system-ui,-apple-system,sans-serif;color:#5a4a43;margin:0 0 10px 6px}
+
+/* 橫滑 */
+.idx-coupons__viewport{overflow:hidden;overscroll-behavior-x:contain}
+.idx-coupons__track{display:flex;gap:var(--cb-gap);padding:2px;will-change:transform;scroll-behavior:smooth}
+.idx-coupons__track.is-centered{justify-content:center}
+
+/* 卡片 */
+.idx-coupon{position:relative;display:flex;align-items:center;gap:12px;min-width:var(--cb-card-min);max-width:var(--cb-card-max);flex:0 0 auto;padding:12px 14px;background:#fff;border:2px dashed #d6b19d;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.idx-coupon:hover{box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.idx-coupon__left{position:relative;flex:1;color:#5a4a43}
+.idx-currency{font-size:14px;color:#c88b6e}
+.idx-amount{font-size:32px;line-height:1;font-weight:800;color:#c88b6e;margin-top:-2px}
+.idx-title{font-size:16px;font-weight:600;margin-top:2px }
+
+/* 兩行 meta：第2行右側放 CTA */
+.idx-meta{margin-top:6px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#7a6c65}
+.idx-meta__row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.idx-meta__row--aud .idx-meta__cta{margin-left:auto;display:flex;align-items:center}
+.idx-meta__cta:empty{display:none}
+
+.idx-meta .aud{padding:2px 6px;border-radius:999px;background:#f6eee9;border:1px solid #eadad1}
+.aud--vip{color:#a86f52}.aud--new{color:#5b8c00}.aud--all{color:#7a6c65}
+
+.idx-coupon__desc{margin-top:2px;font-size:13px;color:#6a5c55}
+
+/* 右側 QR 區 */
+.idx-coupon__right{position:relative;width:140px;height:140px;flex-shrink:0;border-left:2px dashed #d6b19d;padding-left:10px;display:flex;align-items:center;justify-content:center}
+.idx-coupon__right img{max-width:100%;max-height:100%;border-radius:8px}
+.idx-code{position:absolute;left:10px;bottom:8px;right:10px;background:#ffffffd8;border:1px solid #e9e3df;border-radius:8px;padding:6px 8px}
+.idx-code__label{font-size:12px;color:#8a7e77}
+.idx-code__val{font-weight:800;color:#5a4a43;word-break:break-all}
+
+/* 徽章 & 按鈕 */
+.idx-badge{position:absolute;top:6px;right:6px;font-size:11px;font-weight:700;color:#fff;padding:2px 6px;border-radius:999px}
+.idx-badge.soon{background:#ffa940}
+.idx-badge.expired{background:#bfbfbf}
+.idx-btn{display:inline-block;padding:8px 14px;border-radius:999px;background:#c88b6e;color:#fff;font-weight:700;border:none;cursor:pointer;text-decoration:none}
+.idx-btn--sm{padding:6px 12px;font-size:13px}
+.idx-btn[disabled]{opacity:.55;cursor:not-allowed}
+.idx-btn:hover{filter:brightness(.98)}
+
+/* 佔位 QR */
+.idx-qr-placeholder{width:110px;height:110px;border-radius:10px;background:#f4ebe6;display:flex;align-items:center;justify-content:center;color:#a7846a;font-weight:700}
+
+/* Modal */
+.idx-modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center}
+.idx-modal.is-open{display:flex}
+.idx-modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.idx-modal__dialog{position:relative;background:#fff;border-radius:16px;padding:18px 16px;max-width:360px;width:92%;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.idx-modal__title{margin:0 0 6px 0;font-size:18px;font-weight:800;color:#5a4a43}
+.idx-modal__text{margin:0 0 14px 0;color:#6a5c55;font-size:14px}
+.idx-modal__actions{display:flex;gap:10px;justify-content:flex-end}
+.idx-btn--primary{background:#a86f52}
+.idx-btn--ghost{background:#fff;color:#5a4a43;border:1px solid #e0d6cf}
+
+/* 箭頭 & RWD */
+.idx-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:999px;border:1px solid #d6b19d;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:20px;line-height:34px;text-align:center;color:#a86f52;cursor:pointer;display:none}
+.idx-nav--prev{left:6px}.idx-nav--next{right:6px}
+
+
+@media (max-width:640px){
+  .idx-coupons{
+    --cb-gap:10px;--cb-card-min:86vw;--cb-card-max:86vw;padding:12px
+  }
+  /* ✅ 手機可橫向滾動＋慣性＋scroll-snap */
+  .idx-coupons__viewport{
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    touch-action: pan-x;           /* 允許水平手勢 */
+  }
+  .idx-coupons__viewport::-webkit-scrollbar{display:none}
+  .idx-coupons__track{gap:var(--cb-gap)}
+  .idx-coupon{scroll-snap-align:start}
+  .idx-nav{display:none!important}
+  .idx-coupon__right{width:120px;height:120px}
+  .idx-amount{font-size:24px}
+  .idx-title{font-size:15px}
+}
+
+/* ✅ 拖曳時關閉選取與改變游標 */
+.idx-coupons__viewport.is-dragging{
+  cursor: grabbing;
+  user-select: none;
+}
+
+
+
+
+
+
+
+.idx-coupon:focus,.idx-nav:focus{outline:2px solid #c88b6e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.idx-coupons__track{scroll-behavior:auto}.sk-bar,.sk-chip{animation:none}}
+</style>
+
+<script>
+(function(){
+  function findRootFromScript(s){var el=s.previousElementSibling;while(el&&!(el.classList&&el.classList.contains('idx-coupons'))){el=el.previousElementSibling}return el}
+  var root=findRootFromScript(document.currentScript); if(!root) return;
+
+  var viewport=root.querySelector('[data-cb-viewport]'),
+      track=root.querySelector('[data-cb-track]'),
+      prevBtn=root.querySelector('[data-cb-prev]'),
+      nextBtn=root.querySelector('[data-cb-next]');
+  var claimUrl=root.getAttribute('data-claim-url')||'claim_coupon.php';
+
+  /* Modal */
+  var loginModal=root.querySelector('[data-login-modal]');
+  var loginLink =loginModal?loginModal.querySelector('[data-login-link]'):null;
+  function openLoginModal(url){
+    if(!loginModal) return;
+    if(url && loginLink){ loginLink.setAttribute('href', url); }
+    loginModal.classList.add('is-open');
+    loginModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    setTimeout(function(){ (loginLink||loginModal).focus && (loginLink||loginModal).focus(); }, 0);
+  }
+  function closeLoginModal(){
+    if(!loginModal) return;
+    loginModal.classList.remove('is-open');
+    loginModal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  root.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('[data-modal-close]')){ closeLoginModal(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeLoginModal(); }
+  });
+
+  /* 橫向導航 */
+  function isOverflow(){return track.scrollWidth>viewport.clientWidth+2}
+  function updateNav(){var of=isOverflow(); prevBtn.style.display=nextBtn.style.display=of?'block':'none';
+    track.classList.toggle('is-centered',!of);
+    if(!of) return;
+    prevBtn.disabled=viewport.scrollLeft<=0;
+    var end=Math.ceil(viewport.scrollLeft+viewport.clientWidth)>=track.scrollWidth-2; nextBtn.disabled=end}
+  function getStep(){var card=track.querySelector('.idx-coupon'); if(!card) return viewport.clientWidth*0.8;
+    var gap=parseInt((window.getComputedStyle?getComputedStyle(track).gap:12),10)||12; return card.clientWidth+gap}
+  function scrollByStep(d){if(viewport.scrollBy){viewport.scrollBy({left:d*getStep(),behavior:'smooth'})}else{viewport.scrollLeft+=d*getStep()}}
+  prevBtn.addEventListener('click',function(){scrollByStep(-1)}); nextBtn.addEventListener('click',function(){scrollByStep(+1)});
+  viewport.addEventListener('scroll',updateNav); window.addEventListener('resize',updateNav);
+
+  /* 未登入：點 CTA 彈出登入提示 */
+  root.addEventListener('click',function(e){
+    var need=e.target.closest && e.target.closest('.js-need-login'); if(!need) return;
+    e.preventDefault();
+    var url=need.getAttribute('data-login-url');
+    openLoginModal(url);
+  });
+
+  /* 已登入：領取流程 */
+  root.addEventListener('click',function(e){
+    var btn=e.target.closest && e.target.closest('.js-claim'); if(!btn) return;
+    if(btn.disabled) return;
+
+    var card=btn.closest('[data-coupon-card]'); if(!card) return;
+    var id=btn.getAttribute('data-coupon-id');
+    var csrf=btn.getAttribute('data-csrf')||'';
+    var qrbox=card.querySelector('[data-qrbox]');
+    var old=btn.textContent;
+
+    btn.disabled=true; btn.textContent='處理中…';
+
+    var xhr=new XMLHttpRequest();
+    xhr.open('POST',claimUrl,true);
+    xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded; charset=UTF-8');
+    xhr.onreadystatechange=function(){
+      if(xhr.readyState!==4) return;
+      var j={}; try{ j=JSON.parse(xhr.responseText||'{}'); }catch(_){}
+      if(j.ok && j.code){
+        // 按鈕 → 已領取（禁用）
+        btn.textContent='已領取';
+        btn.disabled=true;
+
+        // 右側顯示券碼/QR
+        if(qrbox){
+          var html = ''
+            + '<div class="idx-code"><div class="idx-code__label">券碼</div>'
+            + '<div class="idx-code__val" data-code>' + String(j.code).replace(/[<>&"]/g,function(s){return ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[s];}) + '</div></div>';
+          if(j.qr_img){ html += '<img loading="lazy" decoding="async" src="' + j.qr_img + '" alt="已領取 QR">'; }
+          else { html += '<div class="idx-qr-placeholder" aria-hidden="true">QR</div>'; }
+          qrbox.innerHTML = html;
+        }
+      } else {
+        btn.disabled=false; btn.textContent=old;
+        if(j.need_login){ openLoginModal(j.login_url||null); return; }
+        alert(j.msg || '暫時無法領取，請稍後再試');
+      }
+    };
+	
+    xhr.send('coupon_id='+encodeURIComponent(id)+'&csrf='+encodeURIComponent(csrf));
+  });
+
+  window.addEventListener('load',updateNav); updateNav();
+})();
+</script>
+{/if}

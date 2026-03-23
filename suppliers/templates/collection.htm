@@ -1,0 +1,137 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>{$lang.cp_home}{if $ur_here} - {$ur_here} {/if}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="styles/general.css" rel="stylesheet" type="text/css" />
+<link href="styles/main.css" rel="stylesheet" type="text/css" />
+{insert_scripts files="../js/json2.js,transport.js,common.js"}
+
+<script language="JavaScript">
+<!--
+// 这里把JS用到的所有语言都赋值到这里
+{foreach from=$lang.js_languages key=key item=item}
+var {$key} = "{$item}";
+{/foreach}
+//-->
+</script>
+</head>
+<body>
+
+<h1>
+{if $action_link}
+<span class="action-span"><a href="{$action_link.href}">{$action_link.text}</a></span>
+{/if}
+{if $action_link2}
+<span class="action-span"><a href="{$action_link2.href}">{$action_link2.text}</a>&nbsp;&nbsp;</span>
+{/if}
+<!-- ecmoban by Leah S-->
+{if $check_failure}
+<span class="action-span"><a href="{$check_failure.href}" style=" color:  #ff6600">{$check_failure.text}</a></span>
+{/if}
+{if $already_check}
+<span class="action-span"><a href="{$already_check.href}" style=" color: #009999">{$already_check.text}</a></span>
+{/if}
+{if $not_check}
+<span class="action-span"><a href="{$not_check.href}" style=" color:#ff3300">{$not_check.text}</a></span>
+{/if}
+<!-- ecmoban by Leah E-->
+<span class="action-span1"><a href="index.php?act=main">{$lang.cp_home}</a> </span><span id="search_id" class="action-span1">- 采集商品 </span>
+<div style="clear:both"></div>
+</h1>
+
+<form action="collection.php" method="post">
+<table>
+    <td class="label">可以採集目標網站:</td>
+    <td>
+    <select name="url">
+    <option value="rakuten.tw">rakuten.tw</option>
+    <option value="shopping.pchome.com.tw">shopping.pchome.com.tw</option>
+    <option value="shop.deparee.com.tw">shop.deparee.com.tw</option>
+    <option value="pcstore.com.tw">pcstore.com.tw</option>
+    <option value="momoshop.com.tw">momoshop.com.tw</option>
+    <option value="etmall.com.tw">etmall.com.tw</option>
+    <option value="shopping.payeasy.com.tw">shopping.payeasy.com.tw</option>
+    <option value="holione.com.tw">holione.com.tw</option>
+    <option value="incollectionmart.com">incollectionmart.com</option>
+    <option value="u-mall.com.tw">u-mall.com.tw</option>
+   <option value="pcstore.com">pcstore.com</option>
+   <option value="tw.mall.yahoo.com">tw.mall.yahoo.com</option>
+   <option value="www.obdesign.com">www.obdesign.com</option>
+   <option value="shop.ftv.com">shop.ftv.com</option>
+   <option value="bellewear.tw">bellewear.tw</option>
+   <option value="yurubra.com.tw">yurubra.com.tw</option>
+   <option value="mimingmart.com">mimingmart.com</option>
+   <option value="bracodes.com">bracodes.com</option>
+    </select><strong style="color:red;">现在可以採集的网站，不需要选择</strong>
+	</td>
+    </tr>
+     <tr>
+    <td class="label">填寫採集URL:</td>
+    <td>
+   <textarea name="url" style=" width:100%; height:200px;"></textarea><strong style="color:red;">可以输入一个或多个地址，多个地址用"，"隔开，</strong>
+	</td>
+    </tr>
+    <tr>
+    <td>
+    </td>
+    <td>
+    <input type="hidden" name="act" value="start"  />
+    <input type="hidden" id="img_id" value="0" />
+		<input type="submit" value="提交"  />
+    <input type="button" id="submit" value="商品圖片自動補全檢測" onclick="insert_pro();" />
+    </td>
+    </tr>
+</table>
+</form>
+</div>
+<div class="list-div" id="listDiv">
+</div>
+
+
+<script type="text/javascript" language="JavaScript">
+<!--
+ 
+  function insert_pro()
+  {
+    var img_id = document.getElementById('img_id').value;
+
+      if (confirm('防误操作二次确认'))
+    {   
+        if(img_id == '0'){
+           document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+        }
+        else{
+           var html = document.getElementById("listDiv").innerHTML;
+           img_id = parseInt(img_id)+1 ;
+           document.getElementById("listDiv").innerHTML = '圖片ID:'+img_id+' 开始继续補全檢測<br>'+html;
+           document.getElementById('img_id').value = img_id;
+        }
+        document.getElementById("submit").value ='继续補全檢測';
+        var callback = function(res){
+            if (res.error > 0)
+            {
+              alert(res.message);
+            }
+            else
+            {
+              var text = document.getElementById("listDiv").innerHTML;
+              if(res.content.img_id>0)
+                {
+                  document.getElementById("listDiv").innerHTML = '圖片ID:'+res.content.img_id+' 执行补全成功<br>'+text;
+                  document.getElementById('img_id').value = res.content.img_id;
+                  Ajax.call('collection.php?act=insert_pro', "img_id=" + res.content.img_id, callback, "GET", "JSON");
+                }
+            }
+        }
+        Ajax.call('collection.php?act=insert_pro', "img_id="+img_id, callback, "GET", "JSON");
+    }
+  }
+
+//-->
+</script>
+
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!-- $Id: goods_list.htm 17126 2010-04-23 10:30:26Z liuhui $ -->
+<style type="text/css">
+<!--
+.thumbnail span{position:relative;z-index:0;}
+.thumbnail:hover{background-color:transparent;z-index:50;}
+.thumbnail span{}
+.thumbnail span img{border-width:0;padding:2px;position:absolute;background-color:#FFFFE0;left:-1000px;border:1px dashed gray;visibility:hidden;color:#000;text-decoration:none;padding:5px;  width: 300px;height: 300px;}
+.thumbnail:hover img{visibility:visible;top:-30px;left:0px;}
+p{margin-top:200px}
+-->
+</style>
+
+{if $full_page}
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/colorselector.js"></script>
+
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+<!-- 商品搜索 -->
+{include file="goods_search.htm"}<input type="button" value="检查商品价格超过4%" class="button" onclick="insert_pro(1);" />
+<input type="button" value="检查商品价格超过4%" class="button" onclick="insert_pro1(1);" style="display:none"/>
+<input type="button" value="一次性销售统一设置" class="button" onclick="insert_pro4(1);"style="display:none"  />
+<input type="button" value="更新线上线下专卖" class="button" onclick="update_online_sale();" />
+<input type="button"  value="檢查一次性銷售" class="button" onclick="update_product_sale_show_set();" />
+<!-- 商品列表 -->
+<form method="post" action="" name="listForm" onsubmit="return confirmSubmit(this)">
+  <!-- start goods list -->
+  <div class="list-div" id="listDiv">
+{/if}
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>
+      <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" />
+      <a href="javascript:listTable.sort('goods_id'); ">{$lang.record_id}</a>{$sort_goods_id}
+    </th>
+    <th><a href="javascript:listTable.sort('goods_name'); ">{$lang.goods_name} </a>{$sort_goods_name} </th>
+    <th><a href="javascript:listTable.sort('goods_sn'); ">{$lang.goods_sn}</a>{$sort_goods_sn}</th>
+    <th><a href="javascript:listTable.sort('shop_price'); ">{$lang.shop_price}</a>{$sort_shop_price}</th>
+    <th>促銷</th>
+    <th><a href="javascript:listTable.sort('is_on_sale'); ">{$lang.is_on_sale}</a>{$sort_is_on_sale}</th>
+    <th><a href="javascript:listTable.sort('is_best'); ">{$lang.is_best}</a>{$sort_is_best}</th>
+    <th><a href="javascript:listTable.sort('is_new'); ">{$lang.is_new}</a>{$sort_is_new}</th>
+    <th><a href="javascript:listTable.sort('is_hot'); ">{$lang.is_hot}</a>{$sort_is_hot}</th>
+    <th><a href="javascript:listTable.sort('is_shipping'); ">免運費</a>{$sort_is_shipping}</th>
+    <th><a href="javascript:listTable.sort('online_sale_z'); ">網上專賣</a>{$sort_is_online_sale_z}</th>
+    <th><a href="javascript:listTable.sort('zb_goods'); ">直播商品</a>{$sort_is_zb_goods}</th>
+	<th><a href="javascript:listTable.sort('zhibokucun'); ">直播商品庫存</a><br/>
+	批量修改該貨品庫存
+	</th>
+    <th><a href="javascript:listTable.sort('bcyzk'); ">不參與折扣活動</a>{$sort_bcyzk}</th>
+    <th><a href="javascript:listTable.sort('sort_order'); ">{$lang.sort_order}</a>{$sort_sort_order}</th>
+    {if $use_storage}
+    <th><a href="javascript:listTable.sort('goods_number'); ">{$lang.goods_number} </a>{$sort_goods_number}</th>
+    <th>独立库存 </th>
+    {/if}
+    <th>{$lang.handler}</th>
+  <tr>
+  {foreach from=$goods_list item=goods}
+  <tr>
+    <td><input type="checkbox" name="checkboxes[]" value="{$goods.goods_id}" id="checkboxes"/>{$goods.goods_id}</td>
+    <td class="first-cell" style="{if $goods.is_promote}color:red;{/if}"><span onclick="listTable.edit(this, 'edit_goods_name', {$goods.goods_id})">
+    <a class="thumbnail" href="#">{$goods.goods_name|escape:html} 
+    <span><img {if $goods.goods_thumb1}src="{$goods.goods_thumb}"{else}src="../{$goods.goods_thumb}"{/if}  /></span></a></span></td>
+    <td><span onclick="listTable.edit(this, 'edit_goods_sn', {$goods.goods_id})">{$goods.goods_sn}</span></td>
+    <td align="right"><span onclick="listTable.edit(this, 'edit_goods_price', {$goods.goods_id})"> {$goods.shop_price}
+
+    </span></td>
+    <td>{$goods.is_promote_display}</td>
+    <td align="center"><img src="images/{if $goods.is_on_sale}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_on_sale', {$goods.goods_id})" /></td>
+    <td align="center"><img src="images/{if $goods.is_best}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_best', {$goods.goods_id})" /></td>
+    <td align="center"><img src="images/{if $goods.is_new}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_new', {$goods.goods_id})" /></td>
+    <td align="center"><img src="images/{if $goods.is_hot}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_hot', {$goods.goods_id})" /></td>
+    <td align="center"><img src="images/{if $goods.is_shipping}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_shipping', {$goods.goods_id})" /></td>
+    <td align="center"><img src="images/{if $goods.online_sale_z}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_online_sale_z', {$goods.goods_id})" /></td>
+    <td align="center"><img src="images/{if $goods.zb_goods}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_zb_goods', {$goods.goods_id})" /></td>
+    <td align="center"><span onclick="listTable.edit(this, 'edit_zhibokucun', {$goods.goods_id})">{$goods.zhibokucun}</span></td>
+	<td align="center"><img src="images/{if $goods.bcyzk}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_bcyzk', {$goods.goods_id})" /></td>
+    <td align="center"> <span onclick="listTable.edit(this, 'edit_sort_order', {$goods.goods_id})">{$goods.sort_order}</span></td>
+    {if $use_storage}
+    <td align="right"><!--<span onclick="listTable.edit(this, 'edit_goods_number', {$goods.goods_id})">-->{$goods.goods_number}<!--</span>--></td>
+    <td align="right">{if $goods.dlnum eq ''}无生成货品号{else}{$goods.dlnum}{/if}</td>
+    {/if}
+    <td align="center">
+      <a href="../goods.php?id={$goods.goods_id}" target="_blank" title="{$lang.view}"><img src="images/icon_view.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=edit&goods_id={$goods.goods_id}{if $code neq 'real_goods'}&extension_code={$code}{/if}" title="{$lang.edit}"><img src="images/icon_edit.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=copy&goods_id={$goods.goods_id}{if $code neq 'real_goods'}&extension_code={$code}{/if}" title="{$lang.copy}"><img src="images/icon_copy.gif" width="16" height="16" border="0" /></a>
+      <a href="javascript:;" onclick="listTable.remove({$goods.goods_id}, '{$lang.trash_goods_confirm}')" title="{$lang.trash}"><img src="images/icon_trash.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=product_list&goods_id={$goods.goods_id}&attr={$specifications[$goods.goods_type]}" title="{$lang.item_list}"><img src="images/icon_docs.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=add_price&goods_id={$goods.goods_id}{if $code neq 'real_goods'}&extension_code={$code}{/if}" title="價格設置">  <img src="images/icon_edit1.gif" width="16" height="16" border="0" /></a>
+     {if $goods.goods_type eq 1} <a href="goods.php?act=insert_ny_type&goods_id={$goods.goods_id}&page={$filter.page}" ><img {if $goods.pdbg}src="images/icon_add2.gif" {else} src="images/iconblack.gif"{/if} width="16" height="16" border="0" /></a>{/if}
+      <a href="javascript:void(0);" onclick="window.open('goods_nested_size.php?goods_id={$goods.goods_id}&amp;autogen=1', 'ns{$goods.goods_id}', 'width=1020,height=760,scrollbars=yes,resizable=yes');" title="{if $goods.nested_size_row_count gt 0}{if $goods.nested_size_confirmed}{$lang.nested_size_goods_list_ruler_ok}{else}{$lang.nested_size_goods_list_ruler_pending}{/if}{else}{$lang.nested_size_goods_list_ruler_empty}{/if}"><span style="display:inline-block;min-width:16px;height:16px;line-height:16px;text-align:center;border-radius:2px;font-size:11px;font-weight:bold;color:#fff;vertical-align:middle;{if $goods.nested_size_row_count gt 0}{if $goods.nested_size_confirmed}background:#1a7f37;{else}background:#e68619;{/if}{else}background:#888888;{/if}">尺</span></a>
+      {if $add_handler}
+        |
+        {foreach from=$add_handler item=handler}
+        <a href="{$handler.url}&goods_id={$goods.goods_id}" title="{$handler.title}"><img src="images/{$handler.img}" width="16" height="16" border="0" /></a>
+        {/foreach}
+      {/if}
+      {if $goods.pldr}<img src="images/no.gif">{/if}
+    </td>
+  </tr>
+  {foreachelse}
+  <tr><td class="no-records" colspan="10">{$lang.no_records}</td></tr>
+  {/foreach}
+</table>
+<!-- end goods list -->
+
+<!-- 分页 -->
+<table id="page-table" cellspacing="0">
+  <tr>
+    <td align="right" nowrap="true">
+    {include file="page.htm"}
+    </td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+
+<div>
+  <input type="hidden" name="act" value="batch" />
+  <select name="type" id="selAction" onchange="changeAction()">
+    <option value="">{$lang.select_please}</option>
+    <option value="trash">{$lang.trash}</option>
+    <option value="on_sale">{$lang.on_sale}</option>
+    <option value="not_on_sale">{$lang.not_on_sale}</option>
+    <option value="best">{$lang.best}</option>
+    <option value="not_best">{$lang.not_best}</option>
+    <option value="new">{$lang.new}</option>
+    <option value="not_new">{$lang.not_new}</option>
+    <option value="hot">{$lang.hot}</option>
+    <option value="not_hot">{$lang.not_hot}</option>
+    <option value="move_to">{$lang.move_to}</option>
+	{if $suppliers_list > 0}
+    <option value="suppliers_move_to">{$lang.suppliers_move_to}</option>
+	{/if}    
+    <option value="promotion">折扣促銷</option>
+    <option value="online_sale_z">網上專賣</option>
+    <option value="zb_goods">直播商品</option>
+     <option value="not_zb_goods">直播商品</option>
+     <option value="not_online_sale_z">取消網上專賣</option>
+    
+    <option value="not_promotion">取消促銷</option>
+    <option value="fuwu">設置服務商品</option>
+    <option value="not_fuwu">取消服務商品</option>
+    <option value="can_vip">參與會員等級折扣</option>
+    <option value="not_can_vip">不參與會員等級折扣</option>
+    <!-- <option value="volume_price">批量編輯商品數量優惠</option> -->
+    <option value="not_volume">取消數量優惠</option>
+    <option value="area_shop_price">設置online顯示地區</option>
+    <option value="dl_goods">設置代理商品</option>
+    <option value="not_dl_goods">取消代理商品</option>
+    <option value="goods_fencheng">設置供應商分成</option>
+    <option value="edit_bonus">現金券發放</option>
+    <option value="edit_integral">積分設置</option>
+  </select>
+  <span id="edit_integral" style="display:none;" name="edit_integral">
+  贈送消費積分數：<input type="text" id="p_give_integral" name="p_give_integral" value="0">
+ 贈送等級積分數：<input type="text" id="p_rank_integral" name="p_rank_integral" value="0">
+ 積分購買金額：<input type="text" id="p_integral" name="p_integral" value="0">
+  
+  </span>
+  <!--現金券發放  -->
+  
+  <select name="bonus" style="display:none;" id="bouns">
+  	{foreach from=$bouns_list item=bouns}
+    <option value="{$bouns.type_id}">{$bouns.type_name}{if $bouns.send_type == 4}{$bouns.type_money}%{else}{$bouns.type_money}{/if}</option>
+    {/foreach}
+    <option value="drop_bonus">退出發放</option>
+  </select>
+  <!--現金券發放  -->
+  <!-- 設置供應商分成  -->
+  <div id="goods_fencheng_d" style="display:none">
+  <select name="fencheng_list">
+  供應商：<option value=''>選擇供應商</option>
+  {html_options options=$suppliers_list_name_fc  selected=$smarty.get.suppliers_id}
+  </select> (不修改供應商可以不選擇)
+  分成：<input type="text" id="fen_cheng" name="fen_cheng" >
+  <select id="fenchengtype" name="fenchengtype">
+			<option value="1" >数字</option>
+			<option value="2" >百分比</option>
+  </select>
+  </div>
+  <!-- 設置供應商分成  -->
+  <!-- 設置online顯示店鋪  -->
+  <div id="area_shop_price" style="display:none">
+ 參與地區:{foreach from=$area_shop_price key=key item=arealist}
+ <input id="areaid_check_online" name="area_shop_price[]" type="checkbox" value="{$arealist.area_exchange_rate_id}"  />{$arealist.area_name}
+  {/foreach}
+   全選<input id="qxareaid_online" name="qxareaid_online" type="checkbox" onclick="handlePromote3(this.checked);">
+  </div>
+  <!-- 設置online顯示店鋪  -->
+
+  <!-- 批量編輯商品數量優惠 -->
+  <div id="plbjsl"  style="display:none">
+              <table width="100%" id="tbody-volume" align="center">
+                {foreach from=$volume_price_list item=volume_price name="volume_price_tab"}
+                <tr>
+                  <td>
+                     {if $smarty.foreach.volume_price_tab.iteration eq 1}
+                       <a href="javascript:;" onclick="addVolumePrice(this)">[+]</a>
+                     {else}
+                       <a href="javascript:;" onclick="removeVolumePrice(this)">[-]</a>
+                     {/if}
+                     {$lang.volume_number} <input type="text" id="v_number" name="volume_number[]" size="8" value="{$volume_price.number}"/>
+                     {$lang.volume_price} <input type="text" id="v_price" name="volume_price[]" size="8" value="{$volume_price.price}"/>
+                    {$lang.volume_price} <select name="volume_type[]"><option value="1">减少百分比</option><option value="3">减少指定数</option></select>
+                  </td>
+                </tr>
+                {/foreach}
+                
+              </table>
+              
+            
+  </div>
+    <span id="is_volume" style="display:none;" > 
+     <table width="100%" id="p_tbody-volume" align="center">
+     <tr>
+                  <td>
+     <a href="javascript:;" onclick="addVolumePrice_p(this)">[+]</a>
+    {$lang.volume_number} <input type="text" id="p_v_number" name="p_volume_number[]" size="8" value="{$volume_price.num}"/>
+                    折扣<input type="text" id="p_v_price" name="p_volume_price[]" size="8" value="{$volume_price.price}"/> 例如: 8折輸入80
+                     </td>
+                     </tr>
+                     </table>
+  參與地區:{foreach from=$area_shop_price key=key item=arealist}
+ <input id="vol_rate" name="vol_rate[]" type="checkbox" value="{$arealist.area_exchange_rate_id}"  />{$arealist.area_name}
+  {/foreach}
+  <input id="vol_rate_all" name="vol_rate_all" type="checkbox" onclick="handlePromote5(this.checked);"> 全選 (提示：参與的是勾選地區下所有的<br />
+  <input id="no_volume" name="no_volume" type="checkbox" value="1"/>(是否清空优惠)
+  <input name="is_volume" type="checkbox" value="1"/>(是否清空日期)<br />
+
+  修改時間：<input name="volume_start_date" type="text" id="volume_start_date" size="12" value='' readonly="readonly" />
+  <input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('volume_start_date', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>- 
+  <input name="volume_end_date" type="text" id="volume_end_date" size="12" value='' readonly="readonly" />
+  <input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('volume_end_date', '%Y-%m-%d', false, false, 'selbtn2');" value="{$lang.btn_select}" class="button"/> 
+  </span>
+  <!-- 批量編輯商品數量優惠 -->
+  <!-- 折扣促銷 -->
+  <span id="date" style="display:none;" > 
+  <input name="promotion_num" type="text" value="请输入折扣" onfocus="if(value=='请输入折扣') {value=''}" onblur="if (value=='') {value='请输入折扣'}" style="display:none;"  />
+  打9折就輸入90
+  時間：<input name="promote_start_date" type="text" id="promote_start_date" size="12" value='{$goods.promote_start_date}' readonly="readonly" />
+  <input name="selbtn3" type="button" id="selbtn3" onclick="return showCalendar('promote_start_date', '%Y-%m-%d', false, false, 'selbtn3');" value="{$lang.btn_select}" class="button"/>- 
+  <input name="promote_end_date" type="text" id="promote_end_date" size="12" value='{$goods.promote_end_date}' readonly="readonly" />
+  <input name="selbtn4" type="button" id="selbtn4" onclick="return showCalendar('promote_end_date', '%Y-%m-%d', false, false, 'selbtn4');" value="{$lang.btn_select}" class="button"/> 
+  </span>
+  <div id="area_rate" style="display:none">
+ 參與地區:{foreach from=$area_shop_price key=key item=arealist}
+ <input id="pro_rate" name="pro_rate[]" type="checkbox" value="{$arealist.area_exchange_rate_id}"  />{$arealist.area_name}
+  {/foreach}
+  <input id="pro_rate_all" name="pro_rate_all" type="checkbox" onclick="handlePromote4(this.checked);"> 全選 (提示：参與的是勾選地區下所有的店鋪)
+  <input type="checkbox" name="is_vip" value="1"  />VIP是否参与促销
+  </div>
+  
+  <select name="target_cat" style="display:none">
+    <option value="0">{$lang.select_please}</option>{$cat_list}
+  </select>
+  <!-- 折扣促銷 -->
+	{if $suppliers_list > 0}
+  <!--二级主菜单：转移供货商-->
+  <select name="suppliers_id" style="display:none">
+    <option value="-1">{$lang.select_please}</option>
+    <option value="0">{$lang.lab_to_shopex}</option>
+    {foreach name=sln from=$suppliers_list item=sl}
+      <option value="{$sl.suppliers_id}">{$sl.suppliers_name}</option>
+    {/foreach}
+  </select>
+  <!--end!-->
+	{/if}  
+  {if $code neq 'real_goods'}
+  <input type="hidden" name="extension_code" value="{$code}" />
+  {/if}
+  <input type="submit" value="{$lang.button_submit}" id="btnSubmit" name="btnSubmit" class="button" disabled="true" />
+ 
+  <input type="hidden" name="pages" id="pages" value="{$page}"/>{$page_jump}
+
+</div>
+</form>
+
+<script type="text/javascript">
+
+
+
+uselastfilter = {$uselastfilter};
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+	  var page = document.getElementById('pages').value ;
+	  if(page>1)
+		  {
+		  listTable.gotoPage(page);
+		  }
+	  
+    startCheckOrder(); // 开始检查订单
+    document.forms['listForm'].reset();
+    var sousp =window.sessionStorage.getItem("sousp");
+    if(uselastfilter ==1&&sousp==1)
+    {
+    	
+    	//document.getElementById('sous').innerHTML = window.sessionStorage.getItem("sous");
+    	document.forms['searchForm'].elements['cat_id'].value = window.sessionStorage.getItem("sous");
+    	document.forms['searchForm'].elements['brand_id'].value = window.sessionStorage.getItem("sous1");
+    	window.sessionStorage.clear();
+    }
+  }
+
+  /**
+   * @param: bool ext 其他条件：用于转移分类
+   */
+  function confirmSubmit(frm, ext)
+  {
+      if (frm.elements['type'].value == 'trash')
+      {
+          return confirm(batch_trash_confirm);
+      }else if (frm.elements['type'].value == 'not_best')
+      {
+          return confirm('確定取消精品');
+      }
+      else if (frm.elements['type'].value == 'not_new')
+      {
+          return confirm('確定取消新品');
+      }
+      else if (frm.elements['type'].value == 'not_hot')
+      {
+          return confirm('確定取消熱銷');
+      }
+      else if (frm.elements['type'].value == 'not_promotion')
+      {
+          return confirm('確定取消促銷');
+      }
+      else if (frm.elements['type'].value == 'not_on_sale')
+      {
+          return confirm(batch_no_on_sale);
+      }
+      else if (frm.elements['type'].value == 'move_to')
+      {
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['target_cat'].value != 0;
+      }
+      else if (frm.elements['type'].value == '')
+      {
+          return false;
+      }else if (frm.elements['type'].value == 'volume_price')
+      {
+    	  if(document.getElementById('v_number').value==''||document.getElementById('v_price').value=='')
+    		  {
+    		     alert('請填寫完整數據');
+    		     return false;
+         		 
+    		  }
+    	  
+      }
+	  else if (frm.elements['type'].value == 'not_volume'){
+		  if(document.getElementById('no_volume').checked==false){
+		  	if(document.getElementById('p_v_number').value==''||document.getElementById('p_v_price').value=='')
+    		  {
+    		     alert('請填寫完整數據');
+    		     return false;
+         		 
+    		  }
+			 var ids = document.getElementsByName('vol_rate[]');      
+			 var is_check = true;
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+						if(ids[i].checked == true){
+							is_check = false;
+							break
+						}
+	    	    } 
+				if(is_check){
+					alert('請填选择地区');
+    		     	return false;
+				}
+		  }
+	  }
+	  //折扣促銷
+	  else if (frm.elements['type'].value == 'promotion')
+      {
+         
+         
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['promotion_num'].value != 0;
+      }
+      else if(frm.elements['type'].value == 'goods_fencheng')
+      {
+    	  if(document.getElementById('fen_cheng').value == '')
+    		{
+    		  alert('請填寫分成數');
+    		  return false;
+    		}
+      }
+      else
+      {
+          return true;
+      }
+  }
+
+  function changeAction()
+  {
+      var frm = document.forms['listForm'];
+
+      // 切换分类列表的显示
+      frm.elements['target_cat'].style.display = frm.elements['type'].value == 'move_to' ? '' : 'none';
+      
+     
+      document.getElementById('goods_fencheng_d').style.display = frm.elements['type'].value == 'goods_fencheng' ? '' : 'none';
+      document.getElementById('area_shop_price').style.display = frm.elements['type'].value == 'area_shop_price' ? '' : 'none';
+     
+      document.getElementById('bouns').style.display = frm.elements['type'].value == 'edit_bonus' ? '' : 'none';
+      document.getElementById('edit_integral').style.display = frm.elements['type'].value == 'edit_integral' ? '' : 'none';
+      
+      
+	  //折扣二级显示
+	  document.getElementById('plbjsl').style.display = frm.elements['type'].value == 'volume_price' ? '' : 'none';
+	  document.getElementById('is_volume').style.display = frm.elements['type'].value == 'not_volume' ? '' : 'none';
+	   frm.elements['promotion_num'].style.display = frm.elements['type'].value == 'promotion' ? '' : 'none';
+			document.getElementById('date').style.display=frm.elements['type'].value == 'promotion' ? '' : 'none';	
+			document.getElementById('area_rate').style.display=frm.elements['type'].value == 'promotion' ? '' : 'none';	
+			{if $suppliers_list > 0}
+      frm.elements['suppliers_id'].style.display = frm.elements['type'].value == 'suppliers_move_to' ? '' : 'none';
+			{/if}
+
+ 
+  }
+  
+  
+{/literal}
+
+
+
+
+
+	  /**
+	   * 鏂板?涓€涓?紭鎯犱环鏍
+	   */
+	  function addVolumePrice(obj)
+	  {
+	    var src      = obj.parentNode.parentNode;
+	    var tbl      = document.getElementById('tbody-volume');
+          
+	    var validator  = new Validator('listForm');
+	    
+	    checkVolumeData("0",validator);
+	    
+	    if (!validator.passed())
+	    {
+	      return false;
+	    }
+
+	    var row  = tbl.insertRow(tbl.rows.length);
+	    var cell = row.insertCell(-1);
+	    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice)(.*)(\[)(\+)/i, "$1removeVolumePrice$3$4-");
+
+	    var number_list = document.getElementsByName("volume_number[]");
+	    var price_list  = document.getElementsByName("volume_price[]");
+
+	    number_list[number_list.length-1].value = "";
+	    price_list[price_list.length-1].value   = "";
+	  }
+
+	  /**
+	   * 鍒犻櫎浼樻儬浠锋牸
+	   */
+	  function removeVolumePrice(obj)
+	  {
+	    var row = rowindex(obj.parentNode.parentNode);
+	    var tbl = document.getElementById('tbody-volume');
+
+	    tbl.deleteRow(row);
+	  }
+	  /**
+	   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+	   */
+	  function checkVolumeData(isSubmit,validator)
+	  {
+	    var volumeNum = document.getElementsByName("volume_number[]");
+	    var volumePri = document.getElementsByName("volume_price[]");
+	    var numErrNum = 0;
+	    var priErrNum = 0;
+
+	    for (i = 0 ; i < volumePri.length ; i ++)
+	    {
+	      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_num_not_null);
+	        numErrNum++;
+	      }
+
+	      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_num_not_number);
+	        numErrNum++;
+	      }
+
+	      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_price_not_null);
+	        priErrNum++;
+	      }
+
+	      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_price_not_number);
+	        priErrNum++;
+	      }
+	    }
+	  }
+
+	  function handlePromote3(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('area_shop_price[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('area_shop_price[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+	  
+	  /**
+	   * 鏂板?涓€涓?紭鎯犱环鏍
+	   */
+	  function addVolumePrice_p(obj)
+	  {
+	    var src      = obj.parentNode.parentNode;
+	    var tbl      = document.getElementById('p_tbody-volume');
+
+	    var validator  = new Validator('theForm');
+	    checkVolumeData_p("0",validator);
+	    if (!validator.passed())
+	    {
+	      return false;
+	    }
+
+	    var row  = tbl.insertRow(tbl.rows.length);
+	    var cell = row.insertCell(-1);
+	    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_p)(.*)(\[)(\+)/i, "$1removeVolumePrice_p$3$4-");
+
+	    var number_list = document.getElementsByName("p_volume_number[]");
+	    var price_list  = document.getElementsByName("p_volume_price[]");
+
+	    number_list[number_list.length-1].value = "";
+	    price_list[price_list.length-1].value   = "";
+	  }
+	  /**
+	   * 鍒犻櫎浼樻儬浠锋牸
+	   */
+	  function removeVolumePrice_p(obj)
+	  {
+	    var row = rowindex(obj.parentNode.parentNode);
+	    var tbl = document.getElementById('p_tbody-volume');
+
+	    tbl.deleteRow(row);
+	  }
+	  /**
+	   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+	   */
+	  function checkVolumeData_p(isSubmit,validator)
+	  {
+	    var volumeNum = document.getElementsByName("p_volume_number[]");
+	    var volumePri = document.getElementsByName("p_volume_price[]");
+	    var numErrNum = 0;
+	    var priErrNum = 0;
+
+	    for (i = 0 ; i < volumePri.length ; i ++)
+	    {
+	      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_num_not_null);
+	        numErrNum++;
+	      }
+
+	      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_num_not_number);
+	        numErrNum++;
+	      }
+
+	      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_price_not_null);
+	        priErrNum++;
+	      }
+
+	      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_price_not_number);
+	        priErrNum++;
+	      }
+	    }
+	  }
+	  /**
+	   * 鏂板?涓€涓?紭鎯犱环鏍
+	   */
+	  function addVolumePrice_p_sn(obj)
+	  {
+	    var src      = obj.parentNode.parentNode;
+	    var tbl      = document.getElementById('p_sn_tbody-volume');
+
+	    var validator  = new Validator('theForm');
+	    checkVolumeData_p_sn("0",validator);
+	    if (!validator.passed())
+	    {
+	      return false;
+	    }
+
+	    var row  = tbl.insertRow(tbl.rows.length);
+	    var cell = row.insertCell(-1);
+	    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_p_sn)(.*)(\[)(\+)/i, "$1removeVolumePrice_p_sn$3$4-");
+
+	    var number_list = document.getElementsByName("p_sn_volume_number[]");
+	    var price_list  = document.getElementsByName("p_sn_volume_price[]");
+
+	    number_list[number_list.length-1].value = "";
+	    price_list[price_list.length-1].value   = "";
+	  }
+	  /**
+	   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+	   */
+	  function checkVolumeData_p_sn(isSubmit,validator)
+	  {
+	    var volumeNum = document.getElementsByName("p_sn_volume_number[]");
+	    var volumePri = document.getElementsByName("p_sn_volume_price[]");
+	    var numErrNum = 0;
+	    var priErrNum = 0;
+
+	    for (i = 0 ; i < volumePri.length ; i ++)
+	    {
+	      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_num_not_null);
+	        numErrNum++;
+	      }
+
+	      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_num_not_number);
+	        numErrNum++;
+	      }
+
+	      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_price_not_null);
+	        priErrNum++;
+	      }
+
+	      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_price_not_number);
+	        priErrNum++;
+	      }
+	    }
+	  }
+	  function handlePromote4(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('pro_rate[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('pro_rate[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+	  function handlePromote5(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('vol_rate[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('vol_rate[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+	  
+	  
+	  
+	  function insert_pro(areaid)
+	  {
+	   if (confirm('防误操作二次确认'))
+	   {
+	 	//window.alert(area_id);
+	 	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+	 			var callback = function(res)
+	 			{
+	                if (res.error > 0)
+	                {
+	                   alert(res.message);
+	                }
+	 			   else
+	 		       {
+	 				   
+	 				   //alert(res.content.goods_id);
+	 				   var text = document.getElementById("listDiv").innerHTML
+	 			      if(res.content.goods_id>0)
+	 			    	  {
+	 						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+'--'+res.content.count+res.content.hk+res.content.cj+' <br>'+text;
+	 			    	  	Ajax.call('goods.php?act=insert_pro_test', "goods_id=" + res.content.goods_id+"&areaid="+areaid, callback, "GET", "JSON");
+	 			    	  }
+	 		       }
+	 		   }
+	            Ajax.call('goods.php?act=insert_pro_test', "goods_id=0&areaid="+areaid, callback, "GET", "JSON");
+	   }
+	  }
+	  function insert_pro4(areaid)
+	  {
+	   if (confirm('防误操作二次确认'))
+	   {
+	 	//window.alert(area_id);
+	 	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+	 			var callback = function(res)
+	 			{
+	                if (res.error > 0)
+	                {
+	                   alert(res.message);
+	                }
+	 			   else
+	 		       {
+	 				   
+	 				   //alert(res.content.goods_id);
+	 				   var text = document.getElementById("listDiv").innerHTML
+	 			      if(res.content.goods_id>0)
+	 			    	  {
+	 						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+'--'+res.content.count+res.content.hk+res.content.cj+' <br>'+text;
+	 			    	  	Ajax.call('goods.php?act=insert_pro_test_cm', "goods_id=" + res.content.goods_id+"&areaid="+areaid, callback, "GET", "JSON");
+	 			    	  }
+	 		       }
+	 		   }
+	            Ajax.call('goods.php?act=insert_pro_test_cm', "goods_id=0&areaid="+areaid, callback, "GET", "JSON");
+	   }
+	  }
+	  function insert_pro1(areaid)
+	  {
+	   if (confirm('防误操作二次确认'))
+	   {
+	 	//window.alert(area_id);
+	 	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+	 			var callback = function(res)
+	 			{
+	                if (res.error > 0)
+	                {
+	                   alert(res.message);
+	                }
+	 			   else
+	 		       {
+	 				   
+	 				   //alert(res.content.goods_id);
+	 				   var text = document.getElementById("listDiv").innerHTML
+	 			      if(res.content.goods_id>0)
+	 			    	  {
+	 						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+'--'+res.content.count+res.content.hk+res.content.cj+' <br>'+text;
+	 			    	  	Ajax.call('goods.php?act=insert_pro_test2', "goods_id=" + res.content.goods_id+"&areaid="+areaid, callback, "GET", "JSON");
+	 			    	  }
+	 		       }
+	 		   }
+	            Ajax.call('goods.php?act=insert_pro_test2', "goods_id=0&areaid="+areaid, callback, "GET", "JSON");
+	   }
+	  }
+	  function update_online_sale()
+	  {
+	   if (confirm('防误操作二次确认'))
+	   {
+	 	//window.alert(area_id);
+	 	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+	 			var callback = function(res)
+	 			{
+	                if (res.error > 0)
+	                {
+	                   alert(res.message);
+	                }
+	 			   else
+	 		       {
+	 				   
+	 				   //alert(res.content.goods_id);
+	 				   var text = document.getElementById("listDiv").innerHTML
+	 			      if(res.content.goods_id>0)
+	 			    	  {
+	 						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+'--'+res.content.count+' <br>'+text;
+	 			    	  	Ajax.call('goods.php?act=update_online_sale', "goods_id=" + res.content.goods_id, callback, "GET", "JSON");
+	 			    	  }
+	 		       }
+	 		   }
+	            Ajax.call('goods.php?act=update_online_sale', "goods_id=0", callback, "GET", "JSON");
+	   }
+	  }
+	  //檢查全部貨品一次性銷售關聯是否顯示
+	  function update_product_sale_show_set()
+	  {
+	   if (confirm('防误操作二次确认'))
+	   {
+	 	//window.alert(area_id);
+	 	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+	 			var callback = function(res)
+	 			{
+	                if (res.error > 0)
+	                {
+	                   alert(res.message);
+	                }
+	 			   else
+	 		       {
+	 				   
+	 				   //alert(res.content.code);
+	 				   var text = document.getElementById("listDiv").innerHTML;
+	 			      if(res.content.num>0)
+	 			    	{
+	 						document.getElementById("listDiv").innerHTML = res.content.num+'條碼:<br>'+res.content.code+' 執行完成 <br>'+text;
+	 			    	  	Ajax.call('goods.php?act=update_product_sale_show', "num=" + res.content.num, callback, "GET", "JSON");
+	 			    	  }
+	 		       }
+	 		   }
+	      Ajax.call('goods.php?act=update_product_sale_show', "num=0", callback, "GET", "JSON");
+	   }
+	  }
+	  
+</script>
+{include file="pagefooter.htm"}
+{/if}

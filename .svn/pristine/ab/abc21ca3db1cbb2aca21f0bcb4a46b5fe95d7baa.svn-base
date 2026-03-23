@@ -1,0 +1,6 @@
+{if $goods.id > 0}
+<a href="{$goods.url}" title="{$goods.name|escape}{if $goods.keywords} - {$goods.keywords}{/if}" class="inline-block text-center bg-[#a86f52] !text-white font-bold py-2 px-5 rounded-lg text-base hover:bg-[#935d44] hover:!text-white transition">
+  {$lang.ljck}
+</a>
+{/if}
+

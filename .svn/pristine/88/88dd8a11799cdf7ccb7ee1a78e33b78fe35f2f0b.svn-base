@@ -1,0 +1,20 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+
+<div class="left-side box-w15">
+    <div class="left-nav">
+        <dl class="side-btm">
+          <dt><a><span class="btm"></span>我的賬戶</a></dt>
+          <dd><a href="user.php" {if $action eq 'default'}class="curs"{/if}>歡迎頁</a></dd>
+          <!--<dd><a href="user.php?act=profile"{if $action eq 'profile'}class="curs"{/if}>用戶信息</a></dd>
+          <dd><a href="user.php?act=message_list"{if $action eq 'message_list'}class="curs"{/if}>我的留言</a></dd>-->
+          <dd><a href="user.php?act=order_list&type=order_list"{if $action eq 'order_list' || $action eq 'order_detail'}class="curs"{/if}>我的訂單</a></dd>
+          <!--<dd><a href="user.php?act=account_log" {if $action eq 'default'}class="curs"{/if}>資金管理</a></dd>   
+          <dd><a href="user.php?act=bonus" {if $action eq 'default'}class="curs"{/if}>現金券管理</a></dd>-->    
+         
+          <!-- {if $affiliate.on eq 1} -->
+          <dd><a href="user.php?act=affiliate"{if $action eq 'affiliate'}class="curs"{/if}>{$lang.label_affiliate}</a></dd>                           <!-- {/if} -->
+           
+        </dl>
+    </div>
+</div>

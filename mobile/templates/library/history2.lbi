@@ -1,0 +1,19 @@
+<!-- 修改部分 添加历史浏览-->
+				<div class="his-product-list box">
+					<div class="box-w100">
+						<div class="index-title text-center">歷史瀏覽</div>
+					</div>
+					 <!-- {foreach from=$list item=goods name=name}-->
+					<div class="box-w50">
+						<a class="product-box" href="{$goods.url}">
+							<div class="cover" style="background-image:url('../{$goods.goods_thumb}') ;"></div>
+							<div class="info">
+								<div class="title">{$goods.goods_name}</div>
+							</div>
+						</a>
+					</div>
+					<!-- {/foreach} -->
+					
+				</div>
+				
+				<!-- end 修改部分 -->

@@ -1,0 +1,592 @@
+<!-- goods_card.lbi -->
+<div class="card"
+     data-id="{$goods.goods_id}"
+	  data-base-price="{$goods.shop_price|default:0}" 
+     data-gallery='[{"src":"/{$goods.goods_thumb}"}{foreach from=$goods.gallery item=img}, {"src":"/{$img}"}{/foreach}]'>
+
+  <!-- 主圖 -->
+  <div class="main-image">
+    <img loading="lazy" class="main-img" src="/{$goods.goods_thumb}" alt="{$goods.goods_name|escape}" />
+  </div>
+
+  <!-- 縮圖切換 -->
+  <div class="thumb-gallery">
+    <button class="thumb-prev">←</button>
+    <div class="thumb-container"></div>
+    <button class="thumb-next">→</button>
+  </div>
+
+  <!-- 商品資訊 -->
+  <div class="info">
+    <div class="name">{$goods.goods_name|escape}</div>
+    <div class="price">
+      <span id="price_{$goods.goods_id}">  <!-- 添加价格容器ID -->
+        {if $goods.promote_price}
+          {$goods.promote_price}
+          <span class="old-price">{$goods.shop_price}</span>
+        {else}
+          {$goods.shop_price}
+        {/if}
+      </span>
+    </div>
+	<div id="stock-info_{$goods.goods_id}" class="stock-info" style="display:none"></div> <!-- 添加库存信息容器 -->
+    <div class="mobile-actions">
+      <button class="detail-btn" data-url="goods.php?id={$goods.goods_id}">查看詳情</button>
+      <button class="cart-btn">尺碼</button>
+    </div>
+  </div>
+
+  <!-- PC 展開屬性 -->
+  <div class="attrs">
+  <!-- 添加隐藏字段兼容旧表单 -->
+  <input type="hidden" name="attr_{$goods.goods_id}" id="attr_main_{$goods.goods_id}">
+  <input type="hidden" name="number_{$goods.goods_id}" value="1">
+ {include file="library/attrs_inner.lbi" goods=$goods }
+    <button class="add-cart-btn">加入購物車</button>
+    <button class="cancel-cart-btn">✕ 取消</button>
+  </div>
+
+  <!-- 手機彈窗屬性 -->
+  <div class="popup-attrs hidden">
+    <div class="popup-inner">
+      <div class="popup-title">請選擇商品屬性</div>
+      {include file="library/attrs_inner.lbi" goods=$goods }
+      <button class="add-cart-confirm">確認加入購物車</button>
+      <button class="popup-close">取消</button>
+    </div>
+  </div>
+</div>
+
+
+<style>
+.stock-info {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+.card {
+  position: relative; /* ✅ 讓 .attrs 定位依附在這 */
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 4px;
+  margin: 4px;
+  background: white;
+}
+.main-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.thumb-gallery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.thumb-container {
+  display: flex;
+  gap: 6px;
+  overflow: hidden;
+}
+.thumb-container img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+.thumb-prev, .thumb-next {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #666;
+}
+.thumb-prev:disabled, .thumb-next:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+.info .name {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.info .price {
+  color: #c99d6c;
+  font-weight: bold;
+}
+.old-price {
+  text-decoration: line-through;
+  color: #aaa;
+  font-size: 13px;
+  margin-left: 6px;
+}
+.mobile-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.detail-btn, .cart-btn {
+  flex: 1;
+  padding: 8px;
+  margin: 0 4px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.detail-btn {
+  background: #eee;
+  color: #333;
+}
+.cart-btn {
+  background: #d4a76a;
+  color: white;
+  transition: background 0.2s ease;
+}
+.cart-btn:hover {
+  background: #c69544;
+}
+.attrs {
+  display: none;
+  position: absolute;     /* ✅ 浮起來 */
+  top: 100%;              /* ✅ 貼在卡片底部 */
+  left: 0;                /* ✅ 從左側對齊 */
+  width: 100%;            /* ✅ 與 .card 同寬 */
+  z-index: 30;
+  padding: 10px 12px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* ❌ 要刪除這段，不然整卡滑過都會顯示 */
+.card:hover .attrs {
+  display: block;
+}
+
+
+@media (max-width: 1023px) {
+  .attrs {
+    display: none !important;
+  }
+}
+.attr-label {
+  display: inline-block;
+  background: #f0f0f0;
+  padding: 4px 10px;
+  margin: 4px;
+  border-radius: 16px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.attr-label.active {
+  background: #f97f2f;
+  color: #fff;
+}
+.add-cart-btn, .add-cart-confirm {
+  background: #f97f2f;
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 24px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.cancel-cart-btn, .popup-close {
+  background: transparent;
+  border: none;
+  color: #888;
+  margin-left: 8px;
+  cursor: pointer;
+}
+.popup-attrs {
+  display: flex;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  align-items: center;
+  justify-content: center;
+}
+.popup-attrs.hidden {
+  display: none !important;
+}
+.popup-inner {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+}
+.popup-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+@media (max-width: 767px) {
+  .detail-btn, .cart-btn {
+    padding: 6px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+}
+/* 在样式部分添加以下代码 */
+.attr-label.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f8f8f8;
+  color: #999;
+  position: relative;
+  overflow: hidden;
+}
+
+.attr-label.disabled:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #999;
+}
+
+.soldout-tag {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  background: rgba(217, 83, 79, 0.9);
+  color: white;
+  font-size: 10px;
+  padding: 0 3px;
+  border-radius: 3px;
+  line-height: 14px;
+}
+</style>
+<!--{literal}-->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // 防重复点击的全局标志
+  let isAddingToCart = false;
+  
+  // 规格选择同步
+  function syncAttrSelection(card, groupKey, valueId) {
+    card.querySelectorAll(`.attr-group[data-group="${groupKey}"]`).forEach(group => {
+      group.querySelectorAll('.attr-label').forEach(label => {
+        const isTarget = label.dataset.valueId === valueId;
+        label.classList.toggle('active', isTarget);
+      });
+    });
+  }
+
+  // 更新价格和库存
+  function updatePriceAndStock(card) {
+    const goodsId = card.dataset.id;
+    const basePrice = parseFloat(card.dataset.basePrice);
+    const specs = getSelectedSpecs(card);
+
+    const params = new URLSearchParams();
+    params.append('act', 'category_price');
+    params.append('goodsid', goodsId);
+    params.append('attr', specs.join(','));
+    
+    fetch(`goods.php?${params.toString()}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.error === 0) {
+          // 更新价格显示
+          const priceEle = card.querySelector(`#price_${goodsId}`);
+          if (priceEle) {
+            const newPrice = basePrice + parseFloat(data.result);
+           // priceEle.innerHTML = `${data.area_rate_code} $${newPrice.toFixed(2)}`;
+            if (data.promote_price) {
+             // priceEle.innerHTML += `<span class="old-price">${data.shop_price}</span>`;
+            }
+          }
+          
+          // 更新库存信息
+          const stockEle = card.querySelector(`#stock-info_${goodsId}`);
+          if (stockEle) {
+            stockEle.innerHTML = data.stock_info || '库存充足';
+            stockEle.style.display = 'none';
+          }
+          
+          // 同步PC端和移动端属性HTML
+          const pcContainer = card.querySelector('.attrs .specs-container');
+          const mobileContainer = card.querySelector('.popup-attrs .specs-container');
+          if (pcContainer && mobileContainer) {
+            pcContainer.innerHTML = data.attr_html;
+            mobileContainer.innerHTML = data.attr_html;
+          }
+        }
+      })
+      .catch(console.error);
+  }
+
+  // 获取已选规格的ID数组
+  function getSelectedSpecs(card) {
+    return Array.from(card.querySelectorAll('.attr-label.active')).map(el => 
+      `${el.dataset.valueId}_${el.closest('.attr-group').dataset.group}`
+    );
+  }
+
+  // 处理属性点击 - 修复多次触发问题
+  function handleAttrClick(event) {
+    const label = event.target.closest('.attr-label:not(.disabled)');
+    if (!label) return;
+    
+    event.stopPropagation();
+    event.stopImmediatePropagation(); // 关键修复：阻止其他事件监听器
+    
+    const group = label.closest('.attr-group');
+    if (!group) return;
+    
+    const groupKey = group.dataset.group;
+    const valueId = label.dataset.valueId;
+    const card = label.closest('.card');
+
+    syncAttrSelection(card, groupKey, valueId);
+    card.debouncedUpdate?.(card);
+  }
+
+  // 初始化商品卡片 - 修复多次绑定问题
+  function initCard(card) {
+    // 移除旧的事件监听器
+    card.removeEventListener('click', handleAttrClick);
+    
+    // 添加新的事件监听器
+    card.addEventListener('click', handleAttrClick);
+    
+    // 设置防抖更新
+    card.debouncedUpdate = debounce(updatePriceAndStock, 300);
+    
+    // 初始化其他组件
+    initGallery(card);
+    initCartButtons(card);
+  }
+
+  // 初始化所有卡片
+  document.querySelectorAll('.card').forEach(initCard);
+
+  // 初始化图库
+  function initGallery(card) {
+    const goodsId = card.dataset.id;
+    const mainImg = card.querySelector('.main-img');
+    const thumbContainer = card.querySelector('.thumb-container');
+    let galleryRaw = card.dataset.gallery;
+    
+    try {
+      if (!galleryRaw.trim().endsWith(']')) galleryRaw += ']';
+      const gallery = JSON.parse(galleryRaw).map(img => img.src);
+
+      let currentPage = 0;
+      const renderThumbs = (page) => {
+        thumbContainer.innerHTML = '';
+        const start = page * 4;
+        const end = Math.min(start + 4, gallery.length);
+        
+        for (let i = start; i < end; i++) {
+          const thumb = document.createElement('img');
+          thumb.src = gallery[i];
+          thumb.addEventListener('click', () => mainImg.src = gallery[i]);
+          thumbContainer.appendChild(thumb);
+        }
+        
+        const prevBtn = card.querySelector('.thumb-prev');
+        const nextBtn = card.querySelector('.thumb-next');
+        if (prevBtn) prevBtn.disabled = (page === 0);
+        if (nextBtn) nextBtn.disabled = (end >= gallery.length);
+      };
+
+      renderThumbs(currentPage);
+      
+      const prevBtn = card.querySelector('.thumb-prev');
+      const nextBtn = card.querySelector('.thumb-next');
+      prevBtn?.addEventListener('click', () => currentPage > 0 && renderThumbs(--currentPage));
+      nextBtn?.addEventListener('click', () => (currentPage + 1) * 4 < gallery.length && renderThumbs(++currentPage));
+    } catch (e) {
+      console.error('Gallery error:', e);
+    }
+  }
+
+  // 初始化购物车按钮
+  function initCartButtons(card) {
+    const goodsId = card.dataset.id;
+    const cartBtn = card.querySelector('.cart-btn');
+    const popup = card.querySelector('.popup-attrs');
+    const popupClose = card.querySelector('.popup-close');
+    const pcCartBtn = card.querySelector('.add-cart-btn');
+    const addCartConfirm = card.querySelector('.add-cart-confirm');
+    const detailBtn = card.querySelector('.detail-btn');
+
+    // 移动端规格弹窗
+    cartBtn?.addEventListener('click', () => {
+      card.querySelectorAll('.attr-group').forEach(group => {
+        const activeLabel = group.querySelector('.attr-label.active');
+        if (activeLabel) {
+          const groupKey = group.dataset.group;
+          const valueId = activeLabel.dataset.valueId;
+          syncAttrSelection(popup, groupKey, valueId);
+        }
+      });
+      popup.classList.remove('hidden');
+    });
+
+    popupClose?.addEventListener('click', () => popup.classList.add('hidden'));
+
+    // PC端加入购物车（防重复点击）
+    if (pcCartBtn) {
+      // 移除旧的事件监听器
+      const oldHandler = pcCartBtn._oldClickHandler;
+      if (oldHandler) {
+        pcCartBtn.removeEventListener('click', oldHandler);
+      }
+      
+      // 创建新的事件处理函数
+      const clickHandler = () => {
+        if (isAddingToCart) return;
+        
+        const valid = validateSelection(card.querySelector('.attrs'));
+        if (!valid) {
+          // 使用控制台日志替代多次弹窗
+          alert('请选择所有商品属性');
+          return;
+        }
+        
+        // 禁用按钮并显示加载状态
+        pcCartBtn.disabled = true;
+        const originalText = pcCartBtn.textContent;
+        pcCartBtn.textContent = '處理中...';
+        
+        isAddingToCart = true;
+        
+        sendAddToCart(goodsId, getSelectedText(card.querySelector('.attrs')), () => {
+          // 请求完成后恢复按钮状态
+          pcCartBtn.disabled = false;
+          pcCartBtn.textContent = originalText;
+          isAddingToCart = false;
+        });
+      };
+      
+      // 保存对新函数的引用
+      pcCartBtn._oldClickHandler = clickHandler;
+      pcCartBtn.addEventListener('click', clickHandler);
+    }
+
+    // 移动端加入购物车（防重复点击）
+    if (addCartConfirm) {
+      // 移除旧的事件监听器
+      const oldHandler = addCartConfirm._oldClickHandler;
+      if (oldHandler) {
+        addCartConfirm.removeEventListener('click', oldHandler);
+      }
+      
+      // 创建新的事件处理函数
+      const clickHandler = () => {
+        if (isAddingToCart) return;
+        
+        const valid = validateSelection(popup);
+        if (!valid) {
+          // 使用控制台日志替代多次弹窗
+          alert('请选择所有商品属性');
+          return;
+        }
+        
+        // 禁用按钮并显示加载状态
+        addCartConfirm.disabled = true;
+        const originalText = addCartConfirm.textContent;
+        addCartConfirm.textContent = '處理中...';
+        
+        isAddingToCart = true;
+        
+        sendAddToCart(goodsId, getSelectedText(popup), () => {
+          popup.classList.add('hidden');
+          // 请求完成后恢复按钮状态
+          addCartConfirm.disabled = false;
+          addCartConfirm.textContent = originalText;
+          isAddingToCart = false;
+        });
+      };
+      
+      // 保存对新函数的引用
+      addCartConfirm._oldClickHandler = clickHandler;
+      addCartConfirm.addEventListener('click', clickHandler);
+    }
+
+    // 详情按钮
+    detailBtn?.addEventListener('click', (e) => {
+      window.open(e.currentTarget.dataset.url, '_blank');
+    });
+  }
+
+  // 验证是否所有规格都已选择
+  function validateSelection(container) {
+    return Array.from(container.querySelectorAll('.attr-group'))
+      .every(group => group.querySelector('.attr-label.active'));
+  }
+
+
+  
+  // 获取选中规格的ID值数组
+function getSelectedText(container) {
+  return Array.from(container.querySelectorAll('.attr-group'))
+    .map(group => {
+      const activeLabel = group.querySelector('.attr-label.active');
+      return activeLabel ? activeLabel.getAttribute('data-value-id') : null;
+    })
+    .filter(Boolean); // 过滤掉空值
+}
+
+  // 发送加入购物车请求（添加回调）
+function sendAddToCart(goodsId, spec, callback) {
+  // 创建与旧版兼容的goods对象
+  const goods = {
+    sty: 0,            // 默认值
+    quick: 1,          // 默认值
+    spec: spec,        // 使用传入的规格数组
+    goods_id: goodsId, // 商品ID
+    number: 1,         // 默认数量
+    parent: 0          // 默认值
+  };
+
+  // 转换为URL编码格式
+  const encodedData = `goods=${encodeURIComponent(JSON.stringify(goods))}`;
+  
+  fetch('flow.php?step=add_to_cart1', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: encodedData
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.error > 0 ? data.message : '已成功加入購物車！');
+    callback();
+  })
+  .catch(error => {
+    console.error('加入购物车失败:', error);
+    alert('操作失败，请重试');
+    callback();
+  });
+}
+
+  // 防抖函数
+  function debounce(func, wait) {
+    let timeout;
+    return (...args) => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+  }
+});
+</script>
+<!--{/literal}-->

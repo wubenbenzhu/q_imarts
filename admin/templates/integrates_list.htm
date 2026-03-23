@@ -1,0 +1,80 @@
+<!-- $Id: integrates_list.htm 15716 2009-03-06 03:22:25Z sunxiaodong $ -->
+{include file="pageheader.htm"}
+<!-- start integrate plugins list -->
+<div class="form-div">
+  {$lang.user_help}
+  <input type="button" value="导入webpos会员" class="button" onclick="insert_user();" />
+</div>
+<div class="list-div" id="listDiv">
+<table cellspacing='1' cellpadding='3'>
+  <tr>
+    <th>{$lang.integrate_name}</th>
+    <th>{$lang.integrate_version}</th>
+    <th>{$lang.integrate_author}</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$modules item=module}
+  <tr>
+    <td class="first-cell">{$module.name}</td>
+    <td>{$module.version}</td>
+    <td><a href="{$module.website}">{$module.author}</a></td>
+    <td align="center">
+      {if $module.installed == 1}
+      <a href="integrate.php?act=setup&code={$module.code}">{$lang.setup}</a>{if $allow_set_points}&nbsp;<a href="integrate.php?act=points_set&code={$module.code}">{$lang.points_set}</a>{/if}
+      {else}
+      <a {if $module.code neq "ecshop"}href="javascript:confirm_redirect('{$lang.install_confirm}', 'integrate.php?act=install&code={$module.code}')"{else}href="integrate.php?act=install&code={$module.code}" {/if}>{$lang.install}</a>
+      {/if}
+    </td>
+  </tr>
+  {/foreach}
+</table>
+</div>
+<!-- end integrate plugins list -->
+{literal}
+<script type="Text/Javascript" language="JavaScript">
+<!--
+onload = function()
+{
+  // 开始检查订单
+  startCheckOrder();
+}
+//-->
+function insert_user(){
+	if (confirm('防误操作二次确认'))
+  {
+	//window.alert(area_id);
+	document.getElementById("listDiv").innerHTML = '请稍等，执行中.......'
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+				   
+				   //alert(res.content.id);
+				   var text = document.getElementById("listDiv").innerHTML
+			      if(res.content.id>0)
+			    	  {
+						  if(res.content.type == 1){
+						  	  document.getElementById("listDiv").innerHTML = '用户ID:'+res.content.id+' 执行导入完成...<br>'+text;
+						  }else if(res.content.type == 0){
+							  document.getElementById("listDiv").innerHTML = '用户ID:'+res.content.id+' 已有数据不需要重复导入数据................<br>'+text;
+						  }else if(res.content.type == 2){
+							  document.getElementById("listDiv").innerHTML = '用户ID:'+res.content.id+' 执行导入错误...<br>'+text;
+						  }
+			    	  	Ajax.call('integrate.php?act=insert_user', "id="+res.content.id, callback, "GET", "JSON");
+			    	  }else if(res.content.id=-1)
+			    	  {
+						  document.getElementById("listDiv").innerHTML = '完成<br>'+text;
+			    		  alert('自动补全完成');
+			    	  }
+		       }
+		   }
+           Ajax.call('integrate.php?act=insert_user', "id=0", callback, "GET", "JSON");
+  }
+}
+</script>
+{/literal}
+{include file="pagefooter.htm"}

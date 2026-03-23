@@ -1,0 +1,45 @@
+Array
+(
+    [code] => twjl
+    [id] => 40582
+    [CustomField1] => 
+    [CustomField2] => 
+    [CustomField3] => 
+    [CustomField4] => 
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => Test1531127911
+    [PaymentDate] => 2018/07/09 17:19:42
+    [PaymentType] => Credit_CreditCard
+    [PaymentTypeChargeFee] => 1
+    [RtnCode] => 1
+    [RtnMsg] => 交易成功
+    [SimulatePaid] => 0
+    [StoreID] => 
+    [TradeAmt] => 20
+    [TradeDate] => 2018/07/09 17:18:31
+    [TradeNo] => 1807091718314854
+    [CheckMacValue] => 024C6966ABA9C69E722A2F6A240ED1063946BCEED3B453ADC2057FA507706199
+)
+Array
+(
+    [code] => twjl
+    [id] => 40582
+    [CustomField1] => 
+    [CustomField2] => 
+    [CustomField3] => 
+    [CustomField4] => 
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => Test1531128163
+    [PaymentDate] => 2018/07/09 17:23:46
+    [PaymentType] => Credit_CreditCard
+    [PaymentTypeChargeFee] => 1
+    [RtnCode] => 1
+    [RtnMsg] => 交易成功
+    [SimulatePaid] => 0
+    [StoreID] => 
+    [TradeAmt] => 20
+    [TradeDate] => 2018/07/09 17:22:43
+    [TradeNo] => 1807091722434861
+    [CheckMacValue] => 3A87778B9EE19F69B1846EDD1FC06A554A8A5F456530B610F9794B489319443F
+)
+C:/inetpub/wwwroot/icmarts/includes/modules/payment/twjl.phpC:/inetpub/wwwroot/icmarts/includes/modules/payment/twjl.php20001322000132

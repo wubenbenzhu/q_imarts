@@ -1,0 +1,81 @@
+<!-- $Id: admin_logs.htm 15477 2008-12-22 03:44:50Z sunxiaodong $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+
+
+
+<form method="POST" action="admin_logs.php?act=batch_drop" name="listForm">
+<!-- start admin_logs list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th><input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox">
+   id</th>
+    <th>電話號碼</th>
+    <th>背長</th>
+    <th>肩寬</th>
+    <th>胸圍</th>
+	<th>腰圍</th>
+	<th>臀圍</th>
+	<th>領深</th>
+	<th>手臂根圍</th>
+	<th>腰長</th>
+	<th>肘長</th>
+	<th>袖長</th>
+	<th>身高</th>
+	<th>股上</th>
+	<th>膝長</th>
+	<th>褲長</th>
+  </tr>
+  {foreach from=$log_list item=list}
+  <tr>
+    <td width="10%"><span>{$list.mid}</span></td>
+    <td width="15%" class="first-cell"><span>{$list.rate}  {$list.mobile}</span></td>
+    <td width="10%" align="center"><span>{$list.beichang}</span></td>
+    <td width="10%" align="center"><span>{$list.jiankuan}</span></td>
+    <td width="10%" align="center"><span>{$list.xiongwei}</span></td>
+	<td width="10%" align="center"><span>{$list.yaowei}</span></td>
+	<td width="10%" align="center"><span>{$list.tunwei}</span></td>
+	<td width="10%" align="center"><span>{$list.lingshen}</span></td>
+	<td width="10%" align="center"><span>{$list.shoubigenwei}</span></td>
+	<td width="10%" align="center"><span>{$list.yaochang}</span></td>
+	<td width="10%" align="center"><span>{$list.cunchang}</span></td>
+	<td width="10%" align="center"><span>{$list.xiuchang}</span></td>
+	<td width="10%" align="center"><span>{$list.height}</span></td>
+	<td width="10%" align="center"><span>{$list.gushang}</span></td>
+	<td width="10%" align="center"><span>{$list.xichang}</span></td>
+	<td width="10%" align="center"><span>{$list.kuchang}</span></td>
+  </tr>
+  {/foreach}
+  <tr style="display:none">
+    <td colspan="2"><input name="drop_type_id" type="submit" id="btnSubmit" value="delete" disabled="true" class="button" /></td>
+    <td align="right" nowrap="true" colspan="10">{include file="page.htm"}</td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+<!-- end ad_position list -->
+
+<script type="text/javascript" language="JavaScript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+  onload = function()
+  {
+    // &#65533;&#65533;&#700;&#65533;&#65533;้น&#65533;&#65533;
+    startCheckOrder();
+  }
+  {/literal}
+</script>
+{include file="pagefooter.htm"}
+{/if}

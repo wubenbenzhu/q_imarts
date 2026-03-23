@@ -1,0 +1,110 @@
+<!-- $Id: tag_manage.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+<style>
+
+.first-cell {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mono {
+    font-family: monospace;
+    background: #f5f5f5;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+</style>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+
+<form method="POST" action="tag_manage.php?act=batch_drop" name="listForm" id="listForm">
+<!-- start tag list -->
+<div class="list-div" id="listDiv" style="margin-bottom: 10px; padding: 10px; background: #f5f5f5;">
+
+
+<span>批量操作：</span>
+        <!-- 批量操作下拉菜单 -->
+        <select name="batch_action" id="batchAction">
+            <option value="">- 请选择 -</option>
+            <option value="set_visible">設為「顯示於分類頁篩選」</option>
+            <option value="set_invisible">設為「僅系統使用（不顯示）」</option>
+            <!-- 可以同时加入删除等其它批量操作 -->
+            <option value="batch_delete">批量刪除</option>
+        </select>
+        <!-- 提交按钮 -->
+        <input type="button" class="button" value="執行" onclick="batchSubmit()" />
+        <input type="hidden" name="act" value="batch_edit" />
+
+
+{/if}
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>
+      <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox">
+      <a href="javascript:listTable.sort('tag_id'); ">{$lang.record_id}</a>{$sort_tag_id}
+    </th>
+	<th><a href="javascript:listTable.sort('prefix_code'); ">前綴（Prefix）</a>{$sort_prefix_code}</th>
+    <th><a href="javascript:listTable.sort('tag_words'); ">{$lang.tag_words}</a>{$sort_tag_words}</th>
+    <th><a href="javascript:listTable.sort('tag_key'); ">英文代碼（不含前綴）</a>{$sort_tag_key}</th>
+    
+    <th><a href="javascript:listTable.sort('tag_full'); ">完整英文 Tag</a>{$sort_tag_full}</th>
+    <th>Tag 說明</th>
+	<th>當前狀態</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$tag_list item=tag}
+  <tr>
+    <td><span><input name="checkboxes[]" type="checkbox" value="{$tag.tag_id}">{$tag.tag_id}</span></td>
+	 <td class="first-cell"><span>{$tag.prefix_code}_</span></td>
+    <td class="first-cell"><span onclick="javascript:listTable.edit(this, 'edit_tag_words', {$tag.tag_id})">{$tag.tag_words}</span></td>
+    <td class="first-cell"><span onclick="javascript:listTable.edit(this, 'edit_tag_key', {$tag.tag_id})">{$tag.tag_key}</span></td>
+   
+    <td class="first-cell"><span>{$tag.tag_full}</span></td>
+    
+    <td class="first-cell"><span title="{$tag.tag_note}">{if $tag.tag_note}{$tag.tag_note|truncate:20:"...":true}{else}-{/if}</span></td>
+	<td>
+                {if $tag.is_visible eq 1}
+                    <span style="color:green;">顯示於分類頁篩選</span>
+                {else}
+                    <span style="color:gray;">僅系統使用</span>
+                {/if}
+            </td>
+   <td align="center">
+      <span>
+      <a href="tag_manage.php?act=edit&amp;id={$tag.tag_id}" title="{$lang.edit}"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+      <a href="javascript:;" onclick="listTable.remove({$tag.tag_id}, '{$lang.drop_confirm}')" title="{$lang.remove}"><img src="images/icon_drop.gif" border="0" height="16" width="16"></a></span>
+    </td>
+  </tr>
+  {foreachelse}
+    <tr><td class="no-records" colspan="8">{$lang.no_records}</td></tr>
+  {/foreach}
+
+</table>
+
+{if $full_page}
+</div>
+<!-- end tag list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+  {/literal}
+</script>
+{include file="pagefooter.htm"}
+{/if}

@@ -1,0 +1,18 @@
+<!-- 📄 library/search_tabs.no-promos.lbi｜右側 Tabs（不含優惠 Promos） -->
+<div class="search-tabs">
+  <div class="tabs" role="tablist" aria-label="{$lang.ssjglx}">
+    <button class="tab-btn {if $tab=='all'}active{/if}" data-tab="all" role="tab" aria-selected="{if $tab=='all'}true{else}false{/if}" aria-controls="tab-all" id="tabbtn-all" type="button">{$lang.all_attribute} <span>{$total_count}</span></button>
+    <button class="tab-btn {if $tab=='goods'}active{/if}" data-tab="goods" role="tab" aria-selected="{if $tab=='goods'}true{else}false{/if}" aria-controls="tab-goods" id="tabbtn-goods" type="button">{$lang.cp} <span>{$product_count}</span></button>
+    <button class="tab-btn {if $tab=='articles'}active{/if}" data-tab="articles" role="tab" aria-selected="{if $tab=='articles'}true{else}false{/if}" aria-controls="tab-articles" id="tabbtn-articles" type="button">{$lang.wz} <span>{$article_count}</span></button>
+  </div>
+  <div class="sort">
+    <label for="sortSelect">{$lang.px}</label>
+    <select id="sortSelect"  onchange="submitSearchFilters()">
+      <option value="relevance" {if $sortnew=='relevance'}selected{/if}>{$lang.xgx}</option>
+      <option value="new" {if $sortnew=='new'}selected{/if}>{$lang.xz}</option>
+      <option value="hot" {if $sortnew=='hot'}selected{/if}>{$lang.zrm}</option>
+      <option value="price_asc" {if $sortnew=='price_asc'}selected{/if}>{$lang.jgddg}</option>
+      <option value="price_desc" {if $sortnew=='price_desc'}selected{/if}>{$lang.jgddd}</option>
+    </select>
+  </div>
+</div>

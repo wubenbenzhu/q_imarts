@@ -1,0 +1,586 @@
+<!-- $Id: goods_info.htm 17126 2010-04-23 10:30:26Z liuhui $ -->
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js,selectzone.js,colorselector.js"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+{if $warning}
+<ul style="padding:0; margin: 0; list-style-type:none; color: #CC0000;">
+  <li style="border: 1px solid #CC0000; background: #FFFFCC; padding: 10px; margin-bottom: 5px;" >{$warning}</li>
+</ul>
+{/if}
+{$goods.goods_name}
+<!-- start goods form -->
+<div class="tab-div">
+    <!-- tab bar -->
+    <div id="tabbar-div">
+      <p>
+       
+        <span class="tab-front" id="price-tab">價格設置</span>
+        <span
+        class="tab-back" id="pricelist-tab">價格列表</span>
+      </p>
+    </div>
+
+    <!-- tab body -->
+    <div id="tabbody-div">
+      <form enctype="multipart/form-data" action="" method="post" name="theForm" >
+        <!-- 鏈€澶ф枃浠堕檺鍒 -->
+        <input type="hidden" name="MAX_FILE_SIZE" value="2097152" />
+        <input type="hidden" name="goods_id_c" value="{$goods.goods_id}" id="goods_id_c" />
+         <!-- 价格列表 -->
+         <table width="100%" id="pricelist-table"  class="list-div" style="display:none" align="center" cellpadding="3" cellspacing="1">
+  <tr>
+    <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">
+    
+      店铺（地区）
+    </th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">店售價</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">市場售價</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">促銷售價</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">網絡售價</th>
+      
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">數量優惠售價</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">貨品數量優惠售價</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">屬性加價</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">配件</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">團購数量價格</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">會員價格</th>
+    
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">等級積分</th>
+      <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">消費積分</th>
+   
+     <th style="line-height: 24px;background: #BBDDE5 url('../images/th_bg.gif') repeat-x;white-space: nowrap;">積分購買</th>
+  <tr>
+  
+  {foreach from=$price_all_list item=p_list}
+    <tr>
+  <td  >{if $p_list.areaid !=0}&nbsp;&nbsp;&nbsp;{/if}<a href="goods.php?act=add_price&goods_id={$goods.goods_id}&area_exchange={$p_list.area_exchange_rate_id}&radio_area={$p_list.areaid}" >{$p_list.name}<span style="color:red;">[{$p_list.code}]</span></a></td>
+  <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'shop_price-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{$p_list.shop_price}</span></td>
+  <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'market_price-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{$p_list.market_price}</span></td>
+  <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'promote_price-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{if $p_list.promote_price == 0}&nbsp;&nbsp;&nbsp;{else}{$p_list.promote_price}{/if}</span></td>
+ <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'wangluo_price-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{if $p_list.wangluo_price == 0}&nbsp;&nbsp;&nbsp;{else}{$p_list.wangluo_price}{/if}</span></td>
+  <td>{$p_list.volume_price}</td>
+  <td>{$p_list.sn_volume_price}</td>
+  <td>{$p_list.attr_price}</td>
+  <td>{$p_list.pei_price}</td>
+   <td>{$p_list.group_price}</td>
+   <td>{$p_list.user_price}</td>
+   <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'give_integral-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{$p_list.give_integral}</span></td>
+   <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'rank_integral-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{$p_list.rank_integral}</span></td>
+   <td><span onclick="listTable.edit(this, 'edit_price_area_goods', 'integral-{$p_list.areaid}-{$p_list.area_exchange_rate_id}-{$goods.goods_id}')">{$p_list.integral}</span></td>
+     </tr>
+   {/foreach}
+  
+         </table>
+        <!-- 价格列表 -->
+        <!-- 價格設置 -->
+        <table width="90%" id="price-table" align="center"  >
+        <tr><td class="label">本店售價:</td><td>[{$default_price}    {$currencies_code}]（用於下列設置參考）</td></tr>
+      <tr><td class="label">地區:</td><td>
+        <select name="area_exchange" id="area_exchange" onchange="get_area();">
+        <option value="">請選擇地區</option>
+        {foreach from=$area_exchange_rate item=area_exchange_rate}
+        <option value="{$area_exchange_rate.area_exchange_rate_id}" {if $area_exchange_rate.on_check eq 1} selected = "selected"{/if}>{$area_exchange_rate.area_name}({$area_exchange_rate.title})</option>
+        {/foreach}
+        </select>
+<tr><td class="label">店铺设置</td><td><div id="area_list"> 
+{foreach from=$area_list item=area_list}
+<input id="areaid" type="checkbox" name="areaid[]" value="{$area_list.areaid}" checked="checked">{$area_list.areaname} 
+{/foreach}{if $area_list}<input id="areaid" type="checkbox" name="areaid[]" {$dqarea} value="0">地區價<input type="checkbox" name="" id="" onclick="handlePromote1(this.checked);" checked="checked"/>全選  （全选则是地区和店铺都级联更新下列编辑价格）{else}店铺選擇{/if}  </div></td></tr>
+<tr><td class="label">店铺顯示</td><td><div id="area_list_d">{foreach from=$area_list_d item=area_list}
+<input type="radio" name="areaid_d" onclick="get_se_area();" value="{$area_list.areaid}" {if $areadx==$area_list.areaid}checked="checked"{/if}>{$area_list.areaname} 
+{/foreach}{if $area_list_d}<input type="radio" name="areaid_d" value="0" onclick="get_se_area();" {$dqarea}>該地區{else}店铺選擇查詢該店價格{/if}</div></td></tr>
+<tr><td class="label">店售價</td><td><input type="text"  id="p_shop_price" size="10" name="p_shop_price" value="{$goods.shop_price}"  />{if $goods.is_jimai ==1}供應商寄賣分成<input type="text" size="10" id="p_shop_price_fc" value="{$goods.shop_fen_cheng}" name="p_shop_price_fc"/>
+		<select id="p_shop_price_fc_t" name="p_shop_price_fc_t">
+			<option value="1" {if $goods.shop_fenchengtype ==1}selected="selected" {/if}>数字</option>
+			<option value="2" {if $goods.shop_fenchengtype ==2}selected="selected" {/if}>百分比</option>
+		</select>{/if}
+		員工傭金<input type="text" id="p_shop_price_jx" size="10" name="p_shop_price_jx" value="{$goods.p_shop_price_jx}" />
+		<select id="p_shop_price_jx_t" name="p_shop_price_jx_t">
+			<option value="1" {if $goods.shop_jxtype ==1}selected="selected" {/if}>数字</option>
+			<option value="2" {if $goods.shop_jxtype ==2}selected="selected" {/if}>百分比</option>
+		</select>
+		</td></tr>
+<tr><td class="label">市場售價</td><td><input type="text" size="10" id="p_market_price" name="p_market_price" value="{$goods.market_price}" />
+		</td></tr>
+		<tr><td class="label">網絡售價</td><td><input type="text" size="10" id="wangluo_price" name="wangluo_price" value="{$goods.wangluo_price}" />
+		</td></tr>
+{if $goods.is_promote}
+<tr><td class="label">促銷售價</td><td><input type="text" size="10" id="p_promote_price" name="p_promote_price" value="{$goods.promote_price}" />
+		{if $goods.is_jimai ==1}供應商寄賣分成<input type="text" size="10" id="p_promote_price_fc" name="p_promote_price_fc" value="{$goods.promote_fen_cheng}"/>
+		<select id="p_promote_price_fc_t" name="p_promote_price_fc_t">
+			<option value="1" {if $goods.promote_fenchengtype ==1}selected="selected" {/if}>数字</option>
+			<option value="2" {if $goods.promote_fenchengtype ==2}selected="selected" {/if}>百分比</option>
+		</select>{/if}
+		員工傭金<input type="text" id="p_promote_price_jx" size="10" name="p_promote_price_jx" value="{$goods.promote_price_jx}" />
+		<select id="p_promote_price_jx_t" name="p_promote_price_jx_t">
+			<option value="1" {if $goods.promote_jxtype ==1}selected="selected" {/if}>数字</option>
+			<option value="2" {if $goods.promote_jxtype ==2}selected="selected" {/if}>百分比</option>
+		</select>
+</td></tr>
+{/if}
+<tr><td class="label">數量優惠售價</td><td>
+           <table width="100%" id="p_tbody-volume" align="center">
+                {foreach from=$volume_price_list item=volume_price key=k name="volume_price_tab"}
+                <tr>
+                  <td>
+                     {if $smarty.foreach.volume_price_tab.iteration eq 1}
+                       <a href="javascript:;" onclick="addVolumePrice_p(this)">[+]</a>
+                     {else}
+                       <a href="javascript:;" onclick="removeVolumePrice_p(this)">[-]</a>
+                     {/if}
+                     {$lang.volume_number} <input type="text" id="p_v_number" name="p_volume_number[]" size="8" value="{$volume_price.num}"/>
+                     {$lang.volume_price} <input type="text" id="p_v_price" name="p_volume_price[]" size="8" value="{$volume_price.price}"/>
+                     {if $goods.is_jimai ==1}<span  id="fencheng3"  >供應商寄賣分成：<input type="text" id="p_volume_j_fc" size="10" name="p_volume_j_fc[]" value="{$volume_price.fen_cheng}">
+                      <select id="p_volume_j_fc_t" name="p_volume_j_fc_t[]">
+							<option value="1" {if $volume_price.fencheng_type ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $volume_price.fencheng_type ==2}selected="selected" {/if}>百分比</option>
+					  </select>
+					 </span>{/if}
+					<span  id="fencheng4"  >員工傭金：<input type="text" id="p_volume_jx_fc" size="10" name="p_volume_jx_fc[]" value="{$volume_price.achievements}" >
+                      <select id="p_volume_jx_fc_t" name="p_volume_jx_fc_t[]">
+							<option value="1" {if $volume_price.achievements_type ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $volume_price.achievements_type ==2}selected="selected" {/if}>百分比</option>
+					  </select>
+					</span>
+                  </td>
+                </tr>
+                {/foreach}
+                
+              </table>
+</td></tr>
+{if $attr_name_list_p !=1}
+<tr><td class="label">同款貨品數量優惠售價</td><td>
+      <table width="100%" id="p_sn_tbody-volume" align="center">
+                {foreach from=$volume_price_list_sn item=volume_price_sn key=k name="volume_price_tab"}
+                <tr>
+                  <td>
+                     {if $smarty.foreach.volume_price_tab.iteration eq 1}
+                       <a href="javascript:;" onclick="addVolumePrice_p_sn(this)">[+]</a>
+                     {else}
+                       <a href="javascript:;" onclick="removeVolumePrice_p_sn(this)">[-]</a>
+                     {/if}
+                   	 款式：<select name="product_sn[]">
+                   	 {foreach from=$attr_name_list item=attr_name}
+                   	 <option value="{$attr_name.product_sn}" {if $volume_price_sn.product_sn ==$attr_name.product_sn }selected="selected"{/if}>{$attr_name.attr_name}</option>
+                   	 
+                   	 {/foreach}
+                   	 </select>
+                     {$lang.volume_number} <input type="text" id="p_sn_v_number" name="p_sn_volume_number[]" size="8" value="{$volume_price_sn.num}"/>
+                     {$lang.volume_price} <input type="text" id="p_sn_v_price" name="p_sn_volume_price[]" size="8" value="{$volume_price_sn.price}"/>
+                    {if $goods.is_jimai ==1} <span  id="p_sn_j"  >供應商寄賣分成：<input type="text" id="p_sn_volume_j_fc" size="10" name="p_sn_volume_j_fc[]"  value="{$volume_price_sn.fen_cheng}">
+                      <select id="p_sn_volume_j_fc_t" name="p_sn_volume_j_fc_t[]">
+							<option value="1" {if $volume_price_sn.fencheng_type ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $volume_price_sn.fencheng_type ==2}selected="selected" {/if}>百分比</option>
+					  </select>
+					 </span>{/if}
+					<span  id="p_sn_jx"  >員工傭金：<input type="text" id="p_sn_volume_jx_fc" name="p_sn_volume_jx_fc[]" size="10" value="{$volume_price_sn.achievements}" >
+                      <select id="p_sn_volume_jx_fc_t" name="p_sn_volume_jx_fc_t[]">
+							<option value="1" {if $volume_price_sn.achievements_type ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $volume_price_sn.achievements_type ==2}selected="selected" {/if}>百分比</option>
+					  </select>
+					</span>
+                  </td>
+                </tr>
+                {/foreach}
+                
+              </table>
+</td></tr>
+{/if}
+
+{if $good_attr_p}
+<tr><td class="label">屬性加價</td><td>
+{foreach from=$goods_attr_html item=goods_attr}
+{if $goods_attr.attr_value }
+{$goods_attr.attr_name}{$goods_attr.attr_value}<input type="hidden" name="attr_id[]" value="{$goods_attr.goods_attr_id}">：
+<input type="text" id="p_attr_price" name="p_attr_price[]" size="10" value="{$goods_attr.attr_price}" />{if $goods.is_jimai ==1}供應商寄賣分成
+<input type="text" size="10" id="p_attr_price_fc" name="p_attr_price_fc[]" value="{$goods_attr.fen_cheng}" />
+
+                      <select id="p_attr_price_j_fc_t" name="p_attr_price_j_fc_t[]">
+							<option value="1" {if $goods_attr.fenchengtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $goods_attr.fenchengtype ==2}selected="selected" {/if} >百分比</option>
+					  </select>{/if}
+					 
+		員工傭金<input type="text" id="p_attr_price_jx" name="p_attr_price_jx[]" size="10" value="{$goods_attr.jx_fc}" />
+		<select id="p_attr_price_fc_t" name="p_attr_price_fc_t[]">
+							<option value="1" {if $goods_attr.jxtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $goods_attr.jxtype ==2}selected="selected" {/if}>百分比</option>
+					  </select>
+					 
+					  
+<br/>
+{/if}
+{/foreach}
+</td></tr>
+{/if}
+<!--配件設置 start-->
+{if $group_goods_list}
+<tr><td class="label">配件</td><td>
+	{foreach from=$group_goods_list item=group_goods}
+	{$group_goods.name}<input type="hidden" name="group_goods_id[]" value="{$group_goods.goods_id}"><input type="text" id="p_pei_price" name="p_pei_price[]" size="10" value="{$group_goods.goods_price}"  />{if $goods.is_jimai ==1}供應商寄賣分成
+	<input type="text" size="10" id="p_pei_price_fc" name="p_pei_price_fc[]" value="{$group_goods.fen_cheng}"/>
+ <select id="p_pei_price_j_fc_t" name="p_pei_price_j_fc_t[]">
+							<option value="1" {if $group_goods.fenchengtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $group_goods.fenchengtype ==2}selected="selected" {/if}>百分比</option>
+					  </select>{/if}
+員工傭金<input type="text" id="p_pei_price_jx" size="10" name="p_pei_price_jx[]" value="{$group_goods.jx_fc}" />
+ <select id="p_pei_price_jx_fc_t" name="p_pei_price_jx_fc_t[]">
+							<option value="1" {if $group_goods.jxtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $group_goods.jxtype ==2}selected="selected" {/if}>百分比</option>
+					  </select><br/>
+                      {/foreach}
+</td></tr>
+{/if}
+<!--配件設置 end-->
+{if $tmes_list}
+<tr><td class="label">團購数量價格</td><td>
+{foreach from=$tmes_list item=tmes_list}
+{if $tmes_list.act_id }
+<strong>團購ID{$tmes_list.act_id}</strong><br/>
+<input type="hidden" name="group_id[]" value="{$tmes_list.act_id}"  />
+保證金<input type="text" id="p_tuan_b_price" name="p_tuan_b_price[]" value="{$tmes_list.deposit}" ><br/>
+{foreach from=$tmes_list.price_ladder item=price_ladder}
+團購数量{$price_ladder.amount}件<input type="hidden" name="num_{$tmes_list.act_id}[]" value="{$price_ladder.amount}"  />
+<input type="text" id="p_tuan_price" name="p_tuan_price_{$tmes_list.act_id}[]" size="10" value="{$price_ladder.price}" />{if $goods.is_jimai ==1}供應商寄賣分成
+<input type="text" size="10" id="p_tuan_price_fc" name="p_tuan_price_fc_{$tmes_list.act_id}[]" value="{$price_ladder.fen_cheng}"/>
+<select id="p_tuan_price_j_fc_t" name="p_tuan_price_j_fc_t_{$tmes_list.act_id}[]">
+							<option value="1" {if $price_ladder.fenchengtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $price_ladder.fenchengtype ==2}selected="selected" {/if}>百分比</option>
+					  </select>{/if}
+	員工傭金<input type="text" id="p_tuan_price_jx" name="p_tuan_price_jx_{$tmes_list.act_id}[]" size="10" value="{$price_ladder.jx_fc}"/>
+	<select id="p_tuan_price_jx_fc_t" name="p_tuan_price_jx_fc_t_{$tmes_list.act_id}[]" >
+							<option value="1" {if $price_ladder.jxtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $price_ladder.jxtype ==2}selected="selected" {/if}>百分比</option>
+					  </select><br/>
+{/foreach}
+{/if}					  
+{/foreach}					  
+	</td></tr>
+{/if}	
+	{if $user_rank_list}
+<tr><td class="label">會員價格</td><td>
+   {foreach from=$user_rank_list item=user_rank}
+              {$user_rank.rank_name}<span id="p_nrank_{$user_rank.rank_id}"></span><input type="text" id="p_rank_{$user_rank.rank_id}" name="p_user_price[]" value="{$user_rank.show_price}" size="8" />
+              <input type="hidden" name="p_user_rank[]" value="{$user_rank.rank_id}" />{if $goods.is_jimai ==1}供應商寄賣分成<input type="text" size="10" id="p_user_price_fc" name="p_user_price_fc[]" value="{$user_rank.fen_cheng}"/>
+              <select id="p_user_rank_j_fc_t" name="p_user_rank_j_fc_t[]">
+							<option value="1" {if $user_rank.fenchengtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $user_rank.fenchengtype ==2}selected="selected" {/if}>百分比</option>
+					  </select>{/if}
+              員工傭金<input type="text" id="p_user_price_jx" name="p_user_price_jx[]" size="10" value="{$user_rank.price_jx}" />
+               <select id="p_user_rank_jx_fc_t" name="p_user_rank_jx_fc_t[]">
+							<option value="1" {if $user_rank.jxtype ==1}selected="selected" {/if}>数字</option>
+							<option value="2" {if $user_rank.jxtype ==2}selected="selected" {/if}>百分比</option>
+					  </select>
+  
+   <br/>
+              {/foreach}
+              會員價格為-1時表示會員價格按會員等級折扣率計算。你也可以為每個等級指定一個固定價格
+</td></tr>
+{/if}
+<tr><td class="label">贈送消費積分數</td><td><input type="text" id="p_give_integral" name="p_give_integral" value="{$goods.give_integral}" /><br/>購買該商品時贈送消費積分數,-1表示按商品價格贈送</td></tr>
+<tr><td class="label">贈送等級積分數</td><td><input type="text" id="p_rank_integral" name="p_rank_integral" value="{$goods.rank_integral}" /><br/>購買該商品時贈送等級積分數,-1表示按商品價格贈送</td></tr>
+<tr><td class="label">積分購買金額</td><td><input type="text" id="p_integral" name="p_integral" value="{$goods.integral}" /><br/>（此處需填寫金額）購買該商品時最多可以使用積分的金額</td></tr>
+<tr><td class="label"></td><td><input type="button" value="{$lang.button_submit}" class="button" onclick="validate('{$goods.goods_id}')" />
+          <input type="reset" value="{$lang.button_reset}" class="button" /></td></tr>
+        
+        </table>
+       <!-- 價格設置 -->
+
+        <div class="button-div" >
+          <input type="hidden" name="goods_id" value="{$goods.goods_id}" />
+          <input type="hidden" name="price_code" value="{$price_code}" />
+          {if $code neq ''}
+          <input type="hidden" name="extension_code" value="{$code}" />
+          {/if}
+          
+        </div>
+        <input type="hidden" name="act" value="insert_price" />
+      
+      </form>
+    </div>
+</div>
+<!-- end goods form -->
+{insert_scripts files="validator.js,tab.js"}
+
+<script language="JavaScript">
+  var goodsId = '{$goods.goods_id}';
+  var elements = document.forms['theForm'].elements;
+  var sz1 = new SelectZone(1, elements['source_select1'], elements['target_select1']);
+  var sz2 = new SelectZone(2, elements['source_select2'], elements['target_select2'], elements['price2']);
+  var sz3 = new SelectZone(1, elements['source_select3'], elements['target_select3']);
+  var marketPriceRate = {$cfg.market_price_rate|default:1};
+  var integralPercent = {$cfg.integral_percent|default:0};
+
+  {literal}
+  onload = function()
+  {
+     // handlePromote(document.forms['theForm'].elements['is_promote'].checked);
+
+      if (document.forms['theForm'].elements['auto_thumb'])
+      {
+          handleAutoThumb(document.forms['theForm'].elements['auto_thumb'].checked);
+      }
+
+      // 妫€鏌ユ柊璁㈠崟
+      startCheckOrder();
+      {/literal}
+      {foreach from=$user_rank_list item=item}
+     // set_price_note({$item.rank_id});
+      {/foreach}
+      {literal}
+      document.forms['theForm'].reset();
+  }
+
+  function validate(goods_id)
+  {
+      var validator = new Validator('theForm');
+      //var goods_sn  = document.forms['theForm'].elements['goods_sn'].value;
+	  var len = document.forms["theForm"].areaid.length; 
+	  var checked = false; 
+	  for (i = 0; i < len; i++) 
+	  { 
+	      if (document.forms["theForm"].areaid[i].checked == true) 
+	      { 
+	          checked = true; 
+	          break; 
+	      } 
+	  } 
+	  if (!checked) 
+	  { 
+		  alert("請選店鋪");
+	      return false; 
+	  }
+	  else
+	  {
+		  var check = document.forms["theForm"].areaid;
+		  var chenk_list= '';
+		  for(i = 0;i<len;i++){
+			  if (check[i].checked == true) 
+			  { 
+				  chenk_list+=check[i].value+"|";
+			  } 
+		  }
+
+		  var callbacks = function(res)
+		 {
+		  if (res.error > 0)
+		  {
+			alert(res.message);
+		  }
+		  else
+		  {
+			  if(res.content.check){
+				  document.forms['theForm'].submit();
+			  }else{
+				  if(confirm(res.content.areaname+"中已設有價格是否確認修改")){
+					  document.forms['theForm'].submit();
+					}
+			  }
+		  }
+		 }
+    	Ajax.call('goods.php?is_ajax=1&act=check_price', "goods_id=" + goods_id + "&check="+chenk_list, callbacks, "GET", "JSON");
+	  }
+}
+  /**
+   * 鏂板?涓€涓?紭鎯犱环鏍
+   */
+  function addVolumePrice_p(obj)
+  {
+    var src      = obj.parentNode.parentNode;
+    var tbl      = document.getElementById('p_tbody-volume');
+
+    var validator  = new Validator('theForm');
+    checkVolumeData_p("0",validator);
+    if (!validator.passed())
+    {
+      return false;
+    }
+
+    var row  = tbl.insertRow(tbl.rows.length);
+    var cell = row.insertCell(-1);
+    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_p)(.*)(\[)(\+)/i, "$1removeVolumePrice_p$3$4-");
+
+    var number_list = document.getElementsByName("p_volume_number[]");
+    var price_list  = document.getElementsByName("p_volume_price[]");
+
+    number_list[number_list.length-1].value = "";
+    price_list[price_list.length-1].value   = "";
+  }
+  /**
+   * 鍒犻櫎浼樻儬浠锋牸
+   */
+  function removeVolumePrice_p(obj)
+  {
+    var row = rowindex(obj.parentNode.parentNode);
+    var tbl = document.getElementById('p_tbody-volume');
+
+    tbl.deleteRow(row);
+  }
+  /**
+   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+   */
+  function checkVolumeData_p(isSubmit,validator)
+  {
+    var volumeNum = document.getElementsByName("p_volume_number[]");
+    var volumePri = document.getElementsByName("p_volume_price[]");
+    var numErrNum = 0;
+    var priErrNum = 0;
+
+    for (i = 0 ; i < volumePri.length ; i ++)
+    {
+      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+      {
+        validator.addErrorMsg(volume_num_not_null);
+        numErrNum++;
+      }
+
+      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+      {
+        validator.addErrorMsg(volume_num_not_number);
+        numErrNum++;
+      }
+
+      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+      {
+        validator.addErrorMsg(volume_price_not_null);
+        priErrNum++;
+      }
+
+      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+      {
+        validator.addErrorMsg(volume_price_not_number);
+        priErrNum++;
+      }
+    }
+  }
+  /**
+   * 鏂板?涓€涓?紭鎯犱环鏍
+   */
+  function addVolumePrice_p_sn(obj)
+  {
+    var src      = obj.parentNode.parentNode;
+    var tbl      = document.getElementById('p_sn_tbody-volume');
+
+    var validator  = new Validator('theForm');
+    checkVolumeData_p_sn("0",validator);
+    if (!validator.passed())
+    {
+      return false;
+    }
+
+    var row  = tbl.insertRow(tbl.rows.length);
+    var cell = row.insertCell(-1);
+    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_p_sn)(.*)(\[)(\+)/i, "$1removeVolumePrice_p_sn$3$4-");
+
+    var number_list = document.getElementsByName("p_sn_volume_number[]");
+    var price_list  = document.getElementsByName("p_sn_volume_price[]");
+
+    number_list[number_list.length-1].value = "";
+    price_list[price_list.length-1].value   = "";
+  }
+  /**
+   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+   */
+  function checkVolumeData_p_sn(isSubmit,validator)
+  {
+    var volumeNum = document.getElementsByName("p_sn_volume_number[]");
+    var volumePri = document.getElementsByName("p_sn_volume_price[]");
+    var numErrNum = 0;
+    var priErrNum = 0;
+
+    for (i = 0 ; i < volumePri.length ; i ++)
+    {
+      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+      {
+        validator.addErrorMsg(volume_num_not_null);
+        numErrNum++;
+      }
+
+      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+      {
+        validator.addErrorMsg(volume_num_not_number);
+        numErrNum++;
+      }
+
+      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+      {
+        validator.addErrorMsg(volume_price_not_null);
+        priErrNum++;
+      }
+
+      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+      {
+        validator.addErrorMsg(volume_price_not_number);
+        priErrNum++;
+      }
+    }
+  }
+  function warn_number1()
+  {
+	  var warn_number = document.getElementsByName("warn_number[]");
+	  var t = document.getElementById('all_warn_number').value;
+	  for(i=0; i< warn_number.length;i++)
+		  {
+		  warn_number[i].value=t ;
+		  }
+	  
+  }
+  /**
+   * 鍒犻櫎浼樻儬浠锋牸
+   */
+  function removeVolumePrice_p_sn(obj)
+  {
+    var row = rowindex(obj.parentNode.parentNode);
+    var tbl = document.getElementById('p_sn_tbody-volume');
+
+    tbl.deleteRow(row);
+  }
+  function get_area(){
+	   var frm = document.forms['theForm'];
+	   var goods_id = document.getElementById('goods_id_c').value;
+		  var area_exchange = frm.elements['area_exchange'].value;
+		  window.location.href="goods.php?act=add_price&goods_id="+goods_id+"&area_exchange="+area_exchange+ "&radio_area=0";
+	  
+ }
+ function get_se_area(){
+	  var radios = document.getElementsByName("areaid_d");
+	  var tag = false;
+	  var val;//选择的值
+	  for(radio in radios) {
+	     if(radios[radio].checked) {
+	        tag = true;
+	        val = radios[radio].value;
+	        break;
+	     }
+	  }
+	
+	  
+	   var frm = document.forms['theForm'];
+	   var goods_id = document.getElementById('goods_id_c').value;
+		  var area_exchange = frm.elements['area_exchange'].value;
+		 window.location.href="goods.php?act=add_price&goods_id="+goods_id+"&area_exchange="+area_exchange + "&radio_area="+val;
+	  
+}
+  {/literal}
+	  function handlePromote1(checked)
+	  {
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('areaid[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('areaid[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	  }
+	  
+</script>
+{include file="pagefooter.htm"}

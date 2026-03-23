@@ -1,0 +1,289 @@
+<div class="sy-alert sy-alert-model animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="confirm" sy-mask="true" id="alert5">
+                                
+                              <div class="model_size">
+                                  <div class="model_box">
+                                       <h3 align="left" class="span_size mb_5">{$dhdxzhmm}</h3>
+           <form action="user.php" method="post">
+           <h3 class="login_h3"><span>{$sjgjh}	</span></h3>
+           <div class="input_container mb1">
+             <div class="input_container50  mb1_5">
+				<select name="code" id="code" class="select_zhengjian">
+                    <option value="853" selected="">853({$amq})</option>
+                    <option value="852">852({$xgq})</option>
+                    <option value="86">86({$zgdl})</option>
+					<option value="886">886({$twss})</option>
+					<option value="61">61({$adly})</option>
+                    </select>
+               <div >
+                 <!--驗證信息成功-->  
+                 
+               </div>
+             </div>
+             
+             
+             
+             
+            <div class="input_container50 ">
+             <h3 class="login_h3"><span class="">{$lang.phone}</span></h3>
+            <div class="input_container"><!--姓名-->
+             <div class="input_container50  mb1_5 find">
+				<input name="mobile" id="mobile" type="text" onChange="check_user()"  onInput="validateMobile(this)" class="loginInput" placeholder="{$sjbytqh}">
+                <!--<span class="find_input">{$lang.button_submit}</span>-->
+                <div class="wrong_index" id="forgetTel1"><!--驗證信息提示-->
+                  <div class="wrong" style="visibility: visible;">
+                    <span class="tooltip">{$qsrdhxx}</span>
+                  </div>
+                </div>
+                
+           <div class="wrong_index"  id="forgetTel3"></div><!--驗證信息成功-->    
+           </div>
+
+                  
+                </div>
+             </div>
+			 
+			 
+			 <div class="input_container50" style="display:none" id="mes_code">
+             <h3 class="login_h3"></h3>
+            <div class="input_container"><!--姓名-->
+             <div class="yanzheng-BOX mb1_5">
+				<input  type="text" id="mobile_code" name="mobile_code" placeholder="{$lang.qsryzm}" onChange="check_code()" class="loginInput" placeholder="{$lang.comment_captcha}"/>
+				<input type="hidden" name="act" value="get_password" />
+				<input id="zphone" type="button" class="pull-right yanzhengma" value=" {$achqsj} " onclick="get_mobile_code({$send_code});">
+                
+                
+           <div class="wrong_index"  id="forgetTel3"></div><!--驗證信息成功-->    
+           </div>
+
+                  
+                </div>
+             </div>
+			 
+			 
+			 
+			 <div class="input_container50" style="display:none" id="mes_m">
+             <h3 class="login_h3"></h3>
+            <div class="input_container"><!--姓名-->
+             <div class="input_container50  mb1_5">
+				
+                <div class="" id="forgetTel1"><!--驗證信息提示-->
+                  <div class="wrong" style="visibility: visible;">
+                    <span class="tooltip" > {$ghmmyzcyh}</span>
+                  </div>
+                </div>
+                
+           <div class="wrong_index"  id="forgetTel3"></div><!--驗證信息成功-->    
+           </div>
+
+                  
+                </div>
+             </div>
+			 
+           </div>
+
+ 
+           
+           </form>
+		   
+		   
+		   <div class="usBox" id="tjccc">
+  <div class="usBox_2 clearfix">
+  
+    <form action="user.php" method="post" name="getPassword2" onSubmit="return submitPwds()">
+  <br />
+  
+  <div class="xiugai-mima">
+    <div class="xiugai-title"><p>{$sdxmm}</p></div>
+  
+    <div>
+        <p>{$xmm}:</p>
+        <p>
+          <input name="new_password" id="new_password" type="password" size="25" class="inputBg" 
+                 required minlength="6" placeholder="{$qsrxmm}" 
+                 oninput="validatePasswordMatch()" />
+        </p>
+    </div>
+ 
+    
+    <div>
+      <p>{$zcqrxmm}:</p>
+      <p>
+        <input name="confirm_password" id="confirm_password" type="password" size="25" class="inputBg" 
+               required placeholder="{$qzcsr}"
+               oninput="validatePasswordMatch()" />
+      </p>
+      <!-- 密码不一致提示 -->
+      <p id="passwordMatchError" style="color:red;display:none;font-size:12px;margin-top:5px;">
+        {$qxxmmbyz}
+      </p>
+    </div>
+    
+    <div class="xiugai-btn">
+        <input type="hidden" name="act" value="act_edit_password" />
+        <input type="hidden" name="uid" value="{$uid}" />
+        <input type="hidden" name="code" value="{$code}" />
+        <input type="submit" name="submit" value="{$lang.confirm_submit}" />
+    </div>
+    
+   <div class="xiugai-lasttext"><p>{$qxzyzs}</p></div>
+  </div>
+  <br />
+</form>
+  </div>
+</div>
+		   
+                                  </div>
+                              </div>
+                                     
+                              <div class="model_close">
+                                        <div>
+                                          <button class="model_close_bt" onClick="syalert.syhide('alert5')">X</button>
+                                        </div>
+                              </div>
+                          </div>
+						  
+<script type="text/javascript">
+
+// 密码一致性验证函数
+function validatePasswordMatch() {
+  const newPass = document.getElementById('new_password').value;
+  const confirmPass = document.getElementById('confirm_password').value;
+  const errorElement = document.getElementById('passwordMatchError');
+  
+  // 检查密码是否一致（长度>0且相同）
+  if (newPass.length > 0 && confirmPass.length > 0 && newPass !== confirmPass) {
+    errorElement.style.display = 'block';
+    return false;
+  } else {
+    errorElement.style.display = 'none';
+    return true;
+  }
+}
+
+// 表单提交验证
+function submitPwds() {
+  const newPass = document.getElementById('new_password').value;
+  const confirmPass = document.getElementById('confirm_password').value;
+  
+  // 基础验证：长度和一致性
+  if (newPass.length < 6) {
+    alert("{$xmmcd}"); // 密码长度不足提示
+    return false;
+  }
+  
+  if (newPass !== confirmPass) {
+    document.getElementById('passwordMatchError').style.display = 'block';
+    return false;
+  }
+  
+  return true;
+}
+
+
+function check_user(){
+		var code = document.getElementById("code").value;
+		var mobile = document.getElementById("mobile").value;
+		if(mobile.length==0)
+		{
+			alert('{$lang.qsrsjhm}');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile_pass&mobile=' + mobile + '&code='+ code, changeUserResponse, 'GET', 'JSON');
+		}
+	}
+function changeUserResponse(res){
+
+	if(res.qty)
+	{
+	
+		document.getElementById('mes_code').style.display = '';
+		document.getElementById('mes_m').style.display='none';
+		
+	}else
+	{
+	
+		document.getElementById('mes_code').style.display = 'none';
+		document.getElementById('mes_m').style.display='';
+	}
+}
+
+function validateMobile(input) {
+    // 即时过滤非数字
+    input.value = input.value.replace(/\D/g, '');
+    
+    // 实时显示验证状态
+    if(input.value.length > 0) {
+        input.style.borderColor = mobileReg.test(input.value) 
+            ? 'green' : 'red';
+    }
+}
+function check_code(){
+		var mobile_code = document.getElementById("mobile_code").value;
+		if( mobile_code.length==0)
+		{
+			alert('{$lang.qsryzm}');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile_code&mobile_code=' + mobile_code , changeUserCodeResponse, 'GET', 'JSON');
+		}
+	}
+function changeUserCodeResponse(res){
+		if(res.qty)
+		{
+			document.getElementById('tjccc').style.display = '';
+		}else
+		{
+			document.getElementById('tjccc').style.display = 'none';
+			alert('{$lang.qsryzmc}');
+		}
+	}
+function get_mobile_code(send_code1){
+	
+		var mobile = document.getElementById("mobile").value;
+		if(mobile == '手機號碼')
+		{
+			alert('{$lang.qsrsjhm}');
+			return false;
+		}
+		
+        $.post('./sms.php', {mobile:jQuery.trim($('#mobile').val()),code:jQuery.trim($('#code').val()),send_code:send_code1}, function(msg) {
+            alert(jQuery.trim(unescape(msg)));
+			if(msg=='提交成功'){
+				RemainTime();
+			}
+        });
+	}
+	
+var iTime = 59;
+	var Account;
+	function RemainTime(){
+		document.getElementById('zphone').disabled = true;
+		var iSecond,sSecond="",sTime="";
+		if (iTime >= 0){
+			iSecond = parseInt(iTime%60);
+			iMinute = parseInt(iTime/60)
+			if (iSecond >= 0){
+				if(iMinute>0){
+					sSecond = iMinute + "{$lang.minute}" + iSecond + "{$lang.second}";
+				}else{
+					sSecond = iSecond + "{$lang.second}";
+				}
+			}
+			sTime=sSecond;
+			if(iTime==0){
+				clearTimeout(Account);
+				sTime='{$lang.hqsjyzm}';
+				iTime = 59;
+				document.getElementById('zphone').disabled = false;
+			}else{
+				Account = setTimeout("RemainTime()",1000);
+				iTime=iTime-1;
+			}
+		}else{
+			sTime='{$lang.mydjs}';
+		}
+		document.getElementById('zphone').value = sTime;
+	}
+</script>						  

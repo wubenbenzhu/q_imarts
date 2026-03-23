@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+   
+    
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<br/>
+<div class="inside-page">
+    <div class="container clearfix">
+      <div class="left-side box-w20">
+        <div class="left-nav">
+          
+          <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>潮流分享</a>
+            </dt>
+            <dd><a class="adda" href="article_cat.php?id=16">潮流生活百貨頻道</a></dd>
+             <!-- {foreach from=$art_cat_left.children item=art} -->
+            <dd>
+              <a href="{$art.url}">{$art.name}</a>
+            </dd>
+            <!--{/foreach}-->
+          </dl>
+		  <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>網店信息</a>
+            </dt>
+             <!-- {foreach from=$articles_list item=art name=name} -->
+            <dd>
+              <a href="{$art.url}">{$art.title}</a>
+            </dd>
+            <!--{/foreach}-->
+          </dl>
+          <!--{foreach from=$helps item=help}-->
+            <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>{$help.cat_name}</a>
+            </dt>
+           <!-- {foreach from=$help.article item=item} -->
+                            <dd><a href="{$item.url}">{$item.short_title}</a></dd>
+                            <!-- {/foreach} -->
+          
+           </dl>
+           <!--{/foreach}-->
+        </div>
+      </div>
+      <div class="right-side box-w80">
+        
+        <div class="right-content">
+          <div class="breadcrumbs">
+            <a href="#">網店信息</a> &gt;
+            <span>{$article.title|escape:html}</span>
+          </div>
+          {if $article.article_id eq 5}
+           <!-- CSS goes in the document HEAD or added to your external stylesheet -->
+<p><style type="text/css">
+table.gridtable {
+	font-family: verdana,arial,sans-serif;
+	font-size:11px;
+	color:#333333;
+	border-width: 1px;
+	border-color: #666666;
+	border-collapse: collapse;
+}
+table.gridtable th {
+	border-width: 1px;
+	padding: 8px;
+	border-style: solid;
+	border-color: #666666;
+	background-color: #dedede;
+}
+table.gridtable td {
+	border-width: 1px;
+	padding: 8px;
+	border-style: solid;
+	border-color: #666666;
+	background-color: #ffffff;
+}
+</style>  <!-- Table goes in the document BODY --></p>
+<table class="gridtable">
+    <tbody>
+        <tr>
+            <th>會員等級名稱</th>
+            <th>積分下限</th>
+            <th>積分上限</th>
+            <th>初始折扣率</th>
+        </tr>
+        {foreach from=$article_use item=user_rank}
+        <tr>
+            <td>{$user_rank.rank_name}</td>
+            <td>{$user_rank.min_points}</td>
+            <td>{$user_rank.max_points}</td>
+            <td>{$user_rank.discount}折</td>
+        </tr>
+        {/foreach}
+    </tbody>
+</table>
+          {elseif $article.article_id eq 2}
+          <div class="mod-main">
+            <div class="boxs minHeight">
+              <div class="article-area">
+              {foreach from=$article_area item=article_area}
+                <div class="item">
+                  <div class="maps">
+                    <img src="https://www.qunmara.com/{$article_area.area_img}" width="517" height="340" alt="">
+                    <div class="maps-detail">
+                      <h4 class="keynote">{$article_area.area_name}地址：</h4>
+                      <p>{$article_area.addressTra}</p>
+                      <p><span class="keynote">TEL:</span>{$article_area.phone}</p>
+                      <p><span class="keynote">潮流生活百货：</span></p>
+                      <p>In Collction Mart</p>
+                      <p><a href="">www.qunmara.com</a></p>
+					  <p><span class="keynote">掃描二維碼關註：</span></p>
+<p><img src="https://www.qunmara.com/{$article_area.area_wechat_img}" width="120" height="120" alt=""></p>
+                    </div>
+                  </div>
+                </div>
+                {/foreach}
+                
+                
+              </div>
+            </div>
+          </div>
+          {elseif $article.article_id eq 1}
+          <div class="mod-main">
+            <div class="boxs minHeight">
+              <div class="article-area">
+              {foreach from=$article_area item=article_area}
+                <div class="item">
+                  <div class="maps">
+                    <img src="https://www.qunmara.com/{$article_area.area_img}" width="517" height="340" alt="">
+                    <div class="maps-detail">
+                      <h4 class="keynote">{$article_area.area_name}地址：</h4>
+                      <p>{$article_area.addressTra}</p>
+                      <p><span class="keynote">TEL:</span>{$article_area.phone}</p>
+                      <p><span class="keynote">潮流生活百货：</span></p>
+                      <p>In Collction Mart</p>
+                      <p><a href="">www.qunmara.com</a></p>
+					  <p><span class="keynote">掃描二維碼關註：</span></p>
+<p><img src="https://www.qunmara.com/{$article_area.area_wechat_img}" width="120" height="120" alt=""></p>
+                    </div>
+                  </div>
+                </div>
+                {/foreach}
+                
+                
+              </div>
+            </div>
+          </div>
+          {elseif $article.article_id eq 55}
+          {else}{$article.content}{/if}
+        </div>
+      </div>
+    </div>
+  </div>
+      <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+
+  </body>
+</html>

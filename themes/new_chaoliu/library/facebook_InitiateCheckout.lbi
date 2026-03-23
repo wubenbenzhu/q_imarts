@@ -1,0 +1,9 @@
+<script type="text/javascript">
+	fbq('track', 'InitiateCheckout',{eventID: eventID,
+	content_ids: [{$content_ids}],    
+  	content_type: 'product',          
+ 	 currency: '{$FBcurrency}',                 
+ 	 value: {$FBvalue}                    
+	 });
+
+</script>

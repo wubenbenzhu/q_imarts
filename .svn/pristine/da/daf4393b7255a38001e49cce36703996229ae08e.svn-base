@@ -1,0 +1,115 @@
+<div class="w-full bg-white px-4 py-3 rounded-xl shadow mb-4">
+  <div class="flex justify-around items-center text-[#5a2e1f] font-bold text-base mb-2">
+    <button onclick="toggleFilter('editorFilter', this)" class="flex items-center gap-1">
+      🌟 精選編輯 <span class="icon">▼</span>
+    </button>
+    <button onclick="toggleFilter('tagFilter', this)" class="flex items-center gap-1">
+      # 關鍵字 <span class="icon">▼</span>
+    </button>
+    <button onclick="toggleFilter('categoryFilter', this)" class="flex items-center gap-1">
+      📂 文章類別 <span class="icon">▼</span>
+    </button>
+  </div>
+
+  <!-- 精選編輯 -->
+  <div id="editorFilter" class="max-h-0 overflow-hidden transition-all duration-300">
+    <div class="space-y-3 pb-3 pt-2" id="mobileEditorList">
+      <!--{foreach from=$editors item=editor}-->
+      <div class="editor-row-mobile flex items-center gap-3" data-name="{$editor.name|escape}">
+        <img src="{$editor.avatar}" alt="{$editor.name}" class="w-10 h-10 rounded-full border border-[#ccc]">
+        <div class="flex flex-col text-sm flex-1">
+          <span class="font-semibold text-[#5a2e1f]">{$editor.name}</span>
+          <div class="flex gap-2">
+            <button onclick="openEditorModal('{$editor.uid}')" class="text-[#a86f52] text-xs underline">查看簡介</button>
+            <button onclick="loadEditorArticlesAll('{$editor.uid}', '{$editor.name|escape}')" class="text-[#a86f52] text-xs underline">查看全部</button>
+          </div>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 關鍵字 -->
+  <div id="tagFilter" class="max-h-0 overflow-hidden transition-all duration-300">
+    <div class="flex flex-wrap gap-2 text-sm pt-2">
+      <!--{foreach from=$editor_tags item=tag}-->
+      <a href="article.php?id={$tag.article_id}" class="bg-[#f3e5dc] text-[#7a4e36] px-3 py-1 rounded-full hover:bg-[#e9d2c3]">
+        #{$tag.keywords}
+      </a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 📂 文章類別 -->
+  <div id="categoryFilter" class="max-h-0 overflow-hidden transition-all duration-300">
+    <div class="flex flex-col gap-2 text-sm pt-2">
+      <!--{foreach from=$editor_categories item=cat}-->
+      <a href="article_cat.php?id={$cat.id}" class="text-[#7a4e36] hover:underline">
+        {$cat.name}
+      </a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+
+function toggleFilter(id, btn) {
+  const el = document.getElementById(id);
+  const icon = btn.querySelector('.icon');
+  const isOpen = el.classList.contains('max-h-96');
+
+  ['editorFilter', 'tagFilter', 'categoryFilter'].forEach(otherId => {
+    const otherEl = document.getElementById(otherId);
+    const otherBtn = document.querySelector(`button[onclick*="${otherId}"] .icon`);
+    if (otherId !== id) {
+      otherEl.classList.remove('max-h-96');
+      otherEl.classList.add('max-h-0');
+      if (otherBtn) otherBtn.textContent = '▼';
+    }
+  });
+
+  if (isOpen) {
+    el.classList.remove('max-h-96');
+    el.classList.add('max-h-0');
+    icon.textContent = '▼';
+  } else {
+    el.classList.remove('max-h-0');
+    el.classList.add('max-h-96');
+    icon.textContent = '▲';
+  }
+}
+
+// ✅ 查看該作者所有文章（主內容區）
+function loadEditorArticlesAll(editorId, editorName) {
+  const target = document.getElementById('editorsArticlesWaterfall');
+  if (target) {
+    target.innerHTML = `<p class="text-center text-gray-400 text-sm">正在載入 ${editorName} 的文章...</p>`;
+    fetch('article.php?act=editor_articles_all&id=' + editorId)
+      .then(res => res.text())
+      .then(html => {
+        target.innerHTML = html;
+        window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+      });
+  } else {
+    alert('❗ 請確認已在 article_editors_waterfall.lbi 中設置 id="editorsArticlesWaterfall"');
+  }
+}
+
+// ✅ 自動移除重複作者
+document.addEventListener('DOMContentLoaded', () => {
+  const seen = new Set();
+  const editorRows = document.querySelectorAll('.editor-row-mobile');
+  editorRows.forEach(row => {
+    const name = row.getAttribute('data-name');
+    if (!name || name.trim() === '' || seen.has(name)) {
+      row.remove();
+    } else {
+      seen.add(name);
+    }
+  });
+});
+</script>

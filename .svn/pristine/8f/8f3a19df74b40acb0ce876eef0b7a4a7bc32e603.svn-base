@@ -1,0 +1,179 @@
+<!-- 📦 活動促銷主區塊（高級版：標題／產品名／CTA 優化） -->
+<style>
+  .index-promo-blocks-wrapper{
+    width:100%;
+    background-color:#fffaf8;
+    padding:40px 0 44px;
+  }
+  .index-promo-blocks-row{
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 8px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .index-promo-block-card{
+    background:#fdf7f4;
+    border-radius:18px;
+    box-shadow:0 4px 16px rgba(141,107,90,0.08);
+    padding:24px 20px 22px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    box-sizing:border-box;
+    border:1px solid rgba(141,107,90,0.06);
+    transition:box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .index-promo-block-card:hover{
+    box-shadow:0 8px 24px rgba(141,107,90,0.12);
+    border-color:rgba(141,107,90,0.12);
+  }
+  /* 標題：高級字體與層次 */
+  .index-promo-block-title{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    color:#8d6b5a;
+    margin:0 0 18px;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(141,107,90,0.14);
+    line-height:1.35;
+  }
+  .index-promo-block-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  /* 產品名稱：兩行顯示、不亂截斷 */
+  .index-promo-block-item{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:#3a2d28;
+    line-height:1.4;
+    margin:0;
+  }
+  .index-promo-block-item a{
+    color:inherit;
+    text-decoration:none;
+    display:block;
+  }
+  .index-promo-block-item a:hover{
+    color:#8d6b5a;
+  }
+  .index-promo-block-item .index-promo-block-name{
+    margin-top:10px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    min-height:2.8em;
+  }
+  .index-promo-block-item img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    transition:transform 0.3s ease-out, box-shadow 0.25s ease;
+  }
+  .index-promo-block-item a:hover img{
+    box-shadow:0 4px 14px rgba(141,107,90,0.15);
+    transform:scale(1.03);
+  }
+  .index-promo-block-item .index-promo-block-placeholder{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f0ebe8;
+    opacity:0.5;
+    border:1px dashed rgba(141,107,90,0.25);
+    border-radius:12px;
+  }
+  /* CTA：輕按鈕風格 */
+  .index-promo-block-more{
+    margin-top:20px;
+  }
+  .index-promo-block-more a{
+    display:inline-block;
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:#8d6b5a;
+    padding:10px 20px;
+    border:1.5px solid rgba(141,107,90,0.35);
+    border-radius:999px;
+    text-decoration:none;
+    transition:color 0.2s ease,background 0.2s ease,border-color 0.2s ease;
+  }
+  .index-promo-block-more a:hover{
+    color:#fff;
+    background:#8d6b5a;
+    border-color:#8d6b5a;
+  }
+  /* 手機：一行 1 個 */
+  @media (max-width:768px){
+    .index-promo-block-card{
+      flex:0 0 100%;
+      max-width:100%;
+      padding:20px 16px 20px;
+    }
+    .index-promo-block-title{ font-size:18px; margin-bottom:14px; padding-bottom:10px; }
+    .index-promo-block-item .index-promo-block-name{ min-height:2.6em; }
+  }
+  /* iPad：一行 2 個 */
+  @media (min-width:769px) and (max-width:1028px){
+    .index-promo-block-card{
+      flex:0 0 calc(50% - 10px);
+      max-width:calc(50% - 10px);
+    }
+  }
+  /* PC：一行 3 個 */
+  @media (min-width:1029px){
+    .index-promo-block-card{
+      flex:0 0 calc(33.333% - 14px);
+      max-width:calc(33.333% - 14px);
+    }
+  }
+</style>
+
+<div class="index-promo-blocks-wrapper">
+  <div class="index-promo-blocks-row">
+
+    <!--{foreach from=$favourable_blocks item=block}-->
+    <div class="index-promo-block-card">
+      <!-- 活動標題 -->
+      <h3 class="index-promo-block-title">{$block.title|escape}</h3>
+
+      <!-- 商品 2x2 區塊 -->
+      <div class="index-promo-block-grid">
+        <!--{foreach from=$block.goods item=goods}-->
+        <div class="index-promo-block-item">
+          {if !$goods.empty}
+          <a href="{$goods.url}">
+            <img src="{if $goods.goods_thumb}{$goods.goods_thumb}{else}images/no_picture.gif{/if}"
+                 alt="{$goods.goods_name|escape}" />
+            <p class="index-promo-block-name">{$goods.goods_name|escape}</p>
+          </a>
+          {else}
+          <div class="index-promo-block-placeholder"></div>
+          {/if}
+        </div>
+        <!--{/foreach}-->
+      </div>
+
+      <!-- 查看更多 -->
+      <div class="index-promo-block-more">
+        <a href="activity_son.php?step=show_goods&id={$block.act_id}">查看更多活動</a>
+      </div>
+    </div>
+    <!--{/foreach}-->
+
+  </div>
+</div>

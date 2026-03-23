@@ -1,0 +1,638 @@
+<div class="activity-list">
+					<div class="index-title index-title_left">
+							<i class="iconfont icon-activity"></i> 限時活動
+						</div>
+						
+												
+					<div class="product1">
+
+<div class="activity-box">
+		                  <div class="content">
+    <div class="activity_indextitle">
+		                    <div class="title"><a href="./activity_son.php?step=show_goods&id=145" class="title">BraCodes $128 任你買到最抵！测试</a></div>
+							
+		                   						   <div class="title"><a style="color: #f26746;" href="./activity_son.php?step=show_goods&id=145" >查看更多&gt;&gt;</a></div>
+    </div>
+
+<div class="mt-1"></div>
+		                    		                    <div class="no-cover">
+																                    		                      <a href="./activity_son.php?step=show_goods&id=145" class="item cover" style="background-image:url('./.././images/201507/thumb_img/438_thumb_G_1437960329328.jpg')"></a>
+														  		                    		                      <a href="./activity_son.php?step=show_goods&id=145" class="item cover" style="background-image:url('./.././images/202002/thumb_img/2011_thumb_G_1582575359971.jpg')"></a>
+														  		                    		                      <a href="./activity_son.php?step=show_goods&id=145" class="item cover" style="background-image:url('./.././images/202002/thumb_img/2672_thumb_G_1582329473064.jpg')"></a>
+														  		                    		                    </div>
+		                    		                  </div>
+
+
+
+
+		                </div>
+                        
+                        
+                        
+                        
+                        <div class="mt-1"></div>
+                        
+                        
+                        <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+						<div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+		      <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=145"><img src="./.././images/201503/thumb_img/50_thumb_G_1425345478970.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=145"><img src="./.././images/201810/thumb_img/2018_thumb_G_1539069841364.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=145"><img src="./.././images/201908/thumb_img/3041_thumb_G_1567013838294.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=145"><img src="./.././images/201509/thumb_img/627_thumb_G_1443249785254.jpg"></a></div>
+	  	        
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./activity_son.php?step=show_goods&id=145" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+						                            
+							 
+
+							<div class="product-box">
+								<a href="goods.php?id=50" class="cover" style="background-image:url(./.././images/201503/thumb_img/50_thumb_G_1425345478970.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=50" class="title">素面高貴氣質蕾絲邊 黑色 可可色－32/70B~40/90D</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(50)"></i></div>
+										<span class="original-price">
+				                             HKD  $380 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=2018" class="cover" style="background-image:url(./.././images/201810/thumb_img/2018_thumb_G_1539069841364.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=2018" class="title">薄款一片設計無鋼圈調整型收副乳內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(2018)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=3041" class="cover" style="background-image:url(./.././images/201908/thumb_img/3041_thumb_G_1567013838294.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=3041" class="title">【軟鋼美背】立挺深美溝，極美發光體 U型美背 B-C CUP</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(3041)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=627" class="cover" style="background-image:url(./.././images/201509/thumb_img/627_thumb_G_1443249785254.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=627" class="title">新現代幾何圖撞藍美背咖啡紗調整型內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(627)"></i></div>
+										<span class="original-price">
+				                             HKD  $256 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+                             							
+                             
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+						
+																				
+                            														 
+
+							<div class="product-box">
+								<a href="goods.php?id=282" class="cover" style="background-image:url(./.././images/201504/thumb_img/282_thumb_G_1428476526396.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=282" class="title">雪紡芋香．蕾絲內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(282)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=1078" class="cover" style="background-image:url(./.././images/201609/thumb_img/1078_thumb_G_1475115519717.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=1078" class="title">性感密語蕾絲花邊聚攏型内衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(1078)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=283" class="cover" style="background-image:url(./.././images/201504/thumb_img/283_thumb_G_1428478124133.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=283" class="title">芭比粉粉紫紫蕾絲調整型 內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(283)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=792" class="cover" style="background-image:url(./.././images/201512/thumb_img/792_thumb_G_1450377377884.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=792" class="title">藍波波咖啡紗胸圍</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(792)"></i></div>
+										<span class="original-price">
+				                             HKD  $256 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=820" class="cover" style="background-image:url(./.././images/201602/thumb_img/820_thumb_G_1454275480613.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=820" class="title">雪天使調整型內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選1件 每件MOP  $128起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(820)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+     
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+                
+                
+</div> 
+<br/>
+						
+					<div class="product1">
+
+<div class="activity-box">
+		                  <div class="content">
+    <div class="activity_indextitle">
+		                    <div class="title"><a href="./activity_son.php?step=show_goods&id=192" class="title">test1111</a></div>
+							
+		                    <div class="time">活動時間：2023/04/14~2023/04/30</div> 						   <div class="title"><a style="color: #f26746;" href="./activity_son.php?step=show_goods&id=192" >查看更多&gt;&gt;</a></div>
+    </div>
+
+<div class="mt-1"></div>
+		                    		                    <div class="no-cover">
+																                    		                      <a href="./activity_son.php?step=show_goods&id=192" class="item cover" style="background-image:url('./.././images/202212/thumb_img/4022_thumb_G_1670394443228.jpg')"></a>
+														  		                    		                      <a href="./activity_son.php?step=show_goods&id=192" class="item cover" style="background-image:url('./.././images/202212/thumb_img/4023_thumb_G_1670109652281.jpg')"></a>
+														  		                    		                      <a href="./activity_son.php?step=show_goods&id=192" class="item cover" style="background-image:url('./.././images/202302/thumb_img/4061_thumb_G_1675803739790.jpg')"></a>
+														  		                    		                    </div>
+		                    		                  </div>
+
+
+
+
+		                </div>
+                        
+                        
+                        
+                        
+                        <div class="mt-1"></div>
+                        
+                        
+                        <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+						
+						                            
+							 
+
+							<div class="product-box">
+								<a href="goods.php?id=4061" class="cover" style="background-image:url(./.././images/202302/thumb_img/4061_thumb_G_1675803739790.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=4061" class="title">性感深V網紗蕾絲無鋼圈調整型內衣</a>
+									<div class="act">
+									 																				<p>混選2件 第2件HKD  $240起</p>
+																				<p>混選3件 第3件HKD  $176起</p>
+										 
+																				 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(4061)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+                             							
+                             
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+						<div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+     	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=192"><img src="./.././images/202212/thumb_img/4022_thumb_G_1670394443228.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=192"><img src="./.././images/202212/thumb_img/4023_thumb_G_1670109652281.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=192"><img src="./.././images/202302/thumb_img/4061_thumb_G_1675803739790.jpg"></a></div>
+	  	      </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./activity_son.php?step=show_goods&id=192" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+																				
+                            														 
+
+							<div class="product-box">
+								<a href="goods.php?id=4023" class="cover" style="background-image:url(./.././images/202212/thumb_img/4023_thumb_G_1670109652281.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=4023" class="title">簡約光面柔軟乳膠無鋼圈聚攏調整型內衣</a>
+									<div class="act">
+									 																				<p>混選2件 第2件HKD  $201起</p>
+																				<p>混選3件 第3件HKD  $148起</p>
+										 
+																				 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(4023)"></i></div>
+										<span class="original-price">
+				                             HKD  $268 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+     
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+                
+                
+</div> 
+<br/>
+						
+					<div class="product1">
+
+<div class="activity-box">
+		                  <div class="content">
+    <div class="activity_indextitle">
+		                    <div class="title"><a href="./activity_son.php?step=show_goods&id=190" class="title">128複製买几总价</a></div>
+							
+		                    <div class="time">活動時間：2020/06/30~2023/08/31</div> 						   <div class="title"><a style="color: #f26746;" href="./activity_son.php?step=show_goods&id=190" >查看更多&gt;&gt;</a></div>
+    </div>
+
+<div class="mt-1"></div>
+		                    		                    <div class="no-cover">
+																                    		                      <a href="./activity_son.php?step=show_goods&id=190" class="item cover" style="background-image:url('./.././images/202109/thumb_img/1495_thumb_G_1631766027422.jpg')"></a>
+														  		                    		                      <a href="./activity_son.php?step=show_goods&id=190" class="item cover" style="background-image:url('./.././images/201806/thumb_img/1649_thumb_G_1529269821669.jpg')"></a>
+														  		                    		                      <a href="./activity_son.php?step=show_goods&id=190" class="item cover" style="background-image:url('./.././images/202002/thumb_img/3180_thumb_G_1582856422034.jpg')"></a>
+														  		                    		                    </div>
+		                    		                  </div>
+
+
+
+
+		                </div>
+                        
+                        
+                        
+                        
+                        <div class="mt-1"></div>
+                        
+                        
+                        <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+						<div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+		      <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=190"><img src="./.././images/201606/thumb_img/784_thumb_G_1466872060885.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=190"><img src="./.././images/201608/thumb_img/1029_thumb_G_1469994592128.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=190"><img src="./.././images/201606/thumb_img/957_thumb_G_1466874474165.jpg"></a></div>
+	        <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id=190"><img src="./.././images/201912/thumb_img/1822_thumb_G_1575921836043.jpg"></a></div>
+	  	        
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./activity_son.php?step=show_goods&id=190" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+						                            
+							 
+
+							<div class="product-box">
+								<a href="goods.php?id=784" class="cover" style="background-image:url(./.././images/201606/thumb_img/784_thumb_G_1466872060885.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=784" class="title">高雅玫瑰高度透氣調整型內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(784)"></i></div>
+										<span class="original-price">
+				                             HKD  $380 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=1029" class="cover" style="background-image:url(./.././images/201608/thumb_img/1029_thumb_G_1469994592128.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=1029" class="title">條紋滑面時尚 機能型低脊心內月牙 深V調整至內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(1029)"></i></div>
+										<span class="original-price">
+				                             HKD  $380 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=957" class="cover" style="background-image:url(./.././images/201606/thumb_img/957_thumb_G_1466874474165.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=957" class="title">夏日百搭撞色調整型內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(957)"></i></div>
+										<span class="original-price">
+				                             HKD  $380 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=1822" class="cover" style="background-image:url(./.././images/201912/thumb_img/1822_thumb_G_1575921836043.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=1822" class="title">格格柔膚機能內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(1822)"></i></div>
+										<span class="original-price">
+				                             HKD  $380 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+                             							
+                             
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+						
+																				
+                            														 
+
+							<div class="product-box">
+								<a href="goods.php?id=1314" class="cover" style="background-image:url(./.././images/201805/thumb_img/1314_thumb_G_1526625626658.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=1314" class="title">5517 涼感紗舒適機能型內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(1314)"></i></div>
+										<span class="original-price">
+				                             HKD  $420 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=832" class="cover" style="background-image:url(./.././images/202206/thumb_img/832_thumb_G_1655776078720.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=832" class="title">日系夢幻花花系列</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(832)"></i></div>
+										<span class="original-price">
+				                             HKD  $256 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=811" class="cover" style="background-image:url(./.././images/201601/thumb_img/811_thumb_G_1452385529343.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=811" class="title">透氣V型深V調整型內衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(811)"></i></div>
+										<span class="original-price">
+				                             HKD  $256 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=1078" class="cover" style="background-image:url(./.././images/201609/thumb_img/1078_thumb_G_1475115519717.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=1078" class="title">性感密語蕾絲花邊聚攏型内衣</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(1078)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  
+							<div class="product-box">
+								<a href="goods.php?id=8" class="cover" style="background-image:url(./.././images/201502/thumb_img/8_thumb_G_1424973917226.jpg) ;"></a>
+								<div class="info">
+									<a href="goods.php?id=8" class="title">1088 春日花豹脅邊加高機能調整內衣     32-40 B、C、D杯</a>
+									<div class="act">
+									 										 
+													                            <p>混選3件 每件MOP  $134起</p>
+			                            										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(8)"></i></div>
+										<span class="original-price">
+				                             HKD  $320 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+     
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+                
+                
+</div> 
+<br/>
+
+					
+			
+<br/>	
+			</div>

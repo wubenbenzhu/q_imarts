@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {insert_scripts files='common.js,user.js,transport.js'}
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+
+<div class="blank"></div>
+<div class="block">
+  <div class="box">
+   <div class="box_1">
+    <h3><span>{$lang.system_info}</span></h3>
+    <div class="boxCenterList RelaArticle" align="center">
+      <div style="margin:20px auto;">
+      <p style="font-size: 14px; font-weight:bold; color: red;">{$message}</p>
+        <div class="blank"></div>
+        <!--{if $virtual_card}-->
+        <table width="100%" border="0" cellpadding="5" cellspacing="1" bgcolor="#dddddd">
+        <!--{foreach from=$virtual_card item=vgoods}-->
+          <!--{foreach from=$vgoods.info item=card}-->
+            <tr>
+            <td bgcolor="#FFFFFF">{$vgoods.goods_name}</td>
+            <td bgcolor="#FFFFFF">
+            <!--{if $card.card_sn}--><strong>{$lang.card_sn}:</strong>{$card.card_sn}<!--{/if}-->
+            <!--{if $card.card_password}--><strong>{$lang.card_password}:</strong>{$card.card_password}<!--{/if}-->
+            <!--{if $card.end_date}--><strong>{$lang.end_date}:</strong>{$card.end_date}<!--{/if}-->
+            </td>
+            </tr>
+          <!--{/foreach}-->
+        <!--{/foreach}-->
+        </table>
+        <!--{/if}-->
+        <a href="{$shop_url}">{$lang.back_home}</a>
+      </div>
+    </div>
+   </div>
+  </div>
+</div>
+<div class="blank5"></div>
+
+</div></div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+
+</html>

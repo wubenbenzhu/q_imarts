@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title>{$page_title}</title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+		{insert_scripts files='../js/transport.js,../js/user.js,../js/common.js'}
+	</head>
+<style>
+.input radio{
+	width: 10%;
+}
+</style>
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper"  >
+			<div class="slideout-mask">
+				<!-- {if $action eq 'default'} -->
+				<div class="user-center">
+					<div class="user-info">
+						<div class="name">
+							{$user_name}
+						</div>
+						<a href="./user.php?act=user_message" class="item"><i class="iconfont icon-right pull-right"></i> 用戶信息</a>
+						<a href="./user.php?act=address_list" class="item"><i class="iconfont icon-right pull-right"></i> 收貨地址</a>
+						<a href="./user.php?act=message_list" class="item"><i class="iconfont icon-right pull-right"></i> 我的留言</a>
+						<a href="./user.php?act=bonus" class="item"><i class="iconfont icon-right pull-right"></i> 現金券管理</a>
+						<!-- <a href="./user.php?act=collection_list" class="item"><i class="iconfont icon-right pull-right"></i> 收藏夾</a> -->
+						<a href="./user.php?act=refund_list" class="item"><i class="iconfont icon-right pull-right"></i> 售後服務</a>
+					</div>
+					<div class="user-info">
+						<div class="name">
+							訂單管理
+							<small class="pull-right"><a href="./user.php?act=order_list&type=order_list">全部訂單({$record_count})</a></small>
+						</div>
+						<a href="./user.php?act=order_list&type=await_pay_long" class="item"><i class="iconfont icon-right pull-right"></i> 待付款({$record_count_pay})</a>
+						<a href="./user.php?act=order_list&type=await_ship" class="item"><i class="iconfont icon-right pull-right"></i> 待發貨({$record_count_ship})</a>
+						<a href="./user.php?act=order_list&type=await_shipped" class="item"><i class="iconfont icon-right pull-right"></i> 待收貨({$record_count_shipped})</a>
+						<a href="./user.php?act=order_list&type=await_shipped_x" class="item"><i class="iconfont icon-right pull-right"></i> 線下購買記錄({$record_count_shipped_x})</a>
+						<a href="./user.php?act=order_list&type=fuwu_order" class="item"><i class="iconfont icon-right pull-right"></i> 服務訂單({$record_count_fuwu_order})</a>
+					</div>
+					
+					<div class="user-info">
+						<div class="name">
+							資金管理
+						</div>
+						<a href="./user.php?act=account_deposit" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.surplus_type_0}成為代理</a>
+						<a href="./user.php?act=account_raply" class="item"><i class="iconfont icon-right pull-right"></i> 獎金{$lang.surplus_type_1}</a>
+						<a href="./user.php?act=account_detail" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.add_surplus_log}</a>
+						<a href="./user.php?act=account_log" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.view_application}</a>
+						<a href="./user.php?act=dlfc_log" class="item"><i class="iconfont icon-right pull-right"></i> 查看獎金已發和未發數</a>
+						<a href="./user.php?act=bonus" class="item"><i class="iconfont icon-right pull-right"></i> 現金券管理</a>
+					</div>
+					
+					
+				</div>
+				<br />
+				<!--{/if} -->
+
+				<!-- {if $action eq 'user_message'} -->
+				<div class="user-center">
+					<div class="user-info">
+						<div class="name">
+							妳的基礎信息
+						</div>
+						<div class="item">登錄郵箱：{$info.email}</div>
+						<div class="item">手機號碼：{$info.mobile_phone}</div>
+						<div class="item">會員等級：<font style="color:red;">{$info.rank_name}</font></div>
+						<div class="item">上次登錄：{$info.last_time}</div>
+						<!--{if $row_rank}-->
+						<a href="./user.php?act=register_xj" class="item"><i class="iconfont icon-right pull-right"></i> 新增下級帳戶</a>
+						<a href="./user.php?act=profile" class="item"><i class="iconfont icon-right pull-right"></i> 更新個人代理資料</a>
+						<!--{if $info.Empower_img}--> 
+                        <a href="{$info.Empower_img}" class="item"><i class="iconfont icon-right pull-right"></i> 下載代理證書</a>
+                        <!--{else}-->
+                        <div class="item">（填寫完代理資料後生成代理證書）</div>
+                        <!--{/if}-->
+                        <!--{else}-->
+                        <a href="./user.php?act=profile" class="item"><i class="iconfont icon-right pull-right"></i> 修改資料</a>
+                        <!--{/if}-->
+                        <!--{if $info.is_validate eq 0} -->
+                        <div class="item">{$lang.not_validated}：<a href="javascript:sendHashMail()">{$lang.resend_hash_mail}</a></div>
+                        <!--{/if} -->
+					</div>
+				</div>
+				<br />
+				<!--{/if} -->
+
+				<!-- *我的留言 start-->
+                <!-- {if $action eq 'message_list'} -->
+				<div class="user-order-list">
+					<div class="title">我的留言 <span class="pull-right btn">我要留言</span></div>
+					<!-- {if $message_list} -->
+					<!--{foreach from=$message_list item=message key=key} -->
+					<div class="user-order-box">
+						<!-- {if $message.msg_type_code eq 0} -->
+						<span class="label label-green">留言</span>
+						<!-- {elseif $message.msg_type_code eq 1} -->
+						<span class="label label-gray">投訴</span>
+						<!-- {elseif $message.msg_type_code eq 2} -->
+						<span class="label label-blue">詢問</span>
+						<!-- {elseif $message.msg_type_code eq 3} -->
+						<span class="label">售後</span>
+						<!-- {elseif $message.msg_type_code eq 4} -->
+						<span class="label label-pink">求購</span>
+						<!-- {/if} -->
+						<div class="item">主題：{$message.msg_title}</div>
+						<div class="item">內容：{$message.msg_content}</div>
+						<div class="item">時間：{$message.msg_time}</div>
+						<div class="item">
+							<!-- {if $message.message_img} 如果上傳了圖片-->
+                            <a href="../data/feedbackimg/{$message.message_img}" target="_bank">{$lang.view_upload_file}</a>
+                            <!-- {else}-->
+                            没圖片
+                            <!-- {/if} -->
+                            <span> | </span>
+                            <a href="user.php?act=del_msg&amp;id={$key}&amp;order_id={$message.order_id}" title="{$lang.drop}" onClick="if (!confirm('{$lang.confirm_remove_msg}')) return false;">刪除</a>
+                        </div>
+					</div>
+					<!-- {/foreach} -->
+					<!-- {/if} -->
+				</div>
+				<div class="address-edit-modal">
+					<div class="account-set">
+						<div class="title">
+							<i class="iconfont icon-left"></i> 我要留言 
+						</div>
+						<form action="user.php" method="post" enctype="multipart/form-data" name="formMsg" onSubmit="return submitMsg()">
+						<div class="content">
+							<!-- {if $order_info} -->
+							<div class="input-content">
+								<div class="name">{$lang.order_number}</div>
+								<div class="input" readonly="readonly">
+									<input onclick='location.href=("{$order_info.url}")' type="button" value="{$order_info.order_sn}">
+									<input name="msg_type" type="hidden" value="5" />
+	                                <input name="order_id" type="hidden" value="{$order_info.order_id}"/>
+	                            </div>
+							</div>
+							<!-- {else} -->
+							<div class="input-content">
+								<div class="name">留言類型</div>
+								<div class="select input">
+									<select class="input-block" name="msg_type">
+										<option value="0" selected>{$lang.type[0]}</option>
+		                        		<option value="1">{$lang.type[1]}</option>
+		                        		<option value="2">{$lang.type[2]}</option>
+		                        		<option value="3">{$lang.type[3]}</option>
+		                        		<option value="4">{$lang.type[4]}</option>
+									</select>
+								</div>
+							</div>
+                            <!-- {/if} -->
+							<div class="input-content">
+								<div class="name">留言主題</div>
+								<div class="input"><input name="msg_title" type="text" /></div>
+							</div>
+
+							<div class="input-content">
+								<div class="name">留言內容</div>
+								<div class="input">
+									<textarea name="msg_content" placeholder="請輸入留言內容" rows="3" class="input-block"></textarea>
+								</div>
+							</div>
+
+							<div class="input-content">
+								<div class="name">上傳內容</div>
+								<div class="input"><input name="message_img" type="file" placeholder="請輸入選擇文件" /><small>您可以上傳以下格式的文件：gif、jpg、png、word、excel、txt、zip、ppt、pdf</small></div>
+							</div>
+
+							<br />
+							<div class="text-center">
+								<input type="hidden" name="act" value="act_add_message" />
+								<button type="submit" class="btn btn-md">提交</button>
+							</div>
+						</div>
+						</form>
+					</div>
+				</div>
+                <!-- {/if} -->
+
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	<script>
+		$(document).ready(function() {
+
+			$(document).on('touchend', '.title .btn', function() {
+				$('.address-edit-modal').addClass('show');
+			})
+
+			$(document).on('touchend', '.address-edit-modal .icon-left', function() {
+				$('.address-edit-modal').removeClass('show');
+			})
+
+		})
+	</script>
+
+</html>

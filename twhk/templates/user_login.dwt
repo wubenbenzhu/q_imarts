@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/font/iconfont.css">    
+    <script src="{$ecs_tw_path}/js/jquery.min.js"></script>
+    {insert_scripts files='common.js,user.js,transport.js,face.js'}
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+      <div class="container"> 
+        <br>
+        <div class="gap login-reg-box">
+            <br>
+            <form name="formLogin" action="user.php" method="post" onSubmit="return userLogin()">
+            <table>
+              <tr>
+                <td colspan="2">
+                  <span class="pull-right"><a class="main-color" href="user.php?act=register">免費註冊</a></span>
+                  <h3>如有帳號，請登錄</h3>
+                </td>
+              </tr>
+              <tr>
+                <td>用戶名/電郵</td>
+                <td>
+                  <div class="input">
+                    <input type="text"  name="username" placeholder="填寫用戶名或郵箱">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>{$lang.label_password}</td>
+                <td>
+                  <div class="input">
+                    <input type="password" name="password">
+                  </div>
+                </td>
+              </tr>
+              <!-- 判断是否启用验证码{if $enabled_captcha} -->
+              <tr>
+                <td>{$lang.comment_captcha}</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="captcha" style="width:68%;">
+                    <img src="captcha.php?is_login=1&{$rand}" alt="captcha" onClick="this.src='captcha.php?is_login=1&'+Math.random()" style="width:30%;"/>
+                  </div>
+                </td>
+              </tr>
+              <!--{/if}-->
+              <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input type="checkbox" value="1" name="remember" id="remember"> 
+                  <label for="remember">記住密碼</label>
+                  <span class="pull-right">
+                    <a href="user.php?act=qpassword_name">問題找回密碼</a>
+                    <span class="split">|</span>
+                    <a href="user.php?act=get_password">注冊郵件找回密碼</a>
+                  </span>
+                </td>
+              </tr>
+             
+              <tr>
+                <td></td>
+                <td>
+                  <input type="hidden" name="act" value="act_login" />
+                  <input type="hidden" name="back_act" value="{$back_act}" />
+                  <input type="submit" name="submit" class="btn btn-md" value="登錄">
+                </td>
+              </tr>
+               <tr >
+                <td class="noinput" >快速登錄</td>
+               
+               <td><a href="{$facebookurl}"><img src="{$ecs_tw_path}/img/facebook-login.png"></a></td>
+              </tr>
+              
+            </table>
+            </form>
+            <br>
+            
+         
+        </div>
+      </div>
+    <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+<script>
+  
+</script>
+</html>

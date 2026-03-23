@@ -1,0 +1,42 @@
+    <!--新增產品內容starts：產品詳情圖｜產品屬性｜商品評價｜如何量度你的尺寸 四合一 TAB -->
+    <section class="pd-size-review-tabs pd-detail-specs-tabs">
+      <div class="pd-size-review-card pd-tabs-wrap">
+        <div class="pd-tabs-header">
+          <button class="pd-tab-btn is-active" type="button" data-target="detail">{$twxq}</button>
+          <button class="pd-tab-btn" type="button" data-target="review">{$sppj}{if $comment_count>0}（{$comment_count}）{/if}</button>
+          <button class="pd-tab-btn" type="button" data-target="specs">{$sxxq}</button>
+          <button class="pd-tab-btn" type="button" data-target="size">如何量度你的尺寸</button>
+        </div>
+        <div class="pd-tabs-body">
+          <div class="pd-tab-panel is-active" data-panel="detail">
+            <div class="pd-detail pd-description">
+              <div id="article-shadow-host">{$goods.goods_desc}</div>
+            </div>
+          </div>
+          <div class="pd-tab-panel" data-panel="review">
+            <div class="pd-review">
+              {insert name='comments' type=$type id=$id}
+            </div>
+          </div>
+          <div class="pd-tab-panel" data-panel="specs">
+            <div class="pd-specs">
+              <div class="attributes">
+                <!-- {foreach from=$properties1 item=property_group} -->
+                <!-- {foreach from=$property_group.spe item=spes} -->
+                • {$spes.name}：<!-- {foreach from=$spes.values item=val} -->[{$val.label|escape:html}] <!-- {/foreach}--><br>
+                <!-- {/foreach}--><!-- {/foreach}-->
+              </div>
+            </div>
+          </div>
+          <div class="pd-tab-panel" data-panel="size">
+            <div class="pd-size">
+              <!--{if $goods.cm_img}-->
+              <img loading="lazy" src="/{$goods.cm_img}" style="" alt="{$goods.goods_name|escape:html}" />
+              <!--{else}-->
+              <img loading="lazy" src="/images/23232.png" style="" alt="{$goods.goods_name|escape:html}"/>
+              <!--{/if}-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

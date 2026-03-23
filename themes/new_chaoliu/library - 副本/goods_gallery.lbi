@@ -1,0 +1,29 @@
+        <div class="left">
+        <div class="bg">
+            <div class="bg_left">
+            <div class="show"> <img loading="lazy" src="/{$pictures.0.img_original}" alt="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}">
+                <input type="hidden" id="lang_s" name="lang_s" value="{$lang_s}"/>
+                <div class="mask" ></div>
+              </div>
+            <div class="smallshow">
+                {if $pictures|@count gt 1}
+                <p class="prev prevnone"></p>
+                {/if}
+                <div class="middle_box">
+                <ul class="middle" style="width: 592px;">
+                    <!-- {foreach from=$pictures item=picture name=p_foreach}--><!--縮圖開始-->
+                    <li><img loading="lazy" src="/{$picture.img_original}" alt="{$goods.goods_name|escape:html}"></li>
+                    <!--{/foreach}-->
+                    
+                  </ul>
+              </div>
+                {if $pictures|@count gt 1}
+                <p class="next"></p>
+                {/if}
+              </div>
+          </div>
+          </div>
+        
+       
+        
+      </div>

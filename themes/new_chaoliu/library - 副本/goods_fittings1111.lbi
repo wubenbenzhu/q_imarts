@@ -1,0 +1,226 @@
+<!-- {if $fittings} -->
+<style>
+.bundle-section {
+  background: #fff4f0;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 40px;
+  max-width: 1300px;
+  margin: auto;
+}
+.bundle-title {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: #a16741;
+  margin-bottom: 20px;
+}
+.bundle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+.bundle-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+.bundle-item, .bundle-summary {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  width: 160px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+.bundle-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.bundle-dropdowns {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.bundle-dropdowns select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.bundle-symbol {
+  font-size: 24px;
+  font-weight: bold;
+  color: #a16741;
+  user-select: none;
+  min-width: 20px;
+  text-align: center;
+}
+.bundle-summary span {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.bundle-add {
+  background: #4a3f35;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 12px;
+  width: 100%;
+}
+.bundle-detail {
+  margin-top: 10px;
+  padding: 6px;
+  border: 1px solid #4a3f35;
+  background: transparent;
+  color: #4a3f35;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.bundle-detail:hover {
+  background-color: #4a3f35;
+  color: white;
+}
+.select-box {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 768px) {
+  .bundle-group {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+  .bundle-item, .bundle-summary {
+    width: 45%;
+  }
+}
+</style>
+
+<div class="bundle-section">
+  <div class="bundle-title">{$xpyh}</div>
+  <div class="bundle-row">
+
+    <!-- 組合 -->
+    <div class="bundle-group">
+      <!-- 主商品 -->
+      <div class="bundle-item">
+        <img loading="lazy" src="/{$pictures.0.img_url}" alt="主商品圖">
+        <div class="bundle-dropdowns">
+          <!-- {foreach from=$specification item=spec key=spec_key} -->
+          <select name="s_{$goods.goods_id}">
+            <!-- {foreach from=$spec.values item=value} -->
+              <option value="{$value.id}">{$value.label}</option>
+            <!-- {/foreach} -->
+          </select>
+          <!-- {/foreach} -->
+        </div>
+      </div>
+      <div class="bundle-symbol">＋</div>
+
+      <!-- {foreach from=$fittings item=fitting name=fit} -->
+      <div class="bundle-item">
+        <input type="checkbox" class="select-box" name="check_goods" value="{$fitting.goods_id}" checked onclick="updateBundleCount()" />
+        <img loading="lazy" src="/{$fitting.goods_thumb}" alt="{$fitting.goods_name}">
+        <div class="bundle-dropdowns">
+          <!-- {foreach from=$fitting.specification item=spec key=spec_key} -->
+          <select name="s_{$fitting.goods_id}">
+            <!-- {foreach from=$spec.values item=value} -->
+              <option value="{$value.id}">{$value.label}</option>
+            <!-- {/foreach} -->
+          </select>
+          <!-- {/foreach} -->
+        </div>
+        <button class="bundle-detail" onclick="window.open('goods.php?id={$fitting.goods_id}', '_blank')">VIEW DETAIL</button>
+      </div>
+      <div class="bundle-symbol">＋</div>
+      <!-- {/foreach} -->
+
+      <!-- 結帳區 -->
+      <div class="bundle-summary">
+        <span id="bundle-count">Selected: 0 piece</span>
+        <span>SAVE: <span style="color:red;">$20</span></span>
+        <span>Reg.: $100</span>
+        <button class="bundle-add" onclick="submitBundle()">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function updateBundleCount() {
+  const count = document.querySelectorAll('.select-box:checked').length;
+  document.getElementById('bundle-count').textContent = `Selected: ${count} piece${count !== 1 ? 's' : ''}`;
+}
+function submitBundle() {
+  const goodsList = [];
+  const checks = document.querySelectorAll('.select-box:checked');
+
+  if (checks.length === 0) {
+    alert('請至少選擇一件商品');
+    return;
+  }
+
+  checks.forEach(cb => {
+    const gid = cb.value;
+    const spec = [];
+    document.querySelectorAll(`select[name="s_${gid}"]`).forEach(sel => {
+      spec.push(sel.value);
+    });
+
+    goodsList.push({
+      goods_id: gid,
+      number: 1,
+      parent: 0,
+      spec: spec
+    });
+  });
+
+  // 逐一加入購物車
+  let index = 0;
+  function sendNext() {
+    if (index >= goodsList.length) {
+      location.href = 'flow.php';
+      return;
+    }
+    const g = goodsList[index];
+    Ajax.call(
+      'flow.php?step=add_to_cart',
+      'goods=' + objToJSONString(g),
+      function(res) {
+        if (res.error > 0) {
+          alert(res.message);
+        } else {
+          index++;
+          sendNext();
+        }
+      },
+      'POST',
+      'JSON'
+    );
+  }
+
+  sendNext();
+}
+
+document.querySelectorAll('.select-box').forEach(cb => {
+  cb.addEventListener('change', updateBundleCount);
+});
+updateBundleCount();
+</script>
+<!-- {/if} -->

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="../css/main.css" />
+		<link rel="stylesheet" href="../css/font/iconfont.css" />
+		<script type="text/javascript" src="../js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		<div class="mobile-menu">
+
+			<div class="user-bar">
+				<a href="#" class="pull-right"><i class="iconfont icon-out"></i></a>
+				<a href="user-center.html"><i class="iconfont icon-user"></i> 個人中心</a>
+			</div>
+			<div class="mobile-sort">
+				<a class="item" href="index.html">
+					<div class="title">首頁</div>
+				</a>
+				<div class="item">
+					<i class="iconfont icon-down"></i>
+					<div class="title">所有產品 </div>
+					<div class="sort-list">
+						<a class="item" href="all-sort.html">
+							<div class="title">全部</div>
+						</a>
+
+						<div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">分類名稱</div>
+							<div class="sort-list">
+								<a class="item" href="all-sort.html">
+									<div class="title">全部</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+							</div>
+						</div>
+
+						<div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">分類名稱2</div>
+							<div class="sort-list">
+								<a class="item" href="all-sort.html">
+									<div class="title">全部</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<!-- 修改部分  減價活動添加   menu-activity 的 class-->
+				<div class="item menu-activity">
+				<!-- end 修改部分  -->
+					<i class="iconfont icon-down"></i>
+					<div class="title">減價活動 </div>
+					<div class="sort-list">
+						<a class="item" href="package.php">
+							<div class="title">熱銷組合</div>
+						</a>
+
+						<a class="item" href="volume.php">
+							<div class="title">件數優惠</div>
+						</a>
+
+						<a class="item">
+							<div class="title">台灣專利*健康杯*無鋼圈舒適運動內衣 團購價到</div>
+						</a>
+						<a class="item">
+							<div class="title">澳洲 Clearskincare 護膚產品件件折!</div>
+						</a>
+						<a class="item">
+							<div class="title">$168夏日消暑價，件件都是$168～</div>
+						</a>
+						<a class="item">
+							<div class="title">時尚性感內衣任選2件/套 $100</div>
+						</a>
+						<a class="item">
+							<div class="title">VIP回饋放暑優惠價6折</div>
+						</a>
+						<a class="item">
+							<div class="title">會員回饋優惠75折-機能內衣</div>
+						</a>
+						<a class="item">
+							<div class="title">嬰兒護理及護膚品七折</div>
+						</a>
+						<a class="item">
+							<div class="title">無鋼圈著感*機能*最愛2送1</div>
+						</a>
+						<a class="item">
+							<div class="title">mollifix 曲線煥新計劃</div>
+						</a>
+						<a class="item">
+							<div class="title">$200元3件，$67/件</div>
+						</a>
+						<a class="item">
+							<div class="title">夏日素肌無痕團購 $500/3件</div>
+						</a>
+						<a class="item">
+							<div class="title">無鋼圈舒適零感件件有折最抵</div>
+						</a>
+						<a class="item">
+							<div class="title">精選內褲任選5條300元</div>
+						</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<div class="mobile-header">
+
+			<i class="iconfont icon-menu pull-left"></i>
+			<a href="index.html" class="pull-left"><img src="../img/logo.png" /></a>
+			<div class="content">
+				<a href="search.html" class="menu"><i class="iconfont icon-search"></i></a>
+				<a href="shopcart.html" class="menu"><i class="iconfont icon-shopcart"></i></a>
+				<div class="menu address">
+					<i class="iconfont icon-local"></i>
+					<div class="mobile-dropmenu">
+						<a href="#" class="active">香港 / HK</a>
+						<a href="#">澳門 / Mo</a>
+						<a href="#">店鋪列表</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<div class="activity-page-info">
+					<div class="title">
+						美麗之約單件75折
+					</div>
+					<div class="date">
+						<span class="activity-page-more">
+							 <div class="name">更多活動</div>
+							 <div class="activity-page-dropmenu">
+							 	<div class="content">
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 		<a href="#">活動名稱</a>
+							 	</div>
+							 	
+							 </div>
+						</span> 2018-04-21~2018-06-01
+					</div>
+				</div>
+				<div class="activity-page">
+					<div class="box">
+						<!-- 第一次加載 單數加左邊，雙數加右邊 -->
+						<div class="box-w50 left">
+							<div class="product-box">
+								<a href="product-info.html" class="cover" style="background-image:url('../img/product/top.jpg') ;"></a>
+								<div class="info">
+									<a href="product-info.html" class="title">動能十字背心簡約無痕內衣動能十字背心簡約無痕內衣</a>
+									<div class="act">
+										<p>任選1件 每件$240起</p>
+										<p>任選2件 每件$180起</p>
+										<p>任選3件 每件$155起</p>
+									</div>
+
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart"></i></div>
+										<span class="original-price">$ 280</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="product-box">
+								<a href="product-info.html" class="cover" style="background-image:url('../img/product/top.jpg') ;"></a>
+								<div class="info">
+									<a href="product-info.html" class="title">動能十字背心簡約無痕內衣</a>
+									<div class="act">
+										<p>任選1件 每件$240起</p>
+									</div>
+
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart"></i></div>
+										<span class="original-price">$ 280</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="box-w50 right">
+							<div class="product-box">
+								<a href="product-info.html" class="cover" style="background-image:url('../img/product/top.jpg') ;"></a>
+								<div class="info">
+									<a href="product-info.html" class="title">動能十字背心簡約無痕內衣</a>
+									<div class="act">
+										<p>任選1件 每件$240起</p>
+										<p>任選2件 每件$180起</p>
+									</div>
+
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart"></i></div>
+										<span class="original-price">$ 280</span>
+									</div>
+								</div>
+							</div>
+							<div class="product-box">
+								<a href="product-info.html" class="cover" style="background-image:url('../img/product/top.jpg') ;"></a>
+								<div class="info">
+									<a href="product-info.html" class="title">動能十字背心簡約無痕內衣</a>
+									<div class="act">
+										<p>任選1件 每件$240起</p>
+									</div>
+
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart"></i></div>
+										<span class="original-price">$ 280</span>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+				<br />
+				<div class="loading-bar">
+					<div class="rect"></div>
+					<div class="rect2"></div>
+					<div class="rect3"></div>
+					<div class="rect4"></div>
+					<div class="rect5"></div>
+				</div>
+				<br />
+				<footer>
+					<div class="share-bar text-center">
+						<span class="icon icon-wechat"></span>
+						<a href="#" target="_blank"><span class="icon icon-facebook"></span></a>
+						<span class="icon icon-whatsapp"></span>
+						<a href="#" target="_blank"><span class="iconfont icon-instagram"></span></a>
+					</div>
+					<br />
+
+					<div class="box">
+						<div class="box-w25">
+							<div class="title">新手上路</div>
+							<br />
+							<div class="content">
+								<a href="#">售後流程</a>
+								<a href="#">購物流程</a>
+								<a href="#">訂購方式</a>
+							</div>
+						</div>
+						<div class="box-w40">
+							<div class="title">配送與支付</div>
+							<br />
+							<div class="content">
+								<a href="#">貨到付款區域</a>
+								<a href="#">配送支付智能查詢</a>
+								<a href="#">支付方式說明</a>
+							</div>
+						</div>
+						<div class="box-w35">
+							<div class="title">聯繫我們</div>
+							<br />
+							<div class="content">
+								<a href="#">網站故障報告</a>
+								<a href="#">隨機咨詢</a>
+								<a href="#">投訴與建議</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="copyright text-center">
+						<small>Copyright ©2018 潮流生活百貨 </small>
+					</div>
+
+				</footer>
+
+			</div>
+			<!-- slideout-mask -->
+		</div>
+		<!-- main-wrapper -->
+		<div class="mask-modal addcart-modal">
+			<i class="iconfont icon-close"></i>
+			<div class="content">
+				<div class="add-product">
+					<div class="img-list">
+						<a href="#" class="cover" style="background-image: url('../img/product/top.jpg');"></a>
+						<div class="thumbnail-list">
+							<div class="thumbnail-box active" style="background-image: url('../img/product/top.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/banner/banner.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/product/top.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/product/top.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/banner/banner.jpg');"></div>
+						</div>
+					</div>
+					<div class="add-product-info">
+						<div class="title">動能十字背心簡約無痕內衣</div>
+						<div class="price">$ <span class="num">280</span> <span class="original-price">$400</span></div>
+						<br />
+						<div class="product-type">
+
+							<div class="type-list">
+								属性:
+								<span class="type-content">
+									<span class="active">规格1</span>
+								<span class="disable">规格1</span>
+								<span>规格1</span>
+								<span>规格1</span>
+								<span>规格1</span>
+								</span>
+							</div>
+							<div class="type-list">
+								属性:
+								<span class="type-content">
+									<span class="active">规格2</span>
+								<span class="disable">规格2</span>
+								<span>规格2</span>
+								<span>规格2</span>
+								<span>规格2</span>
+								</span>
+							</div>
+							<div class="type-list">
+								属性:
+								<span class="type-content">
+									<span class="active">规格3</span>
+								<span class="disable">规格3</span>
+								<span>规格3</span>
+								<span>规格3</span>
+								<span>规格3</span>
+								</span>
+							</div>
+
+						</div>
+						<div class="text-right">
+							<div class="pull-left num-box">
+								<span class="minus"><i class="iconfont icon-minus"></i></span>
+								<span><input type="number" value="0"/></span>
+								<span class="plus"><i class="iconfont icon-plus"></i></span>
+							</div>
+							<button class="btn btn-md">加入購物車</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- content -->
+		</div>
+		<!-- 弹出框 -->
+	</body>
+
+	<script type="text/javascript" src="../js/main.js"></script>
+	<link rel="stylesheet" href="../js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="../js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="../js/slideout.min.js"></script>
+	<script type="text/javascript" src="../js/select-box.js"></script>
+
+	<script>
+		$(document).ready(function() {
+
+			//修改部分 去掉這段js
+			/*
+			$(document).on('touchend', '.activity-page-more .name', function() {
+				$('.activity-page-dropmenu').toggleClass('active');
+			})*/
+			//end 修改部分
+
+			//展开弹出框
+			$(document).on('touchend', '.icon-cart', function() {
+				openModal($('.addcart-modal'));
+			})
+
+			//产品规格切换
+			$('body').on('click', '.type-list span', function() {
+				if($(this).hasClass('active')) {
+					$(this).removeClass('active');
+				} else if(!$(this).hasClass('disable')) {
+					$(this).closest('.type-list').find('span').removeClass('active');
+					$(this).addClass('active');
+				}
+			})
+
+			//排序切换
+			$(document).on('touchend', '.product-sort .item', function() {
+				if(!$(this).hasClass('active') && !$(this).hasClass('show-type')) {
+					$('.product-sort .item').removeClass('active');
+					$(this).addClass('active');
+				}
+			})
+
+			//是否顯示篩選
+			$(document).on('touchend', '.product-sort .show-type', function() {
+				$(this).toggleClass('active');
+				$('.sort-type-modal').toggleClass('show');
+			})
+
+			//滾動加載
+			var scroll_flag = false;
+			$('.main-wrapper').scroll(function() {
+				var scroll_content_height = $('.slideout-mask').height();
+				var footer_height = $('footer').height();
+				if(scroll_content_height - $(this).height() - footer_height <= $(this).scrollTop() && !scroll_flag) {
+
+					$('.loading-bar').addClass('show');
+					scroll_flag = true;
+					//ajax 替換addContent。。需要在前端拼字符串
+					addContent();
+
+				}
+
+			})
+
+			//瀑布流佈局處理，str為傳單個product-box
+			function LeftOrRight(str) {
+				if($('.box-w50.left').height() <= $('.box-w50.right').height()) {
+					$('.box-w50.left').append(str);
+				} else {
+					$('.box-w50.right').append(str);
+				}
+			}
+
+			function addContent() {
+				setTimeout(function() {
+					//後面加載調用LeftOrRight函數
+					$('.activity-page').find('.product-box').each(function(index) {
+						LeftOrRight($(this).clone())
+					});
+
+					scroll_flag = false;
+					$('.loading-bar').removeClass('show');
+				}, 1000)
+
+			}
+
+		})
+	</script>
+
+</html>

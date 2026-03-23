@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QUNMARA Admin · Tag 管理（無 Scope｜Drawer 預設已套用）</title>
+<script type="text/javascript" src="/../js/transport.js"></script>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<style>
+  :root{
+    --bg1:#f7ece8;
+    --bg2:#f6f4f2;
+    --panel:#fff;
+    --text:#2b2b2b;
+    --muted:#6b6b6b;
+    --border:#e6e0db;
+
+    --brand:#6b4b3e;
+    --brand2:#f7ece8;
+
+    --ok:#027a48;
+    --ok_bg:#ecfdf3;
+    --ok_bd:#abefc6;
+
+    --danger:#b42318;
+    --danger_bg:#fff1f3;
+    --danger_bd:#fecdd6;
+
+    --sys:#444;
+    --sys_bg:#f3f3f3;
+    --sys_bd:#e5e5e5;
+
+    --radius:16px;
+    --shadow:0 10px 26px rgba(0,0,0,.06);
+
+    --sans:-apple-system,BlinkMacSystemFont,"DM Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--text);
+    background: #e5f2f5; /* 移除渐变背景，改为纯白色 */
+  }
+
+  .wrap{ max-width:100%; margin:28px auto 56px; padding:0 18px; }
+
+  .topbar{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:14px; flex-wrap:wrap; margin-bottom:14px;
+  }
+  h1{ margin:0 0 6px 0; font-size:24px; letter-spacing:.2px; }
+  .sub{
+    margin:0; color:var(--muted); font-size:13px; line-height:1.55; max-width:880px;
+  }
+  .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  .btn{
+    height:40px; padding:0 16px; border-radius:12px;
+    border:1px solid var(--border); background:#fff; color:var(--text);
+    cursor:pointer; text-decoration:none; display:inline-flex;
+    align-items:center; justify-content:center; gap:8px; font-size:14px; user-select:none;
+  }
+  .btn.primary{ background:var(--brand); border-color:var(--brand); color:#fff; }
+  .btn.small{ height:34px; padding:0 12px; border-radius:11px; font-size:13px; }
+  .btn.danger{ border-color:var(--danger_bd); background:var(--danger_bg); color:var(--danger); }
+
+  .card{
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .card-head{
+    padding:14px 16px; border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  .filters{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .label{ font-size:13px; color:var(--muted); }
+
+  select, input[type="text"]{
+    height:38px; border:1px solid var(--border); border-radius:12px;
+    padding:0 12px; font-size:14px; background:#fff;
+  }
+  input[type="text"]{ width:360px; max-width:86vw; }
+  select:focus, input[type="text"]:focus{
+    outline:none; border-color:#d8c1b6; box-shadow:0 0 0 4px rgba(107,75,62,.10);
+  }
+
+  .pill{
+    font-size:12px; padding:6px 10px; border-radius:999px;
+    border:1px solid #eadbd4; background:var(--brand2); color:var(--brand);
+    white-space:nowrap;
+  }
+  .pill.ok{ background:var(--ok_bg); border-color:var(--ok_bd); color:var(--ok); }
+  .pill.sys{ background:var(--sys_bg); border-color:var(--sys_bd); color:var(--sys); }
+
+  .count{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 12px;
+    border-radius:999px; border:1px solid #eadbd4; background:#fff;
+    font-size:13px; color:var(--muted);
+  }
+  .count b{ color:var(--text); }
+
+  .table-wrap{ overflow:auto; }
+  table{ width:100%; border-collapse:separate; border-spacing:0; min-width:980px; }
+  thead th{
+    position:sticky; top:0; z-index:2; background:#fff;
+    border-bottom:1px solid var(--border); padding:14px 12px;
+    text-align:left; font-size:12px; color:var(--muted); font-weight:700;
+  }
+  tbody td{
+    border-bottom:1px solid var(--border); padding:14px 12px; vertical-align:top; font-size:14px;
+  }
+  tbody tr:hover td{ background:#fcfcfc; }
+
+  .center{ text-align:center; } .right{ text-align:right; }
+  .checkbox{ width:18px; height:18px; border-radius:6px; }
+
+  .name-cell{ display:flex; flex-direction:column; gap:6px; }
+  .name-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .name-row b{ font-size:15px; }
+  .desc{ font-size:12px; color:var(--muted); line-height:1.4; }
+
+  .code{
+    font-family:var(--mono); font-size:13px; display:inline-block;
+    padding:7px 10px; border-radius:12px; background:#f7f7f7; border:1px solid #ececec;
+  }
+  .ops{ display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+
+  .bulkbar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; padding:12px 16px;
+    border-top:1px solid var(--border); background:#fff;
+  }
+  .bulk-left{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .hint{ color:var(--muted); font-size:12px; line-height:1.5; }
+
+  /* 分页样式 - 全新设计 */
+  #turn-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 0;
+    margin: 20px 0;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: var(--radius);
+  }
+
+  #turn-page > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  #turn-page > span b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  #pageSize {
+    width: 60px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  #page-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #page-link a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s ease;
+  }
+
+  #page-link a:hover {
+    background: var(--brand2);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  #gotoPage {
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 8px;
+    font-size: 13px;
+    background: #fff;
+    min-width: 80px;
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    #turn-page {
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    
+    #turn-page > span {
+      justify-content: center;
+    }
+    
+    #page-link {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  /* 其他原有样式保持不变 */
+  /* Drawer */
+  #drawerMask{
+    position:fixed; inset:0; background:rgba(0,0,0,.35);
+    display:none; z-index:999;
+  }
+  #tagDrawer{
+    position:fixed; top:0; right:0; height:100vh;
+    width:520px; max-width:92vw; background:#fff;
+    border-left:1px solid var(--border);
+    box-shadow:-16px 0 44px rgba(0,0,0,.18);
+    transform:translateX(100%); transition:transform .22s ease;
+    z-index:1000; display:flex; flex-direction:column;
+  }
+  #tagDrawer.open{ transform:translateX(0); }
+
+  .drawer-hd{
+    padding:16px 16px 12px; border-bottom:1px solid var(--border);
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  }
+  .drawer-title{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .drawer-title h2{ margin:0; font-size:16px; line-height:1.3; }
+  .drawer-title .meta{ display:flex; gap:8px; flex-wrap:wrap; color:var(--muted); font-size:12px; }
+  .drawer-title .meta .mono{
+    font-family:var(--mono); background:#f7f7f7; border:1px solid #ececec;
+    padding:4px 8px; border-radius:999px; color:#333;
+  }
+  .drawer-close{
+    height:34px; padding:0 12px; border-radius:12px;
+    border:1px solid var(--border); background:#fff; cursor:pointer; color:#333; white-space:nowrap;
+  }
+
+  .drawer-bd{ padding:12px 16px; overflow:auto; flex:1; }
+
+  .drawer-section{
+    border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px; background:#fff;
+  }
+  .drawer-section .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .drawer-section .row + .row{ margin-top:10px; }
+  .drawer-section label{ font-size:12px; color:var(--muted); }
+  .drawer-section input[type="text"]{ width:100%; max-width:none; }
+  .drawer-section .col{ flex:1; min-width:180px; }
+
+  .mini-tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tab{
+    height:34px; padding:0 12px; border-radius:999px;
+    border:1px solid var(--border); background:#fff; cursor:pointer; font-size:13px; color:#333;
+  }
+  .tab.active{
+    background:var(--brand2); border-color:#eadbd4; color:var(--brand); font-weight:700;
+  }
+
+  .prod-list{ display:flex; flex-direction:column; gap:10px; }
+  .prod-item{
+    border:1px solid var(--border); border-radius:14px; padding:10px;
+    display:flex; gap:10px; align-items:center; background:#fff;
+  }
+  .thumb{
+    width:44px; height:44px; border-radius:12px; border:1px solid #eee;
+    background:linear-gradient(180deg,#f7f7f7,#efefef); flex:0 0 44px;
+  }
+  .pinfo{ min-width:0; flex:1; display:flex; flex-direction:column; gap:4px; }
+  .pname{
+    font-size:14px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .psub{
+    font-size:12px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .psub .mono{
+    font-family:var(--mono); background:#f7f7f7; border:1px solid #ececec;
+    padding:3px 8px; border-radius:999px; color:#333;
+  }
+
+  .ptoggle{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:0 0 auto; }
+
+  .switch{
+    position:relative; width:44px; height:26px; border-radius:999px;
+    background:#e9e4e1; border:1px solid #ded6d2; cursor:pointer; transition:background .15s ease;
+  }
+  .switch::after{
+    content:""; position:absolute; top:3px; left:3px; width:20px; height:20px;
+    border-radius:999px; background:#fff; box-shadow:0 6px 14px rgba(0,0,0,.15);
+    transition:transform .15s ease;
+  }
+  .switch.on{ background:rgba(2,122,72,.18); border-color:rgba(2,122,72,.25); }
+  .switch.on::after{ transform:translateX(18px); }
+
+  .toast{ font-size:12px; color:var(--muted); min-height:16px; }
+
+  .drawer-ft{
+    padding:12px 16px; border-top:1px solid var(--border); background:#fff;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  }
+  .drawer-ft .left, .drawer-ft .right{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+  .pager{ display:flex; gap:8px; align-items:center; color:var(--muted); font-size:12px; }
+  .pager button{
+    height:34px; padding:0 12px; border-radius:12px; border:1px solid var(--border);
+    background:#fff; cursor:pointer;
+  }
+  .pager button:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .empty{
+    padding:14px; color:var(--muted); font-size:13px; line-height:1.6;
+  }
+</style>
+</head>
+
+<body>
+{if isset($deleted_message)}
+<div class="success-message" style="background:var(--okbg);color:var(--ok);padding:12px;border-radius:8px;margin-bottom:20px;border:1px solid var(--okbd);">
+    ✓ {$deleted_message}
+</div>
+{/if}
+<form method="POST" action="tag_manage.php?act=batch_drop" name="listForm">
+  <div class="wrap" id="listDiv">
+    <div class="topbar">
+      <div>
+        <h1>Tag 管理（無 Scope）</h1>
+        <p class="sub">
+          ✅ 產品「分類」只選 1 個；產品可選多個 Tag。<br/>
+          Drawer「產品列表」來源為<b>全站產品</b>；預設顯示<b>已套用</b>，建議直接輸入 <b>產品編號（goods_sn）</b> 或商品關鍵字快速定位。
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="tag_manage.php?act=add">＋ 新增 Tag</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="filters">
+          <span class="label">Prefix：</span>
+          <select id="prefixFilter">
+            <option value="all">全部</option>
+            <!--{foreach from=$prefix_list item=prefix}-->
+    <option value="{$prefix.prefix_code}"{if $filter.prefix == $prefix.prefix_code}selected="selected"{/if}>{$prefix.prefix_zh}（{$prefix.prefix_code}_）</option>
+    <!--{/foreach}-->
+          </select>
+
+          <span class="label">搜尋 Tag：</span>
+          <input id="q" type="text" placeholder="中文名稱 / Tag Code / 前綴" />
+          <button class="btn small" id="searchBtn" type="button">搜尋</button>
+        </div>
+
+        <div class="count">
+          顯示 <b id="countAll">{$record_count}</b> 個，共 <b>{$page_count}</b> 頁
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tagTable">
+          <thead>
+            <tr>
+              <th class="center" style="width:52px;">
+                <input id="checkAll" class="checkbox" type="checkbox" />
+              </th>
+              <th style="min-width:260px;">中文名稱</th>
+              <th style="min-width:220px;">Tag Code（系統）</th>
+              <th style="width:140px;">Prefix</th>
+              <th style="width:140px;">前台顯示</th>
+              <th class="right" style="width:140px;">使用商品數</th>
+              <th class="right" style="width:260px;">操作</th>
+            </tr>
+          </thead>
+
+          <tbody id="tagTbody">
+            <!-- 动态生成的行将由PHP填充 -->
+            {foreach from=$tag_list item=tag}
+            <tr class="data-row" data-tagid="{$tag.tag_id}" data-prefix="{$tag.prefix}" data-name="{$tag.name_zh}" data-code="{$tag.tag_code}">
+              <td class="center"><input class="checkbox rowCheck" type="checkbox" value="{$tag.tag_id}"></td>
+              <td>
+                <div class="name-cell">
+                  <div class="name-row">
+                    <b>{$tag.name_zh}</b>
+                    <span class="pill {if $tag.is_enabled}ok{else}warn{/if}">
+                      {if $tag.is_enabled}啟用{else}停用{/if}
+                    </span>
+                  </div>
+                  <div class="desc">{$tag.description}</div>
+                </div>
+              </td>
+              <td><span class="code">{$tag.tag_code}</span></td>
+              <td><span class="pill">{$tag.prefix_text}</span></td>
+              <td>
+                <span class="pill {if $tag.is_system}sys{else}ok{/if}">
+                  {if $tag.is_system}系統用{else}顯示{/if}
+                </span>
+              </td>
+              <td class="right"><b class="useCount" data-tagid="{$tag.tag_id}">{$tag.use_count_display}</b></td>
+              <td class="right">
+                <div class="ops">
+                  <button class="btn small openProducts" type="button" data-tagid="{$tag.tag_id}">產品列表</button>
+                  <a class="btn small" href="tag_manage.php?act=edit&id={$tag.tag_id}">編輯</a>
+                  {if $tag.is_enabled}
+        <button class="btn small danger ajax-disable" data-tagid="{$tag.tag_id}">停用</button>
+        {else}
+        <button class="btn small primary ajax-enable" data-tagid="{$tag.tag_id}">啟用</button>
+        {/if}
+                </div>
+              </td>
+            </tr>
+            {foreachelse}
+            <tr>
+              <td colspan="7" class="center" style="padding: 40px; color: var(--muted);">
+                暫無標籤數據
+              </td>
+            </tr>
+            {/foreach}
+          </tbody>
+        </table>
+      </div>
+
+      
+      {insert_scripts files="../js/utils.js"}
+      <div id="turn-page">
+        {$lang.total_records} <span id="totalRecords">{$record_count}</span>
+        {$lang.total_pages} <span id="totalPages">{$page_count}</span>
+        {$lang.page_current} <span id="pageCurrent">{$filter.page}</span>
+        {$lang.page_size} <input type='text' size='3' id='pageSize' value="{$filter.page_size}" onkeypress="return listTable.changePageSize(event)" />
+        <span id="page-link">
+          {literal}<a href="javascript:listTable.gotoPageFirst()">{/literal}{$lang.page_first}</a>
+          {literal}<a href="javascript:listTable.gotoPagePrev()">{/literal}{$lang.page_prev}</a>
+          {literal}<a href="javascript:listTable.gotoPageNext()">{/literal}{$lang.page_next}</a>
+          {literal}<a href="javascript:listTable.gotoPageLast()">{/literal}{$lang.page_last}</a>
+          <select id="gotoPage" onchange="listTable.gotoPage(this.value)">
+            {create_pages count=$page_count page=$filter.page}
+          </select>
+        </span>
+      </div>
+      
+
+      <div class="bulkbar">
+        <div class="bulk-left">
+          <span class="count">已選 <b id="selCount">0</b> 項</span>
+          <button class="btn small primary" type="button" id="batchEnable">批次啟用</button>
+          <button class="btn small danger" type="button" id="batchDisable">批次停用</button>
+          <button class="btn small" type="button" id="batchSystem">批次設為系統用</button>
+        </div>
+        <div class="hint">
+          提醒：本頁「產品列表」只管理「此 Tag」與產品的關係（加入/移除）。<br/>
+          無 Scope：Drawer 來源為全站產品，請善用「產品編號 goods_sn」搜尋。
+        </div>
+      </div>
+    </section>
+  </div>
+</form>
+
+<!-- Drawer -->
+  <div id="drawerMask"></div>
+
+  <aside id="tagDrawer" aria-hidden="true">
+    <div class="drawer-hd">
+      <div class="drawer-title">
+        <h2 id="drawerH2">產品列表：—</h2>
+        <div class="meta">
+          <span>Tag Code</span> <span class="mono" id="drawerTagCode">—</span>
+          <span style="opacity:.7">tag_id:</span> <span class="mono" id="drawerTagId">—</span>
+        </div>
+      </div>
+      <button class="drawer-close" type="button" id="drawerClose">關閉</button>
+    </div>
+
+    <div class="drawer-bd">
+      <div class="drawer-section">
+        <div class="row">
+          <div class="col">
+            <label>搜尋產品（建議輸入產品編號 goods_sn）</label>
+            <input id="prodQ" type="text" placeholder="例如：QM-102 / wireless / 無鋼圈" />
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:space-between">
+          <div class="mini-tabs" id="modeTabs">
+            <button class="tab" data-mode="all" type="button">全部</button>
+            <button class="tab active" data-mode="applied" type="button">已套用</button>
+            <button class="tab" data-mode="unapplied" type="button">未套用</button>
+          </div>
+          <div class="count" style="padding:7px 10px;">
+            顯示 <b id="prodCount">0</b> 件
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="row" style="justify-content:space-between">
+          <div class="hint" id="drawerHint">預設顯示：已套用此 Tag 的產品。可切換到「全部／未套用」。</div>
+          <div class="toast" id="drawerToast"></div>
+        </div>
+      </div>
+
+      <div class="prod-list" id="prodList"></div>
+    </div>
+
+    <div class="drawer-ft">
+      <div class="left">
+        <span class="count">已選 <b id="prodSelCount">0</b> 件</span>
+        <button class="btn small" type="button" id="selectAllShown">全選目前頁</button>
+        <button class="btn small" type="button" id="clearSel">清除選取</button>
+      </div>
+
+      <div class="right">
+        <button class="btn small primary" type="button" id="batchAttach">批次加入此 Tag</button>
+        <button class="btn small danger" type="button" id="batchDetach">批次移除此 Tag</button>
+
+        <div class="pager">
+          <button id="prevPage" type="button">上一頁</button>
+          <span>第 <b id="pageNow">1</b> / <b id="pageTotal">1</b> 頁</span>
+          <button id="nextPage" type="button">下一頁</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+<script type="text/javascript" language="JavaScript">
+listTable.recordCount = {$record_count};
+listTable.pageCount = {$page_count};
+
+{foreach from=$filter item=item key=key}
+listTable.filter.{$key} = '{$item}';
+{/foreach}
+
+(function(){
+    /** =========================
+     * 防重复提交控制器
+     * ========================= */
+    const SubmitController = {
+        // 存储正在处理的请求
+        pendingRequests: new Map(),
+        // 按钮状态标记
+        buttonStates: new Map(),
+        
+        /**
+         * 生成请求唯一标识
+         */
+        generateRequestKey(tagId, action) {
+            return `tag_${action}_${tagId}`;
+        },
+        
+        /**
+         * 检查是否正在处理中
+         */
+        isProcessing(tagId, action) {
+            const key = this.generateRequestKey(tagId, action);
+            return this.pendingRequests.has(key) || this.buttonStates.get(key) === 'processing';
+        },
+        
+        /**
+         * 开始处理
+         */
+        startProcessing(tagId, action, button) {
+            const key = this.generateRequestKey(tagId, action);
+            
+            // 标记按钮状态
+            this.buttonStates.set(key, 'processing');
+            if (button) {
+                button.setAttribute('data-processing', 'true');
+                button.disabled = true;
+            }
+            
+            // 标记请求
+            this.pendingRequests.set(key, {
+                startTime: Date.now(),
+                button: button
+            });
+        },
+        
+        /**
+         * 结束处理
+         */
+        endProcessing(tagId, action) {
+            const key = this.generateRequestKey(tagId, action);
+            this.pendingRequests.delete(key);
+            this.buttonStates.delete(key);
+        },
+        
+        /**
+         * 恢复按钮状态
+         */
+        restoreButton(tagId, action) {
+            const key = this.generateRequestKey(tagId, action);
+            const request = this.pendingRequests.get(key);
+            
+            if (request && request.button) {
+                request.button.removeAttribute('data-processing');
+                request.button.disabled = false;
+                
+                // 恢复按钮文本
+                if (action === 'disable') {
+                    request.button.textContent = '停用';
+                } else if (action === 'enable') {
+                    request.button.textContent = '啟用';
+                }
+            }
+            
+            this.endProcessing(tagId, action);
+        },
+        
+        /**
+         * 清理超时请求（超过30秒自动清理）
+         */
+        cleanupTimeoutRequests() {
+            const now = Date.now();
+            const timeout = 30000; // 30秒超时
+            
+            for (const [key, request] of this.pendingRequests.entries()) {
+                if (now - request.startTime > timeout) {
+                    this.pendingRequests.delete(key);
+                    this.buttonStates.delete(key);
+                    
+                    if (request.button) {
+                        request.button.removeAttribute('data-processing');
+                        request.button.disabled = false;
+                    }
+                }
+            }
+        }
+    };
+    
+    // 定期清理超时请求
+    setInterval(() => SubmitController.cleanupTimeoutRequests(), 10000);
+    
+    /** =========================
+     * 防抖函数
+     * ========================= */
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+    
+    /** =========================
+     * 停用标签函数（防重复版本）
+     * ========================= */
+    function disableTag(tagId, button) {
+        // 检查是否正在处理中
+        if (SubmitController.isProcessing(tagId, 'disable')) {
+            console.log('请求处理中，请稍候...');
+            return;
+        }
+        
+        const tagName = button.closest('tr').querySelector('.name-row b').textContent;
+        
+        if (!confirm(`確定要停用標籤「${tagName}」嗎？`)) {
+            return;
+        }
+        
+        // 开始处理，禁用按钮
+        SubmitController.startProcessing(tagId, 'disable', button);
+        const originalText = button.textContent;
+        button.textContent = '停用中...';
+        
+        // 发送Ajax请求
+        Ajax.call('tag_manage.php?act=disable&id=' + tagId, '', function(result) {
+            // 无论成功失败，都要恢复按钮状态
+            setTimeout(() => {
+                SubmitController.restoreButton(tagId, 'disable');
+            }, 500);
+            
+            if (result.error == 0) {
+                // 操作成功，刷新列表
+                listTable.loadList();
+            } else {
+                // 操作失败，显示错误信息
+                alert('停用失敗：' + result.message);
+            }
+        }, 'GET', 'JSON');
+    }
+    
+    /** =========================
+     * 启用标签函数（防重复版本）
+     * ========================= */
+    function enableTag(tagId, button) {
+        // 检查是否正在处理中
+        if (SubmitController.isProcessing(tagId, 'enable')) {
+            console.log('请求处理中，请稍候...');
+            return;
+        }
+        
+        const tagName = button.closest('tr').querySelector('.name-row b').textContent;
+        
+        if (!confirm(`確定要啟用標籤「${tagName}」嗎？`)) {
+            return;
+        }
+        
+        // 开始处理，禁用按钮
+        SubmitController.startProcessing(tagId, 'enable', button);
+        const originalText = button.textContent;
+        button.textContent = '啟用中...';
+        
+        // 发送Ajax请求
+        Ajax.call('tag_manage.php?act=enable&id=' + tagId, '', function(result) {
+            // 无论成功失败，都要恢复按钮状态
+            setTimeout(() => {
+                SubmitController.restoreButton(tagId, 'enable');
+            }, 500);
+            
+            if (result.error == 0) {
+                // 操作成功，刷新列表
+                listTable.loadList();
+            } else {
+                // 操作失败，显示错误信息
+                alert('啟用失敗：' + result.message);
+            }
+        }, 'GET', 'JSON');
+    }
+    
+    /** =========================
+     * 防抖处理的事件处理函数
+     * ========================= */
+    const debouncedDisableTag = debounce(function(tagId, button) {
+        disableTag(tagId, button);
+    }, 800); // 800ms内只能点击一次
+    
+    const debouncedEnableTag = debounce(function(tagId, button) {
+        enableTag(tagId, button);
+    }, 800); // 800ms内只能点击一次
+    
+    /** =========================
+     * 改进的事件绑定机制（防止重复绑定）
+     * ========================= */
+    let tagActionsBound = false;
+    
+    function bindTagActions() {
+        // 如果已经绑定过，先移除旧监听器，再重新绑定
+        if (tagActionsBound) {
+            document.removeEventListener('click', handleTagClick);
+        }
+        
+        document.addEventListener('click', handleTagClick);
+        tagActionsBound = true;
+    }
+    
+    /** =========================
+ * 统一的事件处理函数（修复版）
+ * ========================= */
+function handleTagClick(e) {
+    const target = e.target;
+    
+    // 检查是否是停用按钮或其中的元素
+    const disableBtn = target.closest('.ajax-disable');
+    if (disableBtn && !disableBtn.disabled && disableBtn.getAttribute('data-processing') !== 'true') {
+        // ✅ 修复：添加事件阻止
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const tagId = disableBtn.getAttribute('data-tagid');
+        debouncedDisableTag(tagId, disableBtn);
+        return;
+    }
+    
+    // 检查是否是启用按钮或其中的元素
+    const enableBtn = target.closest('.ajax-enable');
+    if (enableBtn && !enableBtn.disabled && enableBtn.getAttribute('data-processing') !== 'true') {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const tagId = enableBtn.getAttribute('data-tagid');
+        debouncedEnableTag(tagId, enableBtn);
+        return;
+    }
+    
+    // 检查是否是批次停用按钮（防止误触发）
+    const batchDisableBtn = target.closest('#batchDisable');
+    if (batchDisableBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        // 批次停用逻辑由 bindBatchActions() 处理
+        return;
+    }
+}
+    
+    /** =========================
+     * 修改 listTable.loadList 方法，防止重复绑定
+     * ========================= */
+    const originalLoadList = listTable.loadList;
+    
+    listTable.loadList = function() {
+        // 准备请求参数
+        var params = '';
+        
+        // 添加分页参数
+        if (this.filter.page > 0) {
+            params += 'page=' + this.filter.page;
+        }
+        
+        // 添加搜索参数
+        if (this.filter.prefix && this.filter.prefix !== 'all') {
+            params += (params ? '&' : '') + 'prefix=' + encodeURIComponent(this.filter.prefix);
+        }
+        
+        if (this.filter.keywords) {
+            params += (params ? '&' : '') + 'keywords=' + this.filter.keywords;
+        }
+        
+        // 添加排序参数
+        if (this.filter.sort_by) {
+            params += (params ? '&' : '') + 'sort_by=' + this.filter.sort_by;
+        }
+        
+        if (this.filter.sort_order) {
+            params += (params ? '&' : '') + 'sort_order=' + this.filter.sort_order;
+        }
+        
+        // 发送Ajax请求
+        Ajax.call('tag_manage.php?act=query&' + params, '', function(result) {
+            if (result.error == 0) {
+                // 更新页面内容
+                document.getElementById('listDiv').innerHTML = result.content;
+                
+                // 重置选择状态
+                resetSelectionState();
+                
+                // 重新绑定必要的事件（但不重复绑定tagActions）
+                setTimeout(function() {
+                    bindSearchEvents();
+                    bindBatchActions();
+                    // 注意：这里移除了 bindTagActions() 的重复调用
+                    initCheckAllFunctionality();
+                }, 100);
+            } else {
+                alert('操作失败: ' + result.message);
+            }
+        }, 'GET', 'JSON');
+    };
+    
+    /** =========================
+     * 页面加载完成后初始化
+     * ========================= */
+    document.addEventListener('DOMContentLoaded', function() {
+        // 初始化搜索功能
+        bindSearchEvents();
+        initSearchParams();
+        
+        // 初始化批次操作
+        bindBatchActions();
+        
+        // 初始化停用/启用功能（只绑定一次）
+        bindTagActions();
+        
+        // 初始化全选功能
+        initCheckAllFunctionality();
+        
+        console.log('页面初始化完成，防重复提交机制已启用');
+    });
+    
+    /** =========================
+     * 保留您原有的其他函数
+     * ========================= */
+    
+    // 全局函数定义
+    function initCheckAllFunctionality() {
+        // 使用事件委托处理全选复选框
+        document.addEventListener('click', function(e) {
+            // 全选复选框点击事件
+            if (e.target.id === 'checkAll') {
+                const isChecked = e.target.checked;
+                const rowChecks = document.querySelectorAll('.rowCheck');
+                
+                // 设置所有行复选框的状态
+                rowChecks.forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+                
+                // 更新已选计数
+                updateSelectedCount();
+            }
+            
+            // 行复选框点击事件
+            if (e.target.classList.contains('rowCheck')) {
+                updateSelectedCount();
+                updateCheckAllState();
+            }
+        });
+        
+        // 初始化计数
+        updateSelectedCount();
+    }
+    
+    // 更新已选计数
+    function updateSelectedCount() {
+        const selectedCount = document.querySelectorAll('.rowCheck:checked').length;
+        const selCountElement = document.getElementById('selCount');
+        if (selCountElement) {
+            selCountElement.textContent = selectedCount;
+        }
+    }
+    
+    // 更新全选复选框状态
+    function updateCheckAllState() {
+        const rowChecks = document.querySelectorAll('.rowCheck');
+        const checkedCount = document.querySelectorAll('.rowCheck:checked').length;
+        const checkAll = document.getElementById('checkAll');
+        
+        if (checkAll) {
+            if (checkedCount === 0) {
+                checkAll.checked = false;
+                checkAll.indeterminate = false;
+            } else if (checkedCount === rowChecks.length) {
+                checkAll.checked = true;
+                checkAll.indeterminate = false;
+            } else {
+                checkAll.checked = false;
+                checkAll.indeterminate = true;
+            }
+        }
+    }
+    
+    // 重置选择状态
+    function resetSelectionState() {
+        // 重置全选复选框
+        const checkAll = document.getElementById('checkAll');
+        if (checkAll) {
+            checkAll.checked = false;
+            checkAll.indeterminate = false;
+        }
+        
+        // 重置已选计数
+        const selCountElement = document.getElementById('selCount');
+        if (selCountElement) {
+            selCountElement.textContent = '0';
+        }
+        
+        // 重置所有行复选框
+        const rowChecks = document.querySelectorAll('.rowCheck');
+        rowChecks.forEach(checkbox => {
+            checkbox.checked = false;
+        });
+    }
+    
+    // 绑定批次操作事件
+    function bindBatchActions() {
+        // 批次啟用
+        const batchEnable = document.getElementById('batchEnable');
+        if (batchEnable) {
+            batchEnable.onclick = function() {
+                performBatchAction('enable', this);
+            };
+        }
+        
+        // 批次停用
+        const batchDisable = document.getElementById('batchDisable');
+        if (batchDisable) {
+            batchDisable.onclick = function() {
+                performBatchAction('disable', this);
+            };
+        }
+        
+        // 批次設為系統用
+        const batchSystem = document.getElementById('batchSystem');
+        if (batchSystem) {
+            batchSystem.onclick = function() {
+                performBatchAction('system', this);
+            };
+        }
+    }
+    
+    // 执行批次操作
+    function performBatchAction(action, button) {
+        const selectedChecks = document.querySelectorAll('.rowCheck:checked');
+        
+        if (selectedChecks.length === 0) {
+            alert('請先選擇要操作的標籤');
+            return;
+        }
+        
+        const actionText = {
+            'enable': '啟用',
+            'disable': '停用', 
+            'system': '設為系統用'
+        }[action];
+        
+        if (!confirm(`確定要${actionText}所選的 ${selectedChecks.length} 個標籤嗎？`)) {
+            return;
+        }
+        
+        // 收集選中的標籤ID
+        const tagIds = [];
+        selectedChecks.forEach(checkbox => {
+            tagIds.push(checkbox.value);
+        });
+        
+        // 顯示處理中狀態
+        const originalText = button.textContent;
+        button.textContent = '處理中...';
+        button.disabled = true;
+        
+        // 禁用其他批次操作按钮，防止重复操作
+        const batchButtons = {
+            'enable': document.getElementById('batchEnable'),
+            'disable': document.getElementById('batchDisable'),
+            'system': document.getElementById('batchSystem')
+        };
+        
+        Object.keys(batchButtons).forEach(key => {
+            if (key !== action && batchButtons[key]) {
+                batchButtons[key].disabled = true;
+            }
+        });
+        
+        // 發送批次操作請求
+        Ajax.call(`tag_manage.php?act=batch_${action}`, `ids=${tagIds.join(',')}`, function(result) {
+            // 无论成功失败，先恢复所有按钮状态
+            Object.keys(batchButtons).forEach(key => {
+                if (batchButtons[key]) {
+                    batchButtons[key].disabled = false;
+                    if (key === action) {
+                        batchButtons[key].textContent = originalText;
+                    }
+                }
+            });
+            
+            if (result.error == 0) {
+                // 操作成功，刷新列表
+                listTable.loadList();
+                
+                // 重置选择状态
+                resetSelectionState();
+                
+                alert(`${actionText}成功！`);
+            } else {
+                alert(`${actionText}失敗：${result.message}`);
+            }
+        }, 'POST', 'JSON');
+    }
+    
+    // 绑定搜索事件
+    function bindSearchEvents() {
+        const searchBtn = document.getElementById('searchBtn');
+        const keywordInput = document.getElementById('q');
+        
+        if (searchBtn) {
+            searchBtn.onclick = function() {
+                performSearch();
+            };
+        }
+        
+        if (keywordInput) {
+            keywordInput.onkeypress = function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            };
+        }
+    }
+    
+    // 执行搜索
+    function performSearch() {
+        const prefix = document.getElementById('prefixFilter').value;
+        const keywords = document.getElementById('q').value.trim();
+        
+        // 更新过滤条件
+        listTable.filter.prefix = prefix;
+        listTable.filter.keywords = keywords;
+        listTable.filter.page = 1; // 搜索时重置到第一页
+        
+        // 显示搜索状态
+        const countAll = document.getElementById('countAll');
+        if (countAll) {
+            countAll.textContent = '搜索中...';
+        }
+        
+        // 调用ECShop的分页函数
+        listTable.loadList();
+    }
+    
+    // 初始化搜索参数
+    function initSearchParams() {
+        // 从URL参数或现有filter中初始化搜索条件
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        if (urlParams.has('prefix')) {
+            document.getElementById('prefixFilter').value = urlParams.get('prefix');
+            listTable.filter.prefix = urlParams.get('prefix');
+        }
+        
+        if (urlParams.has('keywords')) {
+            document.getElementById('q').value = urlParams.get('keywords');
+            listTable.filter.keywords = urlParams.get('keywords');
+        }
+    }
+    
+    // 重写分页函数
+    listTable.gotoPage = function(page) {
+        this.filter.page = page;
+        this.loadList();
+    };
+    
+})();
+</script>
+<script>
+(function(){
+  /** =========================
+   *  后端集成版本 - 修复点击事件问题
+   *  ========================= */
+  
+  const drawerMask = document.getElementById('drawerMask');
+  const drawer = document.getElementById('tagDrawer');
+  const drawerClose = document.getElementById('drawerClose');
+
+  const drawerH2 = document.getElementById('drawerH2');
+  const drawerTagCode = document.getElementById('drawerTagCode');
+  const drawerTagId = document.getElementById('drawerTagId');
+
+  const prodQ = document.getElementById('prodQ');
+  const modeTabs = document.getElementById('modeTabs');
+  const prodList = document.getElementById('prodList');
+  const prodCount = document.getElementById('prodCount');
+  const drawerToast = document.getElementById('drawerToast');
+  const drawerHint = document.getElementById('drawerHint');
+
+  const prodSelCount = document.getElementById('prodSelCount');
+  const selectAllShown = document.getElementById('selectAllShown');
+  const clearSel = document.getElementById('clearSel');
+  const batchAttach = document.getElementById('batchAttach');
+  const batchDetach = document.getElementById('batchDetach');
+
+  const prevPage = document.getElementById('prevPage');
+  const nextPage = document.getElementById('nextPage');
+  const pageNow = document.getElementById('pageNow');
+  const pageTotal = document.getElementById('pageTotal');
+
+  let currentTag = null;
+  let currentMode = 'applied';
+  let currentPage = 1;
+  let currentQuery = '';
+  const PAGE_SIZE = 6;
+  const selectedGoods = new Set();
+  let currentPageProducts = [];
+
+  /**
+   * AJAX请求封装
+   */
+  function ajaxRequest(url, data, method = 'POST') {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const formData = new FormData();
+      
+      for (const key in data) {
+        formData.append(key, data[key]);
+      }
+      
+      xhr.open(method, url, true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              const result = JSON.parse(xhr.responseText);
+              resolve(result);
+            } catch (e) {
+              reject(new Error('解析响应失败'));
+            }
+          } else {
+            reject(new Error('请求失败: ' + xhr.status));
+          }
+        }
+      };
+      xhr.onerror = () => reject(new Error('网络错误'));
+      xhr.send(formData);
+    });
+  }
+
+  /**
+   * 从后台获取产品列表
+   */
+  async function fetchProductsFromBackend() {
+    if (!currentTag) return { list: [], total: 0 };
+    
+    try {
+      const params = {
+        act: 'get_products',
+        tag_id: currentTag.tag_id,
+        mode: currentMode,
+        q: currentQuery,
+        page: currentPage,
+        page_size: PAGE_SIZE
+      };
+      
+      const result = await ajaxRequest('product_api.php', params);
+      
+      if (result.success) {
+        return result.data;
+      } else {
+        throw new Error(result.message || '获取产品列表失败');
+      }
+    } catch (error) {
+      console.error('获取产品列表错误:', error);
+      setToast('获取产品列表失败: ' + error.message);
+      return { list: [], total: 0 };
+    }
+  }
+
+  /**
+   * 切换产品标签关联
+   */
+  async function toggleProductTagBackend(goods_id, action) {
+    try {
+      const result = await ajaxRequest('product_api.php', {
+        act: 'toggle_product_tag',
+        tag_id: currentTag.tag_id,
+        goods_id: goods_id,
+        action: action
+      });
+      
+      if (result.success) {
+        return true;
+      } else {
+        throw new Error(result.message || '操作失败');
+      }
+    } catch (error) {
+      console.error('切换标签关联错误:', error);
+      setToast('操作失败: ' + error.message);
+      return false;
+    }
+  }
+
+  /**
+   * 批次操作产品标签关联
+   */
+  async function batchProductTagBackend(goods_ids, action) {
+    try {
+      const result = await ajaxRequest('product_api.php', {
+        act: 'batch_product_tag',
+        tag_id: currentTag.tag_id,
+        goods_ids: Array.from(goods_ids).join(','),
+        action: action
+      });
+      
+      if (result.success) {
+        return result;
+      } else {
+        throw new Error(result.message || '批次操作失败');
+      }
+    } catch (error) {
+      console.error('批次操作错误:', error);
+      setToast('批次操作失败: ' + error.message);
+      return { success: false };
+    }
+  }
+
+  /**
+   * 刷新标签使用计数
+   */
+  async function refreshTagUseCounts() {
+    console.log('刷新标签使用计数');
+  }
+
+  function openDrawer(tag){
+    currentTag = tag;
+    currentMode = 'applied';
+    currentQuery = '';
+    currentPage = 1;
+    selectedGoods.clear();
+
+    drawerH2.textContent = `產品列表：${tag.tag_name}`;
+    drawerTagCode.textContent = tag.tag_code;
+    drawerTagId.textContent = String(tag.tag_id);
+
+    prodQ.value = '';
+    setActiveModeTab('applied');
+
+    drawerHint.textContent = '預設顯示：已套用此 Tag 的產品。可切換到「全部／未套用」。';
+
+    drawerMask.style.display = 'block';
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+
+    // 移除自动fallback逻辑，保持简单
+    renderProducts();
+    prodQ.focus();
+  }
+
+  function closeDrawer(){
+    drawerMask.style.display = 'none';
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerToast.textContent = '';
+  }
+
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerMask.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+
+  function setToast(msg){
+    drawerToast.textContent = msg || '';
+    if(msg){
+      setTimeout(()=>{ if(drawerToast.textContent === msg) drawerToast.textContent = ''; }, 1200);
+    }
+  }
+
+  function setActiveModeTab(mode){
+    currentMode = mode;
+    [...modeTabs.querySelectorAll('.tab')].forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+  }
+
+  /**
+   * 修复版渲染函数 - 简化事件绑定
+   */
+  async function renderProducts(){
+    if(!currentTag) return;
+
+    currentQuery = prodQ.value || '';
+    
+    prodList.innerHTML = '<div class="drawer-section"><div class="empty">加载中...</div></div>';
+    
+    const productsData = await fetchProductsFromBackend();
+    const list = productsData.list || [];
+    const total = productsData.total || 0;
+    const totalPages = productsData.total_pages || 1;
+
+    currentPageProducts = list;
+
+    if(currentPage > totalPages) currentPage = totalPages;
+
+    prodCount.textContent = String(total);
+    pageNow.textContent = String(currentPage);
+    pageTotal.textContent = String(totalPages);
+
+    prevPage.disabled = currentPage <= 1;
+    nextPage.disabled = currentPage >= totalPages;
+
+    prodList.innerHTML = '';
+
+    if(list.length === 0){
+      const messages = {
+        'all': '沒有符合搜尋條件的產品。',
+        'applied': '沒有符合條件的「已套用」產品。你可以清除搜尋，或切換到「全部／未套用」。',
+        'unapplied': '沒有符合條件的「未套用」產品。你可以清除搜尋，或切換到「全部／已套用」。'
+      };
+      
+      const msg = messages[currentMode] || '沒有符合條件的產品。';
+      prodList.innerHTML = `<div class="drawer-section"><div class="empty">${escapeHtml(msg)}</div></div>`;
+      updateDrawerSelectionCount();
+      return;
+    }
+
+    list.forEach(p => {
+      const applied = p.is_applied === "1"; // 方式1：严格等于字符串 "1"
+      const selected = selectedGoods.has(p.goods_id);
+
+      const item = document.createElement('div');
+      item.className = 'prod-item';
+      item.setAttribute('data-goodsid', String(p.goods_id));
+
+      // 简化HTML结构，移除复杂的事件绑定
+      item.innerHTML = `
+        <div class="thumb" aria-hidden="true"></div>
+        <div class="pinfo">
+          <div class="pname" title="${escapeHtml(p.goods_name)}">${escapeHtml(p.goods_name)}</div>
+          <div class="psub">
+            <span class="mono">${escapeHtml(p.goods_sn)}</span>
+            <span>goods_id: ${p.goods_id}</span>
+            <span>$${p.price}</span>
+          </div>
+        </div>
+        <div class="ptoggle">
+          <div class="switch ${applied ? 'on' : ''}" data-goodsid="${p.goods_id}" 
+               title="${applied ? '點擊移除此 Tag' : '點擊加入此 Tag'}">
+            <div class="switch-handle"></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input class="checkbox prodCheck" type="checkbox" ${selected ? 'checked' : ''} 
+                   data-goodsid="${p.goods_id}" title="加入批次選取" />
+            <span class="pill ${applied ? 'ok' : 'sys'}">${applied ? '已套用' : '未套用'}</span>
+          </div>
+        </div>
+      `;
+
+      prodList.appendChild(item);
+    });
+
+    // 使用事件委托绑定所有交互事件
+    bindProductEvents();
+    updateDrawerSelectionCount();
+  }
+
+  /**
+   * 修复版事件绑定 - 使用事件委托[1,2](@ref)
+   */
+  function bindProductEvents() {
+    // 移除旧的事件监听器，避免重复绑定
+    prodList.removeEventListener('click', handleProductClick);
+    
+    // 使用事件委托处理所有产品交互[5](@ref)
+    prodList.addEventListener('click', handleProductClick);
+    
+    // 绑定复选框变化事件
+    prodList.addEventListener('change', handleCheckboxChange);
+  }
+
+  /**
+   * 处理产品点击事件
+   */
+  function handleProductClick(e) {
+    const target = e.target;
+    
+    // 检查是否是开关按钮或其中的元素[1](@ref)
+    const switchElement = target.closest('.switch');
+    if (switchElement) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const goodsId = parseInt(switchElement.getAttribute('data-goodsid'), 10);
+      const currentApplied = switchElement.classList.contains('on');
+      
+      toggleSwitch(goodsId, currentApplied);
+      return;
+    }
+  }
+
+  /**
+   * 处理复选框变化事件
+   */
+  function handleCheckboxChange(e) {
+    const target = e.target;
+    
+    if (target.classList.contains('prodCheck')) {
+      const goodsId = parseInt(target.getAttribute('data-goodsid'), 10);
+      
+      if (target.checked) {
+        selectedGoods.add(goodsId);
+      } else {
+        selectedGoods.delete(goodsId);
+      }
+      
+      updateDrawerSelectionCount();
+    }
+  }
+
+  /**
+   * 切换开关状态
+   */
+  async function toggleSwitch(goodsId, currentApplied) {
+    const action = currentApplied ? 'detach' : 'attach';
+    
+    const success = await toggleProductTagBackend(goodsId, action);
+    
+    if(success) {
+      setToast(currentApplied ? '已移除此 Tag' : '已加入此 Tag');
+      currentPage = 1;
+      renderProducts();
+      refreshTagUseCounts();
+    }
+  }
+
+  function updateDrawerSelectionCount(){
+    prodSelCount.textContent = String(selectedGoods.size);
+    
+    // 更新批次按钮状态
+    batchAttach.disabled = selectedGoods.size === 0;
+    batchDetach.disabled = selectedGoods.size === 0;
+  }
+
+  /**
+   * 修复版全选功能
+   */
+  selectAllShown.addEventListener('click', () => {
+    if (!currentPageProducts || currentPageProducts.length === 0) {
+      setToast('沒有產品數據可選取');
+      return;
+    }
+    
+    // 添加到选中集合
+    currentPageProducts.forEach(p => {
+      selectedGoods.add(p.goods_id);
+    });
+    
+    // 更新所有复选框状态
+    const checkboxes = document.querySelectorAll('.prodCheck');
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = true;
+    });
+    
+    setToast(`已選取目前頁 ${currentPageProducts.length} 個產品`);
+    updateDrawerSelectionCount();
+  });
+
+  /**
+   * 修复版清除功能
+   */
+  clearSel.addEventListener('click', () => {
+    if (selectedGoods.size === 0) {
+      setToast('暫無選取項目');
+      return;
+    }
+    
+    const previousCount = selectedGoods.size;
+    selectedGoods.clear();
+    
+    // 更新所有复选框状态
+    const checkboxes = document.querySelectorAll('.prodCheck');
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+    
+    setToast(`已清除 ${previousCount} 個選取項目`);
+    updateDrawerSelectionCount();
+  });
+
+  // 模式标签事件
+  modeTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab');
+    if(!btn) return;
+    setActiveModeTab(btn.dataset.mode);
+    currentPage = 1;
+    selectedGoods.clear();
+    renderProducts();
+  });
+
+  // 搜索事件 - 添加防抖
+  let searchTimeout;
+  prodQ.addEventListener('input', () => {
+    currentPage = 1;
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      renderProducts();
+    }, 300);
+  });
+
+  prodQ.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){ 
+      e.preventDefault();
+      currentPage = 1;
+      renderProducts();
+    }
+  });
+
+  // 分页事件
+  prevPage.addEventListener('click', () => {
+    if(currentPage > 1){ 
+      currentPage--; 
+      renderProducts(); 
+    }
+  });
+
+  nextPage.addEventListener('click', () => {
+    currentPage++; 
+    renderProducts();
+  });
+
+  // 批次操作事件
+  batchAttach.addEventListener('click', async () => {
+    if(selectedGoods.size === 0){
+      setToast('請先選擇產品');
+      return;
+    }
+    
+    const result = await batchProductTagBackend(selectedGoods, 'attach');
+    if(result.success) {
+      setToast(result.message || `已為 ${selectedGoods.size} 個產品加入此 Tag`);
+      selectedGoods.clear();
+      currentPage = 1;
+      renderProducts();
+      refreshTagUseCounts();
+    }
+  });
+
+  batchDetach.addEventListener('click', async () => {
+    if(selectedGoods.size === 0){
+      setToast('請先選擇產品');
+      return;
+    }
+    
+    const result = await batchProductTagBackend(selectedGoods, 'detach');
+    if(result.success) {
+      setToast(result.message || `已從 ${selectedGoods.size} 個產品移除此 Tag`);
+      selectedGoods.clear();
+      currentPage = 1;
+      renderProducts();
+      refreshTagUseCounts();
+    }
+  });
+
+  // 修复打开抽屉事件[2](@ref)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.openProducts');
+    if(!btn) return;
+    
+    e.preventDefault();
+    e.stopPropagation();
+    
+    const tr = btn.closest('tr.data-row');
+    if(!tr) return;
+
+    const tag = {
+      tag_id: parseInt(tr.getAttribute('data-tagid'), 10),
+      tag_code: tr.getAttribute('data-code'),
+      tag_name: tr.getAttribute('data-name'),
+      prefix: tr.getAttribute('data-prefix')
+    };
+    openDrawer(tag);
+  });
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[s]));
+  }
+})();
+
+
+
+
+</script>
+
+
+<script>
+// 修复pageSize参数传递问题
+(function() {
+    // 保存原始函数
+    var originalChangePageSize = listTable.changePageSize;
+    var originalGetPageSize = listTable.getPageSize;
+    
+    // 重写changePageSize函数
+    listTable.changePageSize = function(e) {
+        var evt = Utils.fixEvent(e);
+        if (evt.keyCode == 13) {
+            evt.preventDefault();
+            
+            var pageSizeInput = document.getElementById("pageSize");
+            if (pageSizeInput) {
+                var newSize = parseInt(pageSizeInput.value);
+                if (!isNaN(newSize) && newSize > 0 && newSize <= 100) {
+                    listTable.filter.page_size = newSize;
+                    listTable.filter.page = 1;
+                    document.cookie = "ECSCP[page_size]=" + newSize + "; path=/";
+                    listTable.loadList();
+                } else {
+                    alert('请输入1-100之间的有效数字');
+                    pageSizeInput.value = listTable.filter.page_size || 15;
+                }
+            }
+            return false;
+        }
+        return true;
+    };
+    
+    // 增强getPageSize函数
+    listTable.getPageSize = function() {
+        // 先检查是否有新的page_size值
+        if (listTable.filter.page_size && listTable.filter.page_size > 0) {
+            return listTable.filter.page_size;
+        }
+        
+        // 调用原始函数
+        return originalGetPageSize.call(this);
+    };
+})();
+</script>
+</body>
+</html>

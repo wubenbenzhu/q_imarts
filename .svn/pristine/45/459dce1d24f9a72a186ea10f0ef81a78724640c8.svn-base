@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    
+    {insert_scripts files='json2.js,transport.js'}
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    <script src="{$ecs_html_path}/js/layer/layer.js"></script>
+	
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<div class="inside-page">
+    <div class="container clearfix">
+     <div class="box-w100"><img style="width: 100%;height: auto;" src="https://www.qunmara.com/images/buyhome.jpg"></div>
+     <br>
+	 <form action="search_size.php" method="post" name="theForm" id="theForm" >
+	 
+	 <input type="hidden" id="sx" value="{$sx}"/>
+    <input type="hidden" id="cat_id_now" value="{$category}"/>
+    <input type="hidden" id="page" value="{$page}"/>
+    <input type="hidden" id="size" value="{$size}"/>
+    <input type="hidden" id="brand" value="{$brand}"/>
+    <input type="hidden" id="price_max" value="{$price_max}"/>
+    <input type="hidden" id="price_min" value="{$price_min}"/>
+    <input type="hidden" id="sort" value="{$sort}"/>
+    <input type="hidden" id="order" value="{$order}"/>
+	<input type="hidden" id="chimac" value="{$chimac}"/>
+	<input type="hidden" id="zhaobeic" value="={$zhaobeic}"/>
+    <input type="hidden" id="filter_attr" value="{$filter_attr}"/>
+	<input type="hidden" id="online_sale_z" name="online_sale_z" value="{$online_sale_z}" />
+<div class="box-w100 buys_box">
+
+<select class="buys_select" name="cat_id">
+<option value="0">全部</option>
+ <!--{foreach from=$c_list item=c_list}--> 
+<option value="{$c_list.cat_id}"  {if $c_list.cat_id eq $category } selected="selected"{/if}>{$c_list.cat_name}</option>
+<!--{/foreach}--> 
+
+</select>
+
+<select class="buys_select" id="chima" name="chima">
+    <!--{foreach from=$chima item=chima  name=cm}-->
+   <option value="{$chima}" {if $smarty.foreach.cm.index eq $chimat}selected="selected"{/if}  >{$chima}</option>
+   <!--{/foreach}-->
+   </select>
+   <select class="buys_select" id="zhaobei" name="zhaobei">
+ <!--{foreach from=$zhaobei item=zhaobei  name=zb}-->
+<option value="{$zhaobei}"  {if $smarty.foreach.zb.index  eq $zhaobeit}selected="selected"{/if}>{$zhaobei}</option>
+ <!--{/foreach}-->
+</select>
+<input type="text" placeholder="輸入產品名"  class="buys_input" id="goods_name" name="goods_name" {if $goods_name}value="{$goods_name}"{/if}>
+<button class="buys_suodingbt" type="submit"><i class="iconfont icon-search"></i>鎖定尺碼</button>
+<input type="hidden" name="act" value="list" />
+</div>
+
+<br>
+
+<div class="box-w100" >
+
+    <div class="buys_titleindex">
+<div class="buys_table_30">產品名稱</div>
+<div class="buys_table_20">建議尺碼</div>
+<div class="buys_table_30">屬性選項</div>
+<div class="buys_table_20">加入購物車</div>    
+    
+</div>
+</div>
+
+<div class="box-w100 buys_bgcolor">
+<div class="mainsrp-itemlist" id="product-list">
+
+
+<div class="items">
+ <!--{foreach from=$goods_list item=goods}--> 
+<div class="item_listgoods">
+	<div class="box-w30 box-w30-buys">
+		<div class="buys_table_nameimg">
+			  <div class="buys_tdtitle"><a href="{$goods.url}" style="color: black">{$goods.goods_name|escape:html}</a> </div>
+			   <div class="buy_imgfudong"><img src="https://www.qunmara.com/images/jianyi.png"></div> 
+			   <div><a href="{$goods.url}" ><img src="https://www.qunmara.com/{$goods.goods_img}"></a></div>
+		</div>
+    </div>
+	
+	
+	
+    <div class="box-w20 box-w20-buys">
+          <div class="buys_tdchima"><span><!-- {foreach from=$goods.attstring item=attstring } -->
+{$attstring.attr}
+ <!-- {/foreach} -->
+ {if $goods.attstring}
+ {else}
+  尺碼：{$chimac}
+  罩杯：{$zhaobeic}
+ {/if}
+ </span></div>
+    </div>
+	
+	
+   <div class="box-w30 box-w30-buys-padding">
+   		<div>
+			 <div class="buys_tdyouhui"><span>{if $goods.shop_price_mes}優惠：{$goods.shop_price_mes}{/if}</span></div>
+			 <input type="hidden" id="beigoodsprice_{$goods.goods_id}" value="{$goods.min_price}">
+			 <div class="buys_tdcolor"><!--{if $goods.min_price}--><span>價格：{$goods.shop_price}</span>&nbsp;<b style="color: #f26746;" id="onebeigoodsprice_{$goods.goods_id}">{$goods.min_price_format}起</b>
+			 <!--{else}-->
+			 <span>價格：{$goods.market_price}</span>&nbsp;<b style="color: #f26746;" id="onebeigoodsprice_{$goods.goods_id}"><!--{if $goods.promote_price neq "" } --> 
+					{$goods.promote_price}<!--{else}--> 
+					{$goods.shop_price} 
+					<!--{/if}--></b><!--{/if}-->
+			 </div>
+			 
+				<div id="div_{$goods.goods_id}">
+			   
+			 <!--{foreach from=$goods.specification item=spe key=spec_key}--> 
+			   <div class="buys_tdcolor">
+				 <dl class="buys_tddl_flex">
+				   <dt class="buys_tddt">{$spe.name}:</dt>
+						<dd>
+						  <ul class="buys_tddl_flex">
+						  <!--{foreach from=$spe.values item=spe_value}--> 
+							<li {if $spe_value.css eq 1 } class="buys_tdcolor_ul_li_hover" {else}class="buys_tdcolor_ul_li"{/if} id="url_{$spe_value.id}_{$goods.goods_id}" onclick="changeP('spec_{$spec_key}_{$goods.goods_id}','{$spe_value.id}',{$goods.goods_id},{$spec_key})" >
+							  <span name="sp_url_{$spec_key}_{$goods.goods_id}" >{$spe_value.label}</span>
+							  <input style="display:none" id="spec_value_{$spe_value.id}_{$goods.goods_id}" type="radio" name="spec_{$spec_key}_{$goods.goods_id}" value="{$spe_value.id}" />
+							</li>
+							<!--{/foreach}--> 
+						   <input type="hidden" name="attr_{$goods.goods_id}" id="attr_{$spec_key}_{$goods.goods_id}"  />
+						  </ul>
+					   </dd>
+				   </dl>
+			   </div>
+		  <!--{/foreach}--> 
+	</div>
+	
+	<!--{foreach from=$goods.specification item=spe key=spec_key}-->  
+					<input type="hidden" name="attr_a_{$goods.goods_id}" id="attr_a_{$spec_key}_{$goods.goods_id}" />
+					<!--{/foreach}-->
+					
+			  <div class="buys_tdcolor">
+				<dl class="buys_numberbox">
+						<dt class="buys_tddt">数量:</dt>
+						<div class="buys_numberleft">
+							  <span class="buys_numberreduce" ><i class="iconfont icon-minus" onclick="changeNum(this,-1)"></i></span>
+							  <input value="1" class="buys_numberinput" name="number_{$goods.goods_id}" id="number_{$goods.goods_id}" min="1"  onkeyup='1==this.value.length?this.value=this.value.replace(/[^1-9]/g,""):this.value=this.value.replace(/\D/g,"")' onafterpaste='1==this.value.length?this.value=this.value.replace(/[^1-9]/g,""):this.value=this.value.replace(/\D/g,"")'>
+							  <span class="buys_numberadd" ><i class="iconfont icon-plus" onclick="changeNum(this,1)"></i></span>
+						</div>
+						</dl>
+			  </div>
+
+	</div>
+</div>
+
+    <div class="box-w20 box-w20-buys">
+
+    <div class="buys_td_center" ><span class="buys_addcart" {if $goods.specification } onclick="addtocart({$goods.goods_id},0,'{$goods.goods_name}')" {else} onclick="addtocart({$goods.goods_id},1,'{$goods.goods_name}')"{/if}>加入購物車</span></div>
+</div></div>
+
+<!--{/foreach}-->
+	</div> 
+
+
+</div>
+
+</div>
+
+</form>
+<div class="loading-bar hide">
+                  <div class="rect"></div>
+                  <div class="rect2"></div>
+                  <div class="rect3"></div>
+                  <div class="rect4"></div>
+                  <div class="rect5"></div>
+                </div></div>
+</div>
+</div>
+
+
+
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script language="javascript">
+  function changeNum(s,i){
+      var t=$(s).parent().siblings("input");
+      console.log(t.val()),i<0&&t.val()<=1||t.val(t.val()-0+i)
+    }
+	
+	
+	function changeP(cradioname,v,goodsid,spec_key)
+{
+  var frm=document.forms['theForm'];
+  var cur_id="";
+  document.getElementById('spec_value_' + v+ '_' + goodsid).checked=true;
+  
+  document.getElementById('attr_' + spec_key + '_' + goodsid).value= v;
+  document.getElementById('attr_a_' + spec_key + '_' + goodsid).value= v+"_"+spec_key;
+
+  for (var i = 0; i < frm.elements[cradioname].length; i++) {
+    cur_id=frm.elements[cradioname][i].id.substr(11);
+    
+
+    if (frm.elements[cradioname][i].checked)
+    {
+        
+    }
+  }
+    
+  var name = "attr_a_" + goodsid;
+  
+  
+  var name_ls = document.getElementsByName(name).length;
+  var attr = '';
+  if(name_ls == 1)
+  {
+	  attr = v+"_"+spec_key;
+  }
+  
+  var attrquan= 1; //判断选择完全，在选时
+  for (var i = 0; i < frm.elements[name].length; i++) {
+	  
+    if(frm.elements[name][i].value == "")
+    {
+      attrquan = 0;
+    }
+    if(i != (frm.elements[name].length -1))
+    {
+      attr +=  frm.elements[name][i].value + ",";
+    }else
+    {
+      attr +=  frm.elements[name][i].value;
+    }
+  }
+  if(attrquan == 1)
+  {
+  for (var i = 0; i < frm.elements[name].length; i++) {
+    frm.elements[name][i].value = ""
+  }
+  }
+ 
+   Ajax.call('goods.php', 'act=underwear_price&goodsid=' + goodsid + '&attr=' + attr + '&attrquan=' + attrquan + '&attrvalue=' + v + '&attrkey=' + spec_key, changePriceResponse, 'GET', 'JSON');
+}
+function changePriceResponse(res)
+{
+  
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+    var goods_idone = 'onebeigoodsprice_'+res.goods_id;
+    var goods_idtow = 'towbeigoodsprice_'+res.goods_id;
+    var beigoodspriceid =  'beigoodsprice_'+res.goods_id;
+    var beivalue = document.getElementById(beigoodspriceid).value;
+    var goods_idonevalue = parseFloat(beivalue)+parseFloat(res.result);
+    var goods_idtowvalue = parseFloat(beivalue)+parseFloat(res.result);
+    document.getElementById(goods_idone).innerHTML = res.area_rate_code+' $ '+goods_idonevalue;
+    // document.getElementById(goods_idtow).innerHTML = res.area_rate_code+' $ '+goods_idtowvalue;
+    var id ='div_' + res.goods_id;
+document.getElementById(id).innerHTML = res.message;
+
+  }
+  
+
+}
+
+
+function addtocart(goodsid, p,goods_name)
+{
+
+
+gtag('event', 'add_to_cart', {
+  "items": [
+    {
+      "id": goodsid,
+      "name": goods_name,
+      "list_name": "Search Results",
+      "brand": "Google",
+      "category": "Apparel/T-Shirts",
+      "variant": "Black",
+      "list_position": 1,
+      "quantity": 2,
+      "price": '2.0'
+    }
+  ]
+});
+  var goods = new Object();
+  var frm = document.forms['theForm'];
+  var name = "attr_" + goodsid;
+  var attr = new Array();
+  var number       = 1;
+  var j = 0;
+  var quick = 1;
+  
+if(p == 0)
+{
+  
+  for (var i = 0; i < frm.elements[name].length; i++) {
+    if(frm.elements[name][i].value == "")
+    {
+      alert('请选择完属性');
+      return  false;
+    }else
+    {
+      attr[j] = frm.elements[name][i].value;
+          j++ ;
+    }
+    
+    
+  }
+  if(j==0)
+  {
+    if(document.getElementsByName(name)[0].value == "")
+    {
+      alert('请选择完属性');
+      return  false;
+      }else
+    {
+      attr[j] = document.getElementsByName(name)[0].value
+    }
+  }
+}else
+{
+  
+}
+  if (frm.elements['number_'+goodsid])
+    {
+      number = document.getElementById('number_'+goodsid).value;
+    }
+	goods.sty    = (typeof(sty) == "undefined") ? 0 : parseInt(sty);
+    goods.quick    = quick;
+    goods.spec     = attr;
+    goods.goods_id = goodsid;
+    goods.number   = number;
+    goods.parent   = 0;
+   
+ Ajax.call('flow.php?step=add_to_cart', 'goods=' + objToJSONString(goods), addToCartResponse, 'POST', 'JSON');  
+}
+/* *
+ * 处理添加商品到购物车的反馈信息
+ */
+function addToCartResponse(result)
+{
+  
+  if (result.error > 0)
+  {
+    // 如果需要缺货登记，跳转
+    if (result.error == 2)
+    {
+      if (confirm(result.message))
+      {
+        location.href = 'user.php?act=add_booking&id=' + result.goods_id + '&spec=' + result.product_spec;
+      }
+    }
+    // 没选规格，弹出属性选择框
+    else if (result.error == 6)
+    {
+      openSpeDiv(result.message, result.goods_id, result.parent);
+    }
+    else
+    {
+      alert(result.message);
+    }
+  }
+  else
+  {
+  
+    
+
+    if (result.one_step_buy == '1')
+    {
+      location.href = cart_url;
+    }
+    else
+    {
+       append_goods_to_cart_html();
+      layer.confirm('已成功加入購物車', {
+			  btn: ['結算','繼續購物'], 
+			  title: ['提示内容']
+			}, function(){
+			  console.log('结算');
+			  location.href = cart_url;
+			}, function(){
+			  console.log('繼續購物');
+			}); 
+    }
+  }
+}
+
+//追加刷新购物车
+function append_goods_to_cart_html(){
+  Ajax.call('flow.php?step=get_cart_info', '' , appendGoodsToCartHtmlResponse, 'POST', 'JSON');
+}
+
+function appendGoodsToCartHtmlResponse(result)
+{
+  if (result.error > 0)
+  {
+  }
+  else
+  {
+    document.getElementById('appendCart').innerHTML = result.content;
+    document.getElementById('cartGoodNum').innerHTML = result.number;
+    document.getElementById('cartGoodTotal').innerHTML = '總價：'+ result.amount; 
+  }
+}
+
+
+    $(document).ready(function(){
+		var test22= window.sessionStorage.getItem("test22");
+		var cid22 = window.sessionStorage.getItem("cid22");
+		var cid = document.getElementById('cat_id_now').value;
+		var sx = document.getElementById('sx').value;
+		
+		if(cid22==cid)
+		{
+			
+			if(test22)
+			{
+				if(sx==0)
+				{
+				document.getElementById('product-list').innerHTML = test22;
+				$(document).scrollTop(window.sessionStorage.getItem('s_top')) ;
+				//$('.slideout-mask')[0].scrollTop = sessionStorage.getItem('sheight')
+				window.sessionStorage.clear();
+				}
+			}
+		}else
+		{
+			window.sessionStorage.clear();
+		}
+		
+      $(".show-more").click(function(){
+        $(this).siblings(".show-more").show(),
+        $(this).hide(),
+        $(this).parents(".row").toggleClass("expand-mode")
+      }),
+      $("body").on("mouseover",".mainsrp-itemlist .ps-wrap li",function(){
+        var s=$(this).children("img").attr("src");
+        $(this).siblings(".curr").removeClass("curr"),
+        $(this).addClass("curr"),
+        $(this).parents(".ps-wrap").siblings(".pic").children("img").attr("src",s)
+      }),
+      $("body").on("click",".ps-btn",function(){
+        var s=$(this).siblings(".p-scroll").children().children("li").length,
+        i=$(".ps-item").outerWidth(!0),
+        t=parseFloat($(this).siblings(".p-scroll").children().css("transform").replace(/[^0-9\-,]/g,"").split(",")[4]);
+        $(this).hasClass("disabled")||($(this).hasClass("ps-next")?t-=i:t+=i),$(this).siblings(".p-scroll").children().css("transform","translateX("+t+"px)");
+        var l=s%4;
+        $(this).siblings(".ps-btn").removeClass("disabled"),
+        0==t?$(this).addClass("disabled"):0==l&&Math.abs(t)==i*(4*(s/4-1))?$(this).addClass("disabled"):Math.abs(t)==i*l&&$(this).addClass("disabled")
+      })
+    });
+    function changeNum(s,i){
+      var t=$(s).parent().siblings("input");
+      console.log(t.val()),i<0&&t.val()<=1||t.val(t.val()-0+i)
+    }
+    //0没页面追加，1有可以追加，2进行中
+    page_append = 1;
+    function show_goodsResponse(res)
+    {  
+      $('.loading-bar').removeClass('show');
+      if(res.err_msg == 0)
+      {       
+        $(".mainsrp-itemlist .items").append(res.result);
+        
+        document.getElementById("page").value =  parseInt(document.getElementById("page").value) + 1;
+        page_append = 1;
+      } 
+      else 
+      {  
+        page_append = 0;
+      }
+  	  //console.log(res);
+    }
+    $(window).scroll(function(){
+       
+        var scroll_height=$(window).scrollTop();
+        var footer_height = $('footer').height();
+        var body_height = $('body').height();
+        var screen_height = $(window).height();
+        var max_page = 7;
+        var cid = document.getElementById('cat_id_now').value;
+		window.sessionStorage.setItem('s_top',$(document).scrollTop());
+        var page = document.getElementById('page').value;
+		window.sessionStorage.setItem("test22",document.getElementById('product-list').innerHTML);
+		window.sessionStorage.setItem("cid22",cid);
+        var size = document.getElementById('size').value;
+        var brand = document.getElementById('brand').value;
+        var price_min = document.getElementById('price_min').value;
+        var price_max = document.getElementById('price_max').value;
+		var chimac = document.getElementById('chimac').value;
+		var zhaobeic = document.getElementById('zhaobeic').value;
+		var goods_name = document.getElementById('goods_name').value;
+        var sort = document.getElementById('sort').value;
+        var order = document.getElementById('order').value;
+		var online_sale_z = document.getElementById('online_sale_z').value;
+        var filter_attr = document.getElementById('filter_attr').value;
+        if(scroll_height > body_height-screen_height-footer_height-200 && page_append == 1 && max_page>1){
+		
+          page_append = 2; 
+          $('.loading-bar').addClass('show');
+      		Ajax.call('search_size.php', 'act=page_list&id=' + cid+'&goods_name='+goods_name+'&chima='+chimac+'&zhaobei='+zhaobeic+'&page='+page+'&size=' + size+'&online_sale_z='+online_sale_z+'&brand='+brand+'&price_min='+ price_min+'&price_max='+price_max+'&sort=' + sort+'&order='+order+'&filter_attr=' +filter_attr, show_goodsResponse, 'GET', 'JSON');     
+    		}
+      
+    })
+	
+	
+	
+	
+
+  </script>
+
+</html>

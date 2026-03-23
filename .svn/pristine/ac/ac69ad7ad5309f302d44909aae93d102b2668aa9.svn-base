@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+   <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+      <div class="container" id="conent-top"> 
+        <div class="fixed-sort-box">
+          <div class="title"><i class="iconfont icon-sort"></i> 產品分類</div>
+          <!--{foreach from=$catList item=cat}-->  
+          <div class="item" date-go="#sort-box{$cat.cat_id}">{$cat.cat_name}</div>
+          <!--{/foreach}-->
+          <div class="item go-top" date-go="#conent-top">
+            <i class="iconfont icon-up"></i>
+            TOP
+          </div>
+        </div>
+<!--{if $ad_hd_ban}-->
+        <div class="box">
+          <div class="box-w100">
+            <div class="banner-box">
+              <a href="{$ad_hd_ban.ad_link}"><img src="{$ad_hd_ban.ad_code}" width="100%"></a>
+            </div>
+            <br>
+          </div>
+   <!--{/if}-->       
+          <div class="sort-list box-w100">
+            
+            <!--{foreach from=$catList item=cat}-->  
+            {if $cat.goodLists||$cat.goodListshot}  
+            <div class="sort-page-title box-w100 nogap" id="sort-box{$cat.cat_id}"> 
+              <small class="pull-right"><a href="category.php?id={$cat.cat_id}">全部產品</a></small>
+              <a href="category.php?id={$cat.cat_id}">{$cat.cat_name}</a>
+              <small>
+                <!--{foreach from=$cat.children_cat_list item=children_cat_list name=ccl}-->  
+                <a href="{$children_cat_list.cat_url}">{$children_cat_list.cat_name}</a> 
+                <!--{if !$smarty.foreach.ccl.last}-->|<!--{/if}-->
+                <!--{/foreach}-->
+              </small>
+            </div>
+            <div class="sort-box box nogap" id="sort-box{$cat.cat_id}">
+              <div class="box-w35 nogap">
+                <div class="swiper-container">
+                  <div class="swiper-wrapper">
+  
+                    <!--{foreach from=$cat.goodListshot item=goodshot}--> 
+                    <a href="{$goodshot.url}" class="cover-product">
+                      <div class="sort-cover" style="background-image:url({$goodshot.thumb})"></div>
+                      <div class="title">{$goodshot.goods_name}</div>
+                      <div class="price-box">
+                        <div class="price">
+                          <!-- {if $goodshot.min_price } -->
+                            價格折後:{$goodshot.min_price}起
+                            <!--{else}-->
+                            售價：{$goodshot.shop_price_formated}
+                            <!-- {/if} -->
+
+                         
+                        </div>
+                      </div>
+                    </a>
+                    <!--{/foreach}-->
+                   
+                  </div>
+                  <div class="swiper-pagination"></div>
+                </div>
+              </div>
+              <div class="box-w65 nogap">
+                <!--{foreach from=$cat.goodLists item=goods}--> 
+                <div class="box-w33 nogap">
+                  <a href="{$goods.url}" class="sort-product-box">
+                    <div class="title">{$goods.name}</div>
+                    <div class="cover" style="background-image:url({$goods.thumb})"></div>
+                    <div class="price-box">
+                     
+                      <div class="price">
+                         <!-- {if $goods.min_price } -->
+                        價格折後:{$goods.min_price}起
+                        <!--{else}-->
+                        售價：{$goods.shop_price_formated}
+                        <!-- {/if} -->
+                      </div>
+                    </div>
+                  </a>
+                </div>      
+                <!--{/foreach}-->
+              </div>
+            </div>
+            {/if}
+            <!--{/foreach}-->
+          </div>
+          
+          {insert name='history2'}
+        
+        </div>
+      </div>
+    <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  
+  <script>
+    
+    $(document).ready(function() {
+      // 修改部分
+      var banner = new Swiper('.sort-box .swiper-container', {
+        speed: 400,
+        autoHeight: true,
+        slidesPerView: 1,
+        slideClass: 'cover-product',
+        centeredSlides: true,
+        autoplay: {
+          delay: 3000
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+        },
+        loop: true
+        
+      });
+      // end 修改部分
+      $('.fixed-sort-box .item').click(function(){
+        var go_id = $(this).attr('date-go');
+        $('html,body').animate({scrollTop : $(go_id).offset().top-$('.nav-bar')[0].offsetHeight},0);
+      })
+    })
+  </script>
+
+</html>

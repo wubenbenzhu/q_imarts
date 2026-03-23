@@ -1,0 +1,26 @@
+{include file="pageheader.htm"}
+
+<div class="main-div" style="padding:16px;max-width:720px;">
+  <p style="color:#b00;line-height:1.6;margin:0 0 12px 0;">{$lang.nested_size_table_missing_warn}</p>
+  <p style="color:#555;font-size:12px;line-height:1.5;margin:0 0 16px 0;">{$lang.nested_size_table_missing_sql_paths}</p>
+  <p style="margin:0;">
+    <a href="goods.php?act=list" class="button">{$lang.01_goods_list}</a>
+  </p>
+</div>
+
+<script type="text/javascript">
+(function () {
+  window.addEventListener('pagehide', function (ev) {
+    if (ev.persisted) {
+      return;
+    }
+    try {
+      if (window.opener && !window.opener.closed) {
+        window.opener.location.reload();
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+
+{include file="pagefooter.htm"}

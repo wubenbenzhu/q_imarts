@@ -1,0 +1,1374 @@
+<style>
+  :root{
+    --bg:#f7ece8;
+    --card:#fffaf8;
+    --border:#ead6cf;
+    --text:#4a2a22;
+    --muted:#8a6c60;
+    --accent:#c88b6e;
+    --accentDark:#a86f52;
+    --radius:18px;
+    --shadow:0 12px 28px rgba(74,42,34,.10);
+    --shadow2:0 18px 40px rgba(0,0,0,.08);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  }
+
+  /* 筛选器部分样式 */
+  .filter-section{
+    background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,236,232,.85));
+    border-bottom:1px solid rgba(234,214,207,.95);
+    transform:translateY(0);
+    transition:transform .22s ease, box-shadow .22s ease;
+    will-change:transform;
+  }
+  
+  @media (min-width:1024px){
+    .filter-section{
+      position:sticky;
+      top:0;
+      z-index:200;
+      backdrop-filter: blur(10px);
+    }
+    .filter-section.is-hidden{
+      transform:translateY(-110%);
+      box-shadow:none;
+    }
+  }
+
+  /* Container only for FILTER */
+  .container{
+    width:100%;
+    box-sizing:border-box;
+    padding:18px 16px;
+  }
+  
+  @media (min-width:768px){ .container{ padding:24px 24px; } }
+  
+  @media (min-width:1280px){
+    .container{
+      max-width:1280px;
+      margin:0 auto;
+      padding:28px 40px;
+    }
+  }
+
+  h2{
+    margin:0 0 10px;
+    font-size:20px;
+    letter-spacing:.2px;
+    font-weight:950;
+  }
+  
+  .sub{
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  /* 關鍵字 + 依需要選擇 同一行靠左 */
+  .filter-row-one{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:6px 0 10px;
+    border-bottom:1px solid rgba(200,139,110,.25);
+    justify-content:flex-start;
+  }
+  .filter-row-one .tabs-shell{
+    flex:0 1 auto;
+    min-width:0;
+    position:relative;
+    padding:0;
+    border-bottom:none;
+  }
+  .filter-row-one .top-controls{
+    margin-top:0;
+    flex:0 0 auto;
+  }
+
+  /* Tabs (single underline only) */
+  .tabs-shell{
+    position:relative;
+    padding:6px 0 10px;
+    border-bottom:1px solid rgba(200,139,110,.25);
+  }
+  
+  .tabs-viewport{ overflow:hidden; }
+
+  .kw-tabs{
+    display:flex;
+    align-items:flex-end;
+    gap:18px;
+    padding:0 6px;
+    scroll-behavior:smooth;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  
+  .kw-tabs::-webkit-scrollbar{ display:none; }
+
+  @media (min-width:768px){
+    .kw-tabs{ justify-content:center; }
+    .kw-tabs.is-overflow{
+      justify-content:flex-start;
+      padding:0 46px;
+    }
+  }
+  
+  @media (max-width:767px){
+    .kw-tabs{ justify-content:flex-start; }
+  }
+
+  .kw-tab{
+    position:relative;
+    appearance:none;
+    border:none;
+    background:transparent;
+    padding:10px 2px;
+    font-size:15px;
+    font-weight:850;
+    color:var(--muted);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:color .15s ease, transform .08s ease;
+  }
+  
+  .kw-tab:hover{ color:var(--accentDark); }
+  .kw-tab:active{ transform:scale(.99); }
+  
+  .kw-tab::after{
+    content:"";
+    position:absolute;
+    left:0; right:0;
+    bottom:-10px;
+    height:3px;
+    border-radius:3px;
+    background:transparent;
+    transition:background .15s ease;
+  }
+  
+  .kw-tab.active{ color:var(--text); font-weight:950; }
+  .kw-tab.active::after{
+    background:linear-gradient(90deg, var(--accent), var(--accentDark));
+  }
+
+  .tab-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-55%);
+    width:34px; height:34px;
+    border-radius:12px;
+    border:1px solid rgba(234,214,207,.95);
+    background:rgba(255,255,255,.92);
+    box-shadow:0 10px 18px rgba(74,42,34,.08);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    user-select:none;
+    transition:transform .08s ease, opacity .15s ease;
+    z-index:2;
+  }
+  
+  .tab-arrow:active{ transform:translateY(-55%) scale(.98); }
+  .tab-arrow svg{ width:16px; height:16px; fill:rgba(74,42,34,.8); }
+  .tab-arrow.left{ left:8px; }
+  .tab-arrow.right{ right:8px; }
+  
+  @media (min-width:768px){ .tab-arrow.show{ display:flex; } }
+  .tab-arrow.disabled{ opacity:.35; pointer-events:none; }
+
+  /* Top controls: Selected count + Sort */
+  .top-controls{
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .filter-row-one .top-controls{ margin-top:0; }
+  
+  .selected-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    padding:8px 10px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid var(--border);
+    color:var(--muted);
+    white-space:nowrap;
+    font-weight:900;
+    width:100%;
+    justify-content:center;
+  }
+  
+  .sort-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    width:100%;
+  }
+  
+  .sort-wrap-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    width:100%;
+  }
+  
+  .sort-label{
+    display:none;
+  }
+  
+  .sort-select{
+    appearance:none;
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:14px;
+    padding:10px 36px 10px 12px;
+    font-size:13px;
+    font-weight:950;
+    color:var(--text);
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(74,42,34,.06);
+    width:100%;
+    margin-bottom:8px;
+  }
+  
+  .sort-box{
+    position:relative;
+    display:block;
+    width:100%;
+  }
+  
+  .sort-box::after{
+    content:"";
+    position:absolute;
+    right:12px;
+    top:50%;
+    width:8px;
+    height:8px;
+    border-right:2px solid rgba(74,42,34,.65);
+    border-bottom:2px solid rgba(74,42,34,.65);
+    transform:translateY(-60%) rotate(45deg);
+    pointer-events:none;
+  }
+
+  /* 旧的筛选框样式 */
+  .old-filters-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .old-filter-box {
+    position: relative;
+    display: block;
+    flex: 1 0 calc(50% - 4px);
+    min-width: calc(50% - 4px);
+  }
+
+  .old-filter-select {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 36px 10px 12px;
+    font-size: 13px;
+    font-weight: 950;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(74,42,34,.06);
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .old-filter-box::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid rgba(74,42,34,.65);
+    border-bottom: 2px solid rgba(74,42,34,.65);
+    transform: translateY(-60%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* 平板端样式 */
+  @media (min-width: 640px) and (max-width: 767px) {
+    .old-filter-box {
+      flex: 1 0 calc(33.333% - 8px);
+      min-width: calc(33.333% - 8px);
+    }
+  }
+
+  /* 桌面端样式 */
+  @media (min-width: 768px) {
+    .top-controls {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .selected-pill {
+      width: auto;
+      justify-content: flex-start;
+    }
+    
+    .sort-wrap {
+      width: auto;
+      flex-wrap: nowrap;
+    }
+    
+    .sort-wrap-inner {
+      flex-wrap: nowrap;
+      width: auto;
+      align-items: center;
+    }
+    
+    .sort-label {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 900;
+      white-space: nowrap;
+      line-height: 1;
+      margin: 0;
+      padding: 0;
+      height: auto;
+    }
+    
+    .sort-select {
+      width: auto;
+      margin-bottom: 0;
+      min-width: 120px;
+    }
+    
+    .sort-box {
+      width: auto;
+      display: inline-block;
+    }
+    
+    .old-filters-wrapper {
+      flex-wrap: nowrap;
+      width: auto;
+      margin-bottom: 0;
+      margin-right: 12px;
+    }
+    
+    .old-filter-box {
+      flex: none;
+      min-width: 140px;
+    }
+  }
+
+  /* 大桌面端样式 */
+  @media (min-width: 1024px) {
+    .old-filter-select {
+      min-width: 160px;
+    }
+  }
+
+  /* Filter Accordion - 移动端优化 */
+  .filter-bar{ 
+    margin-top:12px; 
+  }
+
+  /* 隱藏「進階篩選 / 已選 x 項」那條欄，篩選內容照常顯示 */
+  .filter-bar .acc-head{
+    display:none !important;
+  }
+  .filter-bar .acc-panel{
+    display:block !important;
+    margin-top:0;
+  }
+  .acc-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 12px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:#fff;
+    cursor:pointer;
+    user-select:none;
+    font-weight:950;
+    width:100%;
+  }
+  
+  .acc-head .right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--muted);
+    font-weight:900;
+    font-size:12px;
+  }
+  
+  .chev{
+    width:10px; height:10px;
+    border-right:2px solid rgba(138,108,96,.9);
+    border-bottom:2px solid rgba(138,108,96,.9);
+    transform:rotate(45deg);
+    transition:transform .18s ease;
+    margin-top:-2px;
+  }
+  
+  .acc-head.open .chev{ 
+    transform:rotate(-135deg); 
+    margin-top:2px; 
+  }
+  
+  .acc-panel{ 
+    margin-top:10px; 
+    display:none;
+  }
+  
+  .acc-panel.show {
+    display:block;
+  }
+
+  @media (min-width:1024px){
+    .filter-bar{
+      background:rgba(255,255,255,.84);
+      border:1px solid rgba(234,214,207,.70);
+      border-radius:22px;
+      padding:14px;
+      box-shadow:0 14px 30px rgba(74,42,34,.08);
+    }
+    
+    .filter-bar .acc-head{
+      cursor:default;
+      border-color:rgba(234,214,207,.55);
+      pointer-events:none;
+    }
+    
+    .filter-bar .chev{ 
+      display:none; 
+    }
+    
+    .acc-panel{
+      display:block;
+      margin-top:14px;
+    }
+  }
+
+  /* Filters layout */
+  .filters{ 
+    display:grid; 
+    grid-template-columns:1fr; 
+    gap:14px; 
+  }
+  
+  @media(min-width:768px){ 
+    .filters{ 
+      grid-template-columns:1fr 1fr; 
+    } 
+  }
+  
+  @media(min-width:1024px){ 
+    .filters{ 
+      grid-template-columns:1fr 1fr 1fr; 
+    } 
+  }
+
+  .filter-group{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:14px 12px 12px;
+  }
+  
+  .group-title{ 
+    margin:0 0 10px; 
+    font-size:15px; 
+    font-weight:950; 
+  }
+  
+  .chips{ 
+    display:flex; 
+    flex-wrap:wrap; 
+    gap:10px 12px; 
+  }
+
+ /* ✅ 去除 TAG 文字「按鈕框」：chips 變純文字（保留 checkbox 功能） */
+.ck{
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  gap: 8px !important;
+}
+
+.ck:hover{
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.ck:active{
+  transform: none !important;
+}
+
+/* tag 文字外觀（像 link/label，不像 button） */
+.ck span{
+  color: var(--accentDark);
+  font-weight: 900;
+  letter-spacing: .1px;
+}
+
+/* checkbox 保持精緻細小一點（可選） */
+.ck input{
+  width: 16px;
+  height: 16px;
+}
+  /* Info row (結果 + 清除) */
+  .results-head{
+    margin-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  /* 已選 / Sort / 結果幾件 / 清除 同一行不換行 */
+  .results-head-one-line{
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:12px;
+    margin-top:14px;
+  }
+  .results-head-one-line .top-controls{
+    margin-top:0;
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:10px;
+  }
+  .results-head-one-line .count{
+    margin-left:0;
+  }
+  @media (max-width:639px){
+    .results-head-one-line{
+      flex-wrap:wrap;
+    }
+  }
+  
+  .count{
+    font-size:12px;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  
+  .pill{
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid var(--border);
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  
+  .btn{
+    border:none;
+    border-radius:14px;
+    padding:10px 12px;
+    font-size:13px;
+    cursor:pointer;
+    transition:transform .08s ease, opacity .15s ease;
+    white-space:nowrap;
+    font-weight:950;
+    width:100%;
+  }
+  
+  .btn:active{ 
+    transform:scale(.98); 
+  }
+  
+  .btn.secondary{
+    background:#fff;
+    color:var(--accentDark);
+    border:1px solid var(--border);
+  }
+  
+  @media(min-width:768px){
+    .results-head{
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+    }
+    
+    .btn{
+      width:auto;
+    }
+  }
+
+  code.inline{
+    font-size:12px;
+    background:#fff;
+    border:1px solid var(--border);
+    padding:2px 6px;
+    border-radius:10px;
+  }
+</style>
+
+<!-- 从服务器传递动态的basePath -->
+<input type="hidden" id="basePath" value="{$base_path}" />
+<!-- 传递当前分类ID -->
+<input type="hidden" id="currentCategoryId" value="{$category}" />
+
+<section class="filter-section" id="filterSection">
+  <div class="container">
+    <h2>{$lang.yxyxz}</h2>
+
+    <!-- 關鍵字 + 依需要選擇 同一行靠左 -->
+    <div class="filter-row-one">
+    {if $keyword_suggestions}
+    <div class="tabs-shell">
+      <button class="tab-arrow left" id="tabLeft" type="button" aria-label="Scroll left">
+        <svg viewBox="0 0 24 24"><path d="M15.5 19a1 1 0 0 1-.7-.3l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 1 1 1.4 1.4L11.9 12l4.3 4.3A1 1 0 0 1 15.5 19z"/></svg>
+      </button>
+
+      <div class="tabs-viewport">
+        <div class="kw-tabs" id="kwTabs"></div>
+      </div>
+
+      <button class="tab-arrow right" id="tabRight" type="button" aria-label="Scroll right">
+        <svg viewBox="0 0 24 24"><path d="M8.5 19a1 1 0 0 1-.7-1.7l4.3-4.3-4.3-4.3A1 1 0 1 1 9.2 7.3l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-.7.3z"/></svg>
+      </button>
+    </div>
+    {/if}
+      <div class="top-controls">
+        <div class="sort-wrap">
+          <div class="sort-wrap-inner">
+            <div class="old-filters-wrapper">
+              <!--{if $filter_attr_list && count($filter_attr_list) > 0}-->
+                <!--{foreach from=$filter_attr_list item=filter_attr}-->
+                  <div class="old-filter-box">
+                    <select
+                      class="old-filter-select"
+                      data-filter-id="{$filter_attr.filter_attr_name_id}"
+                      data-filter-name="{$filter_attr.filter_attr_name|escape:html}"
+                    >
+                      <option value="" disabled selected hidden>{$filter_attr.filter_attr_name|escape:html}</option>
+                      <!--{foreach from=$filter_attr.attr_list item=attr}-->
+                        <option
+                          value="{$attr.url}{if $online_sale}&online=1{/if}{if $online_sale_z}&online_sale_z=1{/if}"
+                          {if $urls == $attr.url}selected="selected"{/if}
+                        >
+                          {$attr.attr_value}
+                        </option>
+                      <!--{/foreach}-->
+                    </select>
+                  </div>
+                <!--{/foreach}-->
+              <!--{/if}-->
+            </div>
+            <span class="sort-label">Sort</span>
+            <span class="sort-box">
+              <select class="sort-select" id="sortSelect">
+                <option value="ALL">ALL</option>
+                <option value="best">Best</option>
+                <option value="new">New</option>
+              </select>
+            </span>
+          </div>
+        </div>
+        <div class="selected-pill" id="selectedPill">{$lang.yxzzz} 0 {$lang.xxx}</div>
+      </div>
+    </div>
+
+    <!-- 只有当有标签分组数据时才显示过滤器部分 -->
+    {if $tag_groups_json}
+    <div class="filter-bar">
+      <div class="acc-head" id="accToggle" aria-expanded="false">
+        <div>{$lang.jjxs}</div>
+        <div class="right">
+          <span id="accHint">{$lang.yxzzz} 0 {$lang.xxx}</span>
+          <i class="chev"></i>
+        </div>
+      </div>
+
+      <div class="acc-panel" id="accPanel">
+        <div class="filters" id="filters"></div>
+      </div>
+    </div>
+    {/if}
+
+    <!-- 清除 / 結果幾件 — 同一行 -->
+    <div class="results-head results-head-one-line">
+      <button class="btn secondary" id="btnClear">{$lang.qcqb}</button>
+      <div class="count">
+        <span class="pill" id="resultCount">{$lang.jggs}：{$counts} {$lang.jjjjjj}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 动态获取basePath - 支持两种URL格式
+  function getBasePath() {
+    // 1. 优先从隐藏字段获取
+    const basePathInput = document.getElementById('basePath');
+    if (basePathInput && basePathInput.value) {
+      return basePathInput.value;
+    }
+    
+    // 2. 获取当前页面URL
+    const currentUrl = window.location.href;
+    const currentPath = window.location.pathname;
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // 检查URL格式
+    // 格式1: 伪静态格式 https://www.qunmara.com/category/item-120
+    // 格式2: 动态格式 http://localhost:8083/category.php?id=228
+    
+    if (currentPath.includes('/category.php')) {
+      // 动态格式：需要包含id参数
+      const id = urlParams.get('id');
+      if (id) {
+        return `/category.php?id=${id}`;
+      } else {
+        // 如果没有id参数，检查是否有分类ID隐藏字段
+        const catIdInput = document.getElementById('currentCategoryId');
+        if (catIdInput && catIdInput.value) {
+          return `/category.php?id=${catIdInput.value}`;
+        } else {
+          // 从旧的筛选框选项获取id
+          const oldFilterSelects = document.querySelectorAll('.old-filter-select');
+          for (let select of oldFilterSelects) {
+            for (let option of select.options) {
+              if (option.value && option.value.includes('category.php')) {
+                const urlParts = option.value.split('?');
+                if (urlParts.length > 1) {
+                  const params = new URLSearchParams(urlParts[1]);
+                  const idFromOption = params.get('id');
+                  if (idFromOption) {
+                    return `/category.php?id=${idFromOption}`;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      return '/category.php';
+    } else if (currentPath.includes('/category/')) {
+      // 伪静态格式：直接使用当前路径
+      return currentPath;
+    } else {
+      // 默认情况：使用当前路径
+      return currentPath;
+    }
+  }
+  
+  const basePath = getBasePath();
+
+  // 从服务器数据动态生成关键字数组
+  const KEYWORDS = (function() {
+    const keywords = [];
+    
+    // 从服务器获取关键字数据
+    {if $keyword_suggestions}
+      // 遍历服务器返回的关键字数组
+      {foreach from=$keyword_suggestions item=kw}
+        keywords.push({
+          key: "kw:{$kw|escape:'javascript'}",
+          label: "{$kw|escape:'javascript'}"
+        });
+      {/foreach}
+    {/if}
+    
+    return keywords;
+  })();
+
+  // 辅助函数：解码HTML实体
+  function decodeHtmlEntities(text) {
+    const textarea = document.createElement('textarea');
+    textarea.innerHTML = text;
+    return textarea.value;
+  }
+
+  // 从服务器数据动态生成TAG分组数组
+  const TAG_GROUPS = (function() {
+    const tagGroups = [];
+    
+    try {
+      // 获取原始JSON字符串
+      const serverTagGroupsRaw = '{$tag_groups_json|escape:"javascript"}';
+      
+      if (!serverTagGroupsRaw || serverTagGroupsRaw.trim() === '') {
+        return [];  // 如果没有服务器数据，返回空数组
+      }
+      
+      // 解码HTML实体
+      const decodedStr = decodeHtmlEntities(serverTagGroupsRaw);
+      const serverTagGroups = JSON.parse(decodedStr);
+      
+      if (serverTagGroups && serverTagGroups.length > 0) {
+        // 使用服务器tag分组数据
+        for (let i = 0; i < serverTagGroups.length; i++) {
+          const group = serverTagGroups[i];
+          
+          const formattedGroup = {
+            title: group.title,
+            groupKey: group.groupKey || group.title.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase(),
+            items: []
+          };
+          
+          if (group.items && group.items.length > 0) {
+            for (let j = 0; j < group.items.length; j++) {
+              const item = group.items[j];
+              
+              if (item.key && item.label) {
+                formattedGroup.items.push({
+                  key: item.key,
+                  label: item.label
+                });
+              }
+            }
+          }
+          
+          if (formattedGroup.items.length > 0) {
+            tagGroups.push(formattedGroup);
+          }
+        }
+      } else {
+        return [];  // 如果服务器数据为空，返回空数组
+      }
+    } catch (e) {
+      return [];  // 解析错误，返回空数组
+    }
+    
+    return tagGroups;  // 直接返回tagGroups
+  })();
+
+  // DOM
+  const elFilterSection = document.getElementById("filterSection");
+  const elKwTabs       = document.getElementById("kwTabs");
+  const elFilters      = document.getElementById("filters");
+  const elCount        = document.getElementById("resultCount");
+  const elClear        = document.getElementById("btnClear");
+  const elStatePreview = document.getElementById("statePreview");
+
+  const elAccToggle    = document.getElementById("accToggle");
+  const elAccPanel     = document.getElementById("accPanel");
+  const elAccHint      = document.getElementById("accHint");
+  const elSelectedPill = document.getElementById("selectedPill");
+
+  const elSortSelect   = document.getElementById("sortSelect");
+
+  const elTabLeft      = document.getElementById("tabLeft");
+  const elTabRight     = document.getElementById("tabRight");
+
+  // State
+  const state = { 
+    kw: "", 
+    tags: [], 
+    sort: "ALL",  // 修改：默认值改为"ALL"
+  };
+
+  // 工具函数
+  function isMobile(){ return window.matchMedia("(max-width: 860px)").matches; }
+  function isTabletUp(){ return window.matchMedia("(min-width: 768px)").matches; }
+  function isPCSticky(){ return window.matchMedia("(min-width: 1024px)").matches; }
+
+  // 从URL中提取filter_attr参数
+  function extractFilterAttrFromUrl(url) {
+    if (!url) return "";
+    try {
+      const urlObj = new URL(url, window.location.origin);
+      return urlObj.searchParams.get("filter_attr") || "";
+    } catch (e) {
+      // 如果不是完整URL，尝试解析查询字符串
+      const queryPart = url.includes('?') ? url.split('?')[1] : url;
+      const params = new URLSearchParams(queryPart);
+      return params.get("filter_attr") || "";
+    }
+  }
+
+  // 从URL中获取最后选择的filter_attr值
+  function getSelectedFilterAttr() {
+    const oldFilterSelects = document.querySelectorAll('.old-filter-select');
+    let selectedFilterAttr = null;
+    
+    // 查找最后一个有选中值的筛选框
+    for (let i = oldFilterSelects.length - 1; i >= 0; i--) {
+      const select = oldFilterSelects[i];
+      if (select.selectedOptions.length > 0 && select.selectedOptions[0].value) {
+        selectedFilterAttr = extractFilterAttrFromUrl(select.selectedOptions[0].value);
+        if (selectedFilterAttr && selectedFilterAttr !== "0.0") {
+          return selectedFilterAttr; // 返回第一个找到的非默认值
+        }
+      }
+    }
+    
+    return ""; // 没有选择任何筛选条件
+  }
+
+  // URL构建
+  function buildUrl() {
+    const params = new URLSearchParams();
+    
+    // 新的筛选参数
+    if (state.kw) params.set("kw", state.kw);
+    if (state.tags && state.tags.length) params.set("tag", state.tags.join(","));
+    if (state.sort && state.sort !== "ALL") params.set("sort", state.sort);
+    
+    // 获取最后选择的filter_attr参数
+    const selectedFilterAttr = getSelectedFilterAttr();
+    if (selectedFilterAttr) {
+      params.set("filter_attr", selectedFilterAttr);
+    }
+    
+    const qs = params.toString();
+    
+    // 处理basePath
+    if (basePath.includes('?')) {
+      // 如果basePath已经有查询参数（如category.php?id=228）
+      return basePath + (qs ? '&' + qs : '');
+    } else {
+      // 如果basePath没有查询参数
+      return basePath + (qs ? '?' + qs : '');
+    }
+  }
+
+  // 计算已选项
+  function calculateSelectedCount() {
+    let count = 0;
+    
+    // 标签选项
+    count += state.tags.length;
+    
+    // 旧的筛选框
+    const oldFilterSelects = document.querySelectorAll('.old-filter-select');
+    oldFilterSelects.forEach(select => {
+      if (select.selectedOptions.length > 0 && select.selectedOptions[0].value) {
+        const filterAttrValue = extractFilterAttrFromUrl(select.selectedOptions[0].value);
+        if (filterAttrValue && filterAttrValue !== "0.0") {
+          count += 1;
+        }
+      }
+    });
+    
+    // 排序选择框 - 修改：只有当sort不是"ALL"时才计数
+    if (state.sort && state.sort !== "ALL") {
+      count += 1;
+    }
+    
+    return count;
+  }
+
+  // 更新状态预览
+  function updateStatePreview() {
+    const previewParts = [];
+    
+    if (state.kw) {
+      const kwObj = KEYWORDS.find(k => k.key === state.kw);
+      previewParts.push(`kw:${kwObj ? kwObj.label : state.kw}`);
+    } else {
+      previewParts.push("kw:ALL");
+    }
+    
+    if (state.tags.length) {
+      const tagLabels = state.tags.map(tag => {
+        for (const group of TAG_GROUPS) {
+          const item = group.items.find(it => it.key === tag);
+          if (item) return item.label;
+        }
+        return tag;
+      });
+      previewParts.push(`tag:${tagLabels.join(",")}`);
+    } else {
+      previewParts.push("tag:ALL");
+    }
+    
+    // 获取最后一个选中的筛选框
+    const selectedFilterAttr = getSelectedFilterAttr();
+    if (selectedFilterAttr) {
+      // 查找是哪个筛选框
+      const oldFilterSelects = document.querySelectorAll('.old-filter-select');
+      for (let select of oldFilterSelects) {
+        if (select.selectedOptions.length > 0 && select.selectedOptions[0].value) {
+          const filterAttrValue = extractFilterAttrFromUrl(select.selectedOptions[0].value);
+          if (filterAttrValue === selectedFilterAttr) {
+            const filterName = select.getAttribute('data-filter-name') || `filter`;
+            const displayText = select.selectedOptions[0].textContent || "";
+            previewParts.push(`${filterName}:${displayText}`);
+            break;
+          }
+        }
+      }
+    } else {
+      previewParts.push("filter:ALL");
+    }
+    
+    // 修改：显示正确的排序值
+    previewParts.push(`sort:${state.sort || "ALL"}`);
+    
+    if (elStatePreview) elStatePreview.textContent = previewParts.join(" | ");
+  }
+
+  // 更新选中数量显示
+  function updateSelectedCount() {
+    const selectedCount = calculateSelectedCount();
+    if (elAccHint) elAccHint.textContent = `{$lang.yxzzz} ${selectedCount} {$lang.xxx}`;
+    if (elSelectedPill) elSelectedPill.textContent = `{$lang.yxzzz} ${selectedCount} {$lang.xxx}`;
+  }
+
+  // 更新URL
+  function syncUrl() {
+    const url = buildUrl();
+    // 重定向到新的URL
+    window.location.href = url;
+  }
+
+  // 从URL加载状态
+  function loadFromUrl() {
+    const sp = new URLSearchParams(location.search);
+    
+    // 新的筛选条件
+    state.kw = sp.get("kw") || "";
+    const tagStr = sp.get("tag") || "";
+    state.tags = tagStr ? tagStr.split(",").filter(Boolean) : [];
+    state.sort = sp.get("sort") || "ALL";
+    
+    // 从URL中恢复旧筛选框的状态
+    const oldFilterSelects = document.querySelectorAll('.old-filter-select');
+    const filterAttrValue = sp.get("filter_attr");
+    
+    if (filterAttrValue) {
+      // 查找哪个筛选框有这个值
+      let found = false;
+      for (let select of oldFilterSelects) {
+        for (let option of select.options) {
+          if (option.value) {
+            const optionFilterAttr = extractFilterAttrFromUrl(option.value);
+            if (optionFilterAttr === filterAttrValue) {
+              option.selected = true;
+              found = true;
+              break;
+            }
+          }
+        }
+        if (found) break;
+      }
+    }
+    
+    if (elSortSelect) elSortSelect.value = state.sort;
+  }
+
+  // 渲染关键字标签
+  function renderKeywordTabs() {
+    if (!elKwTabs || KEYWORDS.length === 0) {
+      return;
+    }
+    
+    elKwTabs.innerHTML = KEYWORDS.map(k => {
+      const isActive = (k.key === state.kw);
+      return `<button class="kw-tab ${isActive ? "active":""}" type="button" data-kw="${escapeHtml(k.key)}">${escapeHtml(k.label)}</button>`;
+    }).join("");
+  }
+
+  // 渲染过滤器
+  function renderFilters() {
+    if (!elFilters || TAG_GROUPS.length === 0) {
+      return;
+    }
+    
+    elFilters.innerHTML = TAG_GROUPS.map(g => {
+      const chips = g.items.map(it => {
+        const id = `${g.groupKey}_${it.key.replace(/[:]/g,"_")}`;
+        return `
+          <label class="ck" for="${id}">
+            <input type="checkbox" id="${id}" data-tag="${it.key}">
+            <span>${escapeHtml(it.label)}</span>
+          </label>
+        `;
+      }).join("");
+
+      return `
+        <div class="filter-group">
+          <div class="group-title">${escapeHtml(g.title)}</div>
+          <div class="chips">${chips}</div>
+        </div>
+      `;
+    }).join("");
+    updateCheckboxUI();
+  }
+
+  // 更新复选框UI
+  function updateCheckboxUI() {
+    if (!elFilters || TAG_GROUPS.length === 0) {
+      return;
+    }
+    
+    const checked = new Set(state.tags);
+    [...document.querySelectorAll('input[type="checkbox"][data-tag]')].forEach(cb => {
+      cb.checked = checked.has(cb.getAttribute("data-tag"));
+    });
+  }
+
+  // 手风琴状态管理
+  function setAccordionState() {
+    if (!elAccToggle || !elAccPanel) {
+      return;
+    }
+    
+    if (isPCSticky()) {
+      // 桌面端：始终展开
+      elAccPanel.style.display = "block";
+      elAccPanel.classList.add("show");
+      elAccToggle.classList.add("open");
+      elAccToggle.setAttribute("aria-expanded","true");
+      elAccToggle.style.pointerEvents = "none";
+      if (elAccToggle.querySelector('.chev')) {
+        elAccToggle.querySelector('.chev').style.display = "none";
+      }
+    } else {
+      // 移动端：初始折叠
+      elAccPanel.style.display = "none";
+      elAccPanel.classList.remove("show");
+      elAccToggle.classList.remove("open");
+      elAccToggle.setAttribute("aria-expanded","false");
+      elAccToggle.style.pointerEvents = "auto";
+      if (elAccToggle.querySelector('.chev')) {
+        elAccToggle.querySelector('.chev').style.display = "inline-block";
+      }
+    }
+  }
+
+  // 切换手风琴
+  function toggleAccordion() {
+    if (!elAccToggle || !elAccPanel || isPCSticky()) return;
+    
+    const isOpen = elAccPanel.classList.contains("show");
+    if (isOpen) {
+      elAccPanel.style.display = "none";
+      elAccPanel.classList.remove("show");
+      elAccToggle.classList.remove("open");
+      elAccToggle.setAttribute("aria-expanded","false");
+    } else {
+      elAccPanel.style.display = "block";
+      elAccPanel.classList.add("show");
+      elAccToggle.classList.add("open");
+      elAccToggle.setAttribute("aria-expanded","true");
+    }
+  }
+
+  // 标签溢出处理
+  function updateTabOverflow() {
+    if (!elKwTabs || !elTabLeft || !elTabRight || KEYWORDS.length === 0) {
+      return;
+    }
+
+    const tabs = elKwTabs;
+    const overflow = tabs.scrollWidth > (tabs.clientWidth + 2);
+    tabs.classList.toggle("is-overflow", overflow);
+
+    const showArrows = overflow && isTabletUp();
+    elTabLeft.classList.toggle("show", showArrows);
+    elTabRight.classList.toggle("show", showArrows);
+
+    updateArrowDisabled();
+  }
+
+  function updateArrowDisabled() {
+    if (!elKwTabs || !elTabLeft || !elTabRight) return;
+    
+    const tabs = elKwTabs;
+    const maxScroll = tabs.scrollWidth - tabs.clientWidth - 1;
+    elTabLeft.classList.toggle("disabled", tabs.scrollLeft <= 1);
+    elTabRight.classList.toggle("disabled", tabs.scrollLeft >= maxScroll);
+  }
+
+  function scrollTabsBy(dir) {
+    if (!elKwTabs) return;
+    
+    const tabs = elKwTabs;
+    const amount = Math.round(tabs.clientWidth * 0.65);
+    tabs.scrollBy({ left: dir * amount, behavior: "smooth" });
+  }
+
+  // 应用筛选
+  function applyInstant() {
+    updateStatePreview();
+    updateSelectedCount();
+    updateCheckboxUI();
+
+    // 延迟跳转到新的URL
+    setTimeout(() => {
+      syncUrl();
+    }, 100);
+  }
+
+  // PC滚动隐藏过滤器
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function handleScroll() {
+    if (!elFilterSection || !isPCSticky()) return;
+    const y = window.scrollY;
+    const delta = y - lastY;
+
+    if (y < 40) {
+      elFilterSection.classList.remove("is-hidden");
+    } else {
+      if (delta < -8) {
+        elFilterSection.classList.add("is-hidden");
+      } else if (delta > 8) {
+        elFilterSection.classList.remove("is-hidden");
+      }
+    }
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(handleScroll);
+    }
+  }, {passive:true});
+
+  // 事件监听
+  if (elKwTabs) {
+    elKwTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-kw]");
+      if (!btn) return;
+      state.kw = btn.getAttribute("data-kw") || "";
+      applyInstant();
+    });
+  }
+
+  document.addEventListener("change", (e) => {
+    const cb = e.target.closest('input[type="checkbox"][data-tag]');
+    if (cb) {
+      const tag = cb.getAttribute("data-tag");
+      const set = new Set(state.tags);
+      if (cb.checked) set.add(tag);
+      else set.delete(tag);
+      state.tags = [...set];
+      applyInstant();
+      return;
+    }
+    
+    // 处理旧筛选框变化
+    const oldSelect = e.target.closest('.old-filter-select');
+    if (oldSelect) {
+      // 用户选择了新的筛选框，取消其他筛选框的选中状态
+      const allSelects = document.querySelectorAll('.old-filter-select');
+      allSelects.forEach(select => {
+        if (select !== oldSelect) {
+          select.selectedIndex = 0;
+        }
+      });
+      applyInstant();
+    }
+    
+    // 处理排序选择框变化
+    if (e.target === elSortSelect) {
+      state.sort = elSortSelect.value || "ALL";
+      applyInstant();
+    }
+  });
+
+  // 清除按钮
+  if (elClear) {
+    elClear.addEventListener("click", () => {
+      // 清除新筛选条件
+      state.kw = "";
+      state.tags = [];
+      state.sort = "ALL";  // 修改：清除时设置为"ALL"
+      if (elSortSelect) elSortSelect.value = "ALL";  // 修改：清除时设置为"ALL"
+      
+      // 清除旧筛选框
+      const oldFilterSelects = document.querySelectorAll('.old-filter-select');
+      oldFilterSelects.forEach(select => {
+        select.selectedIndex = 0;
+      });
+      
+      applyInstant();
+      setAccordionState();
+    });
+  }
+
+  // 手风琴点击
+  if (elAccToggle) {
+    elAccToggle.addEventListener("click", toggleAccordion);
+  }
+
+  // 标签箭头
+  if (elTabLeft) {
+    elTabLeft.addEventListener("click", () => scrollTabsBy(-1));
+  }
+  if (elTabRight) {
+    elTabRight.addEventListener("click", () => scrollTabsBy(1));
+  }
+  if (elKwTabs) {
+    elKwTabs.addEventListener("scroll", () => updateArrowDisabled(), {passive:true});
+  }
+
+  window.addEventListener("resize", () => {
+    setAccordionState();
+    updateTabOverflow();
+    if (!isPCSticky() && elFilterSection) {
+      elFilterSection.classList.remove("is-hidden");
+    }
+  });
+
+  function escapeHtml(str) {
+    if (typeof str !== 'string') return '';
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  // 初始化
+  loadFromUrl();
+  renderKeywordTabs();
+  renderFilters();
+  setAccordionState();
+  updateStatePreview();
+  updateSelectedCount();
+  updateTabOverflow();
+</script>
+  
+  
+
+<!-- 筛选保存值-->
+  	<input type="hidden" id="sx" value="{$sx}"/>
+	<input type="hidden" id="keyword_old" value="{$keyword_old}"/>
+	<input type="hidden" id="kw_param" value="{$kw_param}"/>
+	<input type="hidden" id="tag_param" value="{$tag_param}"/>
+	<input type="hidden" id="sort_param" value="{$sort_param}"/>
+    <input type="hidden" id="cat_id_now" value="{$category}"/>
+    <input type="hidden" id="page" value="{$page}"/>
+    <input type="hidden" id="size" value="{$size}"/>
+    <input type="hidden" id="brand" value="{$brand}"/>
+    <input type="hidden" id="price_max" value="{$price_max}"/>
+    <input type="hidden" id="price_min" value="{$price_min}"/>
+    <input type="hidden" id="sort" value="{$sort}"/>
+    <input type="hidden" id="order" value="{$order}"/>
+    <input type="hidden" id="filter_attr" value="{$temp_arrt_urls}"/>
+	<input type="hidden" id="online_sale_z" name="online_sale_z" value="{$online_sale_z}" />
+	<input type="hidden" id="zb_goods" name="zb_goods" value="{$zb_goods}" />
+<!-- 筛选保存值-->

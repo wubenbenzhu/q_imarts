@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content="width=1024">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>{$page_title}</title>
+
+<link rel="icon" type="image/gif" href="{$ecs_mobile_path}/images/icon.png">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/{$css_type}">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/headermune.css">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/syalert.css">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/main1.css">
+
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+
+		{insert_scripts files='../js/transport.js,../js/user.js,../js/common.js'}
+	</head>
+
+	<body>
+	
+	<div class="container">
+		{include file='head.html'}
+		
+		
+			<div class="main-wrapper"  >
+			<div class="slideout-mask">
+				<!-- {if $action eq 'default'} -->
+				<div class="user-center">
+					<div class="user-info">
+						<div class="name">
+							{$user_name}
+						</div>
+						<a href="./user.php?act=user_message" class="item"><i class="iconfont icon-right pull-right"></i> {$yhxx}</a>
+						<a href="./user.php?act=address_list" class="item"><i class="iconfont icon-right pull-right"></i> {$shdz}</a>
+						<a href="./user.php?act=message_list" class="item"><i class="iconfont icon-right pull-right"></i> {$wdly}</a>
+						<a href="./user.php?act=bonus" class="item"><i class="iconfont icon-right pull-right"></i> {$xjjgl}</a>
+						<!-- <a href="./user.php?act=collection_list" class="item"><i class="iconfont icon-right pull-right"></i> 收藏夾</a> -->
+						<a href="./user.php?act=refund_list" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.product_services}</a>
+					</div>
+					<div class="user-info">
+						<div class="name">
+							{$ddgll}
+							<small class="pull-right"><a href="./user.php?act=order_list&type=order_list">{$sydddd}({$record_count})</a></small>
+						</div>
+						<a href="./user.php?act=order_list&type=await_pay_long" class="item"><i class="iconfont icon-right pull-right"></i> {$dfkkk}({$record_count_pay})</a>
+						<a href="./user.php?act=order_list&type=await_ship" class="item"><i class="iconfont icon-right pull-right"></i> {$dfkkkf}({$record_count_ship})</a>
+						<a href="./user.php?act=order_list&type=await_shipped" class="item"><i class="iconfont icon-right pull-right"></i> {$dfkshf}({$record_count_shipped})</a>
+						<a href="./user.php?act=order_list&type=await_shipped_x" class="item"><i class="iconfont icon-right pull-right"></i>{$xxdgmjl}({$record_count_shipped_x})</a>
+						<a href="./user.php?act=order_list&type=fuwu_order" class="item"><i class="iconfont icon-right pull-right"></i> {$fwdd}({$record_count_fuwu_order})</a>
+					</div>
+					
+					<div class="user-info">
+						<div class="name">
+							{$zjgl}
+						</div>
+						<a href="./user.php?act=account_deposit" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.surplus_type_0}{$cwdl}</a>
+						<a href="./user.php?act=account_raply" class="item"><i class="iconfont icon-right pull-right"></i> {$jjjss}{$lang.surplus_type_1}</a>
+						<a href="./user.php?act=account_detail" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.add_surplus_log}</a>
+						<a href="./user.php?act=account_log" class="item"><i class="iconfont icon-right pull-right"></i> {$lang.view_application}</a>
+						<a href="./user.php?act=dlfc_log" class="item"><i class="iconfont icon-right pull-right"></i> {$ckjjyf}</a>
+						<a href="./user.php?act=bonus" class="item"><i class="iconfont icon-right pull-right"></i> {$xjjgl}</a>
+					</div>
+					
+					
+				</div>
+				<br />
+				<!--{/if} -->
+
+				<!-- {if $action eq 'user_message'} -->
+				<div class="user-center">
+					<div class="user-info">
+						<div class="name">
+							{$ndjcxx}
+						</div>
+						<div class="item">{$dlyxx}：{$info.email}</div>
+						<div class="item">{$sjhmm}：{$info.mobile_phone}</div>
+						<div class="item">{$lang.member_rank}：<font style="color:red;">{$info.rank_name}</font></div>
+						<div class="item">{$scdl}：{$info.last_time}</div>
+						<!--{if $row_rank}-->
+						<a href="./user.php?act=register_xj" class="item"><i class="iconfont icon-right pull-right"></i> 新增下級帳戶</a>
+						<a href="./user.php?act=profile" class="item"><i class="iconfont icon-right pull-right"></i> 更新個人代理資料</a>
+						<!--{if $info.Empower_img}--> 
+                        <a href="{$info.Empower_img}" class="item"><i class="iconfont icon-right pull-right"></i> 下載代理證書</a>
+                        <!--{else}-->
+                        <div class="item">（填寫完代理資料後生成代理證書）</div>
+                        <!--{/if}-->
+                        <!--{else}-->
+                        <a href="./user.php?act=profile" class="item"><i class="iconfont icon-right pull-right"></i> {$xgzl}</a>
+                        <!--{/if}-->
+                        <!--{if $info.is_validate eq 0} -->
+                        <div class="item">{$lang.not_validated}：<a href="javascript:sendHashMail()">{$lang.resend_hash_mail}</a></div>
+                        <!--{/if} -->
+					</div>
+				</div>
+				<br />
+				<!--{/if} -->
+
+				<!-- *我的留言 start-->
+                <!-- {if $action eq 'message_list'} -->
+				 <script type="text/javascript">
+				 function changeliuyan(){
+			      $(".address-edit-modal").show();
+			    }
+				 </script>
+				<div class="user-order-list">
+					<div class="title">{$wdly} <span class="pull-right btn" onClick="changeliuyan()">{$wdly}</span></div>
+					<!-- {if $message_list} -->
+					<!--{foreach from=$message_list item=message key=key} -->
+					<div class="user-order-box">
+						<!-- {if $message.msg_type_code eq 0} -->
+						<span class="label label-green">{$lyyy}</span>
+						<!-- {elseif $message.msg_type_code eq 1} -->
+						<span class="label label-gray">{$tss}</span>
+						<!-- {elseif $message.msg_type_code eq 2} -->
+						<span class="label label-blue">{$xww}</span>
+						<!-- {elseif $message.msg_type_code eq 3} -->
+						<span class="label">{$shh}</span>
+						<!-- {elseif $message.msg_type_code eq 4} -->
+						<span class="label label-pink">{$qg}</span>
+						<!-- {/if} -->
+						<div class="item">{$lang.message_title}：{$message.msg_title}</div>
+						<div class="item">{$lang.message_content}：{$message.msg_content}</div>
+						<div class="item">{$lang.message_time}：{$message.msg_time}</div>
+						<div class="item">
+							<!-- {if $message.message_img} 如果上傳了圖片-->
+                            <a href="../data/feedbackimg/{$message.message_img}" target="_bank">{$lang.view_upload_file}</a>
+                            <!-- {else}-->
+                            {$mtp}
+                            <!-- {/if} -->
+                            <span> | </span>
+                            <a href="user.php?act=del_msg&amp;id={$key}&amp;order_id={$message.order_id}" title="{$lang.drop}" onClick="if (!confirm('{$lang.confirm_remove_msg}')) return false;">{$lang.drop}</a>
+                        </div>
+					</div>
+					<!-- {/foreach} -->
+					<!-- {/if} -->
+				</div>
+				<div class="address-edit-modal">
+					<div class="account-set">
+						<div class="title">
+							<a href="user.php?act=message_list"><i class="iconfont icon-left"></i></a> {$lang.post_message} 
+						</div>
+						<form action="user.php" method="post" enctype="multipart/form-data" name="formMsg" onSubmit="return submitMsg()">
+						<div class="content">
+							<!-- {if $order_info} -->
+							<div class="input-content">
+								<div class="name">{$lang.order_number}</div>
+								<div class="input" readonly="readonly">
+									<input onclick='location.href=("{$order_info.url}")' type="button" value="{$order_info.order_sn}">
+									<input name="msg_type" type="hidden" value="5" />
+	                                <input name="order_id" type="hidden" value="{$order_info.order_id}"/>
+	                            </div>
+							</div>
+							<!-- {else} -->
+							<div class="input-content">
+								<div class="name">{$lang.message_board_type}</div>
+								<div class="select input">
+									<select class="input-block" name="msg_type">
+										<option value="0" selected>{$lang.type[0]}</option>
+		                        		<option value="1">{$lang.type[1]}</option>
+		                        		<option value="2">{$lang.type[2]}</option>
+		                        		<option value="3">{$lang.type[3]}</option>
+		                        		<option value="4">{$lang.type[4]}</option>
+									</select>
+								</div>
+							</div>
+                            <!-- {/if} -->
+							<div class="input-content">
+								<div class="name">{$lang.message_title}</div>
+								<div class="input"><input name="msg_title" type="text" /></div>
+							</div>
+
+							<div class="input-content">
+								<div class="name">{$lang.message_content}</div>
+								<div class="input">
+									<textarea name="msg_content" placeholder="{$qqrlynr}" rows="3" class="input-block"></textarea>
+								</div>
+							</div>
+
+							<div class="input-content">
+								<div class="name">{$scnr}</div>
+								<div class="input"><input name="message_img" type="file" placeholder="{$qsrxzwj}" /><small>{$nkyscyx}：gif、jpg、png、word、excel、txt、zip、ppt、pdf</small></div>
+							</div>
+
+							<br />
+							<div class="text-center">
+								<input type="hidden" name="act" value="act_add_message" />
+								<button type="submit" class="btn btn-md">{$tjse}</button>
+							</div>
+						</div>
+						</form>
+					</div>
+				</div>
+                <!-- {/if} -->
+
+				
+				
+			</div><!-- slideout-mask -->
+		</div>
+
+				{include file='foot.html'}
+
+			
+		</div><!-- main-wrapper -->
+		
+	
+
+<script  src="{$ecs_mobile_path}/js/common.js"></script>
+
+<script src="{$ecs_mobile_path}/js/headermune.js"></script>
+<script src="{$ecs_mobile_path}/js/syalert.min.js"></script>
+<script src="{$ecs_mobile_path}/js/develop.js"></script>
+
+
+
+
+
+</body>
+</html>

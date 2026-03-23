@@ -1,0 +1,249 @@
+<!-- index_store.lbi -->
+<div class="index-store-outer w-full max-w-[1280px] mx-auto relative font-sans">
+  <div class="pc-viewport">
+    <!-- 左右箭咀（有 ≥2 張才顯示；無自動輪播） -->
+    <button class="nav nav-prev" type="button" aria-label="{$lang.syg}">‹</button>
+    <button class="nav nav-next" type="button" aria-label="{$lang.xyg}">›</button>
+
+    <div id="store-list-inner" class="flex gap-3">
+      <!--{foreach from=$store_list item=store}-->
+      <div class="store-card bg-white rounded-xl p-2 shadow-md hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex gap-3 items-center">
+          <div class="w-[32%] max-w-[160px] flex-shrink-0">
+            <img src="/{$store.image}" alt="{$store.name}" class="w-full aspect-square object-cover rounded-xl shadow" />
+          </div>
+          <div class="flex-1 store-info text-[#4a3e36] text-sm">
+            <div class="store-info-row">
+              <span class="store-info-icon">📍</span>
+              <div class="store-info-text">
+                <div class="store-info-value">{$store.address}</div>
+              </div>
+            </div>
+            <div class="store-info-row">
+              <span class="store-info-icon">🕒</span>
+              <div class="store-info-text">
+                <div class="store-info-value">{$store.hours}</div>
+              </div>
+            </div>
+            <div class="store-info-row">
+              <span class="store-info-icon">📞</span>
+              <div class="store-info-text">
+                <div class="store-info-value">{$store.tel}</div>
+              </div>
+            </div>
+            <div class="store-info-row">
+              <span class="store-info-icon">💬</span>
+              <div class="store-info-text">
+                <div class="store-info-value">WeChat：{$store.wechat}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<style>
+/* 門市卡片背景顏色（跟尺碼計算一致） */
+.store-card{
+  background:#fffaf3 !important;
+}
+
+/* 右側門市資訊排版（icon + 文字） */
+.store-info{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.store-info-row{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.store-info-icon{
+  font-size:18px;
+  line-height:1.2;
+  margin-top:2px;
+}
+.store-info-text{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.store-info-label{
+  font-weight:600;
+  color:#a86f52;
+}
+.store-info-value{
+  line-height:1.5;
+}
+
+/* 隱藏捲軸 */
+#store-list-inner{ scrollbar-width:none }
+#store-list-inner::-webkit-scrollbar{ display:none }
+
+/* ===== 手機 (<=640px)：一屏一張 + 箭咀，寬度跟隨欄位 ===== */
+@media (max-width:640px){
+  .pc-viewport{ position:relative; max-width:100% }
+  .index-store-outer{ overflow:visible }
+
+  #store-list-inner{
+    display:flex; flex-direction:row; flex-wrap:nowrap; gap:12px;
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; touch-action:pan-x; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; scroll-padding:12px; padding:0 12px 10px;
+  }
+  #store-list-inner>.store-card{
+    flex:0 0 100%; max-width:100%;
+    scroll-snap-align:start; scroll-snap-stop:always;
+  }
+
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:36px; height:36px; line-height:36px; text-align:center;
+    border-radius:9999px; border:1px solid #e6d6cd; background:rgba(255,250,247,.95);
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-size:20px; color:#a86f52; cursor:pointer; z-index:10; display:none;
+  }
+  .nav-prev{ left:12px } .nav-next{ right:12px }
+  .index-store-outer.has-arrows .nav{ display:inline-flex; align-items:center; justify-content:center }
+  .nav[disabled]{ opacity:.4; cursor:not-allowed }
+}
+
+/* ===== iPad (641–1024px)：寬度直接跟隨左欄 ===== */
+@media (min-width:641px) and (max-width:1024px){
+  .pc-viewport{ max-width:100%; margin:0 auto; position:relative }
+  #store-list-inner{
+    display:flex; flex-direction:column; gap:12px;
+    max-width:100%; margin:0 auto; overflow:hidden;
+  }
+  #store-list-inner>.store-card{ flex:0 0 auto; width:100%; max-width:100% }
+
+  #store-list-inner.pc-carousel{
+    flex-direction:row; flex-wrap:nowrap;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity; padding-bottom:8px;
+  }
+  #store-list-inner.pc-carousel>.store-card{
+    flex:0 0 100%; max-width:100%; scroll-snap-align:start;
+  }
+
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; line-height:40px; text-align:center;
+    border-radius:9999px; border:1px solid #e6d6cd; background:#fffaf7;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-size:22px; color:#a86f52; cursor:pointer; z-index:10; display:none;
+  }
+  .nav-prev{ left:12px } .nav-next{ right:12px }
+  .index-store-outer.has-arrows .nav{ display:inline-flex; align-items:center; justify-content:center }
+  .nav[disabled]{ opacity:.4; cursor:not-allowed }
+}
+
+/* ===== PC (>=1025px)：寬度直接跟隨左欄 ===== */
+@media (min-width:1025px){
+  .pc-viewport{ max-width:100%; margin:0 auto; position:relative }
+  #store-list-inner{
+    display:flex; flex-direction:column; gap:12px;
+    max-width:100%; margin:0 auto; overflow:hidden;
+  }
+  #store-list-inner>.store-card{ flex:0 0 auto; width:100%; max-width:100% }
+
+  #store-list-inner.pc-carousel{
+    flex-direction:row; flex-wrap:nowrap;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    scroll-sap-type:x proximity; padding-bottom:8px;
+  }
+  #store-list-inner.pc-carousel>.store-card{
+    flex:0 0 100%; max-width:100%; scroll-snap-align:start;
+  }
+
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; line-height:40px; text-align:center;
+    border-radius:9999px; border:1px solid #e6d6cd; background:#fffaf7;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-size:22px; color:#a86f52; cursor:pointer; z-index:10; display:none;
+  }
+  .nav-prev{ left:12px } .nav-next{ right:12px }
+  .index-store-outer.has-arrows .nav{ display:inline-flex; align-items:center; justify-content:center }
+  .nav[disabled]{ opacity:.4; cursor:not-allowed }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var outer = document.querySelector('.index-store-outer');
+  var container = document.getElementById('store-list-inner');
+  if(!container) return;
+
+  var items = container.querySelectorAll('.store-card');
+
+  /* 只要 ≥2 張：手機/iPad/PC 都顯示箭咀 */
+  if (items.length > 1) outer.classList.add('has-arrows');
+
+  /* iPad/PC：≥2 張才切為橫向走馬（手機本身就可橫向滑） */
+  var isTablet = window.matchMedia('(min-width: 641px) and (max-width: 1024px)').matches;
+  var isDesktop = window.matchMedia('(min-width: 1025px)').matches;
+  if ((isTablet || isDesktop) && items.length > 1){
+    container.classList.add('pc-carousel');
+  }
+
+  var viewport = document.querySelector('.pc-viewport');
+  var prevBtn = viewport.querySelector('.nav-prev');
+  var nextBtn = viewport.querySelector('.nav-next');
+
+  function getStep(){
+    var first = container.querySelector('.store-card');
+    var gap = parseInt(getComputedStyle(container).gap || '12', 10) || 12;
+    return (first ? first.offsetWidth : 614) + gap; // PC 614px，iPad 自適應 48vw
+  }
+  function updateNav(){
+    // 循環播放時箭咀永遠可用
+    prevBtn.disabled = false;
+    nextBtn.disabled = false;
+  }
+  function scrollByStep(dir){
+    var step = getStep();
+    var maxScroll = container.scrollWidth - container.clientWidth;
+    var target = container.scrollLeft + dir * step;
+
+    if (target < 0){
+      target = maxScroll;        // 從第一張往左時跳到最後一張
+    } else if (target > maxScroll + 5){
+      target = 0;                // 從最後一張往右時回到第一張
+    }
+
+    container.scrollTo({ left: target, behavior: 'smooth' });
+  }
+
+  prevBtn.addEventListener('click', ()=>scrollByStep(-1));
+  nextBtn.addEventListener('click', ()=>scrollByStep( 1));
+  container.addEventListener('scroll', updateNav, { passive:true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+
+  // 自動循環輪播：每 3 秒換一間門市
+  var autoTimer = null;
+  var intervalMs = 3000;
+  function startAuto(){
+    if (items.length <= 1) return;
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(function(){ scrollByStep(1); }, intervalMs);
+  }
+  function stopAuto(){
+    if (autoTimer){
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  // 滑鼠移入暫停、自動移出再啟動
+  container.addEventListener('mouseenter', stopAuto);
+  container.addEventListener('mouseleave', startAuto);
+
+  startAuto();
+});
+</script>

@@ -1,0 +1,310 @@
+<!--右側產品s-->
+<div class=""> 
+  
+  <!--產品標題 s-->
+  <div class="hot_product_title mb2" style="display:none;">
+    <h3 class="p_baseline"style="text-align:left;"><span class="">{$lang.label_user_surplus}</span></h3>
+  </div>
+  <!--產品標題e--> 
+  
+  <!--產品標題 s-->
+  <div class="hot_product_title">
+    <h2 class="user-title"><span class=""></span></h2>
+  </div>
+  <!--產品標題e-->
+  
+  <div id="menu"> 
+    <!--代碼部分begin-->
+    <div id="menu"> 
+      <!--tag標題-->
+      <div>
+        <ul id="nav_tag">
+          <li><a href="user.php?act=account_deposit" {if $action eq "account_deposit"}class="selected"{/if} >{$czcwdl}</a></li>
+          <li><a href="user.php?act=account_raply" {if $action eq "account_raply"}class="selected"{/if}>{$jjtx}</a></li>
+          <li><a href="user.php?act=account_detail" {if $action eq "account_detail"}class="selected"{/if}>{$lang.add_surplus_log}</a></li>
+          <li><a href="user.php?act=account_log" {if $action eq "account_log"}class="selected"{/if}>{$lang.view_application}</a></li>
+          <li><a href="user.php?act=dlfc_log" {if $action eq "dlfc_log"}class="selected"{/if}>{$ckjjyf}</a></li>
+        </ul>
+      </div>
+      <!--二級菜單-->
+      <div id="menu_con"> 
+ 
+      
+<!--手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理-->
+
+<div class="chongzhi_APP">
+  <script type="text/javascript">
+		        {foreach from=$lang.account_js item=item key=key}
+		        var {$key} = "{$item}";
+		        {/foreach}
+		        </script>
+<!---充值成為代理充值成為代理充值成為代理充值成為代理充值成為代理充值成為代理充值成為代理充值成為代理充值成為代理---->
+                <!-- {if $action eq "account_deposit"} -->
+	                <script>
+	                //展开選擇弹出框
+					$(document).on('touchend', '.show-payment', function() {
+						$('.select-modal.payment').addClass('show');
+					})
+
+					//關閉選擇弹出框
+					$(document).on('touchend', '.select-modal', function(e) {
+						if($(e.target).closest(".select-modal-content").length <= 0) {
+							$('.select-modal').removeClass('show');
+						}
+					})
+
+					//選擇弹出框選中事件
+					$(document).on('touchend', '.select-modal-box', function() {
+						$(this).closest('.select-modal').find('.select-modal-box').removeClass('active');
+						$(this).closest('.select-modal').find('input').prop('checked', '')
+						$(this).addClass('active');
+						$(this).find('input').prop('checked', 'checked');
+
+						$('#pre_paymentVal').val($(this).find('input').prop('value'));
+						$('#pre_paymentName').val($(this).find('input').attr('attr_name'));
+					})
+
+                    //为确定按钮绑定關閉選擇弹出框
+					$(document).on('touchend', '#button_confirm', function(e) {
+						$("#payment_id").val($("#pre_paymentVal").val());
+						$("#payment_name").html($("#pre_paymentName").val());
+						$('.select-modal').removeClass('show');
+					})
+
+	                </script>
+
+                <div class="account-set">
+					<form name="formSurplus" method="post" action="user.php" onSubmit="return submitSurplus()">
+					<div class="content">
+						<div class="input-content">
+							<div class="name">{$lang.deposit_money}</div>
+							<div class="input"><input type="text" name="amount" value="{$order.amount|escape}" /></div>
+						</div>
+						
+						<div class="input-content">
+							<div class="name">{$czlx}</div>
+							<div class="input">
+								<select class="input-block" name="dl_type">
+									<option value="0">{$dlcz}</option>
+									<option value="1">{$yecz}</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="input-content">
+							<div class="name">{$lang.process_notic}</div>
+							<div class="input"><input name="user_note" type="text" placeholder="{$order.user_note|escape}" /></div>
+						</div>
+
+						<div class="input-content">
+							<div class="name">{$lang.payment}</div>
+							<div class="submit-box show-payment input">
+								<i class="iconfont icon-down"></i>
+								<div class="content">
+									<input type="hidden" id="payment_id" name="payment_id" value="{$default_payment_value}">
+									<span id="payment_name">{$default_payment_name}</span>
+								</div>
+							</div>
+						</div>
+
+						<br />
+						<div class="text-center">
+							<input type="hidden" name="surplus_type" value="0" />
+                            <input type="hidden" name="rec_id" value="{$order.id}" />
+                            <input type="hidden" name="act" value="act_account" />
+							<input type="submit" class="user-btn" name="submit" value="{$lang.submit_request}" />
+                            <input type="reset" class="user-btn" name="reset" value="{$lang.button_reset}" />
+						</div>
+					</form>
+					</div>	
+				</div>
+				<div class="select-modal payment">
+					<div class="select-modal-content">
+						<!-- {foreach from=$payment item=list name=name} -->
+						<div class="select-modal-box {if $smarty.foreach.name.first}active{/if}">
+							<div class="name">
+								<span class="pull-right">{$lang.pay_fee}:{$list.pay_fee}</span>
+								<div class="radio-box">
+									<input type="radio" value="{$list.pay_id}" attr_name="{$list.pay_name}" {if $smarty.foreach.name.first}checked{/if} />
+									<span class="choose">√</span>
+								</div>
+								{$list.pay_name}
+							</div>
+							<div class="desc">
+								<p>{$list.pay_desc}</p>
+							</div>
+						</div>
+						<!-- {/foreach} -->
+		
+						<div class="btn btn-block" id="button_confirm">{$qdd}</div>
+						<input id="pre_paymentName" type="hidden" value="">
+						<input id="pre_paymentVal" type="hidden" value="">
+					</div>
+				</div>
+				<!-- {/if} -->
+<!----錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數錄查看獎金已發和未發數--->
+                <!-- {if $action eq "dlfc_log"} -->
+                    <div class="user-order-list">
+                	<div class="title">{$jjjss}</div>
+					<div class="user-order-box">
+						<div class="item">{$zhjjhy}：{$user_money.dlfcmoney_format}</div>
+						<div class="item">{$zgfjj}：{$yf}</div>
+						<div class="item">{$wfjj}：{$wf}</div>
+					</div>
+				</div> 
+                <!-- {/if} -->
+   </div>
+<!--手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理手机版本资金管理-->
+
+      
+      
+      
+        <!-- {if $action eq "account_deposit"} -->
+        <div class="tag" style="display:block"> 
+          <!--充值成為代理 電腦版 s-->
+          <div class="u-form chongzhi_PC">
+            <form name="formSurplus" method="post" action="user.php" onSubmit="return submitSurplus()">
+              <div class="u-form-row">
+                <label class="label-title">{$lang.deposit_money}:</label>
+                <input type="text" name="amount"  class="address_input" value="{$order.amount|escape}" />
+              </div>
+              <div class="u-form-row">
+                <label class="label-title">{$czlx}：</label>
+                <label class="inline-item">
+                  <input type="radio" name="dl_type" value="0"  checked="checked"/>
+                  {$dlcz}</label>
+                <label class="inline-item">
+                  <input type="radio" name="dl_type" value="1" />
+                  {$yecz}</label>
+              </div>
+              <div class="u-form-row">
+                <label class="label-title">{$lang.process_notic}:</label>
+                <textarea class="u-input long" name="user_note" rows="3">{$order.user_note|escape}</textarea>
+              </div>
+              <div class="u-form-row">
+                <label class="label-title">{$lang.payment}:</label>
+              </div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>{$lang.pay_name}</th>
+                    <th>{$lang.pay_desc}</th>
+                    <th>{$lang.pay_fee}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- {foreach from=$payment item=list} -->
+                  <tr>
+                    <td><label>
+                        <input type="radio" name="payment_id" value="{$list.pay_id}" />
+                        {$list.pay_name}</label></td>
+                    <td>{$list.pay_desc}</td>
+                    <td align="center">{$list.pay_fee}</td>
+                  </tr>
+                  <!-- {/foreach} -->
+                </tbody>
+              </table>
+              <div class="u-submit-btn">
+                <input type="hidden" name="surplus_type" value="0" />
+                <input type="hidden" name="rec_id" value="{$order.id}" />
+                <input type="hidden" name="act" value="act_account" />
+                <input type="submit" class="user-btn" name="submit" value="{$lang.submit_request}" />
+              </div>
+            </form>
+          </div>
+          <!--充值成為代理 電腦版 e--> 
+          
+          <!--充值成為代理 手機版 s-->
+          
+          <!--充值成為代理 手機版 e--> 
+        </div>
+        <!-- {/if} --> 
+        
+        <!-- {if $action eq "account_raply"} -->
+        <div class="tag" style="display:block">
+          <div class="u-form">
+            <form name="formSurplus" method="post" action="user.php" onSubmit="return submitSurplus()">
+              <div class="u-form-row">
+                <label class="label-title"> {$lang.repay_money}:</label>
+                <input type="text" name="amount" value="{$order.amount|escape}" class="address_input" />
+              </div>
+              <div class="u-form-row">
+                <label class="label-title"> {$lang.process_notic}:</label>
+                <textarea name="user_note" class="u-input long" rows="3">{$order.user_note|escape}</textarea>
+              </div>
+              <div class="u-submit-btn">
+                <input type="hidden" name="surplus_type" value="1" />
+                <input type="hidden" name="act" value="act_account" />
+                <input type="submit" name="submit"  class="user-btn" value="{$lang.submit_request}" />
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- {/if} -->
+        <div class="tag"  style="display:none"> 內容3 </div>
+        <div class="tag"  style="display:none"> 內容4 </div>
+        <div class="tag"  style="display:none"> 內容5 </div>
+      </div>
+    </div>
+  </div>
+  <script>
+var tabs=function(){
+    function tag(name,elem){
+        return (elem||document).getElementsByTagName(name);
+    }
+    //獲得相應ID的元素
+    function id(name){
+        return document.getElementById(name);
+    }
+    function first(elem){
+        elem=elem.firstChild;
+        return elem&&elem.nodeType==1? elem:next(elem);
+    }
+    function next(elem){
+        do{
+            elem=elem.nextSibling;  
+        }while(
+            elem&&elem.nodeType!=1  
+        )
+        return elem;
+    }
+    return {
+        set:function(elemId,tabId){
+            var elem=tag("li",id(elemId));
+            var tabs=tag("div",id(tabId));
+            var listNum=elem.length;
+            var tabNum=tabs.length;
+            for(var i=0;i<listNum;i++){
+                    elem[i].onclick=(function(i){
+                        return function(){
+                            for(var j=0;j<tabNum;j++){
+                                if(i==j){
+                                    tabs[j].style.display="block";
+                                    //alert(elem[j].firstChild);
+                                    elem[j].firstChild.className="selected";
+                                }
+                                else{
+                                    tabs[j].style.display="none";
+                                    elem[j].firstChild.className="";
+                                }
+                            }
+                        }
+                    })(i)
+            }
+        }
+    }
+}();
+tabs.set("nav_tag","menu_con");//執行
+</script> 
+  <!--代碼部分end--> 
+  
+</div>
+<!--右側產品e-->
+
+</div>
+</div>
+</div>
+</div>
+<!--購物車結算E-->
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>

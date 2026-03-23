@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+		<meta name="format-detection" content="telephone=no">
+			
+		
+		<title></title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/font/iconfont.css">
+		<script src="../js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		<div class="mobile-menu">
+			
+			<div class="user-bar">
+				<a href="#" class="pull-right"><i class="iconfont icon-out"></i></a>
+				<a href="user-center.html"><i class="iconfont icon-user"></i> 個人中心</a>
+			</div>
+			<div class="mobile-sort">
+				<a class="item" href="index.html">
+					<div class="title">首頁</div>
+				</a>
+				<div class="item">
+					<i class="iconfont icon-down"></i>
+					<div class="title">所有產品 </div>
+					<div class="sort-list">
+						<a class="item" href="all-sort.html">
+							<div class="title">全部</div>
+						</a>
+
+						<div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">分類名稱</div>
+							<div class="sort-list">
+								<a class="item" href="all-sort.html">
+									<div class="title">全部</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+							</div>
+						</div>
+
+						<div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">分類名稱2</div>
+							<div class="sort-list">
+								<a class="item" href="all-sort.html">
+									<div class="title">全部</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<a class="item" href="all-sort.html">
+					<div class="title">網上必買</div>
+				</a>
+				<a class="item" href="all-sort.html">
+					<div class="title">門市必買</div>
+				</a>
+			</div>
+		
+		</div>
+		<div class="mobile-header">
+			<i class="iconfont icon-menu pull-left"></i>
+			<a href="index.html" class="pull-left"><img src="../img/logo.png"></a>
+			<div class="content">
+				<a href="search.html" class="menu"><i class="iconfont icon-search"></i></a>
+				<a href="shopcart.html" class="menu"><i class="iconfont icon-shopcart"></i></a>
+				<div class="menu address">
+					<i class="iconfont icon-local"></i>
+					<div class="mobile-dropmenu">
+						<a href="#" class="active">香港 / HK</a>
+						<a href="#">澳門 / Mo</a>
+						<a href="#">店鋪列表</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<br>
+				<div class="container">
+					<div class="page-sort-list">
+						<div class="sort-box">
+							<small class="pull-right"><a href="product-list.html">全部</a></small>
+							<div class="title"><a href="product-list.html">分類名稱</a></div>
+							<div class="next-sort-box">
+								<a href="product-list.html">小分類1</a>
+								<span class="split">|</span>
+								<a href="product-list.html">小分類2</a>
+								<span class="split">|</span>
+								<a href="product-list.html">小分類3</a>
+							</div>
+							<div class="box nogap">
+								<div class="box-w66 nogap">
+									<div class="swiper-container">
+										<div class="swiper-wrapper">
+											<div class="swiper-slide">
+												<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+												
+											</div>
+											<div class="swiper-slide">	
+												<a class="square-box" style="background-image:url(../img/product/top.jpg)"></a>
+												
+											</div>
+											<div class="swiper-slide">	
+												<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+												
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="box-w33 nogap">
+									<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+									<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+									
+								</div>
+								
+							</div>
+						</div>
+					
+						<div class="sort-box">
+							<small class="pull-right"><a href="product-list.html">全部</a></small>
+							<div class="title"><a href="product-list.html">分類名稱</a></div>
+							<div class="next-sort-box">
+								<a href="product-list.html">小分類1</a>
+								<span class="split">|</span>
+								<a href="product-list.html">小分類2</a>
+								<span class="split">|</span>
+								<a href="product-list.html">小分類3</a>
+							</div>
+							<div class="box nogap">
+								<div class="box-w66 nogap">
+									<div class="swiper-container">
+										<div class="swiper-wrapper">
+											<div class="swiper-slide">
+												<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+												
+											</div>
+											<div class="swiper-slide">	
+												<a class="square-box" style="background-image:url(../img/product/top.jpg)"></a>
+												
+											</div>
+											<div class="swiper-slide">	
+												<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+												
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="box-w33 nogap">
+									<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+									<a class="square-box" style="background-image:url(../img/banner/banner.jpg)"></a>
+									
+								</div>
+								
+							</div>
+						</div>
+					
+					</div>
+				</div>
+				<footer>
+					<div class="share-bar text-center">
+						<span class="icon icon-wechat"></span>
+						<a href="#" target="_blank"><span class="icon icon-facebook"></span></a>
+						<span class="icon icon-whatsapp"></span>
+						<a href="#" target="_blank"><span class="iconfont icon-instagram"></span></a>
+					</div>
+					<br>
+					
+					<div class="box">
+						<div class="box-w25">
+							<div class="title">新手上路</div>
+							<br>
+							<div class="content">
+		                    	<a href="#">售後流程</a>
+		                    	<a href="#">購物流程</a>
+			                    <a href="#">訂購方式</a>
+							</div>
+						</div>
+						<div class="box-w40">
+							<div class="title">配送與支付</div>
+							<br>
+							<div class="content">
+		                    	<a href="#">貨到付款區域</a>
+		                    	<a href="#">配送支付智能查詢</a>
+			                    <a href="#">支付方式說明</a>
+							</div>
+						</div>
+						<div class="box-w35">
+							<div class="title">聯繫我們</div>
+							<br>
+							<div class="content">
+		                    	<a href="#">網站故障報告</a>
+		                    	<a href="#">隨機咨詢</a>
+			                    <a href="#">投訴與建議</a>
+							</div>
+						</div>
+					</div>
+					
+					<div class="copyright text-center">
+						<small>Copyright ©2018 潮流生活百貨 </small>
+					</div>
+					
+						
+				</footer>
+				
+			</div>
+		</div>
+		
+	</body>
+
+	<script src="../js/main.js"></script>
+	<link rel="stylesheet" href="../js/swiper/swiper.min.css">
+	<script src="../js/swiper/swiper.min.js"></script>
+	<script src="../js/slideout.min.js"></script>
+	<script src="../js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			var order_banner = new Swiper('.sort-box .swiper-container', {
+			    speed: 400,
+			    autoHeight: true,
+			    slidesPerView: 'auto',
+			    centeredSlides: true,
+			    autoplay: {
+			      delay: 5000
+			    }
+			   
+			  });
+		})
+	</script>
+
+</html>

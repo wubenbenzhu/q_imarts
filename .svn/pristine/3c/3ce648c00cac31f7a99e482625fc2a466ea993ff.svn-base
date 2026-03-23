@@ -1,0 +1,556 @@
+        <style>
+        /* 商品詳情頁右側 buybox 樣式（只作用於 goods 頁） */
+        .pd-buybox {
+          background: #fff7f3;
+          border-radius: 18px;
+          padding: 22px 22px 18px;
+          border: none;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.035);
+        }
+
+        @media (max-width: 1024px) {
+          .pd-buybox {
+            max-width: none;
+            margin-top: 16px;
+          }
+
+          .product-desc {
+            font-size: 15px;
+          }
+        }
+
+        .p_dh3 {
+          margin: 0;
+          font-size: 22px;
+          line-height: 1.4;
+          color: #4a3f35;
+          font-weight: 700;
+        }
+
+        .pd-tags {
+          margin-top: 6px;
+          font-size: 13px;
+          line-height: 1.6;
+          color: #8f6b56;
+        }
+
+        .product-desc {
+          margin-top: 6px;
+          font-size: 16px;
+          line-height: 1.6;
+          color: #a0735a;
+        }
+
+        .pd-promo {
+          margin-top: 18px;
+          padding: 16px 18px 14px;
+          border-radius: 14px;
+          background: #ffffff;
+          border: 1px solid #f3e5dd;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          flex-wrap: nowrap;
+        }
+
+        .pd-price-main {
+          flex: 1 1 55%;
+          min-width: 0; /* 允許內容按容器收縮換行 */
+        }
+
+        .pd-price-side {
+          flex: 0 1 40%;
+          min-width: 0; /* 允許內容按容器收縮換行 */
+          text-align: right;
+          font-size: 14px; /* 原價 / VIP 行：14px */
+          color: #7a5a52;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 6px;
+        }
+
+        .pd-price-line {
+          display: flex;
+          align-items: baseline;
+          gap: 6px;
+          flex-wrap: wrap; /* 價格一行放不下時允許換行 */
+        }
+
+        .pd-price-currency {
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          color: #b08a74;
+        }
+
+        .product_price {
+          font-size: 32px;
+          font-weight: 700;
+          color: #4a3f35;
+        }
+
+        .original-price {
+          font-size: 14px; /* 原價：14px */
+          color: #b79a8c;
+          text-decoration: line-through;
+          white-space: normal; /* 原價文字可換行，避免被截斷 */
+        }
+
+        .pd-original-line {
+          margin-top: 2px;
+          margin-bottom: 6px;
+        }
+
+        /* 僅在 buybox 內重置優惠樣式，避免用到列表共用紅色 pill */
+        .pd-buybox .discount-btn {
+          display: block;
+          margin-top: 6px;
+          background: transparent;
+          padding: 0;
+          border-radius: 0;
+          font-weight: normal;
+          color: #7a5a52;
+        }
+
+        .pd-buybox .discount-btn a {
+          display: inline;
+          padding: 0;
+          border-radius: 0;
+          font-size: 14px; /* 優惠活動名稱：14px */
+          color: #7a5a52;
+          background: transparent;
+          border: none;
+          text-decoration: none;
+        }
+
+        .vip-flex {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 10px;
+          font-size: 13px;
+        }
+
+        .vip-label,
+        .pd-vip-label {
+          color: #7a5a52;
+        }
+
+        .vip-tag {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 4px 10px;
+          border-radius: 999px;
+          font-size: 12px;
+          background: #4a3f35;
+          color: #ffffff;
+        }
+
+        .pd-vip-row {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          flex-wrap: wrap;    /* VIP 文字可分成多行 */
+          white-space: normal;
+        }
+
+        .pd-vip-label {
+          display: inline-flex;
+          align-items: center;
+          line-height: 1;
+        }
+
+        .proposal_box {
+          margin-top: 16px;
+        }
+
+        .product-info-text {
+          margin-top: 22px;
+          font-size: 13px;
+          color: #7a5a52;
+        }
+
+        .pd-info-card {
+          border-radius: 16px;
+          background: #fff;
+          border: 1px solid #f0ded3;
+          padding: 12px 14px;
+          margin-top: 16px;
+        }
+
+        .pd-info-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 4px 0;
+        }
+
+        .pd-info-row-header {
+          border-bottom: 1px solid #f5e3d7;
+          margin-bottom: 4px;
+          padding-bottom: 6px;
+          font-weight: 600;
+          color: #4a3f35;
+        }
+
+        .pd-info-cell-left {
+          flex: 1;
+        }
+
+        .pd-info-cell-right {
+          flex: 1;
+          text-align: right;
+        }
+
+        .stock-info {
+          margin-top: 12px;
+          padding: 10px 12px;
+          border-radius: 10px;
+          background: transparent;
+        }
+
+        .stock-info .title {
+          font-weight: 600;
+          margin-bottom: 6px;
+          color: #4a3f35;
+        }
+
+        .pd-qty {
+          margin-top: 20px;
+          padding: 0;
+          border-radius: 0;
+          border: none;
+          background: transparent;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+        }
+
+        .pd-qty-label {
+          display: none;
+        }
+
+        .pd-qty-box {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          background: transparent;
+          border: none;
+          padding: 0;
+          border-radius: 0;
+        }
+
+        .pd-qty .num-box {
+          margin: 0;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .pd-qty .num-box a {
+          width: 32px;
+          height: 32px;
+          border-radius: 10px;
+          border: 1px solid #f0ded3;
+          background: #fff7f3;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #4a3f35;
+        }
+
+        .pd-qty .num-box input {
+          width: 54px;
+          height: 32px;
+          border-radius: 10px;
+          border: 1px solid #f0ded3;
+          text-align: center;
+          font-size: 14px;
+          color: #4a3f35;
+          padding: 0;
+          -moz-appearance: textfield;
+        }
+
+        .pd-qty .num-box input::-webkit-outer-spin-button,
+        .pd-qty .num-box input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+        }
+
+        .pd-size-chart-link {
+          display: inline-block;
+          margin-bottom: 12px;
+          font-size: 14px;
+          color: #7a5a52;
+          text-decoration: none;
+          cursor: pointer;
+        }
+        .pd-size-chart-link:hover {
+          color: #4a3f35;
+          text-decoration: underline;
+        }
+
+        .actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .actions .add-cart,
+        .actions .buy-now {
+          flex: 1 1 0;
+          height: 48px;
+          border-radius: 999px;
+          font-size: 15px;
+          font-weight: 600;
+          border: none;
+        }
+
+        .actions .add-cart {
+          background-color: #4a3f35;
+          color: #ffffff;
+        }
+
+        .actions .buy-now {
+          background-color: #fbe4da;
+          color: #4a3f35;
+        }
+
+        .actions .Collect,
+        .actions .Collected {
+          margin-top: 10px;
+          width: 100%;
+          height: 40px;
+          border-radius: 999px;
+          font-size: 14px;
+          border: none;
+        }
+
+        .pd-guarantee {
+          margin-top: 14px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          font-size: 12px;
+          color: #7a5a52;
+        }
+
+        .pd-guarantee-item {
+          padding: 4px 10px;
+          border-radius: 999px;
+          border: 1px solid #f0ded3;
+          background: #ffffff;
+        }
+
+        .pd-service {
+          margin-top: 18px;
+          padding-top: 14px;
+          border-top: none;
+          font-size: 13px;
+          color: #7a5a52;
+        }
+
+        @media (max-width: 768px) {
+          .p_dh3 {
+            font-size: 18px;
+          }
+
+          .product_price {
+            font-size: 26px;
+          }
+          .pd-buybox {
+            padding: 18px 16px 14px;
+          }
+
+          .product-desc {
+            font-size: 14px;
+          }
+
+          /* 價格卡片在手機上改為上下排列，寬度 95% 屏寬，靠左對齊 */
+          .pd-promo {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            max-width: 95vw;
+            margin-left: 0;
+            margin-right: auto;
+          }
+
+          .pd-price-main,
+          .pd-price-side {
+            flex: 1 1 100%;
+            text-align: left;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+          }
+
+          .pd-price-side {
+            margin-top: 4px;
+          }
+
+          /* VIP 行在手機上允許換行，避免被截斷 */
+          .pd-vip-row {
+            flex-wrap: wrap;
+            white-space: normal;
+          }
+
+          .original-price {
+            white-space: normal;
+          }
+
+          /* 手機上兩個主按鈕拉滿一行，易點擊 */
+          .actions .add-cart,
+          .actions .buy-now {
+            flex: 1 1 100%;
+          }
+
+          .pd-qty {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+          }
+
+          .pd-qty-box {
+            width: 100%;
+            justify-content: flex-start;
+          }
+        }
+        </style>
+
+        <div class="right pd-buybox">
+        <!--篩選產品信息s-->
+        <h3 class="p_dh3">{$goods.goods_name|escape:html}<!--{if $goods.is_shipping eq 1}--> 
+            <span style="color:red">「{$mysp}」</span><!--{/if}--></h3>
+        <p class="pd-tags">{$goods.keywords}</p>
+        <p class="product-desc" style="white-space: pre-line;">{$goods.goods_brief}</p>
+        <div class="mb1 mt1 pd-promo">
+          <div class="pd-price-main">
+            <div class="pd-price-line">
+              <span class="product_price">
+                <!-- {if $goods.min_price} --> 
+                {$goods.min_price|regex_replace:'/[^0-9.]/':''}{$rise}
+                <input type="hidden" id="price_zkpd" value="1"/>
+                <!--{else}--> 
+                {$goods.shop_price_formated|regex_replace:'/[^0-9.]/':''}
+                <input type="hidden" id="price_zkpd" value="0"/>
+                <!-- {/if} --> 
+              </span>
+            </div>
+
+            <!-- 優惠 TAG 行（價格下方） -->
+            <!-- {foreach from=$promotion item=item key=key name=spec_name} 优惠活动--> 
+            <div class="discount-btn">
+              {if $smarty.foreach.spec_name.first} 
+              
+              <!-- {if $item.type eq "snatch"} --> 
+              
+              <a href="/{$item.url}" title="{$lang.snatch}">{$lang.snatch}</a> 
+              
+              <!-- {elseif $item.type eq "group_buy"} --> 
+              
+              <a href="/{$item.url}" title="{$lang.group_buy}">{$lang.group_buy}</a> 
+              
+              <!-- {elseif $item.type eq "auction"} --> 
+              
+              <a href="/{$item.url}" title="{$lang.auction}">{$lang.auction}</a> 
+              
+              <!-- {elseif $item.type eq "favourable"} --> 
+              
+              <a href="/{$item.url}" title="{$item.act_name}">{$item.act_name}</a> 
+              
+              <!-- {/if} --> 
+              {/if} 
+            </div>
+            <!--{/foreach}--> 
+          </div>
+
+          <div class="pd-price-side">
+            <div class="pd-original-line">
+              <span>{$yjjjj}：</span>
+              <span class="original-price">{if $goods.shop_price_formated_cc} {$goods.shop_price_formated_c}{else}{$goods.shop_price_formated}{/if}</span> 
+            </div>
+
+            <input type="hidden" id='rank_xss' value="{$rank_xs}" />
+            <div class="pd-vip-row">
+              <span id="rank_user" class="vip-label">
+                <!--{if $user_ids>0}-->
+                  <!--{if $rank_xs ==0 }--> 
+                  <!-- {foreach from=$rank_prices item=rank_price key=key} 会员等级对应的价格--> 
+                  {if $key == 1}
+                  {$rank_price.price}
+                  {/if} 
+                  <!--{/foreach}--> 
+                  <!--{/if}--> 
+                <!--{else}-->
+                  {$lang.cwvip}
+                <!--{/if}-->
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="proposal_box" {if $attstring}{else} style="display:none" {/if} id="ckiycs">
+            <div class="proposal" >
+            <div class="proposal_title">{$jyx}:</div>
+            <div id="ckjy"> 
+                <!-- {foreach from=$attstring item=attstring } --> 
+                {$attstring.attr} 
+                <!-- {/foreach} --> 
+              </div>
+          </div>
+          </div>
+        <div >
+            {include file="library/goods_detail_card.lbi"}
+            <div class="product-info-text">
+            <input type="hidden" id="area_rate_code_t" value="{$area_rate_code_t}"/>
+            <div style="display:none"> 
+                <!-- {foreach from=$specification item=spec key=spec_key} -->
+                <input type="hidden" name="jiushuxing_{$spec_key}"  id="jiushuxing_{$spec_key}" value="">
+                <p>{$spec.name}: <span id="value_{$spec_key}"><!-- {foreach from=$spec.values item=value key=key} -->{if $value.css==1} {$value.label}{/if} <!-- {/foreach} --></span> </p>
+                <!-- {/foreach} --> 
+              </div>
+            <!-- 可參與活動區塊已移除，避免與上方優惠重複顯示 -->
+            <div class="stock-info">
+                <div class="title">{$kcqk}</div>
+                <div class="content" id="kc_xs"></div>
+              </div>
+            <p id="pd_kc" class="main-color"></p>
+            <div class="pd-qty">
+              <div class="pd-qty-label">{$xzsl}</div>
+              <div class="pd-qty-box">
+                <div class="num-box">
+                  <a class="minus" onclick="onjian()"><i class="iconfont icon-minus"></i></a>
+                  <input type="number" name="number" value="1" min="1" id="g_num">
+                  <a class="minus" onclick="onjia()"><i class="iconfont icon-plus"></i></a>
+                </div>
+              </div>
+            </div>
+            <a href="javascript:;" class="pd-size-chart-link" onclick="syalert.syopen('alert_size_chart')">{$lang.ckccb}</a>
+            <div class="actions">
+                <button class="add-cart" onclick="addToCart({$goods.goods_id})" id="jrgc">{$jrgwc}</button>
+                <button class="buy-now" onclick="addToCart({$goods.goods_id})" id="ljgm">{$ljgm}</button>
+                <!--{if $user_ids>0&&$is_collect==0}-->
+                <button class="Collect" onclick="collect({$goods.goods_id})" id="scan" > <span class="icon-Collect">♡</span>{$sccc}</button>
+                <!--{/if}--> 
+                <!--{if $user_ids>0&&$is_collect==1}-->
+                <button class="Collected"  id="yscan"><span class="icon-Collect">♡</span>{$ysccc}</button>
+                <!--{/if}-->
+                <input type="hidden" id="is_collection" value="{$is_collect}">
+              </div>
+
+            <div class="pd-info-card">
+              <div class="pd-info-row pd-info-row-header">
+                <div class="pd-info-cell-left">{$lang.spzl}</div>
+                <div class="pd-info-cell-right">{$lang.skutm}</div>
+              </div>
+              <div class="pd-info-row">
+                <div class="pd-info-cell-left">{$lang.skutms}：</div>
+                <div class="pd-info-cell-right"><span id="tiaoma">{$goods.goods_sn}</span></div>
+              </div>
+            </div>
+            <div class="kefu pd-service"> <span class="product_name iconfont icon-whatsapp"><a href="{$whatsapp}" style="color:#000000">&nbsp;{$lang.zxkf}</a></span>&nbsp;&nbsp;|&nbsp;&nbsp; <span class="product_name iconfont icon-tel">&nbsp;{$lang.kfrx}：{$hotline}</span> </div>
+          </div>
+          </div>

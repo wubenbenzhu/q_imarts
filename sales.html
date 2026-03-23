@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>销售页面</title>
+  <!-- 引入jQuery（确保兼容所有场景） -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+  <!-- 动态渲染sales内容的容器 -->
+  <div id="sales-content"></div>
+
+  <script>
+    // 1. 解析Hash中的slug和查询参数（如#168500?rate_id=4&l=zh-tw）
+    function parseSalesHash() {
+      const hash = window.location.hash || '';
+      const hashStr = hash.slice(1); // 去掉#，得到 "168500?rate_id=4&l=zh-tw"
+      
+      // 拆分slug和查询参数
+      const [slug, queryStr] = hashStr.split('?');
+      const queryParams = {};
+      
+      // 解析查询参数（兼容多参数、空值）
+      if (queryStr) {
+        queryStr.split('&').forEach(pair => {
+          const [key, value] = pair.split('=');
+          if (key) {
+            queryParams[key] = value ? decodeURIComponent(value) : '';
+          }
+        });
+      }
+      
+      return { slug: slug || '', queryParams };
+    }
+
+    // 2. 动态请求后端接口，传递所有参数
+    function loadSalesContent() {
+      const { slug, queryParams } = parseSalesHash();
+      
+      // 无slug时显示默认提示
+      if (!slug) {
+        $('#sales-content').html('<div style="text-align:center; margin:50px 0;"><h1>请访问有效的销售页面</h1></div>');
+        return;
+      }
+
+      // 合并slug和所有查询参数
+      const requestData = {
+        slug: slug,
+        ...queryParams // 展开rate_id、l等参数
+      };
+
+      // AJAX请求后端接口
+      $.ajax({
+        url: '/sales_api.php',
+        type: 'GET',
+        data: requestData,
+        dataType: 'html',
+        timeout: 5000, // 超时保护
+        success: function(html) {
+          $('#sales-content').html(html);
+          // 清空Hash，地址栏仅显示/sales（视觉纯净）
+          window.history.replaceState({}, document.title, '/sales');
+        },
+        error: function(xhr, status, error) {
+          $('#sales-content').html('<div style="text-align:center; margin:50px 0;"><h1>404 页面不存在</h1><p>错误信息：' + error + '</p></div>');
+        }
+      });
+    }
+
+    // 页面加载完成后执行
+    $(document).ready(function() {
+      loadSalesContent();
+    });
+  </script>
+</body>
+</html>

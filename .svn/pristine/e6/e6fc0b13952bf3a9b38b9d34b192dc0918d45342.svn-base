@@ -1,0 +1,234 @@
+<!-- $Id: privilege_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{if $full_page}
+
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable2.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/colorselector.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<form enctype="multipart/form-data" action="javascript:searchGoods()" method="post" name="searchForm" >
+<div class="form-div">
+關鍵字（型號，條碼，產品名）<input type="text" name="sear_name" id="sear_name" onblur="onsear()" /><span id="suxing"></span>
+<input type="submit" value=" 查詢列表里 " id="tijiao" class="button" >
+<input type="hidden" name="update_t" id="update_t" value="1"/>
+
+<div style="float: right;"><a href="goods.php?act=list_t"/>查看全部列表</a></div>
+</div>
+</form>
+{/if}
+<form enctype="multipart/form-data" action="" method="post" name="listForm" onsubmit="return confirmSubmit()" >
+
+<div class="list-div" id="listDiv">
+<table cellspacing='1' cellpadding='3' id='list-table'>
+  <tr>
+    <th><input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" />id</th>
+  
+    <th>商品名</th>
+  
+    <th>貨品編號</th>
+    <th>屬性</th>
+    <th>條碼</th>
+     <th>原價</th>
+	 <th>優惠價格（可編輯修改）</th>
+	 <th>操作</th>
+  </tr>
+  {foreach from=$goods_list item=goods}
+	<tr>
+	<td><input type="checkbox" name="checkboxes[]" value="{$goods.product_sn}" id="checkboxes"/>{$goods.goods_id}</td>
+	<td>{$goods.goods_name}</td>
+	<td>{$goods.product_sn}</td>
+	<td>{$goods.goods_attr}</td>
+	<td>{$goods.product_sn_code}</td>
+	<td>{$goods.shop_price}</td>
+	<td style="text-align: center;"><span onclick="listTable.edit(this, 'edit_goods_attr', {$goods.product_sn})">{if $goods.attr_dis_price}{$goods.attr_dis_price}{else}{$goods.shop_price}{/if}</span></td>
+	<td><a href="javascript:;" onclick="listTable.remove({$goods.pid}, '您確認要刪除這條記錄嗎?','remove_attr')" title="移除"><img src="images/icon_drop.gif" border="0" height="16" width="16"></a></td>
+	</tr>
+{/foreach}
+</table>
+<table id="page-table" cellspacing="0" >
+  <tr>
+    <td align="right" nowrap="true">
+    {include file="page.htm"}
+    </td>
+  </tr>
+</table>
+</div>
+
+{if $full_page}
+<!-- 分页 -->
+
+<div>
+<select name="type" id="selAction" onchange="changeAction()">
+    <option value="">{$lang.select_please}</option>
+    <option value="button_remove">批量刪除</option>
+    <option value="button_hide">批量編輯價格</option>
+  </select>
+<div id="piliang" style="display:none">
+批量編輯最終優惠價格設置:<input type="text" name="sear_price" id="sear_price" />
+<input type="submit" value=" 提交 " class="button">
+</div>
+<input type="hidden" name="act" value="batchs" />
+</div>
+</form>
+<script type="text/javascript" language="JavaScript">
+  
+  
+
+
+  
+   listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+  {/literal}
+   /* 搜索文章 */
+ function searchArticle()
+ {
+    listTable.filter.rate_id = parseInt(document.forms['searchForm'].elements['rate_id'].value);
+    listTable.filter.page = 1;
+    listTable.loadList();
+ }
+ function changeAction()
+ {
+	var frm = document.forms['listForm'];
+	if(frm.elements['type'].value =='button_hide' )
+	{
+		document.getElementById('piliang').style = "display:''";
+	}else if(frm.elements['type'].value =='button_remove' )
+	{
+		document.getElementById('piliang').style = "display:none";
+		var checkboxes = document.getElementsByName("checkboxes[]");
+			var allChecked = false; // 默认设置全部复选框都被选中
+			for(var i=0; i<checkboxes.length; i++) {
+				if (checkboxes[i].checked) {
+					allChecked = true; // 若存在任意一个复选框没有被选中，则将allChecked标记为false
+					break;
+				}
+			}
+			if(allChecked)
+			{
+				if(confirm('你確認要刪除'))
+				{
+					frm.submit();
+				}
+				
+			}else
+			{
+				
+			}
+	}else
+	{
+		document.getElementById('piliang').style = "display:none";
+	}
+ }
+ function confirmSubmit()
+ {
+	if(document.getElementById('sear_price').value == '')
+    		{
+    		  alert('請填寫優惠價格');
+    		  return false;
+    		}else
+			{
+				return true;
+			}
+ }
+ function searchGoods()
+ {
+	var update_t = document.getElementById('update_t').value;
+	var goods_id = document.getElementById('goods_idattr').value;
+	var sear_name =  document.getElementById("sear_name").value;
+	var url_t = '&update_t=2&goods_idattr='+goods_id+'&sear_name='+sear_name;
+	var url_attr = '';
+	if(update_t!=1)
+	{
+		var aa = update_t.split(",");
+		var t = '';
+		for(var i = 0;i < aa.length; i++){
+			
+			t = document.forms['searchForm'].elements['attr_type'+aa[i]].value;
+			url_attr = url_attr+'&attr_type'+aa[i]+'='+t;
+		}
+		Ajax.call('goods.php', 'act=list_tt' +url_t+url_attr, seartwResponse, 'GET', 'json') //成功
+
+	}
+ }
+ function onsear()
+ {
+ var sear_name =  document.getElementById("sear_name").value;
+	
+ 
+ Ajax.call('goods.php', 'act=sear_orders&sear_name=' +sear_name, searResponse, 'GET', 'json') //成功
+
+ }
+ function seartwResponse(res)
+ {
+ document.getElementById('listDiv').innerHTML = res.content;
+ document.getElementById('page-table').style="display:none";
+ }
+ function searResponse(res)
+{
+if(res.content.error == 1)
+{
+	alert(res.content.error_mes);
+}else
+{
+if(res.attr_list)
+{
+document.getElementById('suxing').innerHTML =  res.attr_list;
+document.getElementById('tijiao').disabled = false;
+}else
+{
+document.getElementById('tijiao').disabled = true;
+document.getElementById('suxing').innerHTML = '';
+}
+if(res.attr_string)
+{
+document.getElementById('update_t').value=res.attr_string;
+}
+document.getElementById('listDiv').innerHTML = res.content;
+document.getElementById('page-table').style="display:none";
+}
+
+}
+ 
+ function insert_pro(areaid)
+ {
+  if (confirm('防误操作二次确认'))
+  {
+	//window.alert(area_id);
+	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+				   
+				   //alert(res.content.goods_id);
+				   var text = document.getElementById("listDiv").innerHTML
+			      if(res.content.goods_id>0)
+			    	  {
+						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+' 执行补全成功<br>'+text;
+			    	  	Ajax.call('area_rate.php?act=insert_pro_test', "goods_id=" + res.content.goods_id+"&areaid="+areaid, callback, "GET", "JSON");
+			    	  }
+		       }
+		   }
+           Ajax.call('area_rate.php?act=insert_pro_test', "goods_id=0&areaid="+areaid, callback, "GET", "JSON");
+  }
+ }
+</script>
+{include file="pagefooter.htm"}
+
+{/if}

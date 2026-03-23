@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QUNMARA｜Shopify Collection Pro（Filter有Container・Products全寬・Tabs置中+箭咀）</title>
+  <style>
+    :root{
+      --bg:#f7ece8;
+      --card:#fffaf8;
+      --border:#ead6cf;
+      --text:#4a2a22;
+      --muted:#8a6c60;
+      --accent:#c88b6e;
+      --accentDark:#a86f52;
+
+      --radius:18px;
+      --shadow:0 12px 28px rgba(74,42,34,.10);
+      --shadow2:0 18px 40px rgba(0,0,0,.08);
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+    }
+
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:linear-gradient(180deg,#fff 0%, var(--bg) 45%, #fff 100%);
+    }
+
+    /* =========================
+       ✅ 你要的：最大化 1280 / iPad & Mobile 不用 container
+       - Container 只包 FILTER（Tabs + 篩選）
+       - PRODUCTS 全寬
+    ========================== */
+    .container{
+      width:100%;
+      box-sizing:border-box;
+      padding:18px 16px;
+    }
+    @media (min-width:768px){
+      .container{ padding:24px 24px; }
+    }
+    @media (min-width:1280px){
+      .container{
+        max-width:1280px;
+        margin:0 auto;
+        padding:28px 40px;
+      }
+    }
+
+    /* FILTER section（有 container） */
+    .filter-section{
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,236,232,.85));
+      border-bottom:1px solid rgba(234,214,207,.95);
+    }
+
+    /* ✅ PC Sticky filter（只 PC） */
+    @media (min-width:1024px){
+      .filter-section{
+        position:sticky;
+        top:0;
+        z-index:200;
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    /* PRODUCTS section（全寬） */
+    .product-section{
+      width:100%;
+      box-sizing:border-box;
+      padding:18px 16px 90px;
+    }
+    @media (min-width:768px){
+      .product-section{ padding:26px 24px 110px; }
+    }
+    @media (min-width:1280px){
+      /* 產品區保持全寬，但留呼吸位 */
+      .product-section{ padding:34px 40px 130px; }
+    }
+
+    /* Headings */
+    h2{
+      margin:0 0 10px;
+      font-size:20px;
+      letter-spacing:.2px;
+      font-weight:950;
+    }
+    .sub{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    /* =========================
+       ✅ Tabs：iPad/PC 置中
+       ✅ 超出：左對齊 + 左右箭咀
+       ✅ Mobile：一行橫滑（無箭咀）
+       ✅ 修正：只保留「一條底線」(tabs-shell border-bottom)，唔再另外用 divider
+    ========================== */
+    .tabs-shell{
+      position:relative;
+      padding:6px 0 10px;
+      border-bottom:1px solid rgba(200,139,110,.25); /* ✅ 唯一一條線 */
+    }
+    .tabs-viewport{ overflow:hidden; }
+
+    .kw-tabs{
+      display:flex;
+      align-items:flex-end;
+      gap:18px;
+      padding:0 6px;
+      scroll-behavior:smooth;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .kw-tabs::-webkit-scrollbar{ display:none; }
+
+    @media (min-width:768px){
+      .kw-tabs{ justify-content:center; }
+      .kw-tabs.is-overflow{
+        justify-content:flex-start;
+        padding:0 46px; /* 留位俾箭咀 */
+      }
+    }
+    @media (max-width:767px){
+      .kw-tabs{ justify-content:flex-start; }
+    }
+
+    .kw-tab{
+      position:relative;
+      appearance:none;
+      border:none;
+      background:transparent;
+      padding:10px 2px;
+      font-size:15px;
+      font-weight:850;
+      color:var(--muted);
+      cursor:pointer;
+      white-space:nowrap;
+      transition:color .15s ease, transform .08s ease;
+    }
+    .kw-tab:hover{ color:var(--accentDark); }
+    .kw-tab:active{ transform:scale(.99); }
+    .kw-tab::after{
+      content:"";
+      position:absolute;
+      left:0; right:0;
+      bottom:-10px;
+      height:3px;
+      border-radius:3px;
+      background:transparent;
+      transition:background .15s ease;
+    }
+    .kw-tab.active{
+      color:var(--text);
+      font-weight:950;
+    }
+    .kw-tab.active::after{
+      background:linear-gradient(90deg, var(--accent), var(--accentDark));
+    }
+
+    .tab-arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-55%);
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      border:1px solid rgba(234,214,207,.95);
+      background:rgba(255,255,255,.92);
+      box-shadow:0 10px 18px rgba(74,42,34,.08);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      user-select:none;
+      transition:transform .08s ease, opacity .15s ease;
+      z-index:2;
+    }
+    .tab-arrow:active{ transform:translateY(-55%) scale(.98); }
+    .tab-arrow svg{ width:16px; height:16px; fill:rgba(74,42,34,.8); }
+    .tab-arrow.left{ left:8px; }
+    .tab-arrow.right{ right:8px; }
+    @media (min-width:768px){
+      .tab-arrow.show{ display:flex; }
+    }
+    .tab-arrow.disabled{ opacity:.35; pointer-events:none; }
+
+    /* =========================
+       ✅ Filter Accordion
+       - Mobile：預設收起，按一下展開
+       - iPad：預設展開
+       - PC：永遠展開（而且 sticky）
+    ========================== */
+    .filter-bar{ margin-top:14px; }
+
+    .acc-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+      font-weight:950;
+    }
+    .acc-head .right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-weight:900;
+      font-size:12px;
+    }
+    .chev{
+      width:10px;
+      height:10px;
+      border-right:2px solid rgba(138,108,96,.9);
+      border-bottom:2px solid rgba(138,108,96,.9);
+      transform:rotate(45deg);
+      transition:transform .18s ease;
+      margin-top:-2px;
+    }
+    .acc-head.open .chev{ transform:rotate(-135deg); margin-top:2px; }
+    .acc-panel{ margin-top:10px; }
+
+    /* PC：filter bar 做高級浮層（Shopify感） */
+ @media (min-width:1024px){
+  .filter-bar{
+    background:rgba(255,255,255,.84);
+    border:1px solid rgba(234,214,207,.70);
+    border-radius:22px;
+    padding:14px;
+    box-shadow:0 14px 30px rgba(74,42,34,.08);
+  }
+
+  /* ✅ PC：不顯示「進階篩選」這條膠囊，只留內容 */
+  .filter-bar .acc-head{
+    display:none;
+  }
+
+  .filter-bar .acc-panel{
+    margin-top:0;
+  }
+}
+
+
+    /* Filters layout */
+    .filters{ display:grid; grid-template-columns:1fr; gap:14px; }
+    @media(min-width:768px){ .filters{ grid-template-columns:1fr 1fr; } }
+   
+   
+   @media(min-width:1024px){ 
+   .filters{ grid-template-columns:1fr 1fr 1fr; } }
+
+    .filter-group{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:14px 12px 12px;
+    }
+    .group-title{ margin:0 0 10px; font-size:15px; font-weight:950; }
+    .chips{ display:flex; flex-wrap:wrap; gap:10px 12px; }
+
+
+
+
+
+    /* ✅ 修成圖 1 那種膠囊 + 方形框 checkbox */
+
+
+.ck{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  user-select:none;
+  padding:4px 0;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  transition:color .15s ease, transform .08s ease;
+  font-size:13px;
+  color:var(--text);
+  font-weight:850;
+}
+.ck:hover{
+  color:var(--accentDark);
+}
+.ck:active{
+  transform:scale(.98);
+}
+
+
+
+
+
+
+    .ck input{
+      -webkit-appearance:none;
+      -moz-appearance:none;
+      appearance:none;
+      width:18px;
+      height:18px;
+      border-radius:6px;
+      border:2px solid rgba(234,214,207,.95);
+      background:#fff;
+      box-sizing:border-box;
+      cursor:pointer;
+      flex-shrink:0;
+      transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    }
+    .ck input:checked{
+      background:linear-gradient(135deg,var(--accent),var(--accentDark));
+      border-color:var(--accentDark);
+      box-shadow:0 0 0 1px rgba(255,255,255,.85) inset;
+    }
+
+    /* Info row (結果 + 清除) */
+    .results-head{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .count{
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--border);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .btn{
+      border:none;
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:13px;
+      cursor:pointer;
+      transition:transform .08s ease, opacity .15s ease;
+      white-space:nowrap;
+      font-weight:950;
+    }
+    .btn:active{ transform:scale(.98); }
+    .btn.secondary{
+      background:#fff;
+      color:var(--accentDark);
+      border:1px solid var(--border);
+    }
+
+    /* =========================
+       ✅ Products Grid（你要：手機一行兩個）
+       - Mobile：2欄
+       - iPad：3欄
+       - Laptop：4欄
+       - 大螢幕：5欄
+    ========================== */
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:14px;
+    }
+    @media (min-width:768px){
+      .product-grid{
+        grid-template-columns:repeat(3, 1fr);
+        gap:20px;
+      }
+    }
+    @media (min-width:1024px){
+      .product-grid{
+        grid-template-columns:repeat(4, 1fr);
+      }
+    }
+    @media (min-width:1400px){
+      .product-grid{
+        grid-template-columns:repeat(5, 1fr);
+      }
+    }
+
+    /* =========================
+       ✅ Shopify級 Product Card：
+       - equal height：flex column + body flex
+       - hover 第二張圖
+       - quick add（desktop hover）
+       - mobile：quick add 常駐（更好賣）
+    ========================== */
+    .card{
+      position:relative;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:transform .25s ease, box-shadow .25s ease;
+      min-height:100%;
+    }
+    @media (hover:hover){
+      .card:hover{
+        box-shadow:var(--shadow2);
+        transform:translateY(-4px);
+      }
+    }
+
+    .thumb{
+      position:relative;
+      aspect-ratio:1/1;
+      overflow:hidden;
+      background:linear-gradient(135deg, rgba(200,139,110,.18), rgba(247,236,232,.92));
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:opacity .28s ease;
+    }
+    .thumb img.second{
+      position:absolute;
+      top:0; left:0;
+      opacity:0;
+    }
+    @media (hover:hover){
+      .card:hover .thumb img.second{ opacity:1; }
+    }
+
+    .badge{
+      position:absolute;
+      left:10px;
+      top:10px;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(234,214,207,.95);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:11px;
+      font-weight:950;
+      color:var(--accentDark);
+      box-shadow:0 10px 18px rgba(74,42,34,.08);
+    }
+
+    .quick-add{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:10px;
+      background:linear-gradient(90deg,var(--accent),var(--accentDark));
+      color:#fff;
+      font-size:12px;
+      padding:9px 14px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:950;
+      box-shadow:0 14px 26px rgba(200,139,110,.26);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+      white-space:nowrap;
+    }
+    @media (hover:hover){
+      .card:hover .quick-add{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateX(-50%) translateY(-2px);
+      }
+    }
+    /* ✅ Mobile：常駐 quick-add（更實用） */
+    @media (max-width:767px){
+      .quick-add{
+        opacity:1;
+        pointer-events:auto;
+      }
+    }
+
+    .body{
+      padding:12px 12px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      flex:1;
+    }
+    .title{
+      margin:0;
+      font-size:13px;
+      font-weight:950;
+      line-height:1.25;
+      min-height:2.5em; /* ✅ 等高 */
+    }
+    .meta{
+      margin:0;
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+    .tagrow{
+      margin-top:auto; /* ✅ push到最底 -> 等高 */
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      padding-top:8px;
+    }
+    .tag{
+      font-size:11px;
+      padding:5px 8px;
+      border-radius:999px;
+      background:rgba(200,139,110,.10);
+      border:1px solid rgba(200,139,110,.18);
+      color:var(--accentDark);
+      white-space:nowrap;
+      font-weight:950;
+    }
+
+    /* Skeleton */
+    .skeleton{
+      animation:pulse 1.35s infinite;
+      background:linear-gradient(90deg,#f3f3f3,#eaeaea,#f3f3f3);
+      background-size:200% 100%;
+    }
+    @keyframes pulse{
+      0%{background-position:200% 0}
+      100%{background-position:-200% 0}
+    }
+
+    /* Sticky mobile bar */
+    .sticky{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      background:rgba(255,255,255,.92);
+      border-top:1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      z-index:999;
+    }
+    .sticky .url{
+      font-size:11px;
+      color:var(--muted);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      max-width:65vw;
+    }
+    @media(min-width:860px){ .sticky{ display:none; } }
+
+    code.inline{
+      font-size:12px;
+      background:#fff;
+      border:1px solid var(--border);
+      padding:2px 6px;
+      border-radius:10px;
+    }
+    
+    
+    /* 標題 + 胸圍／罩杯／Sort 同一行 */
+.heading-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;         /* 螢幕窄時自動換行 */
+  margin-bottom:10px;
+}
+
+.heading-row h2{
+  margin:0;               /* 交給 heading-row 控制間距 */
+}
+
+/* 下拉區塊本身橫向排一行 */
+.select-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--text);
+}
+    
+    
+    
+    
+    
+  </style>
+</head>
+
+<body>
+  <!-- =========================
+       FILTER（有 container）
+  ========================== -->
+  <section class="filter-section">
+    <div class="container">
+
+     <div class="heading-row">
+  <h2>依需要選擇：</h2>
+
+  <div class="select-row">
+    <!-- 胸圍（下拉） -->
+    <div class="select-pill">
+      
+      <select class="select-native" id="selBand">
+        <option value="">尺碼</option>
+        <option value="70">70</option>
+        <option value="75">75</option>
+        <option value="80">80</option>
+        <option value="85">85</option>
+        <option value="90">90</option>
+      </select>
+    </div>
+
+    <!-- 罩杯（下拉） -->
+    <div class="select-pill">
+      
+      <select class="select-native" id="selCup">
+        <option value="">罩杯</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="E">E</option>
+      </select>
+    </div>
+
+    <span class="select-row-sort-label">Sort</span>
+
+    <!-- Sort 下拉 -->
+    <div class="select-pill">
+      <select class="select-native" id="selSort">
+        <option value="">ALL</option>
+        <option value="new">最新</option>
+        <option value="best">精品</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+
+
+      <div class="tabs-shell" id="tabsShell">
+        <button class="tab-arrow left" id="tabLeft" type="button" aria-label="Scroll left">
+          <svg viewBox="0 0 24 24"><path d="M15.5 19a1 1 0 0 1-.7-.3l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 1 1 1.4 1.4L11.9 12l4.3 4.3A1 1 0 0 1 15.5 19z"/></svg>
+        </button>
+
+        <div class="tabs-viewport">
+          <div class="kw-tabs" id="kwTabs"></div>
+        </div>
+
+        <button class="tab-arrow right" id="tabRight" type="button" aria-label="Scroll right">
+          <svg viewBox="0 0 24 24"><path d="M8.5 19a1 1 0 0 1-.7-1.7l4.3-4.3-4.3-4.3A1 1 0 1 1 9.2 7.3l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-.7.3z"/></svg>
+        </button>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <div class="acc-head" id="accToggle" aria-expanded="false">
+          <div>進階篩選</div>
+          <div class="right">
+            <span id="accHint">已選 0 項</span>
+            <i class="chev"></i>
+          </div>
+        </div>
+
+        <div class="acc-panel" id="accPanel">
+          <div class="filters" id="filters"></div>
+        </div>
+
+       <div class="results-head">
+  <button class="btn secondary" id="btnClear">清除全部</button>
+  <div class="count">
+    <span class="pill" id="resultCount">—</span>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       PRODUCTS（全寬，不用 container）
+  ========================== -->
+  <section class="product-section">
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <div class="sticky" id="stickyBar">
+    <div class="url" id="stickyUrl">—</div>
+    <button class="btn secondary" id="btnCopyUrl">Copy</button>
+  </div>
+
+  <script>
+    // ====== 之後接 ECShop：改成你分類頁 URL ======
+    const basePath = "/category/bra";
+
+    const KEYWORDS = [
+      { key:"",            label:"全部內衣 All Bras" },
+      { key:"kw:wirefree", label:"無鋼圈內衣 Wireless Bra" },
+      { key:"kw:softwire", label:"軟鋼圈內衣 Soft–Wire Bra" },
+      { key:"kw:shaping",  label:"調整型內衣 Shaping Bra" },
+      { key:"kw:sleep",    label:"睡眠內衣 Sleep Bra" },
+      { key:"kw:sports",   label:"運動內衣 Sports Bra" },
+      { key:"kw:strapless",label:"露肩/平口 Strapless" },
+      { key:"kw:everyday", label:"日常 Everyday" },
+      { key:"kw:lace",     label:"蕾絲 Lace" }
+    ];
+
+    const TAG_GROUPS = [
+      { title:"舒適度", groupKey:"comfort", items:[
+        { key:"tag:comfort_comfy",   label:"舒適" },
+        { key:"tag:comfort_support", label:"高支撐" },
+        { key:"tag:comfort_light",   label:"輕包覆" }
+      ]},
+      { title:"功能", groupKey:"function", items:[
+        { key:"tag:function_lift",       label:"托高" },
+        { key:"tag:function_pushup",     label:"集中" },
+        { key:"tag:function_breathable", label:"透氣" }
+      ]},
+      { title:"風格", groupKey:"style", items:[
+        { key:"tag:style_minimal", label:"簡約" },
+        { key:"tag:style_sexy",    label:"性感" },
+        { key:"tag:style_sporty",  label:"運動" }
+      ]}
+    ];
+
+    // Demo products
+    const PRODUCTS = [
+      { id:1,  name:"AirFit Wireless Comfort",        kwKeys:["kw:wirefree","kw:everyday"], tags:["tag:comfort_comfy","tag:function_breathable","tag:style_minimal"] },
+      { id:2,  name:"Soft-Wire Lift & Support",       kwKeys:["kw:softwire","kw:everyday"], tags:["tag:comfort_support","tag:function_lift","tag:style_minimal"] },
+      { id:3,  name:"Shaping Push-Up Daily",          kwKeys:["kw:shaping","kw:everyday"],  tags:["tag:function_pushup","tag:comfort_support","tag:style_sexy"] },
+      { id:4,  name:"Sleep Cloud Wireless",           kwKeys:["kw:sleep","kw:wirefree"],    tags:["tag:comfort_comfy","tag:comfort_light","tag:function_breathable"] },
+      { id:5,  name:"Sports High-Impact Support",     kwKeys:["kw:sports"],                 tags:["tag:comfort_support","tag:style_sporty","tag:function_breathable"] },
+      { id:6,  name:"Shaping Seamless Minimal",       kwKeys:["kw:shaping","kw:wirefree"],  tags:["tag:style_minimal","tag:comfort_light","tag:function_breathable"] },
+      { id:7,  name:"Soft-Wire Sexy Lace",            kwKeys:["kw:softwire","kw:lace"],     tags:["tag:style_sexy","tag:function_pushup","tag:function_lift"] },
+      { id:8,  name:"Wireless Light Cover",           kwKeys:["kw:wirefree"],               tags:["tag:comfort_light","tag:style_minimal"] },
+      { id:9,  name:"Sleep Breathable Minimal",       kwKeys:["kw:sleep"],                  tags:["tag:function_breathable","tag:style_minimal","tag:comfort_comfy"] },
+      { id:10, name:"Sports Lift & Breath",           kwKeys:["kw:sports"],                 tags:["tag:function_lift","tag:function_breathable","tag:style_sporty"] },
+      { id:11, name:"Shaping Sexy Contour",           kwKeys:["kw:shaping"],                tags:["tag:style_sexy","tag:comfort_support"] },
+      { id:12, name:"Strapless Smooth Support",       kwKeys:["kw:strapless","kw:everyday"],tags:["tag:comfort_support","tag:style_minimal"] },
+      { id:13, name:"Everyday Minimal Soft-Wire",     kwKeys:["kw:softwire","kw:everyday"], tags:["tag:comfort_comfy","tag:style_minimal"] },
+      { id:14, name:"Lace Breathable Wireless",       kwKeys:["kw:lace","kw:wirefree"],     tags:["tag:function_breathable","tag:style_sexy"] },
+    ];
+
+    // DOM
+    const elKwTabs       = document.getElementById("kwTabs");
+    const elFilters      = document.getElementById("filters");
+    const elGrid         = document.getElementById("productGrid");
+    const elCount        = document.getElementById("resultCount");
+    const elClear        = document.getElementById("btnClear");
+    const elStickyUrl    = document.getElementById("stickyUrl");
+    const elCopyUrl      = document.getElementById("btnCopyUrl");
+
+    const elAccToggle    = document.getElementById("accToggle");
+    const elAccPanel     = document.getElementById("accPanel");
+    const elAccHint      = document.getElementById("accHint");
+
+    const elTabLeft      = document.getElementById("tabLeft");
+    const elTabRight     = document.getElementById("tabRight");
+
+    // State
+    const state = { kw:"", tags:[] };
+
+    function isMobile(){ return window.matchMedia("(max-width: 860px)").matches; }
+    function isTabletUp(){ return window.matchMedia("(min-width: 768px)").matches; }
+    function isPCSticky(){ return window.matchMedia("(min-width: 1024px)").matches; }
+
+    // URL
+    function buildUrl(kw, tags){
+      const params = new URLSearchParams();
+      if(kw) params.set("kw", kw);
+      if(tags && tags.length) params.set("tag", tags.join(","));
+      const qs = params.toString();
+      return basePath + (qs ? "?" + qs : "");
+    }
+
+    function syncUrl(){
+      const url = buildUrl(state.kw, state.tags);
+      history.replaceState({kw:state.kw, tags:state.tags}, "", url);
+
+      if(elStickyUrl){
+        elStickyUrl.textContent = location.pathname + location.search;
+      }
+
+      if(elAccHint) elAccHint.textContent = `已選 ${state.tags.length} 項`;
+      return url;
+    }
+
+    function loadFromUrl(){
+      const sp = new URLSearchParams(location.search);
+      state.kw = sp.get("kw") || "";
+      const tagStr = sp.get("tag") || "";
+      state.tags = tagStr ? tagStr.split(",").filter(Boolean) : [];
+    }
+
+    // Render tabs
+    function renderKeywordTabs(){
+      elKwTabs.innerHTML = KEYWORDS.map(k=>{
+        const isActive = (k.key === state.kw);
+        return `<button class="kw-tab ${isActive ? "active":""}" type="button" data-kw="${escapeHtml(k.key)}">${escapeHtml(k.label)}</button>`;
+      }).join("");
+    }
+
+    // Render filters
+    function renderFilters(){
+      elFilters.innerHTML = TAG_GROUPS.map(g=>{
+        const chips = g.items.map(it=>{
+          const id = `${g.groupKey}_${it.key.replace(/[:]/g,"_")}`;
+          return `
+            <label class="ck" for="${id}">
+              <input type="checkbox" id="${id}" data-tag="${it.key}">
+              <span>${escapeHtml(it.label)}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="filter-group">
+            <div class="group-title">${escapeHtml(g.title)}</div>
+            <div class="chips">${chips}</div>
+          </div>
+        `;
+      }).join("");
+      updateCheckboxUI();
+    }
+
+    function updateCheckboxUI(){
+      const checked = new Set(state.tags);
+      [...document.querySelectorAll('input[type="checkbox"][data-tag]')].forEach(cb=>{
+        cb.checked = checked.has(cb.getAttribute("data-tag"));
+      });
+    }
+
+    // Filtering
+    function matchProduct(p){
+      if(state.kw && !p.kwKeys.includes(state.kw)) return false;
+      for(const t of state.tags){
+        if(!p.tags.includes(t)) return false;
+      }
+      return true;
+    }
+
+    // Skeleton
+    function showSkeleton(n){
+      const count = n || 10;
+      elGrid.innerHTML = Array(count).fill(0).map(()=>`
+        <div class="card">
+          <div class="thumb skeleton"></div>
+          <div class="body">
+            <div class="skeleton" style="height:14px;width:78%;border-radius:8px;"></div>
+            <div class="skeleton" style="height:11px;width:55%;border-radius:8px;"></div>
+            <div class="tagrow">
+              <div class="skeleton" style="height:22px;width:56px;border-radius:999px;"></div>
+              <div class="skeleton" style="height:22px;width:70px;border-radius:999px;"></div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Render products (Shopify card)
+    function renderProducts(){
+      const filtered = PRODUCTS.filter(matchProduct);
+      elCount.textContent = `結果：${filtered.length} 件`;
+
+      if(!filtered.length){
+        elGrid.innerHTML = `
+          <div style="grid-column:1/-1;background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px;color:var(--muted);">
+            未找到符合條件的商品。試下清除部份篩選。
+          </div>
+        `;
+        return;
+      }
+
+      elGrid.innerHTML = filtered.map(p=>{
+        const img1 = `https://picsum.photos/seed/qunmara_${p.id}/700/700`;
+        const img2 = `https://picsum.photos/seed/qunmara_${p.id}_b/700/700`;
+        const badge = p.kwKeys.includes("kw:shaping") ? "Shaping" : (p.kwKeys.includes("kw:sports") ? "Sport" : "New");
+
+        return `
+          <div class="card" data-id="${p.id}">
+            <div class="thumb">
+              <span class="badge">${escapeHtml(badge)}</span>
+              <img src="${img1}" alt="${escapeHtml(p.name)}" loading="lazy">
+              <img class="second" src="${img2}" alt="${escapeHtml(p.name)} alt" loading="lazy">
+              <button class="quick-add" type="button" data-quick="${p.id}">加入購物車</button>
+            </div>
+            <div class="body">
+              <p class="title">${escapeHtml(p.name)}</p>
+              <p class="meta">${escapeHtml(p.kwKeys.join(" · "))}</p>
+              <div class="tagrow">
+                ${p.tags.slice(0,3).map(t=>`<span class="tag">${escapeHtml(t.replace("tag:",""))}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Accordion default:
+    function setAccordionDefault(){
+      if(isPCSticky()){
+        elAccPanel.style.display = "block";
+        elAccToggle.classList.add("open");
+        elAccToggle.setAttribute("aria-expanded","true");
+        return;
+      }
+      if(isMobile()){
+        elAccPanel.style.display = "none";
+        elAccToggle.classList.remove("open");
+        elAccToggle.setAttribute("aria-expanded","false");
+      }else{
+        // iPad：預設展開（較好用）
+        elAccPanel.style.display = "block";
+        elAccToggle.classList.add("open");
+        elAccToggle.setAttribute("aria-expanded","true");
+      }
+    }
+
+    // Tabs overflow + arrows
+    function updateTabOverflow(){
+      const tabs = elKwTabs;
+      if(!tabs) return;
+
+      const overflow = tabs.scrollWidth > (tabs.clientWidth + 2);
+      tabs.classList.toggle("is-overflow", overflow);
+
+      const showArrows = overflow && isTabletUp();
+      elTabLeft.classList.toggle("show", showArrows);
+      elTabRight.classList.toggle("show", showArrows);
+
+      updateArrowDisabled();
+    }
+
+    function updateArrowDisabled(){
+      const tabs = elKwTabs;
+      const maxScroll = tabs.scrollWidth - tabs.clientWidth - 1;
+      elTabLeft.classList.toggle("disabled", tabs.scrollLeft <= 1);
+      elTabRight.classList.toggle("disabled", tabs.scrollLeft >= maxScroll);
+    }
+
+    function scrollTabsBy(dir){
+      const tabs = elKwTabs;
+      const amount = Math.round(tabs.clientWidth * 0.65);
+      tabs.scrollBy({ left: dir * amount, behavior:"smooth" });
+    }
+
+    // Apply (instant update)
+    function applyInstant(){
+      syncUrl();
+      renderKeywordTabs();
+      updateCheckboxUI();
+
+      showSkeleton(10);
+      setTimeout(()=>{
+        renderProducts();
+      }, 250);
+
+      requestAnimationFrame(()=>{
+        updateTabOverflow();
+        const active = elKwTabs.querySelector(".kw-tab.active");
+        if(active){
+          active.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+        }
+      });
+    }
+
+    // Events
+    elKwTabs.addEventListener("click", (e)=>{
+      const btn = e.target.closest("button[data-kw]");
+      if(!btn) return;
+      state.kw = btn.getAttribute("data-kw") || "";
+      applyInstant();
+    });
+
+    document.addEventListener("change", (e)=>{
+      const cb = e.target.closest('input[type="checkbox"][data-tag]');
+      if(!cb) return;
+      const tag = cb.getAttribute("data-tag");
+      const set = new Set(state.tags);
+      if(cb.checked) set.add(tag);
+      else set.delete(tag);
+      state.tags = [...set];
+      applyInstant();
+    });
+
+    elClear.addEventListener("click", ()=>{
+      state.kw = "";
+      state.tags = [];
+      applyInstant();
+      setAccordionDefault();
+    });
+
+    // Accordion click (PC 不摺)
+    elAccToggle.addEventListener("click", ()=>{
+      if(isPCSticky()) return;
+      const isOpen = elAccPanel.style.display !== "none";
+      elAccPanel.style.display = isOpen ? "none" : "block";
+      elAccToggle.classList.toggle("open", !isOpen);
+      elAccToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    // Tabs arrows
+    elTabLeft.addEventListener("click", ()=> scrollTabsBy(-1));
+    elTabRight.addEventListener("click", ()=> scrollTabsBy(1));
+    elKwTabs.addEventListener("scroll", ()=> updateArrowDisabled(), {passive:true});
+
+    // Quick add demo
+    document.addEventListener("click", (e)=>{
+      const btn = e.target.closest("button[data-quick]");
+      if(!btn) return;
+      const id = btn.getAttribute("data-quick");
+      btn.textContent = "已加入 ✓";
+      btn.disabled = true;
+      setTimeout(()=>{
+        btn.textContent = "加入購物車";
+        btn.disabled = false;
+      }, 900);
+    });
+
+    // Back/forward
+    window.addEventListener("popstate", ()=>{
+      loadFromUrl();
+      renderFilters();
+      setAccordionDefault();
+      applyInstant();
+    });
+
+    // Copy URL
+    elCopyUrl.addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(location.href);
+        elStickyUrl.textContent = "✅ Copied!";
+        setTimeout(()=> elStickyUrl.textContent = location.pathname + location.search, 900);
+      }catch(err){
+        elStickyUrl.textContent = "⚠️ Clipboard blocked";
+        setTimeout(()=> elStickyUrl.textContent = location.pathname + location.search, 900);
+      }
+    });
+
+    window.addEventListener("resize", ()=>{
+      setAccordionDefault();
+      updateTabOverflow();
+    });
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // Init
+    loadFromUrl();
+    renderKeywordTabs();
+    renderFilters();
+    setAccordionDefault();
+    applyInstant();
+    requestAnimationFrame(updateTabOverflow);
+  </script>
+</body>
+</html>

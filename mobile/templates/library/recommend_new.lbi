@@ -1,0 +1,135 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- {if $new_goods} -->
+<div class="new-product-list">
+            <div class="index-title">
+              <a href="#" class="pull-right"><small style="display:none">查看更多</small></a>
+              <i class="iconfont icon-new"></i> 新品介紹
+            </div>
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+
+                <!--{foreach from=$new_goods item=goods name=name}-->
+                <div class="swiper-slide">
+                  <div class="product-box">
+                    <a href="{$goods.url}" class="cover" style="background-image:url(../{$goods.thumb}) ;"></a>
+                    <div class="content">
+                      <a href="{$goods.url}" class="title">{$goods.short_style_name}</a>
+                      <!-- {if $goods.promotion_type} -->
+                      <p class="activity-name">{$goods.promotion_type.act_name}</p>
+                      <p class="original-price">{$goods.shop_price}</p>
+                      <p class="price">{$goods.promotion_type.act_price} 起</p>
+                      <!--{/if}-->
+                      <!-- {if $goods.shop_price_mes} -->
+                      <p class="activity-name">{$goods.shop_price_mes}</p>
+                      <p class="original-price">{$goods.shop_price}</p>
+                      <p class="price">{$goods.shop_price_mes_price} 起</p>
+                      <!--{/if}-->
+                      <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                       <!-- {else}-->
+                       <p class="activity-name"></p>
+                      <p class="original-price">{$goods.market_price}</p>
+                      <p class="price">
+                      <!-- {if $goods.promote_price neq ""} -->
+                      {$goods.promote_price}
+                      <!-- {else}-->
+                      {$goods.shop_price}
+                      <!--{/if}-->
+                      </p>
+                     <!--{/if}-->
+                    </div>
+                  </div>
+                </div>
+                <!--{/foreach}--> 
+
+              </div>
+            </div>
+          </div>
+<!-- {/if} -->
+<br/>
+<!-- {if $new_goodss} -->
+<div class="new-product-list">
+ 
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+
+                <!--{foreach from=$new_goodss item=goods name=name}-->
+                <div class="swiper-slide">
+                  <div class="product-box">
+                    <a href="{$goods.url}" class="cover" style="background-image:url(../{$goods.thumb}) ;"></a>
+                    <div class="content">
+                      <a href="{$goods.url}" class="title">{$goods.short_style_name}</a>
+                      <!-- {if $goods.promotion_type} -->
+                      <p class="activity-name">{$goods.promotion_type.act_name}</p>
+                      <p class="original-price">{$goods.shop_price}</p>
+                      <p class="price">{$goods.promotion_type.act_price} 起</p>
+                      <!--{/if}-->
+                      <!-- {if $goods.shop_price_mes} -->
+                      <p class="activity-name">{$goods.shop_price_mes}</p>
+                      <p class="original-price">{$goods.shop_price}</p>
+                      <p class="price">{$goods.shop_price_mes_price} 起</p>
+                      <!--{/if}-->
+                      <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                       <!-- {else}-->
+                       <p class="activity-name"></p>
+                      <p class="original-price">{$goods.market_price}</p>
+                      <p class="price">
+                      <!-- {if $goods.promote_price neq ""} -->
+                      {$goods.promote_price}
+                      <!-- {else}-->
+                      {$goods.shop_price}
+                      <!--{/if}-->
+                      </p>
+                     <!--{/if}-->
+                    </div>
+                  </div>
+                </div>
+                <!--{/foreach}--> 
+
+              </div>
+            </div>
+          </div>
+<!-- {/if} -->
+<br/>
+<!-- {if $new_goodsss} -->
+<div class="new-product-list">
+            
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+
+                <!--{foreach from=$new_goodsss item=goods name=name}-->
+                <div class="swiper-slide">
+                  <div class="product-box">
+                    <a href="{$goods.url}" class="cover" style="background-image:url(../{$goods.thumb}) ;"></a>
+                    <div class="content">
+                      <a href="{$goods.url}" class="title">{$goods.short_style_name}</a>
+                      <!-- {if $goods.promotion_type} -->
+                      <p class="activity-name">{$goods.promotion_type.act_name}</p>
+                      <p class="original-price">{$goods.shop_price}</p>
+                      <p class="price">{$goods.promotion_type.act_price} 起</p>
+                      <!--{/if}-->
+                      <!-- {if $goods.shop_price_mes} -->
+                      <p class="activity-name">{$goods.shop_price_mes}</p>
+                      <p class="original-price">{$goods.shop_price}</p>
+                      <p class="price">{$goods.shop_price_mes_price} 起</p>
+                      <!--{/if}-->
+                      <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                       <!-- {else}-->
+                       <p class="activity-name"></p>
+                      <p class="original-price">{$goods.market_price}</p>
+                      <p class="price">
+                      <!-- {if $goods.promote_price neq ""} -->
+                      {$goods.promote_price}
+                      <!-- {else}-->
+                      {$goods.shop_price}
+                      <!--{/if}-->
+                      </p>
+                     <!--{/if}-->
+                    </div>
+                  </div>
+                </div>
+                <!--{/foreach}--> 
+
+              </div>
+            </div>
+          </div>
+<!-- {/if} -->

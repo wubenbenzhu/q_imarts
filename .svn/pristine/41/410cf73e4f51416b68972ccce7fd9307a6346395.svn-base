@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {* 包含腳本文件 *}
+    {insert_scripts files='transport.js,common.js,user.js'}
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+    <br>
+    <div class="inside-page">
+      <div class="container clearfix">
+        
+        <!-- #BeginLibraryItem "/library/user_menu.lbi" --><!-- #EndLibraryItem -->
+
+        <div class="right-side box-w85">
+          <!-- *用戶中心默認顯示頁面 start-->
+          <!-- {if $action eq 'default'} -->
+          <div class="right-content">
+            <div class="breadcrumbs">
+              <a href="index.html">用戶中心</a> &gt;
+              <span>歡迎頁</span>
+            </div>
+            <div class="mod-main">
+              <div class="title"><div><span class="keynote">{$info.username}</span>{$lang.welcome_to} {$info.shop_name}！({$info.area})</div></div>
+              <div class="boxs minHeight">
+                <div class="welcome-list">
+                  <dl class="user-wap">
+                    <dt>妳的基礎信息</dt>
+                    <dd>
+                      <table class="usercentral_content_tab1">
+                        <tbody>
+                          <tr>
+                            <td> {$rank_name}</td>
+                            <td> {$next_rank_name}</td>
+                          </tr>
+                          <tr>
+                            <td>登錄郵箱：</td>
+                            <td>{$info.email}</td>
+                          </tr>
+                          <tr>
+                            <td>手機號碼：</td>
+                            <td>{$info.mobile_phone}</td>
+                          </tr>
+                          <tr>
+                            <td>會員等級：</td>
+                            <td><font style="color:red;">{$info.rank_name}</font></td>
+                          </tr>
+                          <tr>
+                            <td>上次登錄：</td>
+                            <td>{$info.last_time}</td>
+                          </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <!--{if $row_rank}-->
+                            <td colspan="2"><a href="/user.php?act=register_xj" class="a-link">新增下級帳戶</a></td>
+                            <td colspan="2"><a href="user.php?act=profile" class="a-link">更新個人代理資料</a></td>
+                            <!--{if $info.Empower_img}--> 
+                            <td colspan="2"><a href="{$info.Empower_img}">下載代理證書</a></td>
+                            <!--{else}-->
+                            <td colspan="2" style="color:red">  （填寫完代理資料後生成代理證書）</td>
+                            <!--{/if}-->
+                            <!--{else}-->
+                            <td colspan="2"><a href="user.php?act=profile" class="a-link">修改資料</a></td>  
+                            <!--{/if}-->  
+                          </tr>
+                          <!--{if $info.is_validate eq 0} -->
+                          <tr>
+                            <td>{$lang.not_validated}</td> 
+                            <td colspan="2"><a href="javascript:sendHashMail()" class="a-link">{$lang.resend_hash_mail}</a></td> 
+                          </tr>
+                          <!--{/if} -->
+                        </tfoot>
+                      </table>
+                    </dd>
+                    <dt>你的賬戶</dt>
+                    <dd>
+                      <table class="usercentral_content_tab1">
+                        <tbody>
+                          <tr>
+                            <td>加盟金：</td>
+                            <td><a href="user.php?act=account_log" class="a-link">{$info.dl_surplus}(系統默認貨幣：{$info.dl_surplus_default})</a></td>
+                          </tr>
+                          <tr>
+                            <td>獎金：</td>
+                            <td><a href="user.php?act=account_log" class="a-link">{$info.dlfcmoney}</a></td>
+                          </tr>
+                          <tr>
+                            <td>餘額：</td>
+                            <td><a href="user.php?act=account_log" class="a-link">{$info.surplus}</a></td>
+                          </tr>
+                          <tr>
+                            <td>紅包：</td>
+                            <td><a href="user.php?act=bonus" class="a-link">{$info.bonus}</a></td>
+                          </tr>
+                          <tr>
+                            <td>積分：</td>
+                            <td style="color:red">{$info.integral}</td>
+                          </tr>
+                        </tbody>
+                        
+                        <tfoot>
+                          <tr style="display:none">
+                            <td colspan="2">
+                              <a href="" class="a-link">查看錢包</a>
+                            </td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                      
+                    </dd>
+                    <dt>用戶提醒</dt>
+                    <dd>您最近30天內提交了{$info.order_count}個訂單</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- {/if} -->
+           
+          <!-- *我的留言 start-->
+          <!-- {if $action eq 'message_list'} -->
+          <div class="right-content">
+            <div class="breadcrumbs">
+              <a href="index.html">用戶中心</a> &gt;
+              <span>我的留言</span>
+            </div>
+            <div class="mod-main">
+              <div class="boxs minHeight">
+
+                <!-- {if $message_list} -->
+                <div class="profile-list">
+                  <p class="u-title">我的留言</p>         
+                  <div class="oreder-detail">
+                    <div class="detail-goods-list">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>留言類型</th>
+                            <th>主題</th>
+                            <th>留言时间</th>
+                            <th>留言內容</th>
+                            <th>查看上傳的文件</th>
+                            <th>刪除</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <!--{foreach from=$message_list item=message key=key} -->
+                          <tr>
+                            <td>{$message.msg_type}</td>
+                            <td>{$message.msg_title}</td>
+                            <td>{$message.msg_time}</td>
+                            <td>{$message.msg_content}</td>
+                            <td>
+                              <!-- {if $message.message_img} 如果上傳了圖片-->
+                              <a href="data/feedbackimg/{$message.message_img}" target="_bank" class="f6">{$lang.view_upload_file}</a>
+                              <!-- {else}-->
+                              没圖片
+                              <!-- {/if} -->
+                            </td>
+                            <td><a href="user.php?act=del_msg&amp;id={$key}&amp;order_id={$message.order_id}" title="{$lang.drop}" onclick="if (!confirm('{$lang.confirm_remove_msg}')) return false;" class="f6">刪除</a></td>
+                          </tr>
+                          <!-- {/foreach} -->
+                        </tbody>
+                      </table>  
+                    </div>
+                  </div>
+                </div>
+                <!-- {/if} -->
+
+                <div class="profile-list">
+                  <div class="u-form">
+                    <form action="user.php" method="post" enctype="multipart/form-data" name="formMsg" onSubmit="return submitMsg()">
+                    {if $order_info}
+                    <div class="u-form-row">
+                      <label class="label-title">{$lang.order_number}：</label>
+                      <span> <a class="a-link" href ="{$order_info.url}">{$order_info.order_sn}</a></span>
+                      <input name="msg_type" type="hidden" value="5" />
+                      <input name="order_id" type="hidden" value="{$order_info.order_id}"/>
+                    </div>
+                    {else}
+                    <div class="u-form-row">
+                      <label class="label-title">留言類型：</label>
+                      <label class="inline-item"><input name="msg_type" type="radio" value="0" checked="checked" />
+                                                    {$lang.type[0]}</label>
+                      <label class="inline-item"> <input type="radio" name="msg_type" value="1" />
+                                                    {$lang.type[1]}</label>
+                      <label class="inline-item"><input type="radio" name="msg_type" value="2" />
+                                                    {$lang.type[2]}</label>
+                      <label class="inline-item"><input type="radio" name="msg_type" value="3" />
+                                                    {$lang.type[3]}</label>
+                      <label class="inline-item"><input type="radio" name="msg_type" value="4" />
+                                                    {$lang.type[4]} </label>
+                    </div>
+                    {/if}
+                    <div class="u-form-row">
+                      <label class="label-title">主題：</label>
+                      <input class="u-input" name="msg_title" type="text" />
+                    </div>
+                    <div class="u-form-row">
+                      <label class="label-title">留言內容：</label>
+                      <textarea class="u-input long" name="msg_content" wrap="virtual" rows="5"></textarea>
+                      
+                    </div>
+                    
+                    
+                
+                    <div class="u-form-row">
+                      <label class="label-title"></label>
+                      <input type="hidden" name="act" value="act_add_message" />
+                      <button type="submit" class="btn">提交</button>
+                    </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- {/if} -->
+
+          <!--#會員余額 start-->
+          <!--{if $action eq "account_raply" || $action eq "account_log" || $action eq "account_deposit" || $action eq "account_detail" || $action eq "act_account"|| $action eq "dlfc_log"} -->
+          <script type="text/javascript">
+          {foreach from=$lang.account_js item=item key=key}
+          var {$key} = "{$item}";
+          {/foreach}
+          </script>
+          <div class="right-content">
+            <div class="breadcrumbs">
+              <a href="index.html">用戶中心</a> &gt;
+              <span>資金管理</span>
+            </div>
+            <div class="mod-main">
+              <div class="boxs minHeight">
+                <div class="profile-list">
+                  <p class="u-title"><span class="keynote">資金管理</span></p>
+                  <div class="deposit-tab">
+                    <div class="deposit-tab-panel">
+                      <a href="user.php?act=account_deposit" {if $action eq "account_deposit"}class="active"{/if}>{$lang.surplus_type_0}成為代理</a>
+                      <a href="user.php?act=account_raply" {if $action eq "account_raply"}class="active"{/if}>獎金{$lang.surplus_type_1}</a> 
+                      <a href="user.php?act=account_detail" {if $action eq "account_detail"}class="active"{/if}>{$lang.add_surplus_log}</a>
+                      <a href="user.php?act=account_log" {if $action eq "account_log"}class="active"{/if}>{$lang.view_application}</a>
+                      <a href="user.php?act=dlfc_log" {if $action eq "dlfc_log"}class="active"{/if}>查看獎金已發和未發數</a>
+                    </div>
+                    <!-- {if $action eq "account_log"} -->
+                    <div class="deposit-tab-content" style="display:block">
+                      <div class="u-form">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>{$lang.process_time}</th>
+                              <th>{$lang.surplus_pro_type}</th>
+                              <th>{$lang.money}</th>
+                              <th>{$lang.process_notic}</th>
+                              <th>{$lang.admin_notic}</th>
+                              <th>{$lang.is_paid}</th>
+                              <th>{$lang.handle}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <!--{foreach from=$account_log item=item}-->
+                            <tr>
+                              <td align="center" >{$item.add_time}</td>
+                              <td align="center" >{$item.type}</td>
+                              <td align="center" >{$item.amount}</td>
+                              <td align="center" >{$item.short_user_note}</td>
+                              <td align="center" >{$item.short_admin_note}</td>
+                              <td align="center" >{$item.pay_status}</td>
+                              <td align="center" >{$item.handle}
+                              <!-- {if ($item.is_paid eq 0 && $item.process_type eq 1) || $item.handle} -->
+                              <a href="user.php?act=cancel&id={$item.id}" onclick="if (!confirm('{$lang.confirm_remove_account}')) return false;">{$lang.is_cancel}</a>
+                              <!-- {/if} -->
+                              </td>
+                            </tr>
+                            <!--{/foreach}-->
+                          </tbody>
+                          <tfoot>
+                            <td colspan="4" align="right">您當前的可用總資金為：
+                              <span class="keynote">(賬戶餘額：{$user_money.user_money_format}<!--{if $user_money.dl_money}-->+加盟金：{$user_money.dl_money_format}<!--{/if}--><!--{if $user_money.dlfcmoney}-->+獎金：{$user_money.dlfcmoney_format}<!--{/if}-->)</span>
+                            </td>
+                          </tfoot>
+                        </table>
+                        <!-- #BeginLibraryItem "/library/pages.lbi" --><!-- #EndLibraryItem -->
+                      </div>
+                    </div>
+                    <!-- {/if} -->
+
+                    <!-- {if $action eq "account_detail"} -->
+                    <div class="deposit-tab-content" style="display:block">
+                      <div class="u-form">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>{$lang.process_time}</th>
+                              <th>{$lang.surplus_pro_type}</th>
+                              <th>{$lang.money}</th>
+                              <th>{$lang.change_desc}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <!--{foreach from=$account_log item=item}-->
+                            <tr>
+                              <td align="center">{$item.change_time}</td>
+                              <td align="center">{$item.type}</td>
+                              <td align="center">{$item.amount}</td>
+                              <td align="center"><!--{if $item.short_change_desc ==1 || $item.short_change_desc == 2 }-->退款<!--{else}-->{$item.short_change_desc}<!--{/if}--></td>
+                            </tr>
+                            <!--{/foreach}-->
+                          </tbody>
+                          <tfoot>
+                            <td colspan="4" align="right">您當前的可用總資金為：
+                              <span class="keynote">(賬戶餘額：{$user_money.user_money_format}<!--{if $user_money.dl_money}-->+加盟金：{$user_money.dl_money_format}<!--{/if}--><!--{if $user_money.dlfcmoney}-->+獎金：{$user_money.dlfcmoney_format}<!--{/if}-->)</span>
+                            </td>
+                          </tfoot>
+                        </table>
+                        <!-- #BeginLibraryItem "/library/pages.lbi" --><!-- #EndLibraryItem -->
+                      </div>
+                    </div>
+                    <!-- {/if} -->
+                    
+                    <!-- {if $action eq "dlfc_log"} -->
+                    <div class="deposit-tab-content" style="display:block">
+                        <div class="u-form-row">
+                          <label class="label-title"> 帳戶獎金還有：{$user_money.dlfcmoney_format}</label>
+                        </div>
+                        <div class="u-form-row">
+                          <label class="label-title">   總共發獎金：{$yf}</label>
+                        </div>
+                        <div class="u-form-row">
+                          <label class="label-title"> 未發獎金：{$wf}</label>
+                        </div>
+                    </div>
+                    <!-- {/if} -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- {/if} -->
+
+          <!--*收藏商品列表頁面 start-->
+          <!--{if $action eq 'collection_list'} -->
+          {insert_scripts files='transport.js,utils.js'}
+          <div class="right-content">
+            <div class="breadcrumbs">
+              <a href="index.html">用戶中心</a> &gt;
+              <span>{$lang.label_collection}</span>
+            </div>
+            <div class="mod-main">
+              <div class="boxs minHeight">
+                <div class="order-content">
+                  <div class="order-tab-content" style="display:block">
+                    <table class="m-pre-table">
+                      <thead>
+                        <tr>
+                          <th>{$lang.goods_name}</th>
+                          <th></th>
+                          <th>{$lang.price}</th>
+                          <th>{$lang.handle}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <!--{foreach from=$goods_list item=goods}-->
+                        <tr>
+                          <td><img src="{$goods.goods_thumb}"/> </td>
+                          <td ><a href="{$goods.url}">{$goods.goods_name|escape:html}</a></td>
+                          <td>
+                            <!-- {if $goods.promote_price neq ""} -->
+                            {$lang.promote_price}<span>{$goods.promote_price}</span>
+                            <!-- {else}-->
+                            {$lang.shop_price}<span>{$goods.shop_price}</span>
+                            <!--{/if}-->        
+                          </td>
+                          <td>
+                            <!-- {if $goods.is_attention} -->
+                            <a href="javascript:if (confirm('{$lang.del_attention}')) location.href='user.php?act=del_attention&rec_id={$goods.rec_id}'">{$lang.no_attention}</a>
+                            <!-- {else} -->
+                            <a href="javascript:if (confirm('{$lang.add_to_attention}')) location.href='user.php?act=add_to_attention&rec_id={$goods.rec_id}'">{$lang.attention}</a>
+                            <!-- {/if} -->
+                            <a href="javascript:if (confirm('{$lang.remove_collection_confirm}')) location.href='user.php?act=delete_collection&collection_id={$goods.rec_id}'">{$lang.drop}</a>
+                          </td>
+                        </tr>
+                        <!--{/foreach} -->
+                      </tbody>
+                    </table>
+                    <!-- #BeginLibraryItem "/library/pages_c.lbi" --><!-- #EndLibraryItem -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- {/if} -->
+
+        </div>
+      </div>
+    </div>
+    <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script src="{$ecs_html_path}/js/zoom/jquery.zoom.js"></script>
+  
+  <script>
+    $(document).ready(function() {
+      // 左侧菜单伸缩
+      $('.side-btm dt').click(function(){
+        $(this).parent('.side-btm').toggleClass('closed');        
+        $(this).siblings('dd').stop(true).slideToggle(100);
+      })
+      // 设为默认地址
+      $("body").on("click", ".u-set-address-default", function () {
+        $('.address-info-default').removeClass('selected');
+        $('.u-set-address-default').text('設為默認地址');
+        $(this).text('默認地址');
+        $(this).parents('.address-info-default').addClass('selected');
+      });
+      // 删除地址
+      $("body").on("click", ".u-address-button .del", function () {
+        $(this).parents('.address-info-default').remove();
+      })
+      // 新增地址锚点
+      $(".btn-add-address").click(function () {
+        $("html, body").animate({
+          scrollTop: $($(this).attr("href")).offset().top-58 + "px"
+        }, 800);
+        return false;
+      });    
+      // 订单tab
+      $(".order-tab-panel a").click(function () {
+        var index = $(this).index();
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".order-tab-content:eq(" + index + ")").show().siblings(".order-tab-content").hide();
+      });
+      
+      // 資金管理tab
+      $(".deposit-tab-panel a").click(function () {
+        var index = $(this).index();
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".deposit-tab-content:eq(" + index + ")").show().siblings(".deposit-tab-content").hide();
+      });
+
+    })
+  </script>
+
+</html>

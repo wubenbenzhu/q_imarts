@@ -1,0 +1,339 @@
+<!-- $Id: goods_list.htm 17126 2010-04-23 10:30:26Z liuhui $ -->
+<style type="text/css">
+<!--
+.thumbnail span{position:relative;z-index:0;}
+.thumbnail:hover{background-color:transparent;z-index:50;}
+.thumbnail span{}
+.thumbnail span img{border-width:0;padding:2px;position:absolute;background-color:#FFFFE0;left:-1000px;border:1px dashed gray;visibility:hidden;color:#000;text-decoration:none;padding:5px;  width: 300px;height: 300px;}
+.thumbnail:hover img{visibility:visible;top:-30px;left:0px;}
+p{margin-top:200px}
+-->
+</style>
+<style>
+body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,p,blockquote,th,td {margin:0;padding:0;} 
+.clearfix:after{content:'.';display:block;height:0;clear:both;visibility:hidden}
+.block{display:block;}
+ul {list-style:none;}
+.table-div{
+	margin:20px;
+	/*width:1700px;*/
+	border:1px solid #CCC;
+		border-right:none;
+	border-bottom:none;
+
+}
+.table-div ul{
+	display:block;
+}
+.table-div li{
+	float:left;
+	display:inline-block;
+	box-sizing:border-box;
+	-moz-box-sizing:border-box; /* Firefox */
+	-webkit-box-sizing:border-box; /* Safari */
+	padding:0 15px;
+	border:1px solid #ccc;
+	border-top:none;
+	border-left:none;
+	height:30px;
+	line-height:30px;
+	text-align:center;
+	overflow:hidden;
+}
+.table-div .thead li{
+	font-size:13px;   
+	background: #BBDDE5;
+}
+.table-div ul li:nth-child(1){width:8%;}
+.table-div ul li:nth-child(2){width:11%;}
+.table-div ul li:nth-child(3){width:12%;}
+.table-div ul li:nth-child(4){width:40%;}
+.table-div ul li:nth-child(5){width:13%;}
+.table-div ul li:nth-child(6){width:8%;}
+.table-div ul li:nth-child(7){width:8%;}
+</style>
+{if $full_page}
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable1.js,selectzone.js,colorselector.js"}
+{insert_scripts files="validator.js"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+<!-- 商品搜索 -->
+{include file="goods_search_old_list.htm"}
+<!-- 商品列表 -->
+<form method="post" action="" name="listForm" onsubmit="return confirmSubmit(this)">
+ <div class="table-div" id="listDiv">
+ {/if}
+	<ul class="thead clearfix">
+		
+		<li>商品ID</li>
+        <li>貨號</li>
+        <li>店鋪</li>
+		<li>商品名稱</li>
+		<li>條碼</li>
+		<li>導入數量</li>
+		<li>是否成功</li>
+	</ul>
+    <div id="test_message">
+    <!--{foreach from=$goods_list item=goods} -->
+	<ul class="tbody clearfix">
+		<li>{$goods.goods_id}</li>
+		<li>{$goods.goods_sn}</li>
+        <li>{$goods.area_name}</li>
+        <li>{$goods.goods_name}{if $goods.attr_value}({$goods.attr_value}){/if}</li>
+		<li>{$goods.product_sn_code}</li>
+		<li>{$goods.old_number}</li>
+		<li>{if $goods.is_old_number}是{else}否{/if}</li>
+	</ul>
+	<!--{/foreach} -->
+    </div>
+    <!-- 分页 -->
+<table id="page-table" cellspacing="0">
+  <tr>
+    <td align="right" nowrap="true">
+    {include file="page.htm"}
+    </td>
+  </tr>
+</table>
+{if $full_page}
+</div>
+</form>
+
+<script type="text/javascript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+    startCheckOrder(); // 开始检查订单
+    document.forms['listForm'].reset();
+  }
+
+  /**
+   * @param: bool ext 其他条件：用于转移分类
+   */
+  function confirmSubmit(frm, ext)
+  {
+      if (frm.elements['type'].value == 'trash')
+      {
+          return confirm(batch_trash_confirm);
+      }else if (frm.elements['type'].value == 'not_best')
+      {
+          return confirm('確定取消精品');
+      }
+      else if (frm.elements['type'].value == 'not_new')
+      {
+          return confirm('確定取消新品');
+      }
+      else if (frm.elements['type'].value == 'not_hot')
+      {
+          return confirm('確定取消熱銷');
+      }
+      else if (frm.elements['type'].value == 'not_promotion')
+      {
+          return confirm('確定取消促銷');
+      }
+      else if (frm.elements['type'].value == 'not_on_sale')
+      {
+          return confirm(batch_no_on_sale);
+      }
+      else if (frm.elements['type'].value == 'move_to')
+      {
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['target_cat'].value != 0;
+      }
+      else if (frm.elements['type'].value == '')
+      {
+          return false;
+      }else if (frm.elements['type'].value == 'volume_price')
+      {
+    	  if(document.getElementById('v_number').value==''||document.getElementById('v_price').value=='')
+    		  {
+    		     alert('請填寫完整數據');
+    		     return false;
+         		 
+    		  }
+    	  
+      }
+	  //折扣促銷
+	  else if (frm.elements['type'].value == 'promotion')
+      {
+         
+         
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['promotion_num'].value != 0;
+      }
+      else if(frm.elements['type'].value == 'goods_fencheng')
+      {
+    	  if(document.getElementById('fen_cheng').value == '')
+    		{
+    		  alert('請填寫分成數');
+    		  return false;
+    		}
+      }
+      else
+      {
+          return true;
+      }
+  }
+
+  function changeAction()
+  {
+      var frm = document.forms['listForm'];
+
+      // 切换分类列表的显示
+      frm.elements['target_cat'].style.display = frm.elements['type'].value == 'move_to' ? '' : 'none';
+      
+     
+      document.getElementById('goods_fencheng_d').style.display = frm.elements['type'].value == 'goods_fencheng' ? '' : 'none';
+      document.getElementById('area_shop_price').style.display = frm.elements['type'].value == 'area_shop_price' ? '' : 'none';
+      document.getElementById('bouns').style.display = frm.elements['type'].value == 'edit_bonus' ? '' : 'none';
+     
+      
+      
+	  //折扣二级显示
+	  document.getElementById('plbjsl').style.display = frm.elements['type'].value == 'volume_price' ? '' : 'none';
+	   frm.elements['promotion_num'].style.display = frm.elements['type'].value == 'promotion' ? '' : 'none';
+			document.getElementById('date').style.display=frm.elements['type'].value == 'promotion' ? '' : 'none';	
+			document.getElementById('area_rate').style.display=frm.elements['type'].value == 'promotion' ? '' : 'none';	
+			{if $suppliers_list > 0}
+      frm.elements['suppliers_id'].style.display = frm.elements['type'].value == 'suppliers_move_to' ? '' : 'none';
+			{/if}
+
+ 
+  }
+  
+  
+{/literal}
+
+
+
+
+
+	  /**
+	   * 鏂板?涓€涓?紭鎯犱环鏍
+	   */
+	  function addVolumePrice(obj)
+	  {
+	    var src      = obj.parentNode.parentNode;
+	    var tbl      = document.getElementById('tbody-volume');
+          
+	    var validator  = new Validator('listForm');
+	    
+	    checkVolumeData("0",validator);
+	    
+	    if (!validator.passed())
+	    {
+	      return false;
+	    }
+
+	    var row  = tbl.insertRow(tbl.rows.length);
+	    var cell = row.insertCell(-1);
+	    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice)(.*)(\[)(\+)/i, "$1removeVolumePrice$3$4-");
+
+	    var number_list = document.getElementsByName("volume_number[]");
+	    var price_list  = document.getElementsByName("volume_price[]");
+
+	    number_list[number_list.length-1].value = "";
+	    price_list[price_list.length-1].value   = "";
+	  }
+
+	  /**
+	   * 鍒犻櫎浼樻儬浠锋牸
+	   */
+	  function removeVolumePrice(obj)
+	  {
+	    var row = rowindex(obj.parentNode.parentNode);
+	    var tbl = document.getElementById('tbody-volume');
+
+	    tbl.deleteRow(row);
+	  }
+	  /**
+	   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+	   */
+	  function checkVolumeData(isSubmit,validator)
+	  {
+	    var volumeNum = document.getElementsByName("volume_number[]");
+	    var volumePri = document.getElementsByName("volume_price[]");
+	    var numErrNum = 0;
+	    var priErrNum = 0;
+
+	    for (i = 0 ; i < volumePri.length ; i ++)
+	    {
+	      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_num_not_null);
+	        numErrNum++;
+	      }
+
+	      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_num_not_number);
+	        numErrNum++;
+	      }
+
+	      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_price_not_null);
+	        priErrNum++;
+	      }
+
+	      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_price_not_number);
+	        priErrNum++;
+	      }
+	    }
+	  }
+
+	  function handlePromote3(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('area_shop_price[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('area_shop_price[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+	  function handlePromote4(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('pro_rate[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('pro_rate[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+</script>
+{include file="pagefooter.htm"}
+{/if}

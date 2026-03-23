@@ -1,0 +1,101 @@
+<!-- $Id: category_info.htm 16752 2009-10-20 09:59:38Z wangleisvn $ -->
+{include file="pageheader.htm"}
+<!-- start add new category form -->
+<div class="main-div">
+  <form action="rkgl.php" method="post" name="theForm" enctype="multipart/form-data" onsubmit="return validate()">
+  {foreach from=$yindent item=order key=okey}
+  <table width="100%" id="general-table">
+       <tr>
+        <td class="label">訂貨單號:</td>
+        <td>
+          {$order.yindent_sn}
+          <input type="hidden" name="yindent_sn" id="yindent_sn" value="{$order.yindent_sn}">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">货物名称:</td>
+        <td>
+       {$order.goods_name}
+        </td>
+      </tr> 
+      <tr>
+        <td class="label">货号:</td>
+        <td>
+          {$order.product_sn}
+          <input type="hidden" name="product_sn" id="product_sn" value="{$order.product_sn}">
+        </td>
+      </tr> 
+      <tr>
+        <td class="label">所在店铺:</td>
+        <td>
+         {$order.areaname}
+         <input type="hidden" name="areaid" id="areaid" value="{$order.areaid}">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">订货总数:</td>
+        <td>
+          {$order.num}
+          <input type="hidden" name="dnum" id="dnum" value="{$order.num}">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">收货:</td>
+        <td>
+          {$order.snum}
+          <input type="hidden" name="snum" id="snum" value="{$order.snum}">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">入库:</td>
+        <td>
+          <input type='text' name='cat_name' id="cat_name" maxlength="20" value='{$order.ynum}' size='27' /> <font color="red">*</font>
+          <input type="hidden" name="snum" id="snum" value="{$order.ynum}">
+        </td>
+      </tr>
+
+      <tr>
+        <td class="label">备注:</td>
+        <td>
+          <textarea name='cat_desc' id="cat_desc" rows="6" cols="48"></textarea>
+        </td>
+      </tr>
+      </table>
+      <div class="button-div">
+        <input type="submit" value="{$lang.button_submit}" />
+        <input type="reset" value="{$lang.button_reset}" />
+      </div>
+    <input type="hidden" name="act" value="info_done_work" />
+    <input type="hidden" name="cat_id" value="{$order.d_id}" />
+  </form>
+</div>
+{/foreach}
+{insert_scripts files="../js/utils.js,validator.js"}
+{literal}
+<script language="JavaScript">
+<!--
+document.forms['theForm'].elements['cat_name'].focus();
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+	var cat_desc =document.getElementById('cat_desc').value;
+	if(cat_desc =='')
+		{
+			alert("备注不能为空");document.getElementById('cat_desc').focus();return false;
+		}
+	var dnum = document.getElementById('dnum').value;
+	var snum = document.getElementById('cat_name').value;
+	var total = Number(snum)- Number(dnum);
+	if(total > 0)
+		{
+			alert('收货不应该大于订货数！不然不能修复异常');document.getElementById('cat_name').focus();return false;
+		}
+  return true;
+}
+
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

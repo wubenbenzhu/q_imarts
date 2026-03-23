@@ -1,0 +1,175 @@
+<!-- $Id: shipping_area_info.htm 16819 2009-11-25 06:21:17Z sxc_shop $ -->
+{include file="pageheader.htm"}
+{insert_scripts files="validator.js,../js/transport.js,../js/region.js"}
+<div class="main-div">
+<form method="post" action="shipping.php" name="theForm" enctype="multipart/form-data" onsubmit="return submitcheck()" style="background:#FFF">
+<div style="text-align:center;
+margin-left:auto; 
+margin-right:auto;"><a href="shipping.php?act=add_ups"  target="_blank" ><b>順豐服務中心and順豐站一鍵更新</b></a></div>
+<fieldset style="border:1px solid #DDEEF2">
+  <table >
+	<tr>
+     <td class="label">選擇地區</td>
+     <td>
+     <select  name="parent_id" id="parent_id" onchange="region.changed(this, 1, 'selProvinces')">
+     <option value='0'  >請選擇地區</option>
+    {foreach from=$region_list item=country}
+   	<option value="{$country.region_id}">{$country.region_name|escape:html}</option>
+    {/foreach}
+    </select>
+    </td>
+    </tr>
+    <tr>
+    <td class="label">服務站名</td>
+    <td>
+    <select name="sf_name" id="sf_name">
+    <option value='0'>請選擇服務站名</option>
+    <option value='7-11便利店'>7-11便利店</option>
+    <option value='OK便利店'>OK便利店</option>
+    <option value='Shell油站'>Shell油站</option>
+    <option value='小型連鎖店及個體商店'>小型連鎖店及個體商店</option>
+    <option value='速遞寶智能自取櫃'>速遞寶智能自取櫃</option>
+    <option value='華潤集團'>華潤集團</option>
+    </select>
+    </td>
+    </tr>
+    <tr>
+    	<td class="label">上傳excel文件</td>
+        <td><input type="file" name="file" id="file"/></td>
+    </tr>
+    <tr>
+        <td class="label">示例excel下载</td>
+        <td><a href="../data/excel/20150601vtubsz.xls">示例</a></td>
+    </tr>
+
+    <tr>
+      <td class="label"></td>
+    </tr>
+
+    <tr>
+        <td class="label">地區:</td>
+        <td> 
+          <select name="province" id="selProvinces" onchange="region.changed(this, 2, 'selCities')">
+           <option value='' >{$lang.select_please}</option>
+          
+          </select>
+
+          <select name="city" id="selCities" onchange="region.changed(this, 3, 'selDistricts')">
+           <option value='' >{$lang.select_please}</option>
+          
+          </select>
+        </td>
+    </tr>
+    <tr>
+        <td class="label">點碼:</td>
+        <td><input type="text" value="" name="insert_code" id="insert_code"></td>
+    </tr>
+    <tr>
+        <td class="label">地址:</td>
+        <td><input type="text" value="" name="insert_address" id="insert_address"></td>
+    </tr>
+    <tr>
+        <td class="label">服務時間:</td>
+        <td><input type="text" value="" name="insert_businesshours" id="insert_businesshours"></td>
+    </tr>
+    <tr>
+        <td class="label">更新類型</td>
+        <td><input type="checkbox" name="excel_update" id="is_excel" value="1"/><label>excel更新</label>
+            <input type="checkbox" name="insert_update" id="is_insert" value="1"/><label>单条记录更新</label>
+        </td>
+    </tr>
+    </tr>
+  </table>
+</fieldset>
+  <table >
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" value="{$lang.button_submit}" class="button" />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="act" value="{$form_action}" />
+    </td>
+  </tr>
+</table>
+
+</form>
+</div>
+<script language="JavaScript">
+<!--
+{literal}
+
+//-->
+{/literal}
+region.isAdmin = true;
+
+function submitcheck(){
+
+    var parent_id = document.getElementById('parent_id').value;
+    var sf_name = document.getElementById('sf_name').value;
+    var file = document.getElementById('file').value;
+    var excel = document.getElementById('is_excel');
+    var insert = document.getElementById('is_insert');
+    var province = document.getElementById('selProvinces').value;
+    var city = document.getElementById('selCities').value;
+    var code = document.getElementById('insert_code').value;
+    var address = document.getElementById('insert_address').value;
+    var businesshours = document.getElementById('insert_businesshours').value;
+    var is_excel = 0;
+    var is_insert = 0;
+
+    if(parent_id =='0'){
+      alert("請先選擇地區！");
+      return false;
+    }
+    if(sf_name =='0'){
+      alert("請先選擇服務站點！");
+      return false;
+    }
+
+    if(excel.checked){
+      is_excel = 1;
+    }
+    if(insert.checked){
+      is_insert = 1;
+    }
+
+    if (is_excel =='1' && is_insert == '1' || is_excel =='0' && is_insert == '0')
+    {
+      alert("請先選擇更新类型！");
+      return false;
+    }
+    
+    if(is_excel =='1'){
+        if(file ==''){
+          alert("請先選擇文件！");
+          return false;
+        }
+    }
+
+    if(is_insert =='1'){
+        if(province == ''){
+            alert("請先選擇省份！");
+            return false;
+        }
+        if(city == ''){
+            alert("請先選擇区域！");
+            return false;
+        }
+        if(code == ''){
+            alert("請先輸入點碼！");
+            return false;
+        }
+        if(address == ''){
+            alert("請先輸入地址！");
+            return false;
+        }
+        if(businesshours == ''){
+            alert("請先輸入服務時間！");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+</script>
+{include file="pagefooter.htm"}

@@ -1,0 +1,39 @@
+
+
+
+            <br>
+          <div class="guess">
+            <br>
+            <h2 class="box-w100 text-center">{$lang.cnxh}</h2>
+            <br>
+            <br>
+            <!-- {foreach from=$list item=goods name=name}-->
+			{if $smarty.foreach.name.first}
+                     	<div class="box-w100 nogap">
+            {else}
+                    	{if $smarty.foreach.name.iteration %5 eq 1}
+                        	<div class="box-w100 nogap">
+                        {/if}
+             {/if}
+              <div class="box-w20">
+                <div class="product-box">
+                  <a href="{$goods.url}" class="cover" style="background-image:url({$goods.goods_thumb})"></a>
+                  <div class="content">
+                    <a href="{$goods.url}" class="title">{$goods.goods_name}</a>
+                    <!-- <p class="activity-name">新年優惠第二炮，多重折扣優惠等住你</p>
+                    <p class="original-price">HKD $168</p>-->
+                    <p class="price"> <b class="num">{$goods.shop_price}</b></p>
+                  </div>
+                </div>
+              </div>
+			{if $smarty.foreach.name.last}
+                      	</div>
+                    {else}
+                      	{if $smarty.foreach.name.iteration %5 eq 0}
+                        	</div>
+                        {/if}
+                    {/if}
+            <!-- {/foreach} -->
+            
+            
+          </div>

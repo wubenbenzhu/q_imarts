@@ -1,0 +1,26 @@
+<!-- 📄 library/articles_title.lbi -->
+<h1 class="article-title">{$article.title|escape}</h1>
+<div class="article-meta">
+  <span>{$article.add_time|date_format:"%Y-%m-%d"}</span>
+  {if $article.author}
+    <span class="author">{$lang.article_author}：{$article.author|escape}</span>
+  {/if}
+</div>
+
+<style>
+.article-title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.article-meta {
+  text-align: center;
+  color: #888;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+.article-meta .author {
+  margin-left: 0.5rem;
+}
+</style>

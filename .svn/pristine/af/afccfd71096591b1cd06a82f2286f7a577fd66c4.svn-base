@@ -1,0 +1,79 @@
+<!-- ============================= -->
+<!-- search.dwt  → 手機「下拉收合」完成版（不含 Promos） -->
+<!-- 指引：
+  1) 手機按鈕要呼叫 toggleFiltersCollapse()（見 search_header.lbi）
+  2) 同一份 #filtersForm 會在 #filtersHost（左欄）與 #collapseHost（下拉）之間「搬動」，請勿重複渲染第二份表單
+  3) CSS 請用 search.css?v=2；JS 請用 search.js?v=3
+-->
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="Keywords" content="{$keywords}" />
+  <meta name="Description" content="{$description}" />
+  <link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/iconfont.css">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/category_filter.css">
+  <link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+  <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+  <title>{$page_title}</title>
+
+  <!-- ✅ 使用新版樣式（含下拉收合 CSS） -->
+  <link rel="stylesheet" href="{$ecs_html_path}/css/search.css?v=2" />
+</head>
+<body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" -->
+{include file="library/page_header.lbi"}
+<!-- #EndLibraryItem -->
+
+  <section class="search-section">
+    <div class="search-container">
+
+      {include file="library/search_header.lbi"}
+<input type="hidden" id="facebook_string" value='{$facebook_string}'>
+<input type="hidden" name="keyfacebook" id="keyfacebook"  value="{$FBkeywords}"/>
+      <!-- ✅ 手機「下拉收合」容器：與左欄共用同一份 #filtersForm（搬動，不複製） -->
+      <div id="filtersCollapse" class="filters-collapse" hidden>
+        <div class="filters-collapse-inner">
+          <div id="collapseHost"></div>
+          <div class="filters-actions">
+            <button type="button" class="btn ghost" onclick="document.getElementById('filtersForm').reset()">清除</button>
+            <button type="button" class="btn primary" onclick="submitSearchFilters()">套用篩選</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-layout">
+        <aside class="search-sidebar" id="searchFilters">
+          <!-- ✅ 左欄外包 host：收合關閉時把同一份表單搬返呢度 -->
+          <div id="filtersHost">
+            {include file="library/search_sidebar.lbi"}
+          </div>
+        </aside>
+
+        <main class="search-results">
+          {include file="library/search_tabs.no-promos.lbi"}
+          {include file="library/search_panels.no-promos.lbi"}
+        </main>
+      </div>
+
+      <!-- ❌ 已移除舊手機抽屜 drawer（不再使用） -->
+
+    </div>
+  </section>
+
+  <!-- ✅ 使用外部互動 JS（Collapse 版） -->
+  <script src="{$ecs_html_path}/js/search.js?v=3"></script>
+
+  <!-- 頁尾 -->
+<!-- #BeginLibraryItem "/library/page_footer.lbi" -->
+{include file="library/page_footer.lbi"}
+<!-- #EndLibraryItem -->
+<!-- #BeginLibraryItem "/library/facebook_Search.lbi" --><!-- #EndLibraryItem -->
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+</body>
+</html>
+
+

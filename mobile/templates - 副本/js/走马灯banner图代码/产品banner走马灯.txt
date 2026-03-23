@@ -1,0 +1,22 @@
+
+html代码：
+
+
+
+
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+      <div class="swiper-slide1"><img src="https://www.qunmara.com/images/202103/goods_img/3761_P_1616098886122.jpg"></div>
+      <div class="swiper-slide1"><img src="https://www.qunmara.com/images/202004/goods_img/288_P_1586138460229.jpg"></div>
+      <div class="swiper-slide1"><img src="https://www.qunmara.com/images/202004/goods_img/288_P_1586138459605.jpg"></div>
+      <div class="swiper-slide1"><img src="https://www.qunmara.com/images/202003/goods_img/5_P_1584931582071.jpg"></div>
+      <div class="swiper-slide1"><img src="https://www.qunmara.com/images/202003/goods_img/5_P_1584931582071.jpg"></div>
+      <div class="swiper-slide1"><img src="https://www.qunmara.com/images/202002/thumb_img/1116_thumb_G_1582328563642.jpg"></div>
+    </div>
+  
+    <div class="box_productbanner_button"><button style="">查看更多>></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>

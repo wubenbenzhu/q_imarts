@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/font/iconfont.css">    
+    <script src="{$ecs_tw_path}/js/jquery.min.js"></script>
+    <script src="{$ecs_tw_path}/js/layer/layer.js"></script>
+    <script async defer src="//www.instagram.com/embed.js"></script>
+    {insert_scripts files='json2.js,common.js,transport.js'}
+  </head>
+
+<body>
+
+  <!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+
+  <div class="facebook-page"></div>
+  <!--{if $ad_hds}-->
+  <div class="banner-box">
+    <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <!--{foreach from=$ad_hds item=index} 首頁四粉絲頁引領到站-->
+        <div class="swiper-slide"><a href="{$index.ad_link}"><img src="{$index.ad_code}"></a></div>
+        <!--{/foreach}--> 
+      </div>
+      <div class="swiper-pagination">
+        <!--{foreach from=$ad_hds item=index name=ad}-->
+        <span {if $smarty.foreach.ad.iteration == 1} class="active"{/if}><img src="{$index.ad_code}"></span>
+        <!--{/foreach}--> 
+      </div>
+    </div>
+  </div>
+  <!--{/if}-->
+    <!--{if $bonus_ad}-->
+    <div class="container">
+            <br />
+            <div class="text-center">
+                <a href="./discount_list.php?id={$bonus_ad.type_id}"><img src="https://www.qunmara.com/{$bonus_ad.bonus_thumb}"/></a>
+            </div>
+            <br />
+    </div>
+  <!--{/if}-->
+  <div class="main-list">
+    <div class="container">
+      <div class="title">
+        <img src="../img/title/I-wanna.png" alt="">
+      </div>
+      <div class="box">
+        <div class="box-w100 i-wanna ">     
+          {if $ad_hdnew}
+          <!--{foreach from=$ad_hdnew item=ad_hdnews name=ad}-->
+          <div class="box-w25">
+            <a href="{$ad_hdnews.ad_link}"><img src="{$ad_hdnews.ad_code}" alt="">
+            <button class="btn-ms">
+              {$ad_hdnews.ad_name}
+            </button></a>
+          </div>
+          <!--{/foreach}-->   
+          {/if}
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  </div>
+  <div class="main-list">
+    <div class="container">
+     <br />
+				<div class="index-title text-center">
+					<img src="{$ecs_tw_path}/img/title/subscribe.png" alt="">
+				</div>
+				<br />
+				<div class="box">
+					<div class="box-w20">&nbsp;</div>
+					<div class="box-w60">
+						<div class="subscribe-box">
+							<button class="btn pull-right" onClick="bc_email()" >訂閱</button>
+							<div class="content">
+								<input type="text" placeholder="請輸入郵箱" class="block" name="user_email" id="user_email">
+							</div>
+
+						</div>
+					</div>
+					<div class="box-w20">&nbsp;</div>
+				</div>
+				<br />
+				<br />
+
+      <div class="recommand-products main-list">
+        <div class="container">
+          <!-- {if $new_goods} -->
+          <div class="title">
+            <img src="{$ecs_tw_path}/img/title/Recommand-products.png" alt="">
+          </div>
+          <div class="box">
+            <div class="box-w100">
+              <!--{foreach from=$new_goods item=goods name=name}-->
+              <div class="box-w25">
+                <div class="product-box">
+                  <a href="{$goods.url}">
+                    <img src="https://www.qunmara.com/{$goods.thumb}" alt="">
+                  </a>
+                </div>
+                <div class="product-content">
+                  <a href="{$goods.url}" class="product-title">{$goods.short_style_name}</a>
+                  <!-- {if $goods.promotion_type} -->
+                  
+                  <p class="price"><span style="font-size: .6rem;">折後</span>{$goods.promotion_type.act_price} 起
+                    <span class="original-price">{$goods.shop_price}</span>
+                  </p>
+                  <!--{/if}-->
+
+                  <!-- {if $goods.shop_price_mes_price} -->
+                 
+                  <p class="price"><span style="font-size: .6rem;">折後</span>{$goods.shop_price_mes_price} 起
+                    <span class="original-price">{$goods.shop_price}</span>
+                  </p>
+                  <!--{/if}-->
+
+                  <!-- {if $goods.promotion_type ||$goods.shop_price_mes_price} -->
+                  <!-- {else}-->
+                  <p class="price"> <!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}-->
+                    <span class="original-price"> 
+                      {$goods.market_price}</span>
+                  </p>
+                  <!--{/if}-->
+
+                </div>
+              </div>
+              <!--{/foreach}--> 
+            </div>
+          </div>
+          <!-- {/if} -->
+        </div> 
+      </div>
+      
+
+      <br>
+
+
+
+    </div>
+  </div>
+  
+  <br>
+ <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+
+  
+  <div class="mask-modal addcart-modal">
+    <div class="content">
+      <div class="add-product">
+        <div class="img-list">
+          <a href="#" class="cover" style="background-image:url(../img/product/top.jpg)"></a>
+          <div class="thumbnail-list">
+            <div class="thumbnail-box active" style="background-image:url(../img/product/top.jpg)"></div>
+            <div class="thumbnail-box" style="background-image:url(../img/banner/banner.jpg)"></div>
+            <div class="thumbnail-box" style="background-image:url(../img/product/top.jpg)"></div>
+            <div class="thumbnail-box" style="background-image:url(../img/product/top.jpg)"></div>
+            <div class="thumbnail-box" style="background-image:url(../img/banner/banner.jpg)"></div>
+          </div>
+        </div>
+        <div class="add-product-info">
+          <div class="title">動能十字背心簡約無痕內衣</div>
+          <div class="price">$
+            <span class="num">280</span>
+            <span class="original-price">$400</span>
+          </div>
+          <br>
+          <div class="product-type">
+            <p class="type-list">属性：
+              <span class="active">规格1</span>
+              <span class="disable">规格1</span>
+              <span>规格1</span>
+            </p>
+            <p class="type-list">属性：
+              <span class="active">规格2</span>
+              <span>规格2</span>
+              <span>规格2</span>
+            </p>
+          </div>
+          <div class="text-right">
+            <div class="pull-left num-box">
+              <span class="plus">
+                <i class="iconfont icon-plus"></i>
+              </span>
+              <span>
+                <input type="number" value="0">
+              </span>
+              <span class="minus">
+                <i class="iconfont icon-minus"></i>
+              </span>
+            </div>
+            <button class="btn btn-md">加入購物車</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+
+
+  
+  <div class="mask-modal article-modal">
+    <div class="content">
+      <i class="iconfont icon-close"></i>
+      <div class="article-content">
+        <div class="title">文章名称</div>
+        <div class="text">
+          <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/BhVciuMHnid/" data-instgrm-version="8" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px;max-width:658px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px)">
+            <div style="padding:8px">
+              <div style="background:#f8f8f8;line-height:0;margin-top:40px;padding:50% 0;text-align:center;width:100%">
+                <div style="background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAMUExURczMzPf399fX1+bm5mzY9AMAAADiSURBVDjLvZXbEsMgCES5/P8/t9FuRVCRmU73JWlzosgSIIZURCjo/ad+EQJJB4Hv8BFt+IDpQoCx1wjOSBFhh2XssxEIYn3ulI/6MNReE07UIWJEv8UEOWDS88LY97kqyTliJKKtuYBbruAyVh5wOHiXmpi5we58Ek028czwyuQdLKPG1Bkb4NnM+VeAnfHqn1k4+GPT6uGQcvu2h2OVuIf/gWUFyy8OWEpdyZSa3aVCqpVoVvzZZ2VTnn2wU8qzVjDDetO90GSy9mVLqtgYSy231MxrY6I2gGqjrTY0L8fxCxfCBbhWrsYYAAAAAElFTkSuQmCC);display:block;height:44px;margin:0 auto -44px;position:relative;top:-22px;width:44px"></div>
+              </div>
+              <p style="margin:8px 0 0 0;padding:0 4px">
+                <a href="https://www.instagram.com/p/BhVciuMHnid/" style="color:#000;font-family:Arial,sans-serif;font-size:14px;font-style:normal;font-weight:400;line-height:17px;text-decoration:none;word-wrap:break-word" target="_blank">32-36 AB杯的你@無鋼圈快跟上來哦！ 數量有限，首批賣完要等哦！ 專利涼感除臭</a>
+              </p>
+              <p style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;line-height:17px;margin-bottom:0;margin-top:8px;overflow:hidden;padding:8px 0 7px;text-align:center;text-overflow:ellipsis;white-space:nowrap">
+                <a href="https://www.instagram.com/icmarts/" style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;font-style:normal;font-weight:400;line-height:17px" target="_blank"> 潮流生活百貨 In Collection Mart</a> (@icmarts) 分享的帖子 ·
+                <time style="font-family:Arial,sans-serif;font-size:14px;line-height:17px" datetime="2018-04-09T03:45:43+00:00">PDT 2018 年 4月 8 日 下午 8:45</time>
+              </p>
+            </div>
+          </blockquote>
+          <script async defer src="//www.instagram.com/embed.js"></script>
+
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+
+
+  <div class="mask-modal search-modal">
+    <div class="content">
+      <i class="iconfont icon-close"></i>
+      <div class="title">訂單查詢</div>
+      <p>手機</p>
+      <div class="text">
+        <input type="text" class="pull-left" value="852" placeholder="852" size="3">
+        <input type="text" class="input" placeholder="手機號碼">
+      </div>
+
+      
+      <br>
+      <p>驗證碼</p>
+      <div class="text">
+        <input type="button" class="pull-right btn" value="獲取驗證碼">
+        <input type="text" size="13" class="input" placeholder="驗證碼">
+      </div>
+      
+
+      <br>
+      <div>
+        <button class="btn btn-block">查詢</button>
+      </div>
+    </div>
+    
+  </div>
+</body>
+
+
+<script src="../js/main.js"></script>
+<link rel="stylesheet" href="../js/swiper/swiper.min.css">
+<script src="../js/swiper/swiper.min.js"></script>
+<script src="../js/select-box.js"></script>
+<script src="../js/index.js"></script>
+<script>$(document).ready(function(){$(document).on("click",".index-select",function(){$(this).toggleClass("show")}),$(document).on("click",".index-select .select-option",function(){$(this).closest(".index-select").find(".now-select").attr("data-value",$(this).attr("data-value")),$(this).closest(".index-select").find(".now-select").html($(this).html())}),$(document).on("click",".search-img",function(){openModal($(".search-modal"))})})</script>
+<script language="javascript">
+var email = document.getElementById('user_email');
+function bc_email()
+{
+	
+  if (check_email())
+  {
+    Ajax.call('user.php?act=email_list&job=add&email=' + email.value, '', rep_add_email_list, 'GET', 'TEXT');
+  }
+}
+function rep_add_email_list(text)
+{
+  alert(text);
+}
+function check_email()
+{
+ var reg = new RegExp("^[a-z0-9]+([._\\-]*[a-z0-9])*@([a-z0-9]+[-a-z0-9]*[a-z0-9]+.){1,63}[a-z0-9]+$"); //正则表达式
+ 　　var obj =email; //要验证的对象
+ 　　if(obj.value === ""){ //输入不能为空
+  　　　　alert("輸入不能為空!");
+　　　　return false;
+ 　　}else if(!reg.test(obj.value)){ //正则验证不通过，格式不对
+ 　　　　alert("郵箱格式不對!");
+ 　　　　return false;
+  　　}else{
+  　　
+ 　　　　return true;
+ 　　}
+}
+
+</script>
+
+</html>

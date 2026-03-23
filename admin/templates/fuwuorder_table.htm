@@ -1,0 +1,37 @@
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<!-- 订单列表 -->
+<form method="post" action="fuwuorder.php?act=operate" name="listForm" onsubmit="return check()">
+  <div class="list-div" id="listDiv">
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>ID</th>
+    <th>产品</th>
+    <th>服务员</th>
+    <th>服务时间</th>
+    <th>次数</th>
+    <th>介紹人分成</th>
+    <th>服務人分成</th>
+    <th>銷售人分成</th>
+    <th>維持服務分成</th>
+  <tr>
+  {foreach from=$list item=fuwu key=okey}
+  <tr>
+    <td valign="top" nowrap="nowrap">{$fuwu.fuwu_id}</td>
+    <td align="center" valign="top"> {$fuwu.goods}</td>
+    <td align="right" valign="top" nowrap="nowrap">{$fuwu.user_name}</td>
+    <td align="right" valign="top" nowrap="nowrap">{$fuwu.use_time}</td>
+    <td align="right" valign="top" nowrap="nowrap">{$fuwu.use_number}</td>
+    <td align="right" valign="top" nowrap="nowrap">{$fuwu.jsr_fc}</td>
+    <td align="center" valign="top" nowrap="nowrap">{$fuwu.fwr_fc}</td>
+    <td align="center" valign="top" nowrap="nowrap">{$fuwu.xsr_fc}</td>
+    <td align="center" valign="top"  nowrap="nowrap">{$fuwu.wcfw_fc}</td>
+  </tr>
+  {/foreach}
+</table>
+
+  </div>
+{include file="pagefooter.htm"}

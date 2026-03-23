@@ -1,0 +1,313 @@
+<div class="w-full bg-white px-4 py-3 rounded-xl shadow mb-4 specialDiv">
+  <div class="flex justify-around items-center text-[#5a2e1f] font-bold text-base mb-2">
+    <button onclick="toggleFilter('editorFilter', this)" class="flex items-center gap-1">
+      🌟 {$lang.jxbj} <span class="icon">▼</span>
+    </button>
+    <button onclick="toggleFilter('tagFilter', this)" class="flex items-center gap-1">
+      # {$lang.keywords} <span class="icon">▼</span>
+    </button>
+    <button onclick="toggleFilter('categoryFilter', this)" class="flex items-center gap-1">
+      📂 {$lang.wzlb} <span class="icon">▼</span>
+    </button>
+  </div>
+
+  <!-- 精選編輯 -->
+  <div id="editorFilter" class="max-h-0 overflow-scroll transition-all duration-300">
+    <div class="space-y-3 pb-3 pt-2" id="mobileEditorList">
+      <!--{foreach from=$editors item=editor}-->
+      <div class="editor-row-mobile flex items-center gap-3" data-name="{$editor.name|escape}">
+        <img loading="lazy" src="/{$editor.avatar}" alt="{$editor.name}" class="w-10 h-10 rounded-full border border-[#ccc]">
+        <div class="flex flex-col text-sm flex-1">
+          <span class="font-semibold text-[#5a2e1f]">{$editor.name}</span>
+          <div class="flex gap-2">
+            <button onclick="openEditorModal('{$editor.uid}')" class="text-[#a86f52] text-xs underline">{$lang.ckjj}</button>
+            <button onclick="loadEditorArticlesAll('{$editor.uid}', '{$editor.name|escape}')" class="text-[#a86f52] text-xs underline">{$lang.ckqb}</button>
+          </div>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 關鍵字 -->
+  <div id="tagFilter" class="max-h-0 overflow-scroll transition-all duration-300">
+    <div class="flex flex-wrap gap-2 text-sm pt-2">
+      <!--{foreach from=$editor_tags item=tag}-->
+      <a href="/article.php?id={$tag.article_id}" class="bg-[#f3e5dc] text-[#7a4e36] px-3 py-1 rounded-full hover:bg-[#e9d2c3]">
+        #{$tag.keywords}
+      </a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+
+  <!-- 📂 文章類別 -->
+  <div id="categoryFilter" class="max-h-0 overflow-scroll transition-all duration-300">
+    <div class="flex flex-col gap-2 text-sm pt-2">
+     <!--下拉展示內容 start-->
+  {foreach from=$editor_categories item=cat}
+  {if $cat.id neq 3} {* 排除「網店幫助」整組（cat_id = 3），其子分類一併不顯示 *}
+                                               <div class="xialabox">
+
+    <details class="menu_app pb_10" open>
+        {if $cat.children && count($cat.children) > 0}<summary  >{else}<summary class="summary-close">{/if}
+           <div>
+            <span>
+                <a href="{$cat.url}">
+                    {if $lang_s == 'en' && $cat.name_en}{$cat.name_en}{else}{$cat.name}{/if}
+                </a>
+            </span> 
+          </div> 
+        </summary>
+        
+        {if $cat.children && count($cat.children) > 0}
+            {foreach from=$cat.children item=child}
+            <div class="xiala_text">
+               <div>
+                <span class="">
+                    <a href="{$child.url}">
+                        {if $lang_s == 'en' && $child.name_en}{$child.name_en}{else}{$child.name}{/if}
+                    </a>
+                </span>
+               </div>
+            </div>
+            {/foreach}
+        {else}
+           
+        {/if}
+    </details>
+
+</div>{/if}{/foreach}
+<!--下拉展示內容 end-->
+    </div>
+    
+
+
+  </div>
+  
+
+</div>
+
+
+                                       
+                                       
+
+
+
+<style>
+#specialDiv1{
+    display: block !important;
+        }
+
+
+@media (min-width: 0px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 90.5%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+@media (min-width: 360px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 88.5%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+@media (min-width: 390px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 89.5%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+
+@media (min-width: 412px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 90.5%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+
+
+@media (min-width: 430px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 90.5%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+
+@media (min-width: 568px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 89.4%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+
+@media (min-width: 768px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 91.3%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+@media (min-width: 820px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 92.4%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+@media (min-width: 960px) {
+.specialDiv {
+    position:relative;
+    top: calc(100vh - 90.4%);
+    width: 100%;
+    right:0;	
+    text-align: center;
+    line-height: 50px;
+    border-radius: 0px;
+    border: 0px solid #ccc;
+    display: block;
+    z-index:1;
+        }
+}
+</style>
+<script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script>
+
+<script  type="text/javascript">
+$(function(){	
+      //alert('這是一個警告彈窗！');
+    
+    $(window).scroll(function() {
+    if ($(this).scrollTop() >10){
+        $('.specialDiv').show();
+        $(".specialDiv").css("position","fixed");
+    } else {
+        //$('.specialDiv').hide();
+        $(".specialDiv").css("position","relative");
+    }
+     });
+});
+</script>
+    
+<script>  
+function toggleFilter(id, btn) {
+  const el = document.getElementById(id);
+  const icon = btn.querySelector('.icon');
+  const isOpen = el.classList.contains('max-h-96');
+
+  ['editorFilter', 'tagFilter', 'categoryFilter'].forEach(otherId => {
+    const otherEl = document.getElementById(otherId);
+    const otherBtn = document.querySelector(`button[onclick*="${otherId}"] .icon`);
+    if (otherId !== id) {
+      otherEl.classList.remove('max-h-96');
+      otherEl.classList.add('max-h-0');
+      if (otherBtn) otherBtn.textContent = '▼';
+    }
+  });
+
+  if (isOpen) {
+    el.classList.remove('max-h-96');
+    el.classList.add('max-h-0');
+    icon.textContent = '▼';
+  } else {
+    el.classList.remove('max-h-0');
+    el.classList.add('max-h-96');
+    icon.textContent = '▲';
+  }
+}
+
+// ✅ 查看該作者所有文章（主內容區）
+function loadEditorArticlesAll(editorId, editorName) {
+  const target = document.getElementById('editorsArticlesWaterfall');
+  if (target) {
+    target.innerHTML = `<p class="text-center text-gray-400 text-sm">正在載入 ${editorName} 的文章...</p>`;
+    fetch('/article.php?act=editor_articles_all&id=' + editorId)
+      .then(res => res.text())
+      .then(html => {
+        target.innerHTML = html;
+		// 更新 class
+        target.className = 'columns-2 sm:columns-2 md:columns-2 lg:columns-3 gap-2 space-y-2';
+        
+      });
+  } else {
+    alert('❗ 請確認已在 article_editors_waterfall.lbi 中設置 id="editorsArticlesWaterfall"');
+  }
+}
+
+// ✅ 自動移除重複作者
+document.addEventListener('DOMContentLoaded', () => {
+  const seen = new Set();
+  const editorRows = document.querySelectorAll('.editor-row-mobile');
+  editorRows.forEach(row => {
+    const name = row.getAttribute('data-name');
+    if (!name || name.trim() === '' || seen.has(name)) {
+      row.remove();
+    } else {
+      seen.add(name);
+    }
+  });
+});
+</script>
+
+
+

@@ -1,0 +1,87 @@
+{include file="pageheader.htm"}
+
+<div class="main-div">
+<form method="post" action="currencies.php" name="theForm" enctype="multipart/form-data" onsubmit="return validate()">
+<table width="100%">
+  <tr >
+    <td class="label">{$lang.currency_name}: </td>
+    <td><input type="text" name="title" value="{$currencies_list.title}" maxlength="20" />{$lang.require_field}</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_default}: </td>
+    <td><input type="radio" name="default_currency" value="1" {if $currencies_list.default_currency eq 1}checked='checked'{/if}/>{$lang.yes}<input type="radio" name="default_currency" value="0" {if $currencies_list.default_currency eq 0 OR $currencies_list.default_currency eq ""}checked='checked'{/if}/>{$lang.no}</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_code}: </td>
+    <td><input type="text" name="code" value="{$currencies_list.code}" maxlength="20" />{$lang.require_field}</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_code_img}: </td>
+	<td><input type="file" name="code_img" id="logo">{if $currencies_list.code_img Neq ""}<input type="button" value="删除图片" onclick="if (confirm('你确认要删除该图片吗？'))location.href='currencies.php?act=drop_logo&currencies_id={$currencies_list.currencies_id}'">{/if}
+    <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="warn_brandlogo">
+    {if $currencies_list.code_img eq ''}
+    请上传图片，做为该币种的标识(图片尺寸***)！
+    {else}
+     你已经上传过图片。再次上传时将覆盖原图片！
+    {/if}
+    </span>
+	</td>
+
+	
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_symbol_left}: </td>
+    <td><input type="text" name="symbol_left" value="{$currencies_list.symbol_left}" maxlength="20" />{$lang.require_field}价格的左边显示,如$100  请与webpos地区默认货币填写一致</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_symbol_right}: </td>
+    <td><input type="text" name="symbol_right" value="{$currencies_list.symbol_right}" maxlength="20" />&nbsp;&nbsp;&nbsp;&nbsp;价格的右边显示,如100元</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_rate}: </td>
+    <td><input type="text" name="rate" value="{$currencies_list.rate}" maxlength="20" />{$lang.require_field}当前币种价格=默认币种价格*汇率</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.currency_last_updated}: </td>
+    <td><input type="text" name="last_updated" value="<?php echo date('Y-m-d H:i:s');?>" maxlength="20" readonly="readonly" style="color:#666666"/></td>
+  </tr>
+  <tr>
+    <td></td>    
+    <td align="left">
+      <input type="submit" value="{$lang.button_submit}" class="button" />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="act" value="{$form_action}" />
+      <input type="hidden" name="currencies_id" value="{$currencies_list.currencies_id}" />
+      <input type="hidden" name="old_currencies_name" value="{$currencies_list.title}" />
+      <input type="hidden" name="old_code_img" value="{$currencies_list.code_img}">
+    </td>
+
+  </tr>
+</table>
+</form>
+</div>
+{insert_scripts files="../js/utils.js,validator.js"}
+{literal}
+<script language="JavaScript">
+<!--
+document.forms['theForm'].elements['title'].focus();
+
+onload = function()
+{
+  // 开始检查订单
+  startCheckOrder();
+}
+
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+  validator = new Validator("theForm");
+  validator.required('title', currency_name_empty);
+  return validator.passed();
+}
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

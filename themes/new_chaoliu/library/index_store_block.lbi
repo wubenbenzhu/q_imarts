@@ -1,0 +1,260 @@
+<!-- index_store_block.lbi：手機直向尺碼上VIP下；768–1199 iPad 尺碼+VIP 同行；≥1200 左半同行+右半門市 -->
+<style>
+.index-store-combo {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: clamp(16px, 1.5vw, 24px) 16px;
+  box-sizing: border-box;
+  font-family: 'DM Sans', sans-serif;
+  background: #fffaf3;
+}
+@media (min-width: 768px) {
+  .index-store-combo { padding-left: 24px; padding-right: 24px; }
+}
+@media (min-width: 1024px) {
+  .index-store-combo { padding-left: 32px; padding-right: 32px; }
+}
+
+/* 上：文章區 */
+.index-store-combo__articles {
+  width: 100%;
+  max-width: none;
+  margin-bottom: clamp(20px, 2vw, 28px);
+}
+.index-store-combo__articles .index-block {
+  background: #fff;
+  border-radius: 16px;
+  padding: clamp(12px, 1.2vw, 16px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+}
+
+/* 預設＝手機：單欄 → 左組尺碼上 VIP 下，再門市 */
+.index-store-combo__widgets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(10px, 1.2vw, 16px);
+  width: 100%;
+  align-items: start;
+}
+
+/* 左半組：內含尺碼 + VIP */
+.index-store-combo__left-half {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+/* iPad／平板：尺碼 + VIP 同一行；兩卡外框同高、內層填滿 */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .index-store-combo__left-half {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .index-store-combo__widget-cell--calc {
+    flex: 0 0 min(400px, 45%);
+    width: min(400px, 45%);
+    max-width: 45%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    align-self: stretch;
+  }
+  .index-store-combo__widget-cell--vip {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    align-self: stretch;
+  }
+  .index-store-combo__widget-cell--calc .size-tabs-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-store-combo__widget-cell--calc .tab-pane.active {
+    flex: 1 1 auto;
+    display: flex !important;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .index-store-combo__widget-cell--calc .result-box {
+    margin-top: auto;
+  }
+  .index-store-combo__widget-cell--vip .vip-announcement {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-store-combo__widget-cell--vip .vip-marquee {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.index-store-combo__widget-cell {
+  min-width: 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+  border: 1px solid rgba(168,111,82,0.08);
+}
+
+/* 大螢幕：左半＝尺碼(400px)+VIP 並排；右半門市 */
+@media (min-width: 1200px) {
+  .index-store-combo__widgets {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .index-store-combo__left-half {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    min-height: 0;
+    height: 100%;
+  }
+  .index-store-combo__widget-cell--calc {
+    flex: 0 0 400px;
+    width: 400px;
+    max-width: 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .index-store-combo__widget-cell--vip {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .index-store-combo__widget-cell--store {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  /* 尺碼內層拉高（外框已等高） */
+  .index-store-combo__widget-cell--calc .size-tabs-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-store-combo__widget-cell--calc .tab-pane.active {
+    flex: 1 1 auto;
+    display: flex !important;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .index-store-combo__widget-cell--calc .result-box {
+    margin-top: auto;
+  }
+  /* VIP 內層填滿卡片 */
+  .index-store-combo__widget-cell--vip .vip-announcement {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-store-combo__widget-cell--vip .vip-marquee {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  /* 門市：外層鏈填滿，令卡與左兩格同高 */
+  .index-store-combo__widget-cell--store .index-store-outer {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-store-combo__widget-cell--store .pc-viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-store-combo__widget-cell--store #store-list-inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+  }
+  /* 單欄門市：張卡拉高填滿 */
+  .index-store-combo__widget-cell--store #store-list-inner:not(.pc-carousel) > .store-card {
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-height: 0;
+  }
+  /* 走馬橫向：保留 0 0 100% 寬度，只拉高 */
+  .index-store-combo__widget-cell--store #store-list-inner.pc-carousel > .store-card {
+    align-self: stretch;
+    min-height: 0;
+  }
+}
+
+/* 門市格：極窄時上圖下文（半屏寬多數唔會觸發） */
+.index-store-combo__widget-cell--store {
+  container-type: inline-size;
+  container-name: storecol;
+}
+@container storecol (max-width: 340px) {
+  .index-store-combo__widget-cell--store .store-card-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .index-store-combo__widget-cell--store .store-card-thumb {
+    width: 100%;
+    max-width: 220px;
+    min-width: 0;
+    height: auto;
+    min-height: 120px;
+    align-self: center;
+  }
+  .index-store-combo__widget-cell--store .store-card-thumb-img {
+    height: auto;
+    max-height: 180px;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+}
+</style>
+
+<div class="index-store-combo">
+  <section class="index-store-combo__articles" aria-label="編輯精選文章">
+    <div class="index-block">
+      <!--{include file="library/index_editors_pick.lbi"}-->
+    </div>
+  </section>
+
+  <section class="index-store-combo__widgets" aria-label="尺碼計算與門市">
+    <div class="index-store-combo__left-half">
+      <div class="index-store-combo__widget-cell index-store-combo__widget-cell--calc">
+        <!--{include file="library/index_bra_size_calc.lbi"}-->
+      </div>
+      <div class="index-store-combo__widget-cell index-store-combo__widget-cell--vip">
+        <!--{include file="library/index_vip_news_adv.lbi"}-->
+      </div>
+    </div>
+    <div class="index-store-combo__widget-cell index-store-combo__widget-cell--store">
+      <!--{include file="library/index_store.lbi"}-->
+    </div>
+  </section>
+</div>

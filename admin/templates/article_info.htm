@@ -1,0 +1,701 @@
+<!-- $Id: article_info.htm 16780 2009-11-09 09:28:30Z sxc_shop $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+
+
+<!-- start goods form -->
+<div class="tab-div">
+  <div id="tabbar-div">
+    <p>
+      <span class="tab-front" id="general-tab">{$lang.tab_general}</span><span
+      class="tab-back" id="detail-tab">{$lang.tab_content}</span><span
+      class="tab-back" id="goods-tab">{$lang.tab_goods}</span>
+    </p>
+  </div>
+
+  <div id="tabbody-div">
+    <form  action="article.php" method="post" enctype="multipart/form-data" name="theForm" onsubmit="return validate();">
+    <table width="90%" id="general-table">
+      <tr>
+        <td class="narrow-label">{$lang.title}</td>
+        <td><input type="text" name="title" size ="40" maxlength="60" value="{$article.title|escape}" />{$lang.require_field}</td>
+      </tr>
+      <tr>
+        <td class="narrow-label">英文標題</td>
+        <td><input type="text" name="title_en" size ="40" maxlength="60" value="{$article.title_en|escape}" />{$lang.require_field}</td>
+      </tr>          
+      <!-- {if $article.cat_id >= 0} -->
+      <tr>
+        <td class="narrow-label">{$lang.cat} </td>
+        <td>
+          <select name="article_cat" id="article_cat" onchange="catChanged()">
+            <option value="0">{$lang.select_plz}</option>
+            {$cat_select}
+          </select>
+         {$lang.require_field}</td>
+      </tr>
+      <!-- {else} -->
+      <input type="hidden" name="article_cat" value="-1" />
+      <!-- {/if} -->
+      {if $article.cat_id >= 0}
+      <tr>
+        <td class="narrow-label">{$lang.article_type}</td>
+        <td><input type="radio" name="article_type" value="0" {if $article.article_type eq 0}checked{/if}>{$lang.common}
+      <input type="radio" name="article_type" value="1" {if $article.article_type eq 1}checked{/if}>{$lang.top}
+        {$lang.require_field}        </td>
+      </tr>
+      <tr>
+        <td class="narrow-label">{$lang.is_open}</td>
+        <td>
+        <input type="radio" name="is_open" value="1" {if $article.is_open eq 1}checked{/if}> {$lang.isopen}
+      <input type="radio" name="is_open" value="0" {if $article.is_open eq 0}checked{/if}> {$lang.isclose}{$lang.require_field}        </td>
+      </tr>
+      {else}
+      <tr style="display:none">
+      <td colspan="2"><input type="hidden" name="article_type" value="0" /><input type="hidden" name="is_open" value="1" /></td>
+      </tr>
+      {/if}
+      <tr>
+        <td class="narrow-label">{$lang.author}</td>
+        <td><select name="author" id="author" >
+            {foreach from=$article_users item=article_users}
+                <option value="{$article_users.user_id}"  {if $article_users.user_id == $article_author_id}selected="selected"{/if}>{$article_users.user_name}</option>
+                {/foreach}
+          </select></td>
+      </tr>
+      <tr>
+        <td class="narrow-label">{$lang.email}</td>
+        <td><input type="text" name="author_email" maxlength="60" value="{$article.author_email|escape}" /></td>
+      </tr>
+      <tr>
+        <td class="narrow-label">{$lang.keywords}</td>
+        <td><input type="text" name="keywords" maxlength="60" value="{$article.keywords|escape}" />{$lang.require_field}</td>
+      </tr>
+	  <tr>
+        <td class="narrow-label">{$lang.keywords}英文</td>
+        <td><input type="text" name="keywords_en" maxlength="60" value="{$article.keywords_en|escape}" />{$lang.require_field}</td>
+      </tr>
+      <tr>
+        <td class="narrow-label">{$lang.lable_description}</td>
+        <td><textarea name="description" id="description" cols="40" rows="5">{$article.description|escape}</textarea></td>
+      </tr>
+      <tr>
+        <td class="narrow-label">{$lang.external_links}</td>
+        <td><input name="link_url" type="text" id="link_url" value="{if $article.link neq ''}{$article.link|escape}{else}http://{/if}" maxlength="60" /></td>
+      </tr>
+      <tr>
+        <td class="narrow-label">{$lang.upload_file}</td>
+        <td><input type="file" name="file">
+          <span class="narrow-label">{$lang.file_url}
+          <input name="file_url" type="text" value="{$article.file_url|escape}" size="30" maxlength="255" />
+          </span></td>
+      </tr>
+    </table>
+<script>
+  window.GOODS_SN = 'article'+'_'+{$article.article_id};
+</script>
+<script src="../includes/ueditor/ueditor.config.js"></script>
+<script src="../includes/ueditor/ueditor.all.js"></script>
+<script src="../includes/ueditor/lang/zh-cn/zh-cn.js"></script>
+<style>
+.clear { clear: both; }
+</style>
+
+    <table width="90%" id="detail-table" style="display:none">
+	<tr><td><!-- 替换您页面中现有的缩放控制功能代码 -->
+<style>
+    .ueditor-zoom-control {
+        margin: 10px 0;
+        padding: 5px;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        display: inline-block;
+    }
+    .ueditor-zoom-control label {
+        margin-right: 5px;
+        font-weight: bold;
+    }
+    .ueditor-zoom-control select {
+        padding: 3px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+    /* 新增：为缩放后的元素添加一些改善渲染的通用样式 */
+    .ueditor-scaled-container {
+        /* 以下属性有助于减少缩放时的渲染瑕疵[7](@ref) */
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden; /* Safari */
+        will-change: transform;
+        box-sizing: border-box !important;
+    }
+</style>
+
+<div class="ueditor-zoom-control">
+    <label for="editorZoom">编辑器缩放:</label>
+    <select id="editorZoom" onchange="scaleUEditor(this.value)">
+		<option value="0.25">25%</option>
+        <option value="0.5">50%</option>
+        <option value="0.75" selected>75%</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+    </select>
+</div>
+
+<script>
+// 优化后的缩放函数
+// 优化后的缩放函数
+function scaleUEditor(scaleFactor) {
+    scaleFactor = parseFloat(scaleFactor);
+    
+    // 计算补偿尺寸
+    const compensation = (100 / scaleFactor) + '%';
+    
+    // 1. 找到当前页面上所有的UEditor编辑器实例的iframe容器
+    // 尝试更精确地选择UEditor的容器，通常iframe的id包含 'iframe'
+    var allIframeHolders = document.querySelectorAll('[id*="edui"][id*="iframe"]'); 
+    // 如果上面的选择器找不到，回退到原来的选择器
+    if (allIframeHolders.length === 0) {
+        allIframeHolders = document.querySelectorAll('[id^="edui"]');
+    }
+
+    // 创建或更新缩放样式
+    let styleElement = document.getElementById('ueditor-zoom-styles');
+    if (!styleElement) {
+        styleElement = document.createElement('style');
+        styleElement.id = 'ueditor-zoom-styles';
+        document.head.appendChild(styleElement);
+    }
+    
+    // 2. 构建动态样式规则
+    var styleRules = '';
+    for (var i = 0; i < allIframeHolders.length; i++) {
+        var holderId = allIframeHolders[i].id;
+        
+        // 为容器添加一个用于改善渲染的类
+        allIframeHolders[i].classList.add('ueditor-scaled-container');
+        
+        // 构建样式规则，尝试更精确地定位iframe[1](@ref)
+        var styleRules = '';
+for (var i = 0; i < allIframeHolders.length; i++) {
+    var holderId = allIframeHolders[i].id;
+    styleRules += `
+        #${holderId} {
+            /* 重要：尝试注释或移除对容器本身尺寸的修改，保持其原有大小 */
+            /* width: ${scaleFactor * 100}% !important; */
+            /* height: ${scaleFactor * 100}% !important; */
+            overflow: hidden !important; /* 防止产生嵌套滚动条 */
+        }
+        #${holderId} .ueditor_iframe,
+        #${holderId} iframe {
+            transform: scale(${scaleFactor}) !important;
+            transform-origin: top left !important;
+            width: ${compensation} !important;  /* 补偿缩放 */
+            height: ${compensation} !important; /* 补偿缩放 */
+            /* 添加一些改善渲染的属性 */
+            backface-visibility: hidden !important;
+            -webkit-backface-visibility: hidden !important;
+            will-change: transform !important;
+        }
+        /* 其他样式规则... */
+    `;
+}
+    }
+    
+    // 设置缩放样式
+    styleElement.textContent = styleRules;
+    
+    
+}
+
+// ... 后面的 initUEditorZoom 和 onload 处理逻辑保持不变 ...
+// **关键修改：确保与原有页面逻辑兼容的初始化方式**
+// 使用一个唯一的函数名来初始化我们的缩放功能，并确保在UEditor ready后执行
+function initUEditorZoom() {
+    // 默认设置为75%
+    setTimeout(function() {
+        if (typeof UE !== 'undefined') {
+            // 等待UEditor初始化完成
+            var checkUEditor = setInterval(function() {
+                var contentEditor = UE.getEditor('content');
+                var contentEnEditor = UE.getEditor('content_en');
+                
+                if (contentEditor && contentEditor.isReady && 
+                    contentEnEditor && contentEnEditor.isReady) {
+                    clearInterval(checkUEditor);
+                    scaleUEditor(0.75);
+					
+                }
+            }, 100);
+        }
+    }, 1000);
+}
+
+// **重要：将我们的初始化函数添加到原有的onload逻辑中，而不是覆盖它**
+// 保存原有的onload函数
+var originalOnload = window.onload;
+
+// 使用 addEventListener 添加我们的初始化逻辑
+window.addEventListener('load', function() {
+    // 执行原有的onload逻辑（包括选项卡初始化等）
+    if (typeof originalOnload === 'function') {
+        originalOnload();
+    }
+    
+    // 执行我们的UEditor缩放初始化
+    initUEditorZoom();
+});
+</script></td></tr>
+     <tr><td><!-- 在包含UEditor的页面顶部 -->
+<textarea id="content" name="content" style="width:100%;height:500px;"> {$article.content}</textarea>
+<script type="text/javascript">
+delete(Object.prototype.toJSONString);
+UE.getEditor('content', {
+    autoHeightEnabled: false, // 关键：禁用自动高度，使高度固定[6,7,8](@ref)
+    initialFrameHeight: 500   // 设置编辑器iframe的初始高度为500px[7,8](@ref)
+});
+</script></td></tr>
+     <tr><td><!-- 在包含UEditor的页面顶部 -->
+<textarea id="content_en" name="content_en" style="width:100%;height:500px;"> {$article.content_en}</textarea>
+<script type="text/javascript">
+delete(Object.prototype.toJSONString);
+UE.getEditor('content_en', {
+    autoHeightEnabled: false, // 关键：禁用自动高度[6,7,8](@ref)
+    initialFrameHeight: 500   // 设置高度为500px[7,8](@ref)
+});
+</script></td></tr>
+    </table>
+
+    <table width="90%" id="goods-table" style="display:none">
+  <!-- 商品搜索 -->
+  <tr>
+  <td colspan="5">
+    
+    <!-- 分类 -->
+    <select name="cat_id"><option value="0">{$lang.all_category}</caption>{$goods_cat_list}</select>
+    <!-- 品牌 -->
+    <select name="brand_id"><option value="0">{$lang.all_brand}</caption>{html_options options=$brand_list}</select>
+    <!-- 关键字 -->
+    <input type="text" name="keyword" size="30" />
+    <input type="button" value="{$lang.button_search}" onclick="searchGoods()" class="button" />
+    
+   试穿如想选择货品，则先选择栏目試穿報告则可选择货品。试穿请选择一件货品
+  <td>
+  </tr>
+  <!-- 商品列表 -->
+  <tr>
+    <th>{$lang.all_goods}</th>
+    <th>{$lang.handler}</th>
+    <th>{$lang.send_bouns_goods}</th>
+  </tr>
+  <tr>
+    <td width="45%" align="center">
+      <select name="source_select" size="20" style="width:90%" ondblclick="addSelectedGoods(false)" multiple="true">
+      </select>
+    </td>
+    <td align="center">
+      <p><input type="button" value="&gt;&gt;" onclick="addSelectedGoods(true)" class="button" /></p>
+      <p><input type="button" value="&gt;" onclick="addSelectedGoods(false)" class="button" /></p>
+      <p><input type="button" value="&lt;" onclick="removeSelectedGoods(false)" class="button" /></p>
+      <p><input type="button" value="&lt;&lt;" onclick="removeSelectedGoods(true)" class="button" /></p>
+    </td>
+    <td width="45%" align="center">
+      <select name="target_select" multiple="true" size="20" style="width:90%" ondblclick="removeSelectedGoods(false)">
+        {foreach from=$goods_list item=goods}
+        <option value="{$goods.goods_id}">{$goods.goods_name}</option>
+        {/foreach}
+      </select>
+    </td>
+  </tr>
+</table>
+    <div class="button-div">
+      <input type="hidden" name="act" value="{$form_action}" />
+      <input type="hidden" name="old_title" value="{$article.title}"/>
+      <input type="hidden" name="id" value="{$article.article_id}" />
+      <input type="submit" value="{$lang.button_submit}" class="button"  />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+    </div>
+    </form>
+  </div>
+
+</div>
+<!-- end goods form -->
+<script language="JavaScript">
+
+var articleId = {$article.article_id|default:0};
+var elements  = document.forms['theForm'].elements;
+
+// 初始化商品管理功能
+function initGoodsManager() {
+    console.log('初始化商品管理器');
+    
+    // 确保选择框存在
+    var sourceSelect = elements['source_select'];
+    var targetSelect = elements['target_select'];
+    
+    if (!sourceSelect || !targetSelect) {
+        console.error('找不到商品选择框');
+        return;
+    }
+    
+    // 为选择框添加自定义属性以便识别
+    sourceSelect.setAttribute('data-role', 'source-goods');
+    targetSelect.setAttribute('data-role', 'target-goods');
+    
+    console.log('商品管理器初始化完成');
+}
+
+{literal}
+
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+    // 初始化商品管理器
+    initGoodsManager();
+}
+
+function validate()
+{
+    var validator = new Validator('theForm');
+    
+    // 原有验证
+    validator.required('title', no_title);
+    
+    // 新增必填验证
+    validator.required('title_en', '英文标题不能为空');
+    validator.required('keywords', '关键词不能为空');
+    validator.required('keywords_en', '英文关键词不能为空');
+    
+    {/literal}
+    {if $article.cat_id >= 0}
+        validator.isNullOption('article_cat', no_cat);
+    {/if}
+    {literal}
+
+    return validator.passed();
+}
+
+// 修复后的完整商品搜索功能
+function searchGoods() {
+    try {
+        var elements = document.forms['theForm'].elements;
+        var cat_id = elements['cat_id'].value;
+        var brand_id = elements['brand_id'].value;
+        var keyword = Utils.trim(elements['keyword'].value);
+        
+        var article_cat = document.getElementById("article_cat").value;
+        var action = (article_cat == 15) ? 'get_goods_list_r' : 'get_goods_list';
+        
+        // 构建查询参数
+        var params = 'cat_id=' + encodeURIComponent(cat_id) + 
+                     '&brand_id=' + encodeURIComponent(brand_id) + 
+                     '&keyword=' + encodeURIComponent(keyword);
+        
+        console.log('搜索商品，参数:', params);
+        
+        // 使用 Ajax 调用
+        Ajax.call('article.php?act=' + action, params, function(result) {
+            console.log('搜索结果:', result);
+            
+            if (result.error === 0) {
+                if (result.content && Array.isArray(result.content)) {
+                    updateGoodsList(result.content);
+                } else {
+                    console.error('数据格式错误:', result.content);
+                    showError('返回数据格式不正确');
+                }
+            } else {
+                showError(result.message || '搜索失败: ' + result.error);
+            }
+        }, 'GET', 'JSON');
+    } catch (error) {
+        console.error('搜索函数执行错误:', error);
+        showError('搜索功能出现异常: ' + error.message);
+    }
+}
+
+// 增强的商品列表更新函数
+function updateGoodsList(goodsList) {
+    var sourceSelect = document.forms['theForm'].elements['source_select'];
+    
+    if (!sourceSelect) {
+        console.error('找不到源选择框');
+        return;
+    }
+    
+    // 清空现有选项
+    sourceSelect.length = 0;
+    
+    if (!goodsList || !Array.isArray(goodsList) || goodsList.length === 0) {
+        addOption(sourceSelect, '未找到相关商品', '', true);
+        return;
+    }
+    
+    var addedCount = 0;
+    
+    for (var i = 0; i < goodsList.length; i++) {
+        var goods = goodsList[i];
+        
+        // 支持多种数据格式
+        var goodsId, goodsName;
+        
+        if (goods.value && goods.text) {
+            // 格式1: {value: "391", text: "商品名称"}
+            goodsId = goods.value;
+            goodsName = goods.text;
+        } else if (goods.goods_id && goods.goods_name) {
+            // 格式2: {goods_id: "391", goods_name: "商品名称"}
+            goodsId = goods.goods_id;
+            goodsName = goods.goods_name;
+        } else if (goods.id && goods.name) {
+            // 格式3: {id: "391", name: "商品名称"}
+            goodsId = goods.id;
+            goodsName = goods.name;
+        } else {
+            console.warn('跳过无效的商品数据:', goods);
+            continue;
+        }
+        
+        if (goodsId && goodsName) {
+            addOption(sourceSelect, goodsName, goodsId, false);
+            addedCount++;
+        }
+    }
+    
+    if (addedCount === 0) {
+        addOption(sourceSelect, '没有有效的商品数据', '', true);
+    }
+    
+    console.log('成功添加了 ' + addedCount + ' 个商品选项');
+}
+
+// 添加商品到右侧选择框
+function addSelectedGoods(selectAll) {
+    var sourceSelect = document.forms['theForm'].elements['source_select'];
+    var targetSelect = document.forms['theForm'].elements['target_select'];
+    
+    if (!sourceSelect || !targetSelect) {
+        console.error('找不到选择框');
+        return;
+    }
+    
+    if (selectAll) {
+        // 全选逻辑：添加所有非禁用的选项
+        for (var i = 0; i < sourceSelect.options.length; i++) {
+            var option = sourceSelect.options[i];
+            if (!option.disabled && option.value) {
+                // 检查是否已存在
+                if (!isOptionExists(targetSelect, option.value)) {
+                    targetSelect.add(new Option(option.text, option.value));
+                }
+            }
+        }
+        console.log('全选添加完成');
+    } else {
+        // 单选逻辑：只添加选中的选项
+        var addedCount = 0;
+        for (var i = 0; i < sourceSelect.options.length; i++) {
+            if (sourceSelect.options[i].selected && sourceSelect.options[i].value) {
+                var option = sourceSelect.options[i];
+                // 检查是否已存在
+                if (!isOptionExists(targetSelect, option.value)) {
+                    targetSelect.add(new Option(option.text, option.value));
+                    addedCount++;
+                }
+            }
+        }
+        console.log('单选添加了 ' + addedCount + ' 个商品');
+    }
+}
+
+// 从右侧选择框移除商品
+function removeSelectedGoods(selectAll) {
+    var targetSelect = document.forms['theForm'].elements['target_select'];
+    
+    if (!targetSelect) {
+        console.error('找不到目标选择框');
+        return;
+    }
+    
+    if (selectAll) {
+        // 全删逻辑：清空所有选项
+        targetSelect.length = 0;
+        console.log('已清空所有已选商品');
+    } else {
+        // 单选删除逻辑：只删除选中的选项
+        var removedCount = 0;
+        for (var i = targetSelect.options.length - 1; i >= 0; i--) {
+            if (targetSelect.options[i].selected) {
+                targetSelect.remove(i);
+                removedCount++;
+            }
+        }
+        console.log('删除了 ' + removedCount + ' 个商品');
+    }
+}
+
+// 检查选项是否已存在
+function isOptionExists(selectElement, value) {
+    for (var i = 0; i < selectElement.options.length; i++) {
+        if (selectElement.options[i].value === value) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// 添加选项的辅助函数
+function addOption(selectElement, text, value, disabled) {
+    var option = new Option(text, value);
+    if (disabled) {
+        option.disabled = true;
+    }
+    selectElement.add(option);
+    return option;
+}
+
+// 显示错误信息
+function showError(message) {
+    alert(message);
+    
+    // 也可以更新页面上的错误显示区域
+    var errorElement = document.getElementById('search-error');
+    if (errorElement) {
+        errorElement.textContent = message;
+        errorElement.style.display = 'block';
+    }
+}
+
+// 選項卡：DOM 準備好後綁定，不依賴 Utils，直接以 id 切換
+function initArticleTabs() {
+    var tabbar = document.getElementById("tabbar-div");
+    if (!tabbar) return;
+    var tabIds = ["general-tab", "detail-tab", "goods-tab"];
+    var tableIds = ["general-table", "detail-table", "goods-table"];
+    function getTarget(e) { e = e || window.event; return e.target || e.srcElement || null; }
+    function showPanel(panelId) {
+        var i, tbl, isIE = typeof Browser !== "undefined" && Browser.isIE;
+        for (i = 0; i < tableIds.length; i++) {
+            tbl = document.getElementById(tableIds[i]);
+            if (tbl) tbl.style.display = (tableIds[i] === panelId) ? (isIE ? "block" : "table") : "none";
+        }
+        for (i = 0; i < tabIds.length; i++) {
+            var t = document.getElementById(tabIds[i]);
+            if (t) t.className = (tabIds[i] === panelId) ? "tab-front" : "tab-back";
+        }
+    }
+    tabbar.onmouseover = function(e) {
+        var obj = getTarget(e);
+        if (obj && obj.className === "tab-back") obj.className = "tab-hover";
+    };
+    tabbar.onmouseout = function(e) {
+        var obj = getTarget(e);
+        if (obj && obj.className === "tab-hover") obj.className = "tab-back";
+    };
+    tabbar.onclick = function(e) {
+        var obj = getTarget(e);
+        while (obj && obj !== tabbar) {
+            if (obj.id && (obj.id === "general-tab" || obj.id === "detail-tab" || obj.id === "goods-tab")) {
+                if (obj.className === "tab-front") return;
+                var panelId = obj.id.replace("-tab", "-table");
+                showPanel(panelId);
+                if (e.preventDefault) e.preventDefault();
+                return false;
+            }
+            obj = obj.parentNode;
+        }
+    };
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initArticleTabs);
+} else {
+    initArticleTabs();
+}
+
+function showNotice(objId) {
+    var obj = document.getElementById(objId);
+    if (obj) {
+        if (obj.style.display != "block") {
+            obj.style.display = "block";
+        } else {
+            obj.style.display = "none";
+        }
+    }
+}
+
+/**
+ * 选取上级分类时判断选定的分类是不是底层分类
+ */
+function catChanged() {
+    var obj = document.forms['theForm'].elements['article_cat'];
+    var cat_type = obj.options[obj.selectedIndex].getAttribute('cat_type');
+    if (cat_type == undefined) {
+        cat_type = 1;
+    }
+    
+    if ((obj.selectedIndex > 0) && (cat_type == 2 || cat_type == 4)) {
+        alert(not_allow_add);
+        obj.selectedIndex = 0;
+        return false;
+    }
+    return true;
+}
+
+// 表单提交前，确保已选商品被正确序列化
+function prepareGoodsSelection() {
+    var targetSelect = document.forms['theForm'].elements['target_select'];
+    var goodsIds = [];
+    
+    for (var i = 0; i < targetSelect.options.length; i++) {
+        if (targetSelect.options[i].value) {
+            goodsIds.push(targetSelect.options[i].value);
+        }
+    }
+    
+    // 创建或更新隐藏字段
+    var goodsInput = document.getElementById('selected_goods_ids');
+    if (!goodsInput) {
+        goodsInput = document.createElement('input');
+        goodsInput.type = 'hidden';
+        goodsInput.name = 'selected_goods_ids';
+        goodsInput.id = 'selected_goods_ids';
+        document.forms['theForm'].appendChild(goodsInput);
+    }
+    goodsInput.value = goodsIds.join(',');
+    
+    console.log('准备提交的商品ID:', goodsIds.join(','));
+    return true;
+}
+
+// 提交前強制把 UEditor 內容（含影片 output）同步到 textarea，確保儲存到資料庫
+function syncEditorToTextarea() {
+    try {
+        var ed = typeof UE !== 'undefined' && UE.getEditor('content');
+        var edEn = typeof UE !== 'undefined' && UE.getEditor('content_en');
+        if (ed && ed.isReady) {
+            var ta = document.forms['theForm'] && document.forms['theForm'].elements['content'];
+            if (ta) ta.value = ed.getContent(null, null, true);
+        }
+        if (edEn && edEn.isReady) {
+            var taEn = document.forms['theForm'] && document.forms['theForm'].elements['content_en'];
+            if (taEn) taEn.value = edEn.getContent(null, null, true);
+        }
+    } catch (e) { console.error('syncEditorToTextarea', e); }
+}
+var originalValidate = validate;
+validate = function() {
+    if (originalValidate()) {
+        syncEditorToTextarea();
+        return prepareGoodsSelection();
+    }
+    return false;
+};
+
+{/literal}
+</script>
+{include file="pagefooter.htm"}

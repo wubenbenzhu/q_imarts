@@ -1,0 +1,83 @@
+<!-- index_store_blocks.lbi -->
+<style>
+.index-2col-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin: 24px auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 8px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.index-2col-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 700px;
+}
+
+/* 左側欄位（上下分兩塊） */
+.col-left {
+  flex: 0 0 50%;
+  max-width: 640px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 右側欄位 */
+.col-right {
+  flex: 0 0 50%;
+  max-width: 640px;
+  min-width: 320px;
+}
+
+/* 卡片樣式 */
+.index-block {
+  background: #fffaf3;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+}
+
+/* ✅ 手機寬度才改為上下排 */
+@media (max-width: 640px) {
+  .index-2col-container {
+    flex-direction: column;
+    min-width: 100%;
+  }
+
+  .col-left,
+  .col-right {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+  }
+}
+</style>
+
+<div class="index-2col-wrapper">
+  <div class="index-2col-container">
+
+    <!-- 左欄：尺碼計算＋VIP公告（不再外包一層卡片） -->
+    <div class="col-left">
+      <!--{include file="library/index_sizecal_vipnewsadv.lbi"}-->
+    </div>
+
+    <!-- 右欄：編輯精選 -->
+    <div class="col-right">
+      <div class="index-block">
+        <!--{include file="library/index_editors_pick.lbi"}-->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+

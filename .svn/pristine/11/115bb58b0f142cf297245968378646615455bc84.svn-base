@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		 {insert_scripts files='../js/json2.js,../js/common.js,../js/transport.js,../themes/new_chaoliu/js/layer/layer.js'}
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<div class="btn add-product-btn" data-type="add">加入購物車</div>
+				<div class="btn submit-btn" data-type="submit"><a href="flow.php" class="btn submit-btn">立即結算</a></div>
+				<div class="page-cover">
+				<div onclick="javascript:window.history.back();return false;" class="iconfont icon-left"></div>
+					<div class="swiper-container">
+						<div class="swiper-wrapper">
+						 <!-- {foreach from=$pictures item=picture name=p_foreach}--><!--缩图开始-->
+							<div class="swiper-slide">
+								<img src="../../{$picture.img_url}" />
+							</div>
+						 <!--{/foreach}-->	
+						</div>
+						<div class="swiper-pagination"></div>
+					</div>
+				</div>
+				<div class="page-product-info">
+					<div class="title">{$goods.goods_name|escape:html}</div>
+					<div class="description">{$goods.goods_brief}</div>
+					<div class="price">
+					 <!-- {if $goods.min_price} -->
+					 <span class="main-color" id="price_zj">{$goods.min_price}起</span>
+						<span class="original-price">{$goods.market_price}</span>
+					 <!--{else}-->
+					 <span class="main-color" id="price_zj">{$goods.shop_price_formated}</span>
+						<span class="original-price">{$goods.market_price}</span>
+					 <!-- {/if} -->
+					</div>
+					
+				</div>
+				
+				<div class="activity-info">
+					<div class="title">本商品適用活動: </div>
+					<!-- {foreach from=$promotion item=item key=key name=names} 优惠活动-->
+                          <!-- {if $item.type eq "snatch"} -->
+                          <div class="item" ><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$lang.snatch}</a></div>
+                          <!-- {elseif $item.type eq "group_buy"} -->
+                          <div class="item" ><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$lang.group_buy}</a></div>
+                          <!-- {elseif $item.type eq "auction"} -->
+                          <div class="item" ><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$lang.auction}</a></div>
+                          <!-- {elseif $item.type eq "favourable"} -->
+                          <div class="item" ><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$item.act_name}</a></div>
+                          <!-- {/if} -->
+                <!-- {/foreach} -->
+                <!-- {foreach from=$volume_price_list item=price_list key=price_key name=name} --> 
+              		<div class="item" ><i class="iconfont icon-gift"></i> 滿{$price_list.number}件，立刻優惠<span class="main-color">{$price_list.format_price}</span>/件</div>
+              	<!-- {/foreach} -->
+				</div>
+				<br />
+				
+				
+				{include file='goods_fittings.html'}
+				
+				<div class="tab-nav">
+					<div class="item active" data-id="#tab-box1">圖文詳情</div>
+					<div class="item" data-id="#tab-box2">屬性</div>
+					<div class="item" data-id="#tab-box3">尺碼</div>
+					<div class="item" data-id="#tab-box4">評價({$comment_count})</div>
+				</div>
+				<div class="tab-container">
+					<div class="tab-box active" id="tab-box1">
+						<div class="gap">
+							{$goods.goods_desc}
+						</div>
+					</div>
+					<div class="tab-box" id="tab-box2">
+						<!-- {foreach from=$properties1 item=property_group} -->
+						<div class="attr-box">
+							{$property_group.group_name}
+						</div>
+						<!-- {foreach from=$property_group.spe item=spes} -->
+						<div class="attr-box">
+							<div class="name">{$spes.name}</div>
+							<div class="val"><!-- {foreach from=$spes.values item=val} -->[{$val.label|escape:html}] <!-- {/foreach}--> </div>
+						</div>
+						<!-- {/foreach}-->
+						<!-- {/foreach}-->
+						
+					</div>
+					<div class="tab-box" id="tab-box3">
+						<div class="gap">
+							<!--{if $goods.cm_img}-->
+                    <img src="../../{$goods.cm_img}" style="width: 100%;" />
+                    <!--{else}-->
+                    <img src="../../themes/new_chaoliu/images/23232.jpg" style="width: 100%;"/>
+                    <!--{/if}-->
+						</div>
+					</div>
+					<div class="tab-box" id="tab-box4">
+						{insert name='comments' type=$type id=$id}
+						<!-- 無評論
+							<div class="gap">
+								<h3 class="text-center">暫無評論</h3>
+							</div>
+						-->
+					</div>
+				</div>
+				<br />
+			
+				{insert name='history2'}
+				<br />
+				<br />
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		<div class="mask-modal addcart-modal">
+		<form action="javascript:" method="post" name="ECS_FORMBUY" id="ECS_FORMBUY" >
+			<i class="iconfont icon-close"></i>
+			<div class="content">
+				<div class="add-product">
+					<div class="img-list">
+						<a href="#" class="cover" style="background-image: url('../../{$pictures.0.img_url}');"></a>
+						<div class="thumbnail-list">
+						 <!-- {foreach from=$pictures item=picture name=p_foreach}--><!--缩图开始-->
+							<div class="thumbnail-box {if $smarty.foreach.p_foreach.iteration eq 1}active{/if}" style="background-image: url('../../{$picture.img_url}');"></div>
+							<!--{/foreach}-->
+						</div>
+					</div>
+					<div class="add-product-info">
+						<div class="title">{$goods.goods_name|escape:html}</div>
+						<!-- {if $goods.min_price} -->
+						<div class="price"><span class="num" id="price_zjs">{$goods.min_price}起</span> <span class="original-price">{$goods.market_price}</span></div>
+						<!--{else}-->
+						<div class="price"><span class="num" id="price_zjs">{$goods.shop_price_formated}</span> <span class="original-price">{$goods.market_price}</span></div>
+						<!-- {/if} -->
+						<br />
+						<div class="product-type" id="suxing">
+							<!-- {foreach from=$specification item=spec key=spec_key} -->
+							<div class="type-list">
+								{$spec.name}:
+								 <!-- {if $spec.attr_type eq 1} --> 
+								<span class="type-content">
+								<!-- {foreach from=$spec.values item=value key=key} -->
+									<span {if $value.css == 1}class="active"{/if} {if $value.xianshi neq 1}class="disable"{/if}  {if $value.xianshi eq 1} onclick="changeP('spec_{$spec_key}','{$value.id}','{$value.label}',this,{$value.id},{$spec_key},{if $value.price} '{$value.format_price}'{else}0{/if})"{/if}>{$value.label}</span> 
+								<input style="display:none" id="spec_value_{$value.id}" type="radio" name="spec_{$spec_key}" value="{$value.id}" {if $value.css == 1}checked{/if} />
+								<!-- {/foreach} -->
+								</span>
+								 <!-- {/if} --> 
+							</div>
+							 <!-- {/foreach} -->
+							
+						</div>
+						<input type="hidden" id="area_rate_code_t" value="{$area_rate_code_t}"/>
+						 <!-- {foreach from=$specification item=spec key=spec_key} -->
+                      <input type="hidden" name="jiushuxing_{$spec_key}"  id="jiushuxing_{$spec_key}" value="">
+					  <span id="value_{$spec_key}" style="display:none"><!-- {foreach from=$spec.values item=value key=key} -->{if $value.css==1} {$value.label}{/if} <!-- {/foreach} --></span>
+					  <!-- {/foreach} -->
+						<div class="text-right">
+							<div class="pull-left num-box">
+								<span class="minus" onClick="onjian()"><i class="iconfont icon-minus"></i></span>
+								<span> <input type="num" name="number" value="1" min="1" id="g_num"></span>
+								<span class="plus" onClick="onjia()"><i class="iconfont icon-plus"></i></span>
+							</div>
+							<button class="btn btn-md" onclick="addToCart_new({$goods.goods_id})" id="jrgc">加入購物車</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			</form>
+			<!-- content -->
+		</div>
+		<!-- 弹出框 -->
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			var page_cover = new Swiper('.page-cover .swiper-container', {
+			    speed: 400,
+			    autoHeight: true,
+			    slidesPerView: 'auto',
+			    centeredSlides: true,
+			    pagination: {
+			        el: '.swiper-pagination',
+			        type: 'fraction',
+			    },
+			    autoplay: {
+			      delay: 5000
+			    }
+			   
+			});
+			
+			
+			$(document).on('click','.add-product-btn',function(){
+				openModal($('.addcart-modal'));
+			})
+			
+			
+			$(document).on('touchend','.tab-nav .item',function(){
+				var tid =$(this).attr('data-id');
+				if(!$(this).hasClass('active')){
+					$('.tab-nav .item').removeClass('active');
+					$(this).addClass('active');
+					$('.tab-box').removeClass('active');
+					$(tid).addClass('active');
+				}
+				
+			})
+			
+			
+	
+			
+		})
+		
+		
+		function onjian()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	  if(value>=2)
+	  {
+	  	value = value-1;
+	  }
+	  document.getElementById('g_num').value = value;
+  }
+  function onjia()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	 
+	  	value = value+1;
+	  
+	  document.getElementById('g_num').value = value;
+  }
+  var goodsId = {$goods_id};
+  onload = function()
+  {
+	  //chea_attr_value();
+      changePrice();
+  }
+  /**
+ * 点选可选属性或改变数量时修改商品价格的函数
+ */
+function changePrice(d)
+{
+	 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+  
+  var spec_arr = new Array();
+  var j = 0;
+  var t = 1;
+  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+
+    var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+
+    if (prefix == 'jiushuxing_')
+    {
+      spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+	
+      
+	  if(spec_arr[j] == "")
+		{
+			t = 0;
+		}
+		j++ ;
+    }
+	
+  }
+  if(t == 1)
+  {
+	 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+   
+  }
+}
+  
+ document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+
+  
+	Ajax.call('goods.php', 'act=price&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr, changePriceResponse, 'GET', 'JSON');
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	  
+	 
+	 
+	
+	 document.forms['ECS_FORMBUY'].elements['number'].value = res.qty;
+	if(res.goods_number!=0){
+		var num=res.goods_number;
+	}else{
+		var num="<font color='red'>{$lang.stock_up}</font>";
+	}
+
+	
+
+	
+	
+
+	
+	
+	if (document.getElementById('g_num'))
+	  document.getElementById('g_num').innerHTML = num;
+    if (document.getElementById('price_zj'))
+	{
+	  document.getElementById("price_zj").innerHTML = res.resultzk_price;
+	 }
+	 if(res.result_rank_p == 1)
+	 {	
+	 	//document.getElementById("rank_list_price").innerHTML = res.result_rank_mes;
+	 }
+	  if(res.message_pan==1)
+	{
+	document.getElementById('suxing').innerHTML = res.message_t;
+	}
+	
+	
+  }
+   
+   $("#ljgm").val("立即購買");
+	  $("#jrgc").val("加入購物車");
+}
+
+function changeP(b, c, v,t,d,lx,jiage) {
+	document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+	var frm=document.forms['ECS_FORMBUY'];
+	var cur_id="";
+	var spec_id="";
+    document.getElementById('spec_value_' + c).checked=true;
+	
+	
+	
+	for (var i = 0; i < frm.elements[b].length; i++) {
+		cur_id=frm.elements[b][i].id.substr(11);
+       
+		if (frm.elements[b][i].checked)
+		{
+		   
+		}
+    }
+	
+var area_rate_code_t = document.getElementById('area_rate_code_t').value;
+	spec_id=b.substr(5);
+	if(jiage.length>3)
+	jiage1 = jiage.substr(3,jiage.length);
+	
+	if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+	{
+		if(jiage1=='$0.00')
+		{
+		v = v;
+		}else
+		{
+			
+		}
+	}else{
+		v = v;
+		}
+	document.getElementById('value_' + spec_id).innerHTML=v;
+	chea_attr_value();
+	changePrice(d);
+
+}
+function chea_attr_value(){
+	var i=0;
+	{foreach from=$specification item=spec key=spec_key}
+		var val = document.getElementById("value_{$spec_key}").innerHTML;
+		val   =   val.replace(/\s+/g,"");  
+		if(val.length == 0){
+			i=1;
+		}
+	{/foreach}
+
+	if(i){
+		
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}else{
+		document.getElementById("jrgc").style.background = "#ef441b;";
+		document.getElementById("jrgc").disabled = "";
+	}
+}
+	</script>
+
+</html>

@@ -1,0 +1,7 @@
+<div class="banner-box">
+  <div id="sliderA" class="slider"> 
+    <!--{foreach from=$ad_hds item=index} --> 
+    <a href="{$index.ad_link}"><img src="{$index.ad_code}" alt="{$index.ad_name}"></a> <a href="{$index.ad_link}"><img src="{$index.ad_code}" alt="{$index.ad_name}"></a> 
+    <!--{/foreach}--> 
+  </div>
+</div>

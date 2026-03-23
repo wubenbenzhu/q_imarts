@@ -1,0 +1,408 @@
+<div class="activity-list">
+					<div class="index-title index-title_left">
+							<i class="iconfont icon-activity"></i> 限時活動
+						</div>
+						
+						<!--{foreach from=$activity_show_all item=activity_show name=name}-->
+						
+					<div class="product1">
+
+<div class="activity-box">
+		                  <div class="content">
+    <div class="activity_indextitle">
+		                    <div class="title"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="title">{$activity_show.act_name}</a></div>
+							
+		                   <!--{if $activity_show.time_online eq 1}--> <div class="time">活動時間：{$activity_show.start_time}~{$activity_show.end_time}</div> <!--{else}--><!--{/if}-->
+						   <div class="title"><a style="color: #f26746;" href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" >查看更多&gt;&gt;</a></div>
+    </div>
+
+<div class="mt-1"></div>
+		                    		                    <div class="no-cover">
+														<!--{foreach from=$activity_show.goods_list item=goods_list_img name=goods_list_imgs}-->
+		                    		                      <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('./.././{$goods_list_img.goods_thumb}')"></a>
+														  <!--{/foreach}-->
+		                    		                    </div>
+		                    		                  </div>
+
+
+
+
+		                </div>
+                        
+                        
+                        
+                        
+                        <div class="mt-1"></div>
+                        
+                        
+                        <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+<!-- {if $smarty.foreach.name.index%2==0}-->
+						<div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+	<!--{if $activity_show.i}-->
+	<!--{foreach from=$activity_show.goods_list1 item=goods_list1 name=name1}-->
+      <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><img src="./.././{$goods_list1.goods_thumb}"></a></div>
+	  <!--{/foreach}-->
+	  <!--{else}-->
+	  <!--{foreach from=$activity_show.goods_list item=goods_list name=name3}-->
+      <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><img src="./.././{$goods_list.goods_thumb}"></a></div>
+	  <!--{/foreach}-->
+	  <!--{/if}-->
+      
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+						<!--{else}-->
+						
+						<!--{/if}-->
+                            
+							 
+<!--{foreach from=$activity_show.goods_list1 item=goods_list1 name=name1}-->
+
+							<div class="product-box">
+								<a href="{$goods_list1.url}" class="cover" style="background-image:url(./.././{$goods_list1.goods_thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods_list1.url}" class="title">{$goods_list1.goods_name|escape:html}</a>
+									<div class="act">
+									 										<!-- {foreach from=$goods_list1.shop_price_c_z item=shop_price_c_z} -->
+										<p>混選{$shop_price_c_z.zk_s}件 每件{$shop_price_c_z.shop}起</p>
+										<!--{/foreach}--> 
+										<!-- {foreach from=$activity_show.total item=shop_price_c_total} -->
+			                            <p>混選{$shop_price_c_total.buy}件 每件{$shop_price_c_total.pj_price}起</p>
+			                            <!--{/foreach}-->
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods_list1.goods_id})"></i></div>
+										<span class="original-price">
+				                             {$goods_list1.shop_price} 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  <!--{/foreach}-->                           							
+                             
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+<!-- {if $smarty.foreach.name.index%2==0}-->
+						
+						<!--{else}-->
+						<div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+     <!--{if $activity_show.i}-->
+	<!--{foreach from=$activity_show.goods_list2 item=goods_list2 name=name2}-->
+      <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><img src="./.././{$goods_list2.goods_thumb}"></a></div>
+	  <!--{/foreach}-->
+	  <!--{else}-->
+	  <!--{foreach from=$activity_show.goods_list item=goods_list name=name3}-->
+      <div class="swiper-slide1"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><img src="./.././{$goods_list.goods_thumb}"></a></div>
+	  <!--{/foreach}-->
+	  <!--{/if}-->
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+						<!--{/if}-->
+														
+                            														 
+<!--{foreach from=$activity_show.goods_list2 item=goods_list2 name=name2}-->
+
+							<div class="product-box">
+								<a href="{$goods_list2.url}" class="cover" style="background-image:url(./.././{$goods_list2.goods_thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods_list2.url}" class="title">{$goods_list2.goods_name|escape:html}</a>
+									<div class="act">
+									 										<!-- {foreach from=$goods_list2.shop_price_c_z item=shop_price_c_z} -->
+										<p>混選{$shop_price_c_z.zk_s}件 每件{$shop_price_c_z.shop}起</p>
+										<!--{/foreach}--> 
+										<!-- {foreach from=$activity_show.total item=shop_price_c_total} -->
+			                            <p>混選{$shop_price_c_total.buy}件 每件{$shop_price_c_total.pj_price}起</p>
+			                            <!--{/foreach}-->
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods_list2.goods_id})"></i></div>
+										<span class="original-price">
+				                             {$goods_list2.shop_price} 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						 
+  <!--{/foreach}-->   
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+                
+                
+</div> 
+<br/>
+<!--{/foreach}-->
+
+					<!-- activity-list -->
+			
+<!--{if $promote_goods_list}-->  
+			<div class="product1">
+
+<div class="activity-box">
+		                  <div class="content">
+    <div class="activity_indextitle">
+		                    <div class="title"><a href="./promote.php" class="title">限時促銷</a></div>
+		                    <div class="time">活動時間：{$promote_goods_listones.gmt_start_time}~{$promote_goods_listones.gmt_end_time} </div>
+							<div class="title"><a style="color: #f26746;" href="./promote.php" >查看更多&gt;&gt;</a></div>
+    </div>
+
+<div class="mt-1"></div>
+		                    		                    <div class="no-cover">
+														<!--{foreach from=$promote_goods_list_image item=promote_goods_list name=name}-->
+														
+		                    		                      <a href="./promote.php" class="item cover" style="background-image:url('./.././{$promote_goods_list.thumb}')"></a>
+														
+		                    		                     <!--{/foreach}-->
+		                    		                    </div>
+		                    		                  </div>
+
+
+
+
+		                </div>
+                        
+                        
+                        
+                        
+                        <div class="mt-1"></div>
+                        
+                        
+                        <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+                            
+							 
+<!--{foreach from=$promote_goods_listtow item=goods2 name=name2}-->
+
+							<div class="product-box ">
+								<a href="{$goods2.url}" class="cover" style="background-image:url(./.././{$goods2.thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods2.url}" class="title">{$goods2.name}</a>
+									<div class="act">
+									 										<p>{$goods2.promote_price}起</p>
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods2.id})"></i></div>
+										<span class="original-price">
+				                            {$goods2.shop_price}
+				                        </span>
+									</div>
+								</div>
+							</div>
+                          
+						  <!--{/foreach}-->
+                            							
+                             
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+
+<div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+	<!--{if $promote_goods_listtow}-->
+	<!--{foreach from=$promote_goods_listtow item=goods name=name}-->
+      <div class="swiper-slide1"><a href="{$goods.url}"><img src="./.././{$goods.thumb}"></a></div>
+	   <!--{/foreach}-->
+	   <!--{else}-->
+	   <!--{foreach from=$promote_goods_listone item=goods name=name}-->
+      <div class="swiper-slide1"><a href="{$goods.url}"><img src="./.././{$goods.thumb}"></a></div>
+	   <!--{/foreach}-->
+	   <!--{/if}-->
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./promote.php" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+							 <!--{foreach from=$promote_goods_listone item=goods1 name=name1}-->
+														
+                            							<div class="product-box ">
+								<a href="{$goods1.url}" class="cover" style="background-image:url(./.././{$goods1.thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods1.url}" class="title">{$goods1.name}</a>
+									<div class="act">
+										 										<p>{$goods1.promote_price}起</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods1.id})"></i></div>
+										<span class="original-price">
+				                            {$goods1.shop_price}
+				                        </span>
+									</div>
+								</div>
+							</div>
+                            <!--{/foreach}-->							
+                             
+						</div>
+											</div>
+				
+				</div>
+                
+                
+</div>
+<br/>
+  <!--{/if}-->
+<!--{if $volume_goods_list}-->  
+		<div class="product1">
+
+<div class="activity-box">
+		                  <div class="content">
+    <div class="activity_indextitle">
+		                    <div class="title"><a href="./volume.php" class="title">團購件數優惠</a></div>
+		                    <div class="time">活動時間：{$volume_goods_list1.volume_start_date}~{$volume_goods_list1.volume_end_date} </div>
+							<div class="title"><a style="color: #f26746;" href="./volume.php" >查看更多&gt;&gt;</a></div>
+    </div>
+
+<div class="mt-1"></div>
+		                    		                    <div class="no-cover">
+														<!--{foreach from=$volume_goods_list_image item=goods name=name}-->
+	
+	<a href="{$goods.url}" class="item cover" style="background-image:url('./.././{$goods.goods_thumb}')"></a>
+	 
+	  <!--{/foreach}-->
+		                    		                    </div>
+		                    		                  </div>
+
+
+
+
+		                </div>
+                        
+                        
+                        
+                        
+                        <div class="mt-1"></div>
+                        
+                        
+                        <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+                            <div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+	<!--{foreach from=$volume_goods_list item=goods name=name}-->
+      <div class="swiper-slide1"><a href="{$goods.url}"><img src="./.././{$goods.goods_thumb}"></a></div>
+	   <!--{/foreach}-->
+      
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="./volume.php" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+							 
+
+<!--{foreach from=$volume_goods_listone item=goods1 name=name1}-->
+							
+                          
+						  <div class="product-box ">
+								<a href="{$goods1.url}" class="cover" style="background-image:url(.././{$goods1.goods_thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods1.url}" class="title">{$goods1.goods_name}</a>
+									<div class="act"><!--{foreach from=$goods1.volume_list item=volume key=volume_key}-->
+										<p>買{if $volume.attr}同款{$volume.attr}{/if} {$volume.num} 件，單價：{$volume.price}</p>
+										<!-- {/foreach} --> 
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods1.goods_id})"></i></div>
+										<span class="original-price">
+				                            {$goods1.shop_price} 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                            							
+                     <!--{/foreach}-->        
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+														
+                            							
+<!--{foreach from=$volume_goods_listtow item=goods2 name=name2}-->
+							
+                          
+						  <div class="product-box ">
+								<a href="{$goods2.url}" class="cover" style="background-image:url(.././{$goods2.goods_thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods2.url}" class="title">{$goods2.goods_name}</a>
+									<div class="act"><!--{foreach from=$goods2.volume_list item=volume key=volume_key}-->
+										<p>買{if $volume.attr}同款{$volume.attr}{/if} {$volume.num} 件，單價：{$volume.price}</p>
+										<!-- {/foreach} --> 
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods2.goods_id})"></i></div>
+										<span class="original-price">
+				                            {$goods2.shop_price} 
+				                        </span>
+									</div>
+								</div>
+							</div>
+                            							
+                     <!--{/foreach}-->    
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+                
+                
+</div>
+<!--{/if}-->
+<br/>	
+			</div>

@@ -1,0 +1,8619 @@
+<?php
+
+/**
+ * ECSHOP 商品管理程序
+ * ============================================================================
+ * * 版权所有 2005-2012 上海商派网络科技有限公司，并保留所有权利。
+ * 网站地址: http://www.ecshop.com；
+ * ----------------------------------------------------------------------------
+ * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和
+ * 使用；不允许对程序代码以任何形式任何目的的再发布。
+ * ============================================================================
+ * $Author: liubo $
+ * $Id: goods.php 17217 2011-01-19 06:29:08Z liubo $
+ */
+
+define('IN_ECS', true);
+
+require(dirname(__FILE__) . '/includes/init.php');
+require_once(ROOT_PATH . 'includes/lib_goods.php');
+require_once(ROOT_PATH . '/' . ADMIN_PATH . '/includes/lib_goods.php');
+include_once(ROOT_PATH . '/includes/cls_image.php');
+$image = new cls_image($_CFG['bgcolor']);
+$exc = new exchange($ecs->table('goods'), $db, 'goods_id', 'goods_name');
+
+/*$sql = " SELECT * FROM ".$ecs->table('product_code')." group by goods_id ";
+$testall = $db->getAll($sql);
+foreach ($testall as $k=>$v)
+{
+	backup_product($v['goods_id']);
+}*/
+
+/*------------------------------------------------------ */
+//-- 商品列表，商品回收站
+/*------------------------------------------------------ */
+
+if ($_REQUEST['act'] == 'list' || $_REQUEST['act'] == 'trash')
+{
+	
+    admin_priv('goods_manage');
+    $areaname_list =  areaname_list();
+    $cat_id = empty($_REQUEST['cat_id']) ? 0 : intval($_REQUEST['cat_id']);
+    $code   = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+    $suppliers_id = isset($_REQUEST['suppliers_id']) ? (empty($_REQUEST['suppliers_id']) ? '' : trim($_REQUEST['suppliers_id'])) : '';
+    $is_on_sale = isset($_REQUEST['is_on_sale']) ? ((empty($_REQUEST['is_on_sale']) && $_REQUEST['is_on_sale'] === 0) ? '' : trim($_REQUEST['is_on_sale'])) : '';
+
+    $handler_list = array();
+    $handler_list['virtual_card'][] = array('url'=>'virtual_card.php?act=card', 'title'=>$_LANG['card'], 'img'=>'icon_send_bonus.gif');
+    $handler_list['virtual_card'][] = array('url'=>'virtual_card.php?act=replenish', 'title'=>$_LANG['replenish'], 'img'=>'icon_add.gif');
+    $handler_list['virtual_card'][] = array('url'=>'virtual_card.php?act=batch_card_add', 'title'=>$_LANG['batch_card_add'], 'img'=>'icon_output.gif');
+
+    if ($_REQUEST['act'] == 'list' && isset($handler_list[$code]))
+    {
+        $smarty->assign('add_handler',      $handler_list[$code]);
+    }
+
+    /* 供货商名 */
+    $suppliers_list_name = suppliers_list_name();
+    $suppliers_exists = 1;
+    if (empty($suppliers_list_name))
+    {
+        $suppliers_exists = 0;
+    }
+    $smarty->assign('is_on_sale', $is_on_sale);
+    $smarty->assign('suppliers_id', $suppliers_id);
+    $smarty->assign('suppliers_exists', $suppliers_exists);
+    $smarty->assign('suppliers_list_name', $suppliers_list_name);
+    $smarty->assign('suppliers_list_name_fc',$suppliers_list_name);
+    unset($suppliers_list_name, $suppliers_exists);
+
+    /* 模板赋值 */
+    $goods_ur = array('' => $_LANG['01_goods_list'], 'virtual_card'=>$_LANG['50_virtual_card_list']);
+    $ur_here = ($_REQUEST['act'] == 'list') ? $goods_ur[$code] : $_LANG['11_goods_trash'];
+    $smarty->assign('ur_here', $ur_here);
+    $smarty->assign('areaname_list',$areaname_list);
+    $smarty->assign('areaname_list_sl',$areaname_list);
+    $smarty->assign('area_shop_price',area_exchange_rate_list( ));
+    $action_link = ($_REQUEST['act'] == 'list') ? add_link($code) : array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+    $smarty->assign('action_link',  $action_link);
+    $smarty->assign('code',     $code);
+    $smarty->assign('cat_list',     cat_list(0, $cat_id));
+    $smarty->assign('brand_list',   get_brand_list());
+    $smarty->assign('rate_list',   get_rates_list());
+    $smarty->assign('intro_list',   get_intro_list());
+    $smarty->assign('lang',         $_LANG);
+    $smarty->assign('list_type',    $_REQUEST['act'] == 'list' ? 'goods' : 'trash');
+    $smarty->assign('use_storage',  empty($_CFG['use_storage']) ? 0 : 1);
+
+    $suppliers_list = suppliers_list_info(' is_check = 1 ');
+    $suppliers_list_count = count($suppliers_list);
+    $smarty->assign('suppliers_list', ($suppliers_list_count == 0 ? 0 : $suppliers_list)); // 取供货商列表
+
+    $goods_list = goods_list($_REQUEST['act'] == 'list' ? 0 : 1, ($_REQUEST['act'] == 'list') ? (($code == '') ? 1 : 0) : -1);
+
+    $smarty->assign('goods_list',   $goods_list['goods']);
+    //var_dump($goods_list['goods']);
+    $smarty->assign('filter',       $goods_list['filter']);
+    $smarty->assign('record_count', $goods_list['record_count']);
+    $smarty->assign('page_count',   $goods_list['page_count']);
+    $smarty->assign('full_page',    1);
+
+    /* 排序标记 */
+    $sort_flag  = sort_flag($goods_list['filter']);
+    $smarty->assign($sort_flag['tag'], $sort_flag['img']);
+
+    /* 获取商品类型存在规格的类型 */
+    $specifications = get_goods_type_specifications();
+    $smarty->assign('specifications', $specifications);
+
+    /*获取按商品的现金卷*/
+    $sql = "SELECT * FROM " .$GLOBALS['ecs']->table('bonus_type'). " where send_type in (1,4) ORDER BY type_id";
+    $bonus_list = $db->getAll($sql);
+    $smarty->assign('bouns_list',   $bonus_list);
+    $bn_list=array();
+    foreach($bonus_list as $vb){
+        if($vb['send_type']==4){
+            $bn_list[$vb['type_id']]=$vb['type_name'].$vb['type_money']."%";
+        }else{
+            $bn_list[$vb['type_id']]=$vb['type_name'].$vb['type_money'];
+        }
+    }
+    $volume_price_list = array('0'=>array('number'=>'','price'=>''));
+    $smarty->assign('volume_price_list', $volume_price_list);
+    $smarty->assign('bn_list',   $bn_list);//搜索選項
+    /* 显示商品列表页面 */
+    assign_query_info();
+    $htm_file = ($_REQUEST['act'] == 'list') ?
+        'goods_list.htm' : (($_REQUEST['act'] == 'trash') ? 'goods_trash.htm' : 'group_list.htm');
+    $smarty->display($htm_file);
+}
+
+
+/*------------------------------------------------------ */
+//-- 商品價格頁面
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'add_price')
+{
+
+    include_once(ROOT_PATH . 'includes/fckeditor/fckeditor.php'); // 包含 html editor 类文件
+
+
+    $code = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+    $area_rate_id = empty($_REQUEST['area_exchange'])? 0 : intval($_REQUEST['area_exchange']);
+    $code=$code=='virual_card' ? 'virual_card': '';
+    if ($code == 'virual_card')
+    {
+        admin_priv('virualcard'); // 检查权限
+    }
+    else
+    {
+        admin_priv('goods_manage'); // 检查权限
+    }
+    if($area_rate_id > 0)
+    {
+        $sql = "select areaid, areaname from ".$ecs->table('area')." where AreaExchangeRateId = ".$area_rate_id;
+        $res = $db->getAll($sql);
+        $smarty->assign('area_list',$res);
+        $smarty->assign('area_list_d',$res);
+    }
+    /* 商品信息 */
+    $sql = "SELECT * FROM " . $ecs->table('goods') . " WHERE goods_id = '$_REQUEST[goods_id]'";
+    $goods = $db->getRow($sql);
+    /*单选店铺或地区*/
+    if(isset($_REQUEST['radio_area']))
+    {
+
+        //店售價
+        $shop_price_area = price_area_list(" WHERE price_type='shop_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id = '$_REQUEST[goods_id]'");
+
+        //市场价
+        $market_price_area = price_area_list(" WHERE price_type='market_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id = '$_REQUEST[goods_id]'");
+
+        //促销价
+        $promote_price_area = price_area_list(" WHERE price_type='promote_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id = '$_REQUEST[goods_id]'");
+        //贈送消費積分數
+        $give_integral_area = price_area_list(" WHERE price_type='give_integral' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id = '$_REQUEST[goods_id]'");
+        //贈送等級積分數
+        $rank_integral_area = price_area_list(" WHERE price_type='rank_integral' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id = '$_REQUEST[goods_id]'");
+        //積分購買金額
+        $integral_area1 = price_area_list(" WHERE price_type='integral' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id = '$_REQUEST[goods_id]'");
+        if($_REQUEST['radio_area'] ==0)
+        {
+            $smarty->assign('dqarea','checked="checked"');
+        }else
+        {
+            $smarty->assign('areadx',$_REQUEST['radio_area']);
+        }
+    }
+    /*单选店铺或地区*/
+    $gmtime = gmtime();
+    /*团购操作*/
+    $tsql = "SELECT act_id FROM ".$ecs->table('goods_activity').' WHERE goods_id='.$_REQUEST['goods_id']." AND end_time >= '$gmtime'";
+    $tlist = $db->getAll($tsql);
+    $tmes_list = array();
+    foreach ($tlist as $k=>$v)
+    {
+        $tmes_list[$k] = group_buy_info($v['act_id']);
+    }
+    if(empty($tlist))
+    {
+        $tmes_list = array();
+    }else{
+        /* 對換成地區價 */
+        if($area_rate_id > 0)
+        {
+            foreach($tmes_list as $ke=>$val){
+                foreach($val['price_ladder'] as $kel=>$vp){
+                    $tmes_area = price_area_list(" WHERE price_type='group_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND hd_id='".$val['act_id']."' AND num='".$vp['amount']."'AND goods_id = '$_REQUEST[goods_id]'");
+                    if(isset($tmes_area['price']))
+                    {
+                        $val['price_ladder'][$kel]['price'] = $tmes_area['price'];
+                        $val['price_ladder'][$kel]['fen_cheng'] =  $tmes_area['fen_cheng'];
+                        $val['price_ladder'][$kel]['fenchengtype'] = $tmes_area['fencheng_type'];
+                        $val['price_ladder'][$kel]['jx_fc'] = $tmes_area['achievements'];
+                        $val['price_ladder'][$kel]['jxtype'] = $tmes_area['achievements_type'];
+
+                    }else
+                    {
+                        $val['price_ladder'][$kel]['price'] = price_format_huo($vp['price'],$area_rate_id);
+                        $val['price_ladder'][$kel]['fen_cheng'] =  $goods['fen_cheng'];
+                        $val['price_ladder'][$kel]['fenchengtype'] = $goods['fenchengtype'];
+                        $val['price_ladder'][$kel]['jx_fc'] = 0;
+                        $val['price_ladder'][$kel]['jxtype'] = 1;
+                    }
+                }
+
+                $tmes_list[$ke]=$val;
+                $tmes_area_bz = price_area_list(" WHERE price_type='group_price_deposit' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND hd_id='".$val['act_id']."'");
+                if(isset($tmes_area_bz['price']))
+                {
+                    $tmes_list[$ke]['deposit'] = $tmes_area_bz['price'];
+
+
+                }else
+                {
+                    $tmes_list[$ke]['deposit']= price_format_huo($val['deposit'], $area_rate_id);
+                }
+            }
+        }
+    }
+
+    $smarty->assign('tmes_list',$tmes_list);
+    /*团购操作*/
+
+    /*地区列表*/
+    $area_exchange_rate = area_exchange_rate_list();
+    foreach ($area_exchange_rate as $k=>$v)
+    {
+        $area_exchange_rate[$k]['area_list'] = areaname_list(" WHERE AreaExchangeRateId='".$v['area_exchange_rate_id']."'");
+        if($area_rate_id == $v['area_exchange_rate_id'])
+        {
+            $area_exchange_rate[$k]['on_check'] = 1;
+        }else
+        {
+            $area_exchange_rate[$k]['on_check'] = 0;
+        }
+    }
+
+    $smarty->assign('area_exchange_rate',$area_exchange_rate);
+
+    $areaname_list =  areaname_list();
+    $areaname_list_sl = $areaname_list;
+    $areaname_online = area_exchange_rate_list();
+
+
+
+    $sqlarea = "SELECT promote_areaid,area_shop_price FROM ".$ecs->table('goods') ." WHERE goods_id=".$_REQUEST['goods_id'];
+    $listarea_string = $db->getRow($sqlarea);
+    $listarea = explode(',', $listarea_string['promote_areaid']);
+    foreach ($listarea as $key=>$value)
+    {
+
+        foreach ($areaname_list as $k=>$v)
+        {
+            if($v['areaid'] == $value)
+            {
+                $areaname_list[$k]['check_on'] = 1;
+            }
+        }
+    }
+
+    $listarea = explode(',', $listarea_string['area_shop_price']);
+    foreach ($listarea as $key=>$value)
+    {
+
+        foreach ($areaname_online as $k=>$v)
+        {
+            if($v['area_exchange_rate_id'] == $value)
+            {
+                $areaname_online[$k]['check_on'] = 1;
+            }
+        }
+    }
+
+    $sqlarea = "SELECT volume_areaid FROM ".$ecs->table('volume_price') ." WHERE goods_id=".$_REQUEST['goods_id'].' AND product_sn=0';
+
+    $listarea_string = $db->getRow($sqlarea);
+    $listarea = explode(',', $listarea_string['volume_areaid']);
+    foreach ($listarea as $key=>$value)
+    {
+
+        foreach ($areaname_list_sl as $k=>$v)
+        {
+            if($v['areaid'] == $value)
+            {
+                $areaname_list_sl[$k]['check_on'] = 1;
+            }
+        }
+    }
+
+    /*對換對應貨幣價格*/
+    $sql="select * from ".$ecs->table('currencies')." where area_exchange_rate_id = 0 and default_currency = 0";
+    $currencies_list = $db->getAll($sql);
+    $currencies_code="&nbsp&nbsp&nbsp";
+    foreach ($currencies_list as $v){
+        $currencies_code.=$v['title']."(".number_format($goods['shop_price']*$v['rate'],2).")  &nbsp&nbsp&nbsp&nbsp";
+    }
+    $smarty->assign('currencies_code',$currencies_code);
+    $smarty->assign('default_price',price_format($goods['shop_price']));
+
+    $group_goods_list   = get_group_goods($goods['goods_id']); // 配件
+
+    /* 對換成地區價 */
+    if($area_rate_id > 0){
+        foreach($group_goods_list as $k=>$v){
+            $group_goods_area = price_area_list(" WHERE price_type='pei_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND hd_id='".$v['goods_id']."'");
+            if(isset($group_goods_area['price']))
+            {
+                $v['goods_price'] = $group_goods_area['price'];
+                $v['fen_cheng'] = $group_goods_area['fen_cheng'];
+                $v['fenchengtype'] = $group_goods_area['fencheng_type'];
+                $v['jx_fc'] = $group_goods_area['achievements'];
+                $v['jxtype'] = $group_goods_area['achievements_type'];
+
+            }else
+            {
+                $v['goods_price'] = price_format_huo($v['goods_price'],$area_rate_id);
+                $v['fen_cheng'] = $goods['fen_cheng'];
+                $v['fenchengtype'] = $goods['fenchengtype'];
+                $v['jx_fc'] = 0;
+                $v['jxtype'] = 1;
+            }
+            $group_goods_list[$k]=$v;
+        }
+    }
+    //var_dump($group_goods_list);
+    /* 创建 html editor */
+    create_html_editor('goods_desc', $goods['goods_desc']);
+    $smarty->assign('areaname_online',$areaname_online);
+    $smarty->assign('areaname_list',$areaname_list);
+
+    $volume_price_list = array();
+    $volume_price_list_sn = array();
+    if(isset($_REQUEST['goods_id']))
+    {
+        $volume_price_list = price_area_lists(" WHERE price_type='volume_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id='".$_REQUEST['goods_id']."'");
+
+        if (isset($volume_price_list[0]['price']))
+        {
+
+
+        }else
+        {
+            $volume_price_list = array('0'=>array('num'=>'','price'=>'','fen_cheng'=>$goods['fen_cheng'],'achievements'=>0));
+        }
+        $volume_price_list_sn = price_area_lists(" WHERE price_type='sn_volume_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND goods_id='".$_REQUEST['goods_id']."'");
+
+        if (isset($volume_price_list_sn[0]['price']))
+        {
+
+
+        }else
+        {
+            $volume_price_list_sn = array('0'=>array('num'=>'','price'=>'','fen_cheng'=>$goods['fen_cheng'],'achievements'=>0));
+        }
+    }
+
+
+    $smarty->assign('volume_price_list', $volume_price_list);//商品数量优惠
+    $smarty->assign('volume_price_list_sn', $volume_price_list_sn);//货品数量优惠
+    $smarty->assign('areaname_list_sl',$areaname_list_sl);
+
+
+
+    /*取得屬性列表*/
+    $sql="select product_sn,warn_number, goods_attr from ".$ecs->table('products')." where goods_id = ".$goods['goods_id']." and product_status = 1 AND areaid='".$_REQUEST['radio_area']."' group by product_sn";
+    
+    $attrs_list = $db->getAll($sql);
+    if($attrs_list){
+        foreach($attrs_list as $k=>$v ){
+            $attr_name=array();
+            if($v['goods_attr']){
+                $pr_id=explode("|", $v['goods_attr']);
+                foreach($pr_id as $va){
+                    $sql="select attr_value from ".$ecs->table('goods_attr')." where goods_attr_id = ".$va;
+                    $attr_name[]=$db->getOne($sql);
+                }
+                $attrs_list[$k]['attr_name'] = implode("/",$attr_name);
+            }
+        }
+    }
+    if(empty($attrs_list[0]['goods_attr']))
+    {
+       $smarty->assign('attr_name_list_p',1);
+    }
+
+
+
+
+    $smarty->assign('attr_name_list',$attrs_list);
+
+    $goods_attr_list_p = get_attr_list_s($goods['goods_type'], $goods['goods_id']);
+
+    foreach ($goods_attr_list_p as $k=>$v)
+    {
+        $goods_attr_area = price_area_list(" WHERE price_type='attr_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND hd_id='".$v['goods_attr_id']."' AND goods_id = '$_REQUEST[goods_id]'");
+
+        if(isset($goods_attr_area['price']))
+        {
+            $goods_attr_list_p[$k]['attr_price'] = $goods_attr_area['price'];
+            $goods_attr_list_p[$k]['fen_cheng'] = $goods_attr_area['fen_cheng'];
+            $goods_attr_list_p[$k]['fenchengtype'] = $goods_attr_area['fencheng_type'];
+            $goods_attr_list_p[$k]['jx_fc'] = $goods_attr_area['achievements'];
+            $goods_attr_list_p[$k]['jxtype'] = $goods_attr_area['achievements_type'];
+
+        }else
+        {
+            $goods_attr_list_p[$k]['attr_price'] = price_format_huo($v['attr_price'], $area_rate_id);
+            $goods_attr_list_p[$k]['fen_cheng'] = $goods['fen_cheng'];
+            $goods_attr_list_p[$k]['fenchengtype'] = $goods['fenchengtype'];
+            $goods_attr_list_p[$k]['jx_fc'] = 0;
+            $goods_attr_list_p[$k]['jxtype'] = 1;
+
+
+        }
+
+
+    }
+
+
+    $smarty->assign('goods_attr_html',$goods_attr_list_p);
+    $good_attr_p = 0;
+    foreach ($goods_attr_list_p as $k=>$v)
+    {
+        if(!empty($v['attr_value']))
+            $good_attr_p = 1;
+    }
+    $smarty->assign('good_attr_p',$good_attr_p);
+    $user_rank_list = get_user_rank_list();
+
+    foreach ($user_rank_list as $k=>$v)
+    {
+        $integral_area = price_area_list(" WHERE price_type='user_price' AND areaid='".$_REQUEST['radio_area']."' AND areaid_rate='$area_rate_id' AND hd_id='".$v['rank_id']."' AND goods_id = '$_REQUEST[goods_id]'");
+        if(isset($integral_area['price']))
+        {
+            if($integral_area['price'] == -1)
+            {
+                $user_rank_list[$k]['show_price'] = round($integral_area['price']);
+            }else
+            {
+                $user_rank_list[$k]['show_price'] = $integral_area['price'];
+            }
+            $user_rank_list[$k]['fen_cheng'] =$integral_area['fen_cheng'];
+            $user_rank_list[$k]['fenchengtype'] = $integral_area['fencheng_type'];
+            $user_rank_list[$k]['price_jx'] = $integral_area['achievements'];
+            $user_rank_list[$k]['jxtype'] = $integral_area['achievements_type'];
+        }else
+        {
+            $user_rank_list[$k]['show_price'] = -1;
+            $user_rank_list[$k]['fen_cheng'] = $goods['fen_cheng'];
+            $user_rank_list[$k]['fenchengtype'] = $goods['fenchengtype'];
+            $user_rank_list[$k]['price_jx'] = 0;
+            $user_rank_list[$k]['jxtype'] = 1;
+        }
+    }
+    $smarty->assign('user_rank_list', $user_rank_list);//会员价
+
+    /* 對換成地區價 */
+
+
+    if(isset($shop_price_area['price'])) //设置单选店铺或地区店铺价格
+    {
+        $goods['shop_price'] = $shop_price_area['price'];
+        $goods['shop_fen_cheng'] = $shop_price_area['fen_cheng'];
+        $goods['shop_fenchengtype'] = $shop_price_area['fencheng_type'];
+        $goods['p_shop_price_jx'] = $shop_price_area['achievements'];
+        $goods['shop_jxtype'] = $shop_price_area['achievements_type'];
+    }else
+    {
+        $goods['shop_price'] = price_format_huo($goods['shop_price'],$area_rate_id);
+        $goods['shop_fen_cheng'] = $goods['fen_cheng'];
+        $goods['shop_fenchengtype'] = $goods['fenchengtype'];
+        $goods['p_shop_price_jx'] = 0;
+        $goods['shop_jxtype'] = 1;
+    }
+    if(isset($market_price_area['price']))//设置单选店铺或地区市场价格
+    {
+        $goods['market_price'] = $market_price_area['price'];
+    }else
+    {
+        $goods['market_price'] = price_format_huo($goods['market_price'],$area_rate_id);
+    }
+    if(isset($promote_price_area['price']))//设置单选店铺或地区促销价
+    {
+        $goods['promote_price'] = $promote_price_area['price'];
+        $goods['promote_fen_cheng'] = $promote_price_area['fen_cheng'];
+        $goods['promote_fenchengtype'] = $promote_price_area['fencheng_type'];
+        $goods['promote_price_jx'] = $promote_price_area['achievements'];
+        $goods['promote_jxtype'] = $promote_price_area['achievements_type'];
+    }else
+    {
+        $goods['promote_price'] = price_format_huo($goods['promote_price'],$area_rate_id);
+        $goods['promote_fen_cheng'] = $goods['fen_cheng'];
+        $goods['promote_fenchengtype'] = $goods['fenchengtype'];
+        $goods['promote_price_jx'] = 0;
+        $goods['promote_jxtype'] = 1;
+    }
+    if(isset($give_integral_area['price']))//设置单选店铺贈送消費積分數
+    {
+        $goods['give_integral'] = round($give_integral_area['price']);
+    }
+    if(isset($rank_integral_area['price']))//设置单选店铺贈送等級積分數
+    {
+        $goods['rank_integral'] = round($rank_integral_area['price']);
+    }
+    if(isset($integral_area['price']))//设置单选店铺積分購買金額
+    {
+        $goods['integral'] = round($integral_area1['price']);
+    }
+
+
+    /*貨幣號*/
+    if($area_rate_id > 0){
+        $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$area_rate_id;
+        $symbol= $db->getOne($sql);
+    }else{
+        $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = 0";
+        $symbol= $db->getOne($sql);
+    }
+    $smarty->assign('price_code', $symbol);
+
+    
+    $price_all = get_price_area_list($goods['goods_id']);
+
+    $smarty->assign('price_all_list', $price_all['list_value']);
+    /* 模板赋值 */
+    $smarty->assign('ur_here', "價格設置");
+    $smarty->assign('action_link', list_link($is_add, $code));
+    $smarty->assign('goods', $goods);
+    $smarty->assign('group_goods_list', $group_goods_list);
+    /* 显示商品信息页面 */
+    assign_query_info();
+    $smarty->display('goods_info_price.htm');
+
+
+}
+
+/*------------------------------------------------------ */
+//-- 處理添加商品價格
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'insert_price'){
+
+    $goods_id = empty($_REQUEST['goods_id']) ? 0 : $_REQUEST['goods_id'];
+    $price_code = $_REQUEST['price_code'];
+    $area_exchange = empty($_POST['area_exchange']) ? 0 : intval($_POST['area_exchange']);
+    $areaid = empty($_POST['areaid']) ? array() : $_POST['areaid'];
+
+    $shop_price = empty($_POST['p_shop_price']) ? 0 : floatval($_POST['p_shop_price']); //店售價
+    $shop_price_fc = empty($_POST['p_shop_price_fc']) ? 0 : floatval($_POST['p_shop_price_fc']); //店售價分成
+    $shop_price_fc_t = empty($_POST['p_shop_price_fc_t']) ? 0 : intval($_POST['p_shop_price_fc_t']); //店售價分成方式
+    $p_shop_price = empty($_POST['p_shop_price_jx']) ? 0 : floatval($_POST['p_shop_price_jx']); //店售價員工傭金
+    $p_shop_price_t = empty($_POST['p_shop_price_jx_t']) ? 0 : intval($_POST['p_shop_price_jx_t']); //店售價員工傭金方式
+
+    $market_price = empty($_POST['p_market_price']) ? 0 : floatval($_POST['p_market_price']); //市場售價
+
+    $promote_price = empty($_POST['p_promote_price']) ? 0 : floatval($_POST['p_promote_price']); //促銷售價
+    $promote_price_fc = empty($_POST['p_promote_price_fc']) ? 0 : floatval($_POST['p_promote_price_fc']); //促銷售價分成
+    $promote_price_fc_t = empty($_POST['p_promote_price_fc_t']) ? 0 : intval($_POST['p_promote_price_fc_t']); //促銷售價分成方式
+    $p_promote_price = empty($_POST['p_promote_price_jx']) ? 0 : floatval($_POST['p_promote_price_jx']); //促銷售價員工傭金
+    $p_promote_price_t = empty($_POST['p_promote_price_jx_t']) ? 0 : intval($_POST['p_promote_price_jx_t']); //促銷售價員工傭金方式
+
+    $group_goods_id = empty($_POST['group_goods_id']) ? array() : $_POST['group_goods_id']; //配件商品ID
+    $pei_price = empty($_POST['p_pei_price']) ? array() : $_POST['p_pei_price']; //配件價
+    $pei_price_fc = empty($_POST['p_pei_price_fc']) ? array() : $_POST['p_pei_price_fc']; //配件價分成
+    $pei_price_j_fc_t = empty($_POST['p_pei_price_j_fc_t']) ? array() : $_POST['p_pei_price_j_fc_t']; //配件價分成方式
+    $p_pei_price = empty($_POST['p_pei_price_jx']) ? array() : $_POST['p_pei_price_jx']; //配件價員工傭金
+    $p_pei_price_t = empty($_POST['p_pei_price_jx_fc_t']) ? array() : $_POST['p_pei_price_jx_fc_t']; //配件價員工傭金方式
+
+    $user_price = empty($_POST['p_user_price']) ? array() : $_POST['p_user_price']; //會員價
+    $user_rank = empty($_POST['p_user_rank']) ? array() : $_POST['p_user_rank']; //會員級別ID
+    $user_price_fc = empty($_POST['p_user_price_fc']) ? array() : $_POST['p_user_price_fc']; //會員價分成
+    $user_price_fc_t = empty($_POST['p_user_rank_j_fc_t']) ? array() : $_POST['p_user_rank_j_fc_t']; //會員價分成方式
+    $p_user_price = empty($_POST['p_user_price_jx']) ? array() : $_POST['p_user_price_jx']; //會員價員工傭金
+    $p_user_price_t = empty($_POST['p_user_rank_jx_fc_t']) ? array() : $_POST['p_user_rank_jx_fc_t']; //會員價員工傭金方式
+
+    $give_integral = empty($_POST['p_give_integral']) ? 0 : intval($_POST['p_give_integral']); //贈送消費積分數
+    $rank_integral = empty($_POST['p_rank_integral']) ? 0 : intval($_POST['p_rank_integral']); //贈送等級積分數
+    $integral = empty($_POST['p_integral']) ? 0 : intval($_POST['p_integral']); //積分購買金額
+
+    $attr_id = empty($_POST['attr_id']) ? array() : $_POST['attr_id']; //屬性加價ID
+    $attr_price = empty($_POST['p_attr_price']) ? array() : $_POST['p_attr_price']; //屬性加價
+    $attr_price_fc = empty($_POST['p_attr_price_fc']) ? array() : $_POST['p_attr_price_fc']; //屬性加價分成
+    $attr_price_fc_t = empty($_POST['p_attr_price_j_fc_t']) ? array() : $_POST['p_attr_price_j_fc_t']; //屬性加價分成方式
+    $p_attr_price = empty($_POST['p_attr_price_jx']) ? array() : $_POST['p_attr_price_jx']; //屬性加價員工傭金
+    $p_attr_price_t = empty($_POST['p_attr_price_fc_t']) ? array() : $_POST['p_attr_price_fc_t']; //屬性加價員工傭金方式
+
+    $group_id = empty($_POST['group_id']) ? array() : $_POST['group_id']; //團購ID
+    $deposit = empty($_POST['p_tuan_b_price']) ? array() : $_POST['p_tuan_b_price']; //保證金
+
+    $volume_number = empty($_POST['p_volume_number']) ? array() : $_POST['p_volume_number']; //數量優惠售價數量
+    $volume_price = empty($_POST['p_volume_price']) ? array() : $_POST['p_volume_price']; //數量優惠售價
+    $volume_price_fc = empty($_POST['p_volume_j_fc']) ? array() : $_POST['p_volume_j_fc']; //數量優惠售價分成
+    $volume_price_fc_t = empty($_POST['p_volume_j_fc_t']) ? array() : $_POST['p_volume_j_fc_t']; //數量優惠售價分成方式
+    $p_volume_price = empty($_POST['p_volume_jx_fc']) ? array() : $_POST['p_volume_jx_fc']; //數量優惠售價員工傭金
+    $p_volume_price_t = empty($_POST['p_volume_jx_fc_t']) ? array() : $_POST['p_volume_jx_fc_t']; //數量優惠售價員工傭金方式
+
+    $product_sn = empty($_POST['product_sn']) ? array() : $_POST['product_sn']; //貨號
+    $sn_volume_number = empty($_POST['p_sn_volume_number']) ? array() : $_POST['p_sn_volume_number']; //同款貨品數量優惠售價數量
+    $sn_volume_price = empty($_POST['p_sn_volume_price']) ? array() : $_POST['p_sn_volume_price']; //同款貨品數量優惠售價
+    $sn_volume_price_fc = empty($_POST['p_sn_volume_j_fc']) ? array() : $_POST['p_sn_volume_j_fc']; //同款貨品數量優惠售價分成
+    $sn_volume_price_fc_t = empty($_POST['p_sn_volume_j_fc_t']) ? array() : $_POST['p_sn_volume_j_fc_t']; //同款貨品數量優惠售價分成方式
+    $p_sn_volume_price = empty($_POST['p_sn_volume_jx_fc']) ? array() : $_POST['p_sn_volume_jx_fc']; //同款貨品數量優惠售價員工傭金
+    $p_sn_volume_price_t = empty($_POST['p_sn_volume_jx_fc_t']) ? array() : $_POST['p_sn_volume_jx_fc_t']; //同款貨品數量優惠售價員工傭金方式
+
+    $warn_number_sn = empty($_POST['warn_number_sn']) ? array() : $_POST['warn_number_sn'];//库存警告SN
+    $warn_number = empty($_POST['warn_number']) ? array() : $_POST['warn_number'];//库存警告
+    
+    
+    
+    /*插入表*/
+    foreach($areaid as $v){
+    	
+    	/*修改products库存警告*/
+    	foreach ($warn_number as $wk=>$wvalue)
+    	{
+    		
+	    		$sql="update ".$GLOBALS['ecs']->table('products')." set warn_number=$wvalue  where product_sn = '".$warn_number_sn[$wk]."' AND areaid=".$v;
+	    		 
+	    		$GLOBALS['db']->query($sql);
+    		
+    	}
+    	/*修改products库存警告*/
+        /*店售價*/
+        if(is_price($goods_id, 'shop_price', $v, $area_exchange)){
+            $id = is_price($goods_id, 'shop_price', $v, $area_exchange);
+            $price_date=array(
+                'price' => $shop_price,
+                'fen_cheng' => $shop_price_fc,
+                'fencheng_type' => $shop_price_fc_t,
+                'achievements' => $p_shop_price,
+                'achievements_type' => $p_shop_price_t
+            );
+            update_price_area($id,$price_date);
+        }
+        else{
+            $price_list=array(
+                'goods_id' => $goods_id,
+                'product_sn' => 0,
+                'num' => 0,
+                'price' => $shop_price,
+                'price_type' => 'shop_price',
+                'fen_cheng' => $shop_price_fc,
+                'fencheng_type' => $shop_price_fc_t,
+                'areaid' => $v,
+                'areaid_rate' => $area_exchange,
+                'price_code' => $price_code,
+                'achievements' => $p_shop_price,
+                'achievements_type' => $p_shop_price_t,
+                'hd_id' => 0
+            );
+            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        }
+        /*市場售價*/
+        if(is_price($goods_id, 'market_price', $v, $area_exchange)){
+            $id = is_price($goods_id, 'market_price', $v, $area_exchange);
+            $price_date=array(
+                'price' => $market_price,
+                'fen_cheng' => 0,
+                'fencheng_type' => 0,
+                'price_code' => $price_code,
+                'achievements' => 0,
+                'achievements_type' => 0
+
+            );
+            update_price_area($id,$price_date);
+        }
+        else{
+            $price_list=array(
+                'goods_id' => $goods_id,
+                'product_sn' => 0,
+                'num' => 0,
+                'price' => $market_price,
+                'price_type' => 'market_price',
+                'fen_cheng' => 0,
+                'fencheng_type' => 0,
+                'areaid' => $v,
+                'areaid_rate' => $area_exchange,
+                'price_code' => $price_code,
+                'achievements' => 0,
+                'achievements_type' => 0,
+                'hd_id' => 0
+            );
+            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        }
+        /*促銷售價*/
+        if(is_price($goods_id, 'promote_price', $v, $area_exchange)){
+            $id = is_price($goods_id, 'promote_price', $v, $area_exchange);
+            $price_date=array(
+                'price' => $promote_price,
+                'fen_cheng' => $promote_price_fc,
+                'fencheng_type' => $promote_price_fc_t,
+                'achievements' => $p_promote_price,
+                'achievements_type' => $p_promote_price_t
+            );
+            update_price_area($id,$price_date);
+        }
+        else{
+            $price_list=array(
+                'goods_id' => $goods_id,
+                'product_sn' => 0,
+                'num' => 0,
+                'price' => $promote_price,
+                'price_type' => 'promote_price',
+                'fen_cheng' => $promote_price_fc,
+                'fencheng_type' => $promote_price_fc_t,
+                'areaid' => $v,
+                'areaid_rate' => $area_exchange,
+                'price_code' => $price_code,
+                'achievements' => $p_promote_price,
+                'achievements_type' => $p_promote_price_t,
+                'hd_id' => 0
+            );
+            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        }
+        /*配件價*/
+        foreach($group_goods_id as $k=>$value){
+            $where=' and hd_id ='.$value;
+            if(is_price($goods_id, 'pei_price', $v, $area_exchange, $where)){
+                $id = is_price($goods_id, 'pei_price', $v, $area_exchange,$where);
+                $price_date=array(
+                    'price' => $pei_price[$k],
+                    'fen_cheng' => $pei_price_fc[$k],
+                    'fencheng_type' => $pei_price_j_fc_t[$k],
+                    'achievements' => $p_pei_price[$k],
+                    'achievements_type' => $p_pei_price_t[$k]
+                );
+                update_price_area($id,$price_date);
+            }
+            else{
+                $price_list=array(
+                    'goods_id' => $goods_id,
+                    'product_sn' => 0,
+                    'num' => 0,
+                    'price' => $pei_price[$k],
+                    'price_type' => 'pei_price',
+                    'fen_cheng' => $pei_price_fc[$k],
+                    'fencheng_type' => $pei_price_j_fc_t[$k],
+                    'areaid' => $v,
+                    'areaid_rate' => $area_exchange,
+                    'price_code' => $price_code,
+                    'achievements' => $p_pei_price[$k],
+                    'achievements_type' => $p_pei_price_t[$k],
+                    'hd_id' => $value
+                );
+                $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+            }
+        }
+        /*會員價*/
+        foreach($user_rank as $k=>$value){
+            $where = ' and hd_id ='.$value;
+            if(is_price($goods_id, 'user_price', $v, $area_exchange, $where)){
+                $id = is_price($goods_id, 'user_price', $v, $area_exchange,$where);
+                $price_date=array(
+                    'price' => $user_price[$k],
+                    'fen_cheng' => $user_price_fc[$k],
+                    'fencheng_type' => $user_price_fc_t[$k],
+                    'achievements' => $p_user_price[$k],
+                    'achievements_type' => $p_user_price_t[$k]
+                );
+                update_price_area($id,$price_date);
+            }
+            else{
+                $price_list=array(
+                    'goods_id' => $goods_id,
+                    'product_sn' => 0,
+                    'num' => 0,
+                    'price' => $user_price[$k],
+                    'price_type' => 'user_price',
+                    'fen_cheng' => $user_price_fc[$k],
+                    'fencheng_type' => $user_price_fc_t[$k],
+                    'areaid' => $v,
+                    'areaid_rate' => $area_exchange,
+                    'price_code' => $price_code,
+                    'achievements' => $p_user_price[$k],
+                    'achievements_type' => $p_user_price_t[$k],
+                    'hd_id' => $value
+                );
+                $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+            }
+        }
+        /*屬性加價*/
+        foreach($attr_id as $k=>$value){
+            if($attr_price[$k]&&$attr_price[$k]>=0)
+            {
+                $where = ' and hd_id ='.$value;
+                if(is_price($goods_id, 'attr_price', $v, $area_exchange, $where)){
+                    $id = is_price($goods_id, 'attr_price', $v, $area_exchange,$where);
+                    $price_date=array(
+                        'price' => $attr_price[$k],
+                        'fen_cheng' => $attr_price_fc[$k],
+                        'fencheng_type' => $attr_price_fc_t[$k],
+                        'achievements' => $p_attr_price[$k],
+                        'achievements_type' => $p_attr_price_t[$k]
+                    );
+                    update_price_area($id,$price_date);
+                }
+                else{
+                    $price_list=array(
+                        'goods_id' => $goods_id,
+                        'product_sn' => 0,
+                        'num' => 0,
+                        'price' => $attr_price[$k],
+                        'price_type' => 'attr_price',
+                        'fen_cheng' => $attr_price_fc[$k],
+                        'fencheng_type' => $attr_price_fc_t[$k],
+                        'areaid' => $v,
+                        'areaid_rate' => $area_exchange,
+                        'price_code' => $price_code,
+                        'achievements' => $p_attr_price[$k],
+                        'achievements_type' => $p_attr_price_t[$k],
+                        'hd_id' => $value
+                    );
+                    $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+                }
+            }
+        }
+        /*贈送消費積分數*/
+        if(is_price($goods_id, 'give_integral', $v, $area_exchange)){
+            $id = is_price($goods_id, 'give_integral', $v, $area_exchange);
+            $price_date=array(
+                'price' => $give_integral
+            );
+            update_price_area($id,$price_date);
+        }
+        else{
+            $price_list=array(
+                'goods_id' => $goods_id,
+                'product_sn' => 0,
+                'num' => 0,
+                'price' => $give_integral,
+                'price_type' => 'give_integral',
+                'fen_cheng' => 0,
+                'fencheng_type' => 0,
+                'areaid' => $v,
+                'areaid_rate' => $area_exchange,
+                'price_code' => $price_code,
+                'achievements' => 0,
+                'achievements_type' => 0,
+                'hd_id' => 0
+            );
+            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        }
+        /*贈送等級積分數*/
+        if(is_price($goods_id, 'rank_integral', $v, $area_exchange)){
+            $id = is_price($goods_id, 'rank_integral', $v, $area_exchange);
+            $price_date=array(
+                'price' => $rank_integral
+            );
+            update_price_area($id,$price_date);
+        }
+        else{
+            $price_list=array(
+                'goods_id' => $goods_id,
+                'product_sn' => 0,
+                'num' => 0,
+                'price' => $rank_integral,
+                'price_type' => 'rank_integral',
+                'fen_cheng' => 0,
+                'fencheng_type' => 0,
+                'areaid' => $v,
+                'areaid_rate' => $area_exchange,
+                'price_code' => $price_code,
+                'achievements' => 0,
+                'achievements_type' => 0,
+                'hd_id' => 0
+            );
+            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        }
+        /*積分購買金額*/
+        if(is_price($goods_id, 'integral', $v, $area_exchange)){
+            $id = is_price($goods_id, 'integral', $v, $area_exchange);
+            $price_date=array(
+                'price' => $integral
+            );
+            update_price_area($id,$price_date);
+        }
+        else{
+            $price_list=array(
+                'goods_id' => $goods_id,
+                'product_sn' => 0,
+                'num' => 0,
+                'price' => $integral,
+                'price_type' => 'integral',
+                'fen_cheng' => 0,
+                'fencheng_type' => 0,
+                'areaid' => $v,
+                'areaid_rate' => $area_exchange,
+                'price_code' => $price_code,
+                'achievements' => 0,
+                'achievements_type' => 0,
+                'hd_id' => 0
+            );
+            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        }
+        /*團購*/
+        foreach($group_id as $k=>$value){
+            $num = empty($_POST['num_'.$value]) ? array() : $_POST['num_'.$value]; //數量
+            $group_price = empty($_POST['p_tuan_price_'.$value]) ? array() : $_POST['p_tuan_price_'.$value]; //價格
+            $group_price_fc = empty($_POST['p_tuan_price_fc_'.$value]) ? array() : $_POST['p_tuan_price_fc_'.$value]; //分成
+            $group_price_fc_t = empty($_POST['p_tuan_price_j_fc_t_'.$value]) ? array() : $_POST['p_tuan_price_j_fc_t_'.$value]; //分成方式
+            $p_group_price = empty($_POST['p_tuan_price_jx_'.$value]) ? array() : $_POST['p_tuan_price_jx_'.$value]; //員工傭金
+            $p_group_price_t = empty($_POST['p_tuan_price_jx_fc_t_'.$value]) ? array() : $_POST['p_tuan_price_jx_fc_t_'.$value]; //員工傭金方式
+
+            /*保證金*/
+            $where = ' and hd_id ='.$value;
+            if(is_price($goods_id, 'group_price_deposit', $v, $area_exchange, $where)){
+                $id = is_price($goods_id, 'group_price_deposit', $v, $area_exchange,$where);
+                $price_date=array(
+                    'price' => $deposit[$k],
+                    'fen_cheng' => 0,
+                    'fencheng_type' => 0,
+                    'achievements' => 0,
+                    'achievements_type' => 0
+                );
+                update_price_area($id,$price_date);
+            }
+            else{
+                $price_list=array(
+                    'goods_id' => $goods_id,
+                    'product_sn' => 0,
+                    'num' => 0,
+                    'price' => $deposit[$k],
+                    'price_type' => 'group_price_deposit',
+                    'fen_cheng' => 0,
+                    'fencheng_type' => 0,
+                    'areaid' => $v,
+                    'areaid_rate' => $area_exchange,
+                    'price_code' => $price_code,
+                    'achievements' => 0,
+                    'achievements_type' => 0,
+                    'hd_id' => $value
+                );
+                $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+            }
+
+            /*團購數量價格*/
+            foreach($num as $key=>$va){
+                $where = ' and hd_id ='.$value.' and num = '.$va;
+                if(is_price($goods_id, 'group_price', $v, $area_exchange, $where)){
+                    $id = is_price($goods_id, 'group_price', $v, $area_exchange,$where);
+                    $price_date=array(
+                        'price' => $group_price[$key],
+                        'fen_cheng' => $group_price_fc[$key],
+                        'fencheng_type' => $group_price_fc_t[$key],
+                        'achievements' => $p_group_price[$key],
+                        'achievements_type' => $p_group_price_t[$key]
+                    );
+                    update_price_area($id,$price_date);
+                }
+                else{
+                    $price_list=array(
+                        'goods_id' => $goods_id,
+                        'product_sn' => 0,
+                        'num' => $va,
+                        'price' => $group_price[$key],
+                        'price_type' => 'group_price',
+                        'fen_cheng' => $group_price_fc[$key],
+                        'fencheng_type' => $group_price_fc_t[$key],
+                        'areaid' => $v,
+                        'areaid_rate' => $area_exchange,
+                        'price_code' => $price_code,
+                        'achievements' => $p_group_price[$key],
+                        'achievements_type' => $p_group_price_t[$key],
+                        'hd_id' => $value
+                    );
+                    $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+                }
+            }
+        }
+        /*數量優惠售價*/
+        if(count($volume_number)!=0){
+            $sql="DELETE FROM ".$ecs->table('price_area')." WHERE goods_id = ".$goods_id." and price_type = 'volume_price' and areaid_rate = ".
+                $area_exchange." and areaid = ".$v;
+            $db->query($sql);
+            foreach($volume_number as $k=>$value){
+                if($volume_price[$k]){
+                    $price_list=array(
+                        'goods_id' => $goods_id,
+                        'product_sn' => 0,
+                        'num' => $value,
+                        'price' => $volume_price[$k],
+                        'price_type' => 'volume_price',
+                        'fen_cheng' => $volume_price_fc[$k],
+                        'fencheng_type' => $volume_price_fc_t[$k],
+                        'areaid' => $v,
+                        'areaid_rate' => $area_exchange,
+                        'price_code' => $price_code,
+                        'achievements' => $p_volume_price[$k],
+                        'achievements_type' => $p_volume_price_t[$k],
+                        'hd_id' => 0
+                    );
+                    $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+                }
+            }
+        }
+        /*同款貨品數量優惠售價*/
+        if(count($sn_volume_number)!=0){
+            $sql="DELETE FROM ".$ecs->table('price_area')." WHERE goods_id = ".$goods_id." and price_type = 'sn_volume_price' and areaid_rate = ".$area_exchange." and areaid = ".$v;
+            $db->query($sql);
+
+            foreach($sn_volume_number as $k=>$value){
+                if($sn_volume_price[$k]){
+                    $price_list=array(
+                        'goods_id' => $goods_id,
+                        'product_sn' => $product_sn[$k],
+                        'num' => $value,
+                        'price' => $sn_volume_price[$k],
+                        'price_type' => 'sn_volume_price',
+                        'fen_cheng' => $sn_volume_price_fc[$k],
+                        'fencheng_type' => $sn_volume_price_fc_t[$k],
+                        'areaid' => $v,
+                        'areaid_rate' => $area_exchange,
+                        'price_code' => $price_code,
+                        'achievements' => $p_sn_volume_price[$k],
+                        'achievements_type' => $p_sn_volume_price_t[$k],
+                        'hd_id' => 0
+                    );
+                    $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+                }
+            }
+        }
+    }
+
+    $link[] = array('href' => 'goods.php?act=add_price&goods_id='.$goods_id.'&area_exchange='.$area_exchange.'&radio_area=0', 'text' => "繼續添加");
+    $link[] = array('href' => 'goods.php?act=list', 'text' => "商品列表");
+
+    sys_msg("價格設置成功", 0, $link);
+}
+
+elseif ($_REQUEST['act'] == 'edit_price_area_goods'){
+    check_authz_json('goods_manage');
+
+    $id       = $_POST['id'];
+    $p_value = explode('-',$id);
+    $price    = floatval($_POST['val']);
+
+    if ($p_value[3] < 0 || $p_value[3] == 0 && $_POST['val'] != "$price")
+    {
+        make_json_error($_LANG['shop_price_invalid']);
+    }
+    else
+    {
+        $sql = 'UPDATE ' . $ecs->table('price_area') . " SET price = '$price' where goods_id = ".$p_value[3]." and areaid = ".$p_value[1]." and areaid_rate = ".
+        $p_value[2]." and price_type = '".$p_value[0]."'";
+
+        if ($db->query($sql))
+        {
+            clear_cache_files();
+            make_json_result(number_format($price, 2, '.', ''));
+        }
+    }
+}
+
+elseif ($_REQUEST['act'] == 'edit_price_area_goods_list'){
+    check_authz_json('goods_manage');
+
+    $id       = $_POST['id'];
+    $price    = floatval($_POST['val']);
+	$price_type = $db->getOne("SELECT price_type FROM ".$ecs->table('price_area')." WHERE id = ".$id);
+    if ($id < 0 || $id == 0 && $_POST['val'] != "$price")
+    {
+        make_json_error($_LANG['shop_price_invalid']);
+    }
+    else
+    {
+    	if($price_type!='volume_price'&&$price_type!='sn_volume_price'){
+    		$sql = 'UPDATE ' . $ecs->table('price_area') . " SET price = '$price' where id = ".$id;
+    	}elseif($price>0){
+    		$sql = 'UPDATE ' . $ecs->table('price_area') . " SET price = '$price' where id = ".$id;
+    	}else 
+    	{
+    		$sql = "DELETE FROM ".$ecs->table('price_area')." where id = $id";
+    	}
+
+        if ($db->query($sql))
+        {
+            clear_cache_files();
+            make_json_result(number_format($price, 2, '.', ''));
+        }
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 檢查價格表是否有數據
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'check_price')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id = intval($_REQUEST['goods_id']);
+    $check = $_REQUEST['check'];
+    $list = explode('|',$check);
+
+    $res = array();
+    foreach($list as $v){
+        if($v){
+            $sql="select count(*) from ".$ecs->table('price_area')." where goods_id = ".$goods_id." and areaid =".$v;
+            if($db->getOne($sql)){
+                $res[] =$v;
+            }
+        }
+    }
+
+    if(empty($res)){
+        $result['check'] = true;
+    }else{
+        $areaname ="";
+        foreach($res as $va){
+            $areaname .= get_areaname($va).",";
+        }
+        $result['areaname'] = $areaname;
+        $result['check'] = false;
+    }
+
+    make_json_result($result);
+}
+
+/*------------------------------------------------------ */
+//-- 添加新商品 编辑商品
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'add' || $_REQUEST['act'] == 'edit' || $_REQUEST['act'] == 'copy')
+{
+    include_once(ROOT_PATH . 'includes/fckeditor/fckeditor.php'); // 包含 html editor 类文件
+
+    $is_add = $_REQUEST['act'] == 'add'; // 添加还是编辑的标识
+    $is_copy = $_REQUEST['act'] == 'copy'; //是否复制
+    $code = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+    $code=$code=='virual_card' ? 'virual_card': '';
+    if ($code == 'virual_card')
+    {
+        admin_priv('virualcard'); // 检查权限
+    }
+    else
+    {
+        admin_priv('goods_manage'); // 检查权限
+    }
+
+
+    /*地区列表*/
+    $area_exchange_rate = area_exchange_rate_list();
+    foreach ($area_exchange_rate as $k=>$v)
+    {
+        $area_exchange_rate[$k]['area_list'] = areaname_list(" WHERE AreaExchangeRateId='".$v['area_exchange_rate_id']."'");
+    }
+
+    $smarty->assign('area_exchange_rate',$area_exchange_rate);
+
+    /* 供货商名 */
+    $suppliers_list_name = suppliers_list_name();
+    $suppliers_exists = 1;
+    if (empty($suppliers_list_name))
+    {
+        $suppliers_exists = 0;
+    }
+    $smarty->assign('suppliers_exists', $suppliers_exists);
+    $smarty->assign('suppliers_list_name', $suppliers_list_name);
+
+    /*商品归属国家*/
+    $country_list_name = country_list_name();
+
+    $smarty->assign('country_list_name',$country_list_name);
+
+    unset($suppliers_list_name, $suppliers_exists);
+
+    /* 如果是安全模式，检查目录是否存在 */
+    if (ini_get('safe_mode') == 1 && (!file_exists('../' . IMAGE_DIR . '/'.date('Ym')) || !is_dir('../' . IMAGE_DIR . '/'.date('Ym'))))
+    {
+        if (@!mkdir('../' . IMAGE_DIR . '/'.date('Ym'), 0777))
+        {
+            $warning = sprintf($_LANG['safe_mode_warning'], '../' . IMAGE_DIR . '/'.date('Ym'));
+            $smarty->assign('warning', $warning);
+        }
+    }
+
+    /* 如果目录存在但不可写，提示用户 */
+    elseif (file_exists('../' . IMAGE_DIR . '/'.date('Ym')) && file_mode_info('../' . IMAGE_DIR . '/'.date('Ym')) < 2)
+    {
+        $warning = sprintf($_LANG['not_writable_warning'], '../' . IMAGE_DIR . '/'.date('Ym'));
+        $smarty->assign('warning', $warning);
+    }
+    $areaname_list =  areaname_list();
+    $areaname_list_sl = $areaname_list;
+    $areaname_online = area_exchange_rate_list();
+
+    /* 取得商品信息 */
+    if ($is_add)
+    {
+        /* 默认值 */
+        $last_choose = array(0, 0);
+        if (!empty($_COOKIE['ECSCP']['last_choose']))
+        {
+            $last_choose = explode('|', $_COOKIE['ECSCP']['last_choose']);
+        }
+        $goods = array(
+            'goods_id'      => 0,
+            'goods_desc'    => '',
+            'cat_id'        => $last_choose[0],
+            'brand_id'      => $last_choose[1],
+            'is_on_sale'    => '1',
+            'is_alone_sale' => '1',
+            'is_shipping' => '0',
+            'other_cat'     => array(), // 扩展分类
+            'goods_type'    => 0,       // 商品类型
+            'shop_price'    => 0,
+            'promote_price' => 0,
+            'market_price'  => 0,
+            'integral'      => 0,
+            'goods_number'  => 0,
+            'warn_number'   => 1,
+            'promote_start_date' => local_date('Y-m-d'),
+            'promote_end_date'   => local_date('Y-m-d', local_strtotime('+1 month')),
+            'goods_weight'  => 300,
+            'give_integral' => 0,
+            'rank_integral' => 0
+        );
+
+        if ($code != '')
+        {
+            $goods['goods_number'] = 0;
+        }
+
+        /* 关联商品 */
+        $link_goods_list = array();
+        $sql = "DELETE FROM " . $ecs->table('link_goods') .
+            " WHERE (goods_id = 0 OR link_goods_id = 0)" .
+            " AND admin_id = '$_SESSION[admin_id]'";
+        $db->query($sql);
+
+        /* 组合商品 */
+        $group_goods_list = array();
+        $sql = "DELETE FROM " . $ecs->table('group_goods') .
+            " WHERE parent_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+        $db->query($sql);
+
+        /* 关联文章 */
+        $goods_article_list = array();
+        $sql = "DELETE FROM " . $ecs->table('goods_article') .
+            " WHERE goods_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+        $db->query($sql);
+
+        /* 属性 */
+        $sql = "DELETE FROM " . $ecs->table('goods_attr') . " WHERE goods_id = 0";
+        $db->query($sql);
+
+        /* 图片列表 */
+        $img_list = array();
+    }
+    else
+    {
+        /* 商品信息 */
+        $sql = "SELECT * FROM " . $ecs->table('goods') . " WHERE goods_id = '$_REQUEST[goods_id]'";
+        $goods = $db->getRow($sql);
+
+
+        $sqlarea = "SELECT promote_areaid,area_shop_price FROM ".$ecs->table('goods') ." WHERE goods_id=".$_REQUEST[goods_id];
+        $listarea_string = $db->getRow($sqlarea);
+        $listarea = explode(',', $listarea_string['promote_areaid']);
+        foreach ($listarea as $key=>$value)
+        {
+
+            foreach ($areaname_list as $k=>$v)
+            {
+                if($v['areaid'] == $value)
+                {
+                    $areaname_list[$k]['check_on'] = 1;
+                }
+            }
+        }
+
+        $listarea = explode(',', $listarea_string['area_shop_price']);
+        foreach ($listarea as $key=>$value)
+        {
+
+            foreach ($areaname_online as $k=>$v)
+            {
+                if($v['area_exchange_rate_id'] == $value)
+                {
+                    $areaname_online[$k]['check_on'] = 1;
+                }
+            }
+        }
+
+        $sqlarea = "SELECT volume_areaid FROM ".$ecs->table('volume_price') ." WHERE goods_id=".$_REQUEST[goods_id].' AND product_sn=0';
+
+        $listarea_string = $db->getRow($sqlarea);
+        $listarea = explode(',', $listarea_string['volume_areaid']);
+        foreach ($listarea as $key=>$value)
+        {
+
+            foreach ($areaname_list_sl as $k=>$v)
+            {
+                if($v['areaid'] == $value)
+                {
+                    $areaname_list_sl[$k]['check_on'] = 1;
+                }
+            }
+        }
+
+
+
+
+        /* 虚拟卡商品复制时, 将其库存置为0*/
+        if ($is_copy && $code != '')
+        {
+            $goods['goods_number'] = 0;
+        }
+
+        if (empty($goods) === true)
+        {
+            /* 默认值 */
+            $goods = array(
+                'goods_id'      => 0,
+                'goods_desc'    => '',
+                'cat_id'        => 0,
+                'is_on_sale'    => '1',
+                'is_alone_sale' => '1',
+                'is_shipping' => '0',
+                'other_cat'     => array(), // 扩展分类
+                'goods_type'    => 0,       // 商品类型
+                'shop_price'    => 0,
+                'promote_price' => 0,
+                'market_price'  => 0,
+                'integral'      => 0,
+                'goods_number'  => 0,
+                'warn_number'   => 1,
+                'promote_start_date' => local_date('Y-m-d'),
+                'promote_end_date'   => local_date('Y-m-d', gmstr2tome('+1 month')),
+                'goods_weight'  => 300,
+                'give_integral' => 0,
+                'rank_integral' => 0
+            );
+        }
+
+        if(strpos($goods['fen_cheng'], '%'))
+        {
+            $goods['fenchengtype'] = 2;
+        }else
+        {
+            $goods['fenchengtype'] = 1;
+        }
+        /* 获取商品类型存在规格的类型 */
+        $specifications = get_goods_type_specifications();
+        $goods['specifications_id'] = $specifications[$goods['goods_type']];
+        $_attribute = get_goods_specifications_list($goods['goods_id']);
+        $goods['_attribute'] = empty($_attribute) ? '' : 1;
+
+        /* 根据商品重量的单位重新计算 */
+        if ($goods['goods_weight'] > 0)
+        {
+            $goods['goods_weight_by_unit'] = ($goods['goods_weight'] >= 1) ? $goods['goods_weight'] : ($goods['goods_weight'] / 0.001);
+        }
+
+        if (!empty($goods['goods_brief']))
+        {
+            //$goods['goods_brief'] = trim_right($goods['goods_brief']);
+            $goods['goods_brief'] = $goods['goods_brief'];
+        }
+        if (!empty($goods['keywords']))
+        {
+            //$goods['keywords']    = trim_right($goods['keywords']);
+            $goods['keywords']    = $goods['keywords'];
+        }
+
+        /* 如果不是促销，处理促销日期 */
+        if (isset($goods['is_promote']) && $goods['is_promote'] == '0')
+        {
+            unset($goods['promote_start_date']);
+            unset($goods['promote_end_date']);
+        }
+        else
+        {
+            $goods['promote_start_date'] = local_date('Y-m-d', $goods['promote_start_date']);
+            $goods['promote_end_date'] = local_date('Y-m-d', $goods['promote_end_date']);
+        }
+
+        /* 如果是复制商品，处理 */
+        if ($_REQUEST['act'] == 'copy')
+        {
+            // 商品信息
+            $goods['goods_id'] = 0;
+            $goods['goods_sn'] = '';
+            $goods['goods_name'] = '';
+            $goods['goods_img'] = '';
+            $goods['goods_thumb'] = '';
+            $goods['original_img'] = '';
+
+            // 扩展分类不变
+
+            // 关联商品
+            $sql = "DELETE FROM " . $ecs->table('link_goods') .
+                " WHERE (goods_id = 0 OR link_goods_id = 0)" .
+                " AND admin_id = '$_SESSION[admin_id]'";
+            $db->query($sql);
+
+            $sql = "SELECT '0' AS goods_id, link_goods_id, is_double, '$_SESSION[admin_id]' AS admin_id" .
+                " FROM " . $ecs->table('link_goods') .
+                " WHERE goods_id = '$_REQUEST[goods_id]' ";
+            $res = $db->query($sql);
+            while ($row = $db->fetchRow($res))
+            {
+                $db->autoExecute($ecs->table('link_goods'), $row, 'INSERT');
+            }
+
+            $sql = "SELECT goods_id, '0' AS link_goods_id, is_double, '$_SESSION[admin_id]' AS admin_id" .
+                " FROM " . $ecs->table('link_goods') .
+                " WHERE link_goods_id = '$_REQUEST[goods_id]' ";
+            $res = $db->query($sql);
+            while ($row = $db->fetchRow($res))
+            {
+                $db->autoExecute($ecs->table('link_goods'), $row, 'INSERT');
+            }
+
+            // 配件
+            $sql = "DELETE FROM " . $ecs->table('group_goods') .
+                " WHERE parent_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+            $db->query($sql);
+
+            $sql = "SELECT 0 AS parent_id, goods_id, goods_price, '$_SESSION[admin_id]' AS admin_id " .
+                "FROM " . $ecs->table('group_goods') .
+                " WHERE parent_id = '$_REQUEST[goods_id]' ";
+            $res = $db->query($sql);
+            while ($row = $db->fetchRow($res))
+            {
+                $db->autoExecute($ecs->table('group_goods'), $row, 'INSERT');
+            }
+
+            // 关联文章
+            $sql = "DELETE FROM " . $ecs->table('goods_article') .
+                " WHERE goods_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+            $db->query($sql);
+
+            $sql = "SELECT 0 AS goods_id, article_id, '$_SESSION[admin_id]' AS admin_id " .
+                "FROM " . $ecs->table('goods_article') .
+                " WHERE goods_id = '$_REQUEST[goods_id]' ";
+            $res = $db->query($sql);
+            while ($row = $db->fetchRow($res))
+            {
+                $db->autoExecute($ecs->table('goods_article'), $row, 'INSERT');
+            }
+
+            // 图片不变
+
+            // 商品属性
+            $sql = "DELETE FROM " . $ecs->table('goods_attr') . " WHERE goods_id = 0";
+            $db->query($sql);
+
+            $sql = "SELECT 0 AS goods_id, attr_id, attr_value, attr_price " .
+                "FROM " . $ecs->table('goods_attr') .
+                " WHERE goods_id = '$_REQUEST[goods_id]' ";
+            $res = $db->query($sql);
+            while ($row = $db->fetchRow($res))
+            {
+                $db->autoExecute($ecs->table('goods_attr'), addslashes_deep($row), 'INSERT');
+            }
+        }
+
+        // 扩展分类
+        $other_cat_list = array();
+        $sql = "SELECT cat_id FROM " . $ecs->table('goods_cat') . " WHERE goods_id = '$_REQUEST[goods_id]'";
+        $goods['other_cat'] = $db->getCol($sql);
+        foreach ($goods['other_cat'] AS $cat_id)
+        {
+            $other_cat_list[$cat_id] = cat_list(0, $cat_id);
+        }
+        $smarty->assign('other_cat_list', $other_cat_list);
+
+        $link_goods_list    = get_linked_goods($goods['goods_id']); // 关联商品
+        $group_goods_list   = get_group_goods($goods['goods_id']); // 配件
+        $goods_article_list = get_goods_articles($goods['goods_id']);   // 关联文章
+
+        /* 商品图片路径 */
+        if (isset($GLOBALS['shop_id']) && ($GLOBALS['shop_id'] > 10) && !empty($goods['original_img']))
+        {
+            $goods['goods_img'] = get_image_path($_REQUEST['goods_id'], $goods['goods_img']);
+            $goods['goods_thumb'] = get_image_path($_REQUEST['goods_id'], $goods['goods_thumb'], true);
+        }
+
+        /* 图片列表 */
+        $sql = "SELECT * FROM " . $ecs->table('goods_gallery') . " WHERE goods_id = '$goods[goods_id]' order by order_by";
+        $img_list = $db->getAll($sql);
+
+        /*视频列表*/
+        $sqlvideo = " SELECT * FROM ".$ecs->table('goods_video')." WHERE goods_id = '$goods[goods_id]' order by order_by";
+        $video_list = $db->getAll($sqlvideo);
+        $smarty->assign('video_list',$video_list);
+        /*视频列表*/
+        /* 格式化相册图片路径 */
+        if (isset($GLOBALS['shop_id']) && ($GLOBALS['shop_id'] > 0))
+        {
+            foreach ($img_list as $key => $gallery_img)
+            {
+                $gallery_img[$key]['img_url'] = get_image_path($gallery_img['goods_id'], $gallery_img['img_original'], false, 'gallery');
+                $gallery_img[$key]['thumb_url'] = get_image_path($gallery_img['goods_id'], $gallery_img['img_original'], true, 'gallery');
+            }
+        }
+        else
+        {
+            foreach ($img_list as $key => $gallery_img)
+            {
+                $gallery_img[$key]['thumb_url'] = '../' . (empty($gallery_img['thumb_url']) ? $gallery_img['img_url'] : $gallery_img['thumb_url']);
+            }
+        }
+    }
+
+    /* 拆分商品名称样式 */
+    $goods_name_style = explode('+', empty($goods['goods_name_style']) ? '+' : $goods['goods_name_style']);
+
+    /* 创建 html editor */
+    create_html_editor('goods_desc', $goods['goods_desc']);
+    $smarty->assign('areaname_online',$areaname_online);
+    $smarty->assign('areaname_list',$areaname_list);
+
+    /* 模板赋值 */
+    $smarty->assign('code',    $code);
+    $smarty->assign('ur_here', $is_add ? (empty($code) ? $_LANG['02_goods_add'] : $_LANG['51_virtual_card_add']) : ($_REQUEST['act'] == 'edit' ? $_LANG['edit_goods'] : $_LANG['copy_goods']));
+    $smarty->assign('action_link', list_link($is_add, $code));
+    $smarty->assign('goods', $goods);
+    $smarty->assign('goods_name_color', $goods_name_style[0]);
+    $smarty->assign('goods_name_style', $goods_name_style[1]);
+    $smarty->assign('cat_list', cat_list(0, $goods['cat_id']));
+    $smarty->assign('brand_list', get_brand_list());
+    $smarty->assign('unit_list', get_unit_list());
+    $smarty->assign('user_rank_list', get_user_rank_list());
+    $smarty->assign('weight_unit', $is_add ? '0.001' : ($goods['goods_weight'] >= 1 ? '1' : '0.001'));
+    $smarty->assign('cfg', $_CFG);
+    $smarty->assign('form_act', $is_add ? 'insert' : ($_REQUEST['act'] == 'edit' ? 'update' : 'insert'));
+    if ($_REQUEST['act'] == 'add' || $_REQUEST['act'] == 'edit')
+    {
+        $smarty->assign('is_add', true);
+    }
+    if(!$is_add)
+    {
+        $smarty->assign('member_price_list', get_member_price_list($_REQUEST['goods_id']));
+    }
+    $smarty->assign('link_goods_list', $link_goods_list);
+    $smarty->assign('group_goods_list', $group_goods_list);
+    $smarty->assign('goods_article_list', $goods_article_list);
+    $smarty->assign('img_list', $img_list);
+    $smarty->assign('goods_type_list', goods_type_list($goods['goods_type']));
+    $smarty->assign('gd', gd_version());
+    $smarty->assign('thumb_width', $_CFG['thumb_width']);
+    $smarty->assign('thumb_height', $_CFG['thumb_height']);
+    $smarty->assign('goods_attr_html', build_attr_html($goods['goods_type'], $goods['goods_id']));
+    $volume_price_list = '';
+    if(isset($_REQUEST['goods_id']))
+    {
+        $volume_price_list = get_volume_price_list($_REQUEST['goods_id']);
+    }
+    if (empty($volume_price_list))
+    {
+        $volume_price_list = array('0'=>array('number'=>'','price'=>''));
+    }
+    /*if(!empty($_REQUEST[goods_id]))
+    {
+
+        $sqlarea = "SELECT volume_areaid FROM ".$ecs->table('volume_price') ." WHERE goods_id=".$_REQUEST[goods_id];
+    }*/
+
+    $smarty->assign('volume_price_list', $volume_price_list);
+    $smarty->assign('areaname_list_sl',$areaname_list_sl);
+
+
+    /* 显示商品信息页面 */
+    assign_query_info();
+    $smarty->display('goods_info.htm');
+}
+
+////
+elseif ($_REQUEST['act'] == 'edit_zd')
+{
+include_once(ROOT_PATH . 'includes/fckeditor/fckeditor.php'); // 包含 html editor 类文件
+$_REQUEST['act'] = 'edit';
+$is_add = $_REQUEST['act'] == 'add'; // 添加还是编辑的标识
+$is_copy = $_REQUEST['act'] == 'copy'; //是否复制
+$code = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+$code=$code=='virual_card' ? 'virual_card': '';
+if ($code == 'virual_card')
+{
+	admin_priv('virualcard'); // 检查权限
+}
+else
+{
+	admin_priv('goods_manage'); // 检查权限
+}
+
+
+/*地区列表*/
+$area_exchange_rate = area_exchange_rate_list();
+foreach ($area_exchange_rate as $k=>$v)
+{
+	$area_exchange_rate[$k]['area_list'] = areaname_list(" WHERE AreaExchangeRateId='".$v['area_exchange_rate_id']."'");
+}
+
+$smarty->assign('area_exchange_rate',$area_exchange_rate);
+
+/* 供货商名 */
+$suppliers_list_name = suppliers_list_name();
+$suppliers_exists = 1;
+if (empty($suppliers_list_name))
+{
+	$suppliers_exists = 0;
+}
+$smarty->assign('suppliers_exists', $suppliers_exists);
+$smarty->assign('suppliers_list_name', $suppliers_list_name);
+
+/*商品归属国家*/
+$country_list_name = country_list_name();
+
+$smarty->assign('country_list_name',$country_list_name);
+
+unset($suppliers_list_name, $suppliers_exists);
+
+/* 如果是安全模式，检查目录是否存在 */
+if (ini_get('safe_mode') == 1 && (!file_exists('../' . IMAGE_DIR . '/'.date('Ym')) || !is_dir('../' . IMAGE_DIR . '/'.date('Ym'))))
+{
+	if (@!mkdir('../' . IMAGE_DIR . '/'.date('Ym'), 0777))
+	{
+		$warning = sprintf($_LANG['safe_mode_warning'], '../' . IMAGE_DIR . '/'.date('Ym'));
+		$smarty->assign('warning', $warning);
+	}
+}
+
+/* 如果目录存在但不可写，提示用户 */
+elseif (file_exists('../' . IMAGE_DIR . '/'.date('Ym')) && file_mode_info('../' . IMAGE_DIR . '/'.date('Ym')) < 2)
+{
+	$warning = sprintf($_LANG['not_writable_warning'], '../' . IMAGE_DIR . '/'.date('Ym'));
+	$smarty->assign('warning', $warning);
+}
+$areaname_list =  areaname_list();
+$areaname_list_sl = $areaname_list;
+$areaname_online = area_exchange_rate_list();
+
+/* 取得商品信息 */
+if ($is_add)
+{
+	/* 默认值 */
+	$last_choose = array(0, 0);
+	if (!empty($_COOKIE['ECSCP']['last_choose']))
+	{
+		$last_choose = explode('|', $_COOKIE['ECSCP']['last_choose']);
+	}
+	$goods = array(
+			'goods_id'      => 0,
+			'goods_desc'    => '',
+			'cat_id'        => $last_choose[0],
+			'brand_id'      => $last_choose[1],
+			'is_on_sale'    => '1',
+			'is_alone_sale' => '1',
+			'is_shipping' => '0',
+			'other_cat'     => array(), // 扩展分类
+			'goods_type'    => 0,       // 商品类型
+			'shop_price'    => 0,
+			'promote_price' => 0,
+			'market_price'  => 0,
+			'integral'      => 0,
+			'goods_number'  => 0,
+			'warn_number'   => 1,
+			'promote_start_date' => local_date('Y-m-d'),
+			'promote_end_date'   => local_date('Y-m-d', local_strtotime('+1 month')),
+			'goods_weight'  => 300,
+			'give_integral' => 0,
+			'rank_integral' => 0
+	);
+
+	if ($code != '')
+	{
+		$goods['goods_number'] = 0;
+	}
+
+	/* 关联商品 */
+	$link_goods_list = array();
+	$sql = "DELETE FROM " . $ecs->table('link_goods') .
+	" WHERE (goods_id = 0 OR link_goods_id = 0)" .
+	" AND admin_id = '$_SESSION[admin_id]'";
+	$db->query($sql);
+
+	/* 组合商品 */
+	$group_goods_list = array();
+	$sql = "DELETE FROM " . $ecs->table('group_goods') .
+	" WHERE parent_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+	$db->query($sql);
+
+	/* 关联文章 */
+	$goods_article_list = array();
+	$sql = "DELETE FROM " . $ecs->table('goods_article') .
+	" WHERE goods_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+	$db->query($sql);
+
+	/* 属性 */
+	$sql = "DELETE FROM " . $ecs->table('goods_attr') . " WHERE goods_id = 0";
+	$db->query($sql);
+
+	/* 图片列表 */
+	$img_list = array();
+}
+else
+{
+	/* 商品信息 */
+	$sql = "SELECT * FROM " . $ecs->table('goods') . " WHERE goods_id = '$_REQUEST[goods_id]'";
+	$goods = $db->getRow($sql);
+
+
+	$sqlarea = "SELECT promote_areaid,area_shop_price FROM ".$ecs->table('goods') ." WHERE goods_id=".$_REQUEST[goods_id];
+	$listarea_string = $db->getRow($sqlarea);
+	$listarea = explode(',', $listarea_string['promote_areaid']);
+	foreach ($listarea as $key=>$value)
+	{
+
+		foreach ($areaname_list as $k=>$v)
+		{
+			if($v['areaid'] == $value)
+			{
+				$areaname_list[$k]['check_on'] = 1;
+			}
+		}
+	}
+
+	$listarea = explode(',', $listarea_string['area_shop_price']);
+	foreach ($listarea as $key=>$value)
+	{
+
+		foreach ($areaname_online as $k=>$v)
+		{
+			if($v['area_exchange_rate_id'] == $value)
+			{
+				$areaname_online[$k]['check_on'] = 1;
+			}
+		}
+	}
+
+	$sqlarea = "SELECT volume_areaid FROM ".$ecs->table('volume_price') ." WHERE goods_id=".$_REQUEST[goods_id].' AND product_sn=0';
+
+	$listarea_string = $db->getRow($sqlarea);
+	$listarea = explode(',', $listarea_string['volume_areaid']);
+	foreach ($listarea as $key=>$value)
+	{
+
+		foreach ($areaname_list_sl as $k=>$v)
+		{
+			if($v['areaid'] == $value)
+			{
+				$areaname_list_sl[$k]['check_on'] = 1;
+			}
+		}
+	}
+
+
+
+
+	/* 虚拟卡商品复制时, 将其库存置为0*/
+	if ($is_copy && $code != '')
+	{
+		$goods['goods_number'] = 0;
+	}
+
+	if (empty($goods) === true)
+	{
+		/* 默认值 */
+		$goods = array(
+				'goods_id'      => 0,
+				'goods_desc'    => '',
+				'cat_id'        => 0,
+				'is_on_sale'    => '1',
+				'is_alone_sale' => '1',
+				'is_shipping' => '0',
+				'other_cat'     => array(), // 扩展分类
+				'goods_type'    => 0,       // 商品类型
+				'shop_price'    => 0,
+				'promote_price' => 0,
+				'market_price'  => 0,
+				'integral'      => 0,
+				'goods_number'  => 0,
+				'warn_number'   => 1,
+				'promote_start_date' => local_date('Y-m-d'),
+				'promote_end_date'   => local_date('Y-m-d', gmstr2tome('+1 month')),
+				'goods_weight'  => 300,
+				'give_integral' => 0,
+				'rank_integral' => 0
+		);
+	}
+
+	if(strpos($goods['fen_cheng'], '%'))
+	{
+		$goods['fenchengtype'] = 2;
+	}else
+	{
+		$goods['fenchengtype'] = 1;
+	}
+	/* 获取商品类型存在规格的类型 */
+	$specifications = get_goods_type_specifications();
+	$goods['specifications_id'] = $specifications[$goods['goods_type']];
+	$_attribute = get_goods_specifications_list($goods['goods_id']);
+	$goods['_attribute'] = empty($_attribute) ? '' : 1;
+
+	/* 根据商品重量的单位重新计算 */
+	if ($goods['goods_weight'] > 0)
+	{
+		$goods['goods_weight_by_unit'] = ($goods['goods_weight'] >= 1) ? $goods['goods_weight'] : ($goods['goods_weight'] / 0.001);
+	}
+
+	if (!empty($goods['goods_brief']))
+	{
+		//$goods['goods_brief'] = trim_right($goods['goods_brief']);
+		$goods['goods_brief'] = $goods['goods_brief'];
+	}
+	if (!empty($goods['keywords']))
+	{
+		//$goods['keywords']    = trim_right($goods['keywords']);
+		$goods['keywords']    = $goods['keywords'];
+	}
+
+	/* 如果不是促销，处理促销日期 */
+	if (isset($goods['is_promote']) && $goods['is_promote'] == '0')
+	{
+		unset($goods['promote_start_date']);
+		unset($goods['promote_end_date']);
+	}
+	else
+	{
+		$goods['promote_start_date'] = local_date('Y-m-d', $goods['promote_start_date']);
+		$goods['promote_end_date'] = local_date('Y-m-d', $goods['promote_end_date']);
+	}
+
+	/* 如果是复制商品，处理 */
+	if ($_REQUEST['act'] == 'copy')
+	{
+		// 商品信息
+		$goods['goods_id'] = 0;
+		$goods['goods_sn'] = '';
+		$goods['goods_name'] = '';
+		$goods['goods_img'] = '';
+		$goods['goods_thumb'] = '';
+		$goods['original_img'] = '';
+
+		// 扩展分类不变
+
+		// 关联商品
+		$sql = "DELETE FROM " . $ecs->table('link_goods') .
+		" WHERE (goods_id = 0 OR link_goods_id = 0)" .
+		" AND admin_id = '$_SESSION[admin_id]'";
+		$db->query($sql);
+
+		$sql = "SELECT '0' AS goods_id, link_goods_id, is_double, '$_SESSION[admin_id]' AS admin_id" .
+		" FROM " . $ecs->table('link_goods') .
+		" WHERE goods_id = '$_REQUEST[goods_id]' ";
+		$res = $db->query($sql);
+		while ($row = $db->fetchRow($res))
+		{
+			$db->autoExecute($ecs->table('link_goods'), $row, 'INSERT');
+		}
+
+		$sql = "SELECT goods_id, '0' AS link_goods_id, is_double, '$_SESSION[admin_id]' AS admin_id" .
+		" FROM " . $ecs->table('link_goods') .
+		" WHERE link_goods_id = '$_REQUEST[goods_id]' ";
+		$res = $db->query($sql);
+		while ($row = $db->fetchRow($res))
+		{
+			$db->autoExecute($ecs->table('link_goods'), $row, 'INSERT');
+		}
+
+		// 配件
+		$sql = "DELETE FROM " . $ecs->table('group_goods') .
+		" WHERE parent_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+		$db->query($sql);
+
+		$sql = "SELECT 0 AS parent_id, goods_id, goods_price, '$_SESSION[admin_id]' AS admin_id " .
+		"FROM " . $ecs->table('group_goods') .
+		" WHERE parent_id = '$_REQUEST[goods_id]' ";
+		$res = $db->query($sql);
+		while ($row = $db->fetchRow($res))
+		{
+			$db->autoExecute($ecs->table('group_goods'), $row, 'INSERT');
+		}
+
+		// 关联文章
+		$sql = "DELETE FROM " . $ecs->table('goods_article') .
+		" WHERE goods_id = 0 AND admin_id = '$_SESSION[admin_id]'";
+		$db->query($sql);
+
+		$sql = "SELECT 0 AS goods_id, article_id, '$_SESSION[admin_id]' AS admin_id " .
+		"FROM " . $ecs->table('goods_article') .
+		" WHERE goods_id = '$_REQUEST[goods_id]' ";
+		$res = $db->query($sql);
+		while ($row = $db->fetchRow($res))
+		{
+			$db->autoExecute($ecs->table('goods_article'), $row, 'INSERT');
+		}
+
+		// 图片不变
+
+		// 商品属性
+		$sql = "DELETE FROM " . $ecs->table('goods_attr') . " WHERE goods_id = 0";
+		$db->query($sql);
+
+		$sql = "SELECT 0 AS goods_id, attr_id, attr_value, attr_price " .
+				"FROM " . $ecs->table('goods_attr') .
+				" WHERE goods_id = '$_REQUEST[goods_id]' ";
+		$res = $db->query($sql);
+		while ($row = $db->fetchRow($res))
+		{
+			$db->autoExecute($ecs->table('goods_attr'), addslashes_deep($row), 'INSERT');
+		}
+	}
+
+	// 扩展分类
+	$other_cat_list = array();
+	$sql = "SELECT cat_id FROM " . $ecs->table('goods_cat') . " WHERE goods_id = '$_REQUEST[goods_id]'";
+	$goods['other_cat'] = $db->getCol($sql);
+	foreach ($goods['other_cat'] AS $cat_id)
+	{
+		$other_cat_list[$cat_id] = cat_list(0, $cat_id);
+	}
+	$smarty->assign('other_cat_list', $other_cat_list);
+
+	$link_goods_list    = get_linked_goods($goods['goods_id']); // 关联商品
+	$group_goods_list   = get_group_goods($goods['goods_id']); // 配件
+	$goods_article_list = get_goods_articles($goods['goods_id']);   // 关联文章
+
+	/* 商品图片路径 */
+	if (isset($GLOBALS['shop_id']) && ($GLOBALS['shop_id'] > 10) && !empty($goods['original_img']))
+	{
+		$goods['goods_img'] = get_image_path($_REQUEST['goods_id'], $goods['goods_img']);
+		$goods['goods_thumb'] = get_image_path($_REQUEST['goods_id'], $goods['goods_thumb'], true);
+	}
+
+	/* 图片列表 */
+	$sql = "SELECT * FROM " . $ecs->table('goods_gallery') . " WHERE goods_id = '$goods[goods_id]' order by order_by";
+	$img_list = $db->getAll($sql);
+
+	/*视频列表*/
+	$sqlvideo = " SELECT * FROM ".$ecs->table('goods_video')." WHERE goods_id = '$goods[goods_id]' order by order_by";
+	$video_list = $db->getAll($sqlvideo);
+	$smarty->assign('video_list',$video_list);
+	/*视频列表*/
+	/* 格式化相册图片路径 */
+	if (isset($GLOBALS['shop_id']) && ($GLOBALS['shop_id'] > 0))
+	{
+		foreach ($img_list as $key => $gallery_img)
+		{
+			$gallery_img[$key]['img_url'] = get_image_path($gallery_img['goods_id'], $gallery_img['img_original'], false, 'gallery');
+			$gallery_img[$key]['thumb_url'] = get_image_path($gallery_img['goods_id'], $gallery_img['img_original'], true, 'gallery');
+		}
+	}
+	else
+	{
+		foreach ($img_list as $key => $gallery_img)
+		{
+			$gallery_img[$key]['thumb_url'] = '../' . (empty($gallery_img['thumb_url']) ? $gallery_img['img_url'] : $gallery_img['thumb_url']);
+		}
+	}
+}
+
+/* 拆分商品名称样式 */
+$goods_name_style = explode('+', empty($goods['goods_name_style']) ? '+' : $goods['goods_name_style']);
+
+/* 创建 html editor */
+create_html_editor('goods_desc', $goods['goods_desc']);
+$smarty->assign('areaname_online',$areaname_online);
+$smarty->assign('areaname_list',$areaname_list);
+
+/* 模板赋值 */
+$smarty->assign('code',    $code);
+$smarty->assign('ur_here', $is_add ? (empty($code) ? $_LANG['02_goods_add'] : $_LANG['51_virtual_card_add']) : ($_REQUEST['act'] == 'edit' ? $_LANG['edit_goods'] : $_LANG['copy_goods']));
+$smarty->assign('action_link', list_link($is_add, $code));
+$smarty->assign('goods', $goods);
+$smarty->assign('goods_name_color', $goods_name_style[0]);
+$smarty->assign('goods_name_style', $goods_name_style[1]);
+$smarty->assign('cat_list', cat_list(0, $goods['cat_id']));
+$smarty->assign('brand_list', get_brand_list());
+$smarty->assign('unit_list', get_unit_list());
+$smarty->assign('user_rank_list', get_user_rank_list());
+$smarty->assign('weight_unit', $is_add ? '0.001' : ($goods['goods_weight'] >= 1 ? '0.001' : '1'));
+$smarty->assign('cfg', $_CFG);
+$smarty->assign('form_act', $is_add ? 'insert' : ($_REQUEST['act'] == 'edit' ? 'update' : 'insert'));
+if ($_REQUEST['act'] == 'add' || $_REQUEST['act'] == 'edit')
+{
+	$smarty->assign('is_add', true);
+}
+if(!$is_add)
+{
+	$smarty->assign('member_price_list', get_member_price_list($_REQUEST['goods_id']));
+}
+$smarty->assign('link_goods_list', $link_goods_list);
+$smarty->assign('group_goods_list', $group_goods_list);
+$smarty->assign('goods_article_list', $goods_article_list);
+$smarty->assign('img_list', $img_list);
+$smarty->assign('goods_type_list', goods_type_list($goods['goods_type']));
+$smarty->assign('gd', gd_version());
+$smarty->assign('thumb_width', $_CFG['thumb_width']);
+$smarty->assign('thumb_height', $_CFG['thumb_height']);
+$smarty->assign('goods_attr_html', build_attr_html($goods['goods_type'], $goods['goods_id']));
+$volume_price_list = '';
+if(isset($_REQUEST['goods_id']))
+{
+	$volume_price_list = get_volume_price_list($_REQUEST['goods_id']);
+}
+if (empty($volume_price_list))
+{
+	$volume_price_list = array('0'=>array('number'=>'','price'=>''));
+}
+/*if(!empty($_REQUEST[goods_id]))
+ {
+
+$sqlarea = "SELECT volume_areaid FROM ".$ecs->table('volume_price') ." WHERE goods_id=".$_REQUEST[goods_id];
+}*/
+
+$smarty->assign('volume_price_list', $volume_price_list);
+$smarty->assign('areaname_list_sl',$areaname_list_sl);
+
+
+/* 显示商品信息页面 */
+assign_query_info();
+$smarty->display('goods_info_zd.htm');
+}
+elseif($_REQUEST['act'] == 'edit_product') //编辑货品信息
+{
+    admin_priv('goods_manage'); // 检查权限
+    $product_sql = "SELECT * FROM  ".$ecs->table('products')." WHERE product_sn='".$_REQUEST['product_sn']."' AND areaid=0";
+    $product_row = $db->getRow($product_sql);
+
+    $smarty->assign('product_row',$product_row);
+    $smarty->display('product_info_e.htm');
+}
+//Ajax商品詳請清空貨品列表
+elseif($_REQUEST['act'] == 'drop_priduct'){
+    $goods_id   = $_GET['goods_id'];
+
+    $sql="select count(*) from ".$ecs->table('yindent')." where goods_id = ".$goods_id;
+    $yi =$db->getOne($sql);
+    $sql1="select sum(product_number) from ".$ecs->table('products')." where goods_id = ".$goods_id;
+    $pn =$db->getOne($sql1);
+    if($yi > 0){
+        make_json_error('訂貨單中有記錄不能清空貨品表');
+    }
+    elseif( $pn > 0){
+        make_json_error('貨品表中有庫存不能清空');
+    }
+    else{
+        $sql1 = "DELETE FROM ".$ecs->table('volume_price')." WHERE goods_id='$goods_id' AND product_sn != '0'";
+
+        $db->query($sql1);
+        /* 删除货品 */
+        $sql = "DELETE FROM " . $ecs->table('products') . " WHERE goods_id = '$goods_id'";
+        $result = $db->query($sql);
+
+        if($result){
+            $sqls = "UPDATE " . $GLOBALS['ecs']->table('goods') . "
+                    SET goods_number = 0, last_update = '". gmtime() ."'
+                    WHERE goods_id = '$goods_id'";
+            if($GLOBALS['db']->query($sqls)){
+                //记录日志
+                admin_log('', 'update', 'goods');
+            }
+            //记录日志
+            admin_log('', 'trash', 'products');
+			
+        }
+        make_json_result($result);
+    }
+
+}
+/*------------------------------------------------------ */
+//-- 插入商品 更新商品
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'insert' || $_REQUEST['act'] == 'update')
+{
+    // var_dump($_POST['attr_id_list'],$_POST['attr_value_list']);die();
+    // var_dump( $_POST['attr_value_list']);die();
+    $code = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+
+    /* 是否处理缩略图 */
+    $proc_thumb = (isset($GLOBALS['shop_id']) && $GLOBALS['shop_id'] > 0)? false : true;
+    if ($code == 'virtual_card')
+    {
+        admin_priv('virualcard'); // 检查权限
+    }
+    else
+    {
+        admin_priv('goods_manage'); // 检查权限
+    }
+
+    
+    $promote_price = !empty($_POST['promote_price']) ? floatval($_POST['promote_price'] ) : 0;
+    $is_promote = empty($promote_price) ? 0 : 1;
+    //供应商分成  wuxurong
+    $is_jimai = empty($_POST['is_jimai']) ? 0 : trim($_POST['is_jimai']);
+    $fencheng = 0;
+    $fenchengtype = 0;
+    $promote_j_fc = 0;
+    if($is_jimai == 1)
+    {
+        $fenchengtype = $_POST['fenchengtype'];
+
+        $fencheng = $_POST['fen_cheng'];
+
+        if($is_promote)
+        {
+
+            $promote_j_fc = !empty($_POST['promote_j_fc']) ? floatval($_POST['promote_j_fc'] ) : 0;
+
+        }
+
+    }
+    //end   供应商分成
+
+    /* 检查货号是否重复 */
+    if ($_POST['goods_sn'])
+    {
+        $sql = "SELECT COUNT(*) FROM " . $ecs->table('goods') .
+            " WHERE goods_sn = '$_POST[goods_sn]' AND is_delete = 0 AND goods_id <> '$_POST[goods_id]'";
+        if ($db->getOne($sql) > 0)
+        {
+            sys_msg($_LANG['goods_sn_exists'], 1, array(), false);
+        }
+    }
+
+    /* 检查图片：如果有错误，检查尺寸是否超过最大值；否则，检查文件类型 */
+    if (isset($_FILES['goods_img']['error'])) // php 4.2 版本才支持 error
+    {
+        // 最大上传文件大小
+        $php_maxsize = ini_get('upload_max_filesize');
+        $htm_maxsize = '2M';
+
+        // 商品图片
+        if ($_FILES['goods_img']['error'] == 0)
+        {
+            if (!$image->check_img_type($_FILES['goods_img']['type']))
+            {
+                sys_msg($_LANG['invalid_goods_img'], 1, array(), false);
+            }
+        }
+        elseif ($_FILES['goods_img']['error'] == 1)
+        {
+            sys_msg(sprintf($_LANG['goods_img_too_big'], $php_maxsize), 1, array(), false);
+        }
+        elseif ($_FILES['goods_img']['error'] == 2)
+        {
+            sys_msg(sprintf($_LANG['goods_img_too_big'], $htm_maxsize), 1, array(), false);
+        }
+
+        // 商品缩略图
+        if (isset($_FILES['goods_thumb']))
+        {
+            if ($_FILES['goods_thumb']['error'] == 0)
+            {
+                if (!$image->check_img_type($_FILES['goods_thumb']['type']))
+                {
+                    sys_msg($_LANG['invalid_goods_thumb'], 1, array(), false);
+                }
+            }
+            elseif ($_FILES['goods_thumb']['error'] == 1)
+            {
+                sys_msg(sprintf($_LANG['goods_thumb_too_big'], $php_maxsize), 1, array(), false);
+            }
+            elseif ($_FILES['goods_thumb']['error'] == 2)
+            {
+                sys_msg(sprintf($_LANG['goods_thumb_too_big'], $htm_maxsize), 1, array(), false);
+            }
+        }
+
+        // 相册图片
+        foreach ($_FILES['img_url']['error'] AS $key => $value)
+        {
+            if ($value == 0)
+            {
+                if (!$image->check_img_type($_FILES['img_url']['type'][$key]))
+                {
+                    sys_msg(sprintf($_LANG['invalid_img_url'], $key + 1), 1, array(), false);
+                }
+            }
+            elseif ($value == 1)
+            {
+                sys_msg(sprintf($_LANG['img_url_too_big'], $key + 1, $php_maxsize), 1, array(), false);
+            }
+            elseif ($_FILES['img_url']['error'] == 2)
+            {
+                sys_msg(sprintf($_LANG['img_url_too_big'], $key + 1, $htm_maxsize), 1, array(), false);
+            }
+        }
+    }
+    /* 4.1版本 */
+    else
+    {
+        // 商品图片
+        if ($_FILES['goods_img']['tmp_name'] != 'none')
+        {
+            if (!$image->check_img_type($_FILES['goods_img']['type']))
+            {
+
+                sys_msg($_LANG['invalid_goods_img'], 1, array(), false);
+            }
+        }
+
+        // 商品缩略图
+        if (isset($_FILES['goods_thumb']))
+        {
+            if ($_FILES['goods_thumb']['tmp_name'] != 'none')
+            {
+                if (!$image->check_img_type($_FILES['goods_thumb']['type']))
+                {
+                    sys_msg($_LANG['invalid_goods_thumb'], 1, array(), false);
+                }
+            }
+        }
+
+        // 相册图片
+        foreach ($_FILES['img_url']['tmp_name'] AS $key => $value)
+        {
+            if ($value != 'none')
+            {
+                if (!$image->check_img_type($_FILES['img_url']['type'][$key]))
+                {
+                    sys_msg(sprintf($_LANG['invalid_img_url'], $key + 1), 1, array(), false);
+                }
+            }
+        }
+    }
+
+    /* 插入还是更新的标识 */
+    $is_insert = $_REQUEST['act'] == 'insert';
+
+    /* 处理商品图片 */
+    $goods_img        = '';  // 初始化商品图片
+    $goods_thumb      = '';  // 初始化商品缩略图
+    $original_img     = '';  // 初始化原始图片
+    $old_original_img = '';  // 初始化原始图片旧图
+
+    // 如果上传了商品图片，相应处理
+    if (($_FILES['goods_img']['tmp_name'] != '' && $_FILES['goods_img']['tmp_name'] != 'none') or (($_POST['goods_img_url'] != $_LANG['lab_picture_url'] && $_POST['goods_img_url'] != 'http://') && $is_url_goods_img = 1))
+    {
+        if ($_REQUEST['goods_id'] > 0)
+        {
+            /* 删除原来的图片文件 */
+            $sql = "SELECT goods_thumb, goods_img, original_img " .
+                " FROM " . $ecs->table('goods') .
+                " WHERE goods_id = '$_REQUEST[goods_id]'";
+            $row = $db->getRow($sql);
+            if ($row['goods_thumb'] != '' && is_file('../' . $row['goods_thumb']))
+            {
+                @unlink('../' . $row['goods_thumb']);
+            }
+            if ($row['goods_img'] != '' && is_file('../' . $row['goods_img']))
+            {
+                @unlink('../' . $row['goods_img']);
+            }
+            if ($row['original_img'] != '' && is_file('../' . $row['original_img']))
+            {
+                /* 先不处理，以防止程序中途出错停止 */
+                //$old_original_img = $row['original_img']; //记录旧图路径
+            }
+            /* 清除原来商品图片 */
+            if ($proc_thumb === false)
+            {
+                get_image_path($_REQUEST[goods_id], $row['goods_img'], false, 'goods', true);
+                get_image_path($_REQUEST[goods_id], $row['goods_thumb'], true, 'goods', true);
+            }
+        }
+
+        if (empty($is_url_goods_img))
+        {
+            $original_img   = $image->upload_image($_FILES['goods_img']); // 原始图片
+        }
+        elseif (copy(trim($_POST['goods_img_url']), ROOT_PATH . 'temp/' . basename($_POST['goods_img_url'])))
+        {
+            $original_img = 'temp/' . basename($_POST['goods_img_url']);
+        }
+
+        if ($original_img === false)
+        {
+            sys_msg($image->error_msg(), 1, array(), false);
+        }
+        $goods_img      = $original_img;   // 商品图片
+
+        /* 复制一份相册图片 */
+        /* 添加判断是否自动生成相册图片 */
+        if ($_CFG['auto_generate_gallery'])
+        {
+            $img        = $original_img;   // 相册图片
+            $pos        = strpos(basename($img), '.');
+            $newname    = dirname($img) . '/' . $image->random_filename() . substr(basename($img), $pos);
+            if (!copy('../' . $img, '../' . $newname))
+            {
+                sys_msg('fail to copy file: ' . realpath('../' . $img), 1, array(), false);
+            }
+            $img        = $newname;
+
+            $gallery_img    = $img;
+            $gallery_thumb  = $img;
+        }
+
+        // 如果系统支持GD，缩放商品图片，且给商品图片和相册图片加水印
+        if ($proc_thumb && $image->gd_version() > 0 && $image->check_img_function($_FILES['goods_img']['type']) || $is_url_goods_img)
+        {
+
+            if (empty($is_url_goods_img))
+            {
+                // 如果设置大小不为0，缩放图片
+                if ($_CFG['image_width'] != 0 || $_CFG['image_height'] != 0)
+                {
+                    $goods_img = $image->make_thumb('../'. $goods_img , $GLOBALS['_CFG']['image_width'],  $GLOBALS['_CFG']['image_height']);
+                    if ($goods_img === false)
+                    {
+                        sys_msg($image->error_msg(), 1, array(), false);
+                    }
+                }
+
+                /* 添加判断是否自动生成相册图片 */
+                if ($_CFG['auto_generate_gallery'])
+                {
+                    $newname    = dirname($img) . '/' . $image->random_filename() . substr(basename($img), $pos);
+                    if (!copy('../' . $img, '../' . $newname))
+                    {
+                        sys_msg('fail to copy file: ' . realpath('../' . $img), 1, array(), false);
+                    }
+                    $gallery_img        = $newname;
+                }
+
+                // 加水印
+                if (intval($_CFG['watermark_place']) > 0 && !empty($GLOBALS['_CFG']['watermark']))
+                {
+                    if ($image->add_watermark('../'.$goods_img,'',$GLOBALS['_CFG']['watermark'], $GLOBALS['_CFG']['watermark_place'], $GLOBALS['_CFG']['watermark_alpha']) === false)
+                    {
+                        sys_msg($image->error_msg(), 1, array(), false);
+                    }
+                    /* 添加判断是否自动生成相册图片 */
+                    if ($_CFG['auto_generate_gallery'])
+                    {
+                        if ($image->add_watermark('../'. $gallery_img,'',$GLOBALS['_CFG']['watermark'], $GLOBALS['_CFG']['watermark_place'], $GLOBALS['_CFG']['watermark_alpha']) === false)
+                        {
+                            sys_msg($image->error_msg(), 1, array(), false);
+                        }
+                    }
+                }
+            }
+
+            // 相册缩略图
+            /* 添加判断是否自动生成相册图片 */
+            if ($_CFG['auto_generate_gallery'])
+            {
+                if ($_CFG['thumb_width'] != 0 || $_CFG['thumb_height'] != 0)
+                {
+                    $gallery_thumb = $image->make_thumb('../' . $img, $GLOBALS['_CFG']['thumb_width'],  $GLOBALS['_CFG']['thumb_height']);
+                    if ($gallery_thumb === false)
+                    {
+                        sys_msg($image->error_msg(), 1, array(), false);
+                    }
+                }
+            }
+        }
+        /* 取消该原图复制流程 */
+        // else
+        // {
+        //     /* 复制一份原图 */
+        //     $pos        = strpos(basename($img), '.');
+        //     $gallery_img = dirname($img) . '/' . $image->random_filename() . // substr(basename($img), $pos);
+        //     if (!copy('../' . $img, '../' . $gallery_img))
+        //     {
+        //         sys_msg('fail to copy file: ' . realpath('../' . $img), 1, array(), false);
+        //     }
+        //     $gallery_thumb = '';
+        // }
+    }
+
+
+    // 是否上传商品缩略图
+    if (isset($_FILES['goods_thumb']) && $_FILES['goods_thumb']['tmp_name'] != '' &&
+        isset($_FILES['goods_thumb']['tmp_name']) &&$_FILES['goods_thumb']['tmp_name'] != 'none')
+    {
+        // 上传了，直接使用，原始大小
+        $goods_thumb = $image->upload_image($_FILES['goods_thumb']);
+        if ($goods_thumb === false)
+        {
+            sys_msg($image->error_msg(), 1, array(), false);
+        }
+    }
+    else
+    {
+        // 未上传，如果自动选择生成，且上传了商品图片，生成所略图
+        if ($proc_thumb && isset($_POST['auto_thumb']) && !empty($original_img))
+        {
+            // 如果设置缩略图大小不为0，生成缩略图
+            if ($_CFG['thumb_width'] != 0 || $_CFG['thumb_height'] != 0)
+            {
+                $goods_thumb = $image->make_thumb('../' . $original_img, $GLOBALS['_CFG']['thumb_width'],  $GLOBALS['_CFG']['thumb_height']);
+                if ($goods_thumb === false)
+                {
+                    sys_msg($image->error_msg(), 1, array(), false);
+                }
+            }
+            else
+            {
+                $goods_thumb = $original_img;
+            }
+        }
+    }
+
+
+    /* 删除下载的外链原图 */
+    if (!empty($is_url_goods_img))
+    {
+        unlink(ROOT_PATH . $original_img);
+        empty($newname) || unlink(ROOT_PATH . $newname);
+        $url_goods_img = $goods_img = $original_img = htmlspecialchars(trim($_POST['goods_img_url']));
+    }
+
+    $suppliers_id = isset($_POST['suppliers_id']) ? intval($_POST['suppliers_id']) : '0';//供應商ID
+    /* 如果没有输入商品货号则自动生成一个商品货号 */
+    if (empty($_POST['goods_sn']))
+    {
+        $max_id     = $is_insert ? $db->getOne("SELECT MAX(goods_id) + 1 FROM ".$ecs->table('goods')) : $_REQUEST['goods_id'];
+        $goods_sn   = generate_goods_sn_code($max_id,$suppliers_id);
+
+    }
+    else
+    {
+        if($_POST['is_bao']){  //是否重新生成
+            $goods_sn   = generate_goods_sn_code($_REQUEST['goods_id'],$suppliers_id);
+            generate_all_code($_POST['goods_id'],$_POST['suppliers_id'],$_POST['country_id']);
+        }else{
+            $goods_sn=$_REQUEST['goods_sn'];
+        }
+    }
+
+    /* 处理商品数据 */
+    $shop_price = !empty($_POST['shop_price']) ? $_POST['shop_price'] : 0;
+    $market_price = !empty($_POST['market_price']) ? $_POST['market_price'] : 0;
+
+
+
+    $area_string = '';
+    $area_shop_price = '';
+    if(isset($_POST['area_shop_price']))
+    {
+        foreach ($_POST['area_shop_price'] as $key=>$value)
+        {
+            if(count($_POST['area_shop_price'])-1 == $key)
+            {
+                $area_string= $area_string.$value;
+            }else
+            {
+                $area_string= $area_string.$value.",";
+            }
+
+        }
+    }else
+    {
+        $area_string = 0;
+    }
+    $area_shop_price = $area_string;
+
+    $promote_start_date = ($is_promote && !empty($_POST['promote_start_date'])) ? local_strtotime($_POST['promote_start_date']) : 0;
+    $promote_end_date = ($is_promote && !empty($_POST['promote_end_date'])) ? local_strtotime($_POST['promote_end_date']) : 0;
+    $goods_weight = !empty($_POST['goods_weight']) ? $_POST['goods_weight'] * $_POST['weight_unit'] : 0;
+    $is_best = isset($_POST['is_best']) ? 1 : 0;
+    $is_new = isset($_POST['is_new']) ? 1 : 0;
+    $is_hot = isset($_POST['is_hot']) ? 1 : 0;
+    $is_on_sale = isset($_POST['is_on_sale']) ? 1 : 0;
+    $is_alone_sale = isset($_POST['is_alone_sale']) ? 1 : 0;
+    $is_shipping = isset($_POST['is_shipping']) ? 1 : 0;
+    $goods_number = isset($_POST['goods_number']) ? $_POST['goods_number'] : 0;
+    $warn_number = isset($_POST['warn_number']) ? $_POST['warn_number'] : 0;
+    $goods_type = isset($_POST['goods_type']) ? $_POST['goods_type'] : 0;
+    $give_integral = isset($_POST['give_integral']) ? intval($_POST['give_integral']) : '-1';
+    $rank_integral = isset($_POST['rank_integral']) ? intval($_POST['rank_integral']) : '-1';
+
+    $country_id = isset($_POST['country_id']) ? intval($_POST['country_id']) : '0';//國家ID
+    $goods_name_style = $_POST['goods_name_color'] . '+' . $_POST['goods_name_style'];
+
+    $catgory_id = empty($_POST['cat_id']) ? '' : intval($_POST['cat_id']);
+    $brand_id = empty($_POST['brand_id']) ? '' : intval($_POST['brand_id']);
+
+    $is_jimai = $is_jimai;
+    $fen_cheng = $fencheng;
+    $goods_thumb = (empty($goods_thumb) && !empty($_POST['goods_thumb_url']) && goods_parse_url($_POST['goods_thumb_url'])) ? htmlspecialchars(trim($_POST['goods_thumb_url'])) : $goods_thumb;
+    $goods_thumb = (empty($goods_thumb) && isset($_POST['auto_thumb']))? $goods_img : $goods_thumb;
+
+    if($_POST['cm_img_url']!='http://')
+    {
+    	$cm_img   = $image->upload_image($_FILES['cm_img']); // 原始图片
+    }else 
+    {
+    	$cm_img = $_POST['cm_img_url'];
+    }
+    
+    $inser_t = 0;
+    /* 入库 */
+    if ($is_insert)
+    {
+    	$inser_t = 1;
+        if ($code == '')
+        {
+            $sql = "INSERT INTO " . $ecs->table('goods') . " (goods_name, goods_name_style, goods_sn, " .
+                "cat_id, brand_id, shop_price, market_price, is_promote, promote_price, " .
+                "promote_start_date, promote_end_date, goods_img, goods_thumb, original_img, keywords, goods_brief, " .
+                "seller_note, goods_weight, goods_number, warn_number, integral, give_integral, is_best, is_new, is_hot, " .
+                "is_on_sale, is_alone_sale, is_shipping, goods_desc, add_time, last_update, goods_type, rank_integral, suppliers_id,country_id,is_jimai,fen_cheng,fencheng_type,area_shop_price,promote_j_fc,cm_img)" .
+                "VALUES ('$_POST[goods_name]', '$goods_name_style', '$goods_sn', '$catgory_id', " .
+                "'$brand_id', '$shop_price', '$market_price', '$is_promote','$promote_price', ".
+                "'$promote_start_date', '$promote_end_date', '$goods_img', '$goods_thumb', '$original_img', ".
+                "'$_POST[keywords]', '$_POST[goods_brief]', '$_POST[seller_note]', '$goods_weight', '$goods_number',".
+                " '$warn_number', '$_POST[integral]', '$give_integral', '$is_best', '$is_new', '$is_hot', '$is_on_sale', '$is_alone_sale', $is_shipping, ".
+                " '$_POST[goods_desc]', '" . gmtime() . "', '". gmtime() ."', '$goods_type', '$rank_integral', '$suppliers_id','$country_id','$is_jimai','$fen_cheng','$fenchengtype','$area_shop_price','$promote_j_fc','$cm_img')";
+        }
+        else
+        {
+            $sql = "INSERT INTO " . $ecs->table('goods') . " (goods_name, goods_name_style, goods_sn, " .
+                "cat_id, brand_id, shop_price, market_price, is_promote, promote_price, " .
+                "promote_start_date, promote_end_date, goods_img, goods_thumb, original_img, keywords, goods_brief, " .
+                "seller_note, goods_weight, goods_number, warn_number, integral, give_integral, is_best, is_new, is_hot, is_real, " .
+                "is_on_sale, is_alone_sale, is_shipping, goods_desc, add_time, last_update, goods_type, extension_code, rank_integral,is_jimai,fen_cheng,fencheng_type,area_shop_price,promote_j_fc,cm_img)" .
+                "VALUES ('$_POST[goods_name]', '$goods_name_style', '$goods_sn', '$catgory_id', " .
+                "'$brand_id', '$shop_price', '$market_price', '$is_promote','$promote_price', ".
+                "'$promote_start_date', '$promote_end_date', '$goods_img', '$goods_thumb', '$original_img', ".
+                "'$_POST[keywords]', '$_POST[goods_brief]', '$_POST[seller_note]', '$goods_weight', '$goods_number',".
+                " '$warn_number', '$_POST[integral]', '$give_integral', '$is_best', '$is_new', '$is_hot', 0, '$is_on_sale', '$is_alone_sale', $is_shipping, ".
+                " '$_POST[goods_desc]', '" . gmtime() . "', '". gmtime() ."', '$goods_type', '$code', '$rank_integral','$is_jimai','$fen_cheng','$fenchengtype','$area_shop_price','$promote_j_fc','$cm_img')";
+        }
+        
+        
+    }
+    else
+    {
+        /* 如果有上传图片，删除原来的商品图 */
+        $sql = "SELECT goods_thumb, goods_img, original_img " .
+            " FROM " . $ecs->table('goods') .
+            " WHERE goods_id = '$_REQUEST[goods_id]'";
+        $row = $db->getRow($sql);
+        if ($proc_thumb && $goods_img && $row['goods_img'] && !goods_parse_url($row['goods_img']))
+        {
+            @unlink(ROOT_PATH . $row['goods_img']);
+            @unlink(ROOT_PATH . $row['original_img']);
+        }
+
+        if ($proc_thumb && $goods_thumb && $row['goods_thumb'] && !goods_parse_url($row['goods_thumb']))
+        {
+            @unlink(ROOT_PATH . $row['goods_thumb']);
+        }
+
+        $sql = "UPDATE " . $ecs->table('goods') . " SET " .
+            "goods_name = '$_POST[goods_name]', " .
+            "goods_name_style = '$goods_name_style', " .
+            "goods_sn = '$goods_sn', " .
+            "cat_id = '$catgory_id', " .
+            "brand_id = '$brand_id', " .
+            "shop_price = '$shop_price', " .
+            "market_price = '$market_price', " .
+            "is_promote = '$is_promote', " .
+            "promote_price = '$promote_price', " .
+            "is_jimai = '$is_jimai', ".
+            "fen_cheng = '$fen_cheng', ".
+            "promote_j_fc = '$promote_j_fc',".
+            "area_shop_price = '$area_shop_price', ".
+            "fencheng_type = '$fenchengtype', ".
+            "promote_start_date = '$promote_start_date', " .
+            "suppliers_id = '$suppliers_id', " .
+            "country_id = '$country_id', " .
+            "cm_img = '$cm_img', " . 
+            "promote_end_date = '$promote_end_date', ";
+
+        /* 如果有上传图片，需要更新数据库 */
+        if ($goods_img)
+        {
+            $sql .= "goods_img = '$goods_img', original_img = '$original_img', ";
+        }
+        if ($goods_thumb)
+        {
+            $sql .= "goods_thumb = '$goods_thumb', ";
+        }
+        if ($code != '')
+        {
+            $sql .= "is_real=0, extension_code='$code', ";
+        }
+        $sql .= "keywords = '$_POST[keywords]', " .
+            "goods_brief = '$_POST[goods_brief]', " .
+            "seller_note = '$_POST[seller_note]', " .
+            "goods_weight = '$goods_weight'," .
+            "goods_number = '$goods_number', " .
+            "warn_number = '$warn_number', " .
+            "integral = '$_POST[integral]', " .
+            "give_integral = '$give_integral', " .
+            "rank_integral = '$rank_integral', " .
+            "is_best = '$is_best', " .
+            "is_new = '$is_new', " .
+            "is_hot = '$is_hot', " .
+            "is_on_sale = '$is_on_sale', " .
+            "is_alone_sale = '$is_alone_sale', " .
+            "is_shipping = '$is_shipping', " .
+            "goods_desc = '$_POST[goods_desc]', " .
+            "last_update = '". gmtime() ."', ".
+            "goods_type = '$goods_type' " .
+            "WHERE goods_id = '$_REQUEST[goods_id]' LIMIT 1";
+    }
+    
+    $db->query($sql);
+    
+    /* 商品编号 */
+    $goods_id = $is_insert ? $db->insert_id() : $_REQUEST['goods_id'];
+    /* 处理属性 */
+    if ((isset($_POST['attr_id_list']) && isset($_POST['attr_value_list'])) || (empty($_POST['attr_id_list']) && empty($_POST['attr_value_list'])))
+    {
+    	// 取得原有的属性值
+    	$goods_attr_list = array();
+    
+    	$keywords_arr = explode(" ", $_POST['keywords']);
+    
+    	$keywords_arr = array_flip($keywords_arr);
+    	if (isset($keywords_arr['']))
+    	{
+    		unset($keywords_arr['']);
+    	}
+    
+    	$sql = "SELECT attr_id, attr_index FROM " . $ecs->table('attribute') . " WHERE cat_id = '$goods_type'";
+    
+    	$attr_res = $db->query($sql);
+    
+    	$attr_list = array();
+    
+    	while ($row = $db->fetchRow($attr_res))
+    	{
+    		$attr_list[$row['attr_id']] = $row['attr_index'];
+    	}
+    
+    	$sql = "SELECT g.*, a.attr_type
+                FROM " . $ecs->table('goods_attr') . " AS g
+                    LEFT JOIN " . $ecs->table('attribute') . " AS a
+                        ON a.attr_id = g.attr_id
+                        WHERE g.goods_id = '$goods_id'";
+    
+    	$res = $db->query($sql);
+    	while ($row = $db->fetchRow($res))
+    	{
+    		$goods_attr_list[$row['attr_id']][$row['attr_value']] = array('sign' => 'delete', 'goods_attr_id' => $row['goods_attr_id']);
+    	}
+    	// 循环现有的，根据原有的做相应处理
+    	if(isset($_POST['attr_id_list']))
+    	{
+    		//判断货品表有没有，有的话判断属性条数  long
+    		$sql="select count(*) from ".$ecs->table('products') ." where goods_id = ".$goods_id;
+    		$i=0;
+    		if($db->getOne($sql)){
+    			$att_id = array();
+    			$at_id = array();
+    			foreach($goods_attr_list as $k=>$value){
+    				$at_id[]=$k;
+    			}
+    			foreach ($_POST['attr_id_list'] AS $key => $attr_id){
+    				$att_value = $_POST['attr_value_list'][$key];
+    				$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$attr_id."'");
+    
+    				if (!empty($att_value) && $panduan_type==1){
+    
+    
+    					$att_id[]=intval($attr_id);
+    				}
+    
+    			}
+    			foreach ($at_id as $k=>$v)
+    			{
+    				$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$v."'");
+    				if( $panduan_type!=1)
+    				{
+    					unset($at_id[$k]);
+    				}
+    			}
+    			$att_id=array_unique($att_id);
+    
+    			if(count($att_id)==count($at_id)){
+    				$a=array_diff($att_id,$at_id);
+    				if($a){
+    					$i=1;
+    				}
+    			}else{
+    				$i=1;
+    			}
+    		}
+    		if($i){
+    			sys_msg('该商品的货品已有库存，请清空货品再操作！', 1, array(), false);
+    		}else{
+    			foreach ($_POST['attr_id_list'] AS $key => $attr_id)
+    			{
+    				$attr_value = $_POST['attr_value_list'][$key];
+    				$attr_price = $_POST['attr_price_list'][$key];
+                    $attr_by = $_POST['attr_by_list'][$key];
+    				if (!empty($attr_value))
+    				{
+    					if (isset($goods_attr_list[$attr_id][$attr_value]))
+    					{
+    						// 如果原来有，标记为更新
+    						$goods_attr_list[$attr_id][$attr_value]['sign'] = 'update';
+    						$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+                            $goods_attr_list[$attr_id][$attr_value]['order_by_id'] = $attr_by;
+    					}
+    					else
+    					{
+    						// 如果原来没有，标记为新增
+    						$goods_attr_list[$attr_id][$attr_value]['sign'] = 'insert';
+    						$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+                            $goods_attr_list[$attr_id][$attr_value]['order_by_id'] = $attr_by;
+    					}
+    					$val_arr = explode(' ', $attr_value);
+    					foreach ($val_arr AS $k => $v)
+    					{
+    						if (!isset($keywords_arr[$v]) && $attr_list[$attr_id] == "1")
+    						{
+    							$keywords_arr[$v] = $v;
+    						}
+    					}
+    				}
+    			}
+    		}
+    	}
+    	$keywords = join(' ', array_flip($keywords_arr));
+    
+    	$sql = "UPDATE " .$ecs->table('goods'). " SET keywords = '$keywords' WHERE goods_id = '$goods_id' LIMIT 1";
+    
+    	$db->query($sql);
+    
+    	/* 插入、更新、删除数据 */
+    	foreach ($goods_attr_list as $attr_id => $attr_value_list)
+    	{
+    		foreach ($attr_value_list as $attr_value => $info)
+    		{
+    			if ($info['sign'] == 'insert')
+    			{
+    				$sql = "INSERT INTO " .$ecs->table('goods_attr'). " (attr_id, goods_id, attr_value, attr_price, order_by_id)".
+    						"VALUES ('$attr_id', '$goods_id', '$attr_value', '$info[attr_price]', '$info[order_by_id]')";
+    			}
+    			elseif ($info['sign'] == 'update')
+    			{
+    				$sql = "UPDATE " .$ecs->table('goods_attr'). " SET attr_price = '$info[attr_price]', order_by_id = '$info[order_by_id]' WHERE goods_attr_id = '$info[goods_attr_id]' LIMIT 1";
+    			}
+    			else
+    			{
+    				$sql = "DELETE FROM " .$ecs->table('goods_attr'). " WHERE goods_attr_id = '$info[goods_attr_id]' LIMIT 1";
+    			}
+    			$db->query($sql);
+    		}
+    	}
+    }
+    
+     //判断第一次插入数据默认地区和店铺的价格
+    
+    	$sql = "SELECT area_exchange_rate_id , symbol_left FROM ".$ecs->table('currencies') ." WHERE area_exchange_rate_id!=0 and area_exchange_rate_id is not null and default_currency=1";
+    	$area_ratelist = $db->getAll($sql);
+    	
+    	foreach ($area_ratelist as $key=>$value)
+    	{
+    		$huili = $db->getOne("SELECT rate FROM ".$ecs->table('currencies')." WHERE symbol_left='".$value['symbol_left']."' and area_exchange_rate_id = 0");
+    		
+    		if(!empty($huili))
+    		{
+    			$shop_price_r = round($shop_price*$huili);
+    			$market_price_r = round($market_price*$huili);
+    			$promote_price_r = round($promote_price*$huili);
+    			
+    			if($is_jimai)
+    			{
+    				if($fenchengtype == 1)
+    				{
+    					$fen_cheng_r = round($fen_cheng * $huili);
+    				}
+    			}
+    			
+    			$checksql_sufen1 = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='attr_price' and areaid=0  and areaid_rate=".$value['area_exchange_rate_id']." and hd_id='".$info[goods_attr_id]."'";
+    			
+    			$countcheck_sufen1 = $db->getOne($checksql_sufen1);
+    			if($countcheck_sufen1)
+    			{}else 
+    			{
+    				$inser_t =1;
+    			}
+    			if($inser_t)
+    			{
+    			
+    	// 取得原有的属性值
+    	$goods_attr_list = array();
+    
+    	$keywords_arr = explode(" ", $_POST['keywords']);
+    
+    	$keywords_arr = array_flip($keywords_arr);
+    	if (isset($keywords_arr['']))
+    	{
+    		unset($keywords_arr['']);
+    	}
+    
+    	$sql = "SELECT attr_id, attr_index FROM " . $ecs->table('attribute') . " WHERE cat_id = '$goods_type'";
+    
+    	$attr_res = $db->query($sql);
+    
+    	$attr_list = array();
+    
+    	while ($row = $db->fetchRow($attr_res))
+    	{
+    		$attr_list[$row['attr_id']] = $row['attr_index'];
+    	}
+    
+    	$sql = "SELECT g.*, a.attr_type
+                FROM " . $ecs->table('goods_attr') . " AS g
+                    LEFT JOIN " . $ecs->table('attribute') . " AS a
+                        ON a.attr_id = g.attr_id
+                        WHERE g.goods_id = '$goods_id'";
+    
+    	$res = $db->query($sql);
+    	while ($row = $db->fetchRow($res))
+    	{
+    		$goods_attr_list[$row['attr_id']][$row['attr_value']] = array('sign' => 'delete', 'goods_attr_id' => $row['goods_attr_id']);
+    	}
+    	// 循环现有的，根据原有的做相应处理
+    	if(isset($_POST['attr_id_list']))
+    	{
+    		//判断货品表有没有，有的话判断属性条数  long
+    		$sql="select count(*) from ".$ecs->table('products') ." where goods_id = ".$goods_id;
+    		$i=0;
+    		if($db->getOne($sql)){
+    			$att_id = array();
+    			$at_id = array();
+    			foreach($goods_attr_list as $k=>$value1){
+    				$at_id[]=$k;
+    			}
+    			foreach ($_POST['attr_id_list'] AS $key => $attr_id){
+    				$att_value = $_POST['attr_value_list'][$key];
+    				$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$attr_id."'");
+    
+    				if (!empty($att_value) && $panduan_type==1){
+    
+    
+    					$att_id[]=intval($attr_id);
+    				}
+    
+    			}
+    			foreach ($at_id as $k=>$v)
+    			{
+    				$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$v."'");
+    				if( $panduan_type!=1)
+    				{
+    					unset($at_id[$k]);
+    				}
+    			}
+    			$att_id=array_unique($att_id);
+    
+    			if(count($att_id)==count($at_id)){
+    				$a=array_diff($att_id,$at_id);
+    				if($a){
+    					$i=1;
+    				}
+    			}else{
+    				$i=1;
+    			}
+    		}
+    		if($i){
+    			//sys_msg('该商品的货品已有库存，请清空货品再操作！', 1, array(), false);
+    		}else{
+    			foreach ($_POST['attr_id_list'] AS $key => $attr_id)
+    			{
+    				$attr_value = $_POST['attr_value_list'][$key];
+    				$attr_price = $_POST['attr_price_list'][$key];
+    				if (!empty($attr_value))
+    				{
+    					if (isset($goods_attr_list[$attr_id][$attr_value]))
+    					{
+    						// 如果原来有，标记为更新
+    						$goods_attr_list[$attr_id][$attr_value]['sign'] = 'update';
+    						$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+    					}
+    					else
+    					{
+    						// 如果原来没有，标记为新增
+    						$goods_attr_list[$attr_id][$attr_value]['sign'] = 'insert';
+    						$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+    					}
+    					$val_arr = explode(' ', $attr_value);
+    					foreach ($val_arr AS $k => $v)
+    					{
+    						if (!isset($keywords_arr[$v]) && $attr_list[$attr_id] == "1")
+    						{
+    							$keywords_arr[$v] = $v;
+    						}
+    					}
+    				}
+    			}
+    		}
+    	}
+    }
+   
+    			//属性 
+    			foreach ($goods_attr_list as $attr_id => $attr_value_list)
+    			{
+    				foreach ($attr_value_list as $attr_value => $info)
+    				{
+    					if ($info['sign'] == 'insert' ||$info['sign'] == 'update')
+    					{
+    						$checksql_sufen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='attr_price' and areaid=0  and areaid_rate=".$value['area_exchange_rate_id']." and hd_id='".$info[goods_attr_id]."'";
+    						
+    						$countcheck_sufen = $db->getOne($checksql_sufen);
+    						if($countcheck_sufen)
+    						{}else 
+    						{
+    							$price_list=array(
+    									'goods_id' => $goods_id,
+    									'product_sn' => 0,
+    									'num' => 0,
+    									'price' => round($info[attr_price]*$huili),
+    									'price_type' => 'attr_price',
+    									'fen_cheng' => 0,
+    									'fencheng_type' => 0,
+    									'areaid' => 0,
+    									'areaid_rate' => $value['area_exchange_rate_id'],
+    									'price_code' => $value['symbol_left'],
+    									'achievements' => 0,
+    									'achievements_type' => 0,
+    									'hd_id' => $info[goods_attr_id]
+    							);
+    							if($info[goods_attr_id]!=0)
+    							$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    						}
+    					}
+    					else
+    					{
+    						$sql = "DELETE FROM " .$ecs->table('price_area'). " WHERE hd_id = '$info[goods_attr_id]' and goods_id='$goods_id' and areaid_rate=".$value['area_exchange_rate_id']." and areaid=0 LIMIT 1";
+    						$db->query($sql);
+    					}
+    					
+    				}
+    			}
+    			//積分購買
+    			$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    			$countcheck_dengfen = $db->getOne($checksql_dengfen);
+    			if($countcheck_dengfen)
+    			{}else
+    			{
+    				$price_list=array(
+    						'goods_id' => $goods_id,
+    						'product_sn' => 0,
+    						'num' => 0,
+    						'price' => $_POST[integral],
+    						'price_type' => 'integral',
+    						'fen_cheng' => 0,
+    						'fencheng_type' => 0,
+    						'areaid' => 0,
+    						'areaid_rate' => $value['area_exchange_rate_id'],
+    						'price_code' => $value['symbol_left'],
+    						'achievements' => 0,
+    						'achievements_type' => 0,
+    						'hd_id' => 0
+    				);
+    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    			}
+    			//等級積分數
+    			$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='rank_integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    			$countcheck_dengfen = $db->getOne($checksql_dengfen);
+    			if($countcheck_dengfen)
+    			{}else
+    			{
+    				$price_list=array(
+    						'goods_id' => $goods_id,
+    						'product_sn' => 0,
+    						'num' => 0,
+    						'price' => $rank_integral,
+    						'price_type' => 'rank_integral',
+    						'fen_cheng' => 0,
+    						'fencheng_type' => 0,
+    						'areaid' => 0,
+    						'areaid_rate' => $value['area_exchange_rate_id'],
+    						'price_code' => $value['symbol_left'],
+    						'achievements' => 0,
+    						'achievements_type' => 0,
+    						'hd_id' => 0
+    				);
+    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    			}
+    			//$give_integral消費積分
+    			$checksql_xiaofen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='give_integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    			$countcheck_xiaofen = $db->getOne($checksql_xiaofen);
+    			if($countcheck_xiaofen)
+    			{}else 
+    			{
+    				$price_list=array(
+    						'goods_id' => $goods_id,
+    						'product_sn' => 0,
+    						'num' => 0,
+    						'price' => $give_integral,
+    						'price_type' => 'give_integral',
+    						'fen_cheng' => 0,
+    						'fencheng_type' => 0,
+    						'areaid' => 0,
+    						'areaid_rate' => $value['area_exchange_rate_id'],
+    						'price_code' => $value['symbol_left'],
+    						'achievements' => 0,
+    						'achievements_type' => 0,
+    						'hd_id' => 0
+    				);
+    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    			}
+    			
+    			/* 处理会员价格 */
+    			if (isset($_POST['user_rank']) && isset($_POST['user_price']))
+    			{
+    				foreach ($_POST['user_rank'] as $key_u=>$value_u)
+    				{	
+	    				$checksql_hui = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='user_price' AND hd_id = '".$value_u."' and areaid_rate=".$value['area_exchange_rate_id'];
+	    				$countcheck_hui = $db->getOne($checksql_hui);
+	    				if($countcheck_hui)
+	    				{}else 
+	    				{
+	    					if($_POST['user_price'][$key_u] == -1)
+	    					{
+	    						$user_price_r = round($shop_price*$huili);
+	    					}else 
+	    					{
+	    						$user_price_r = round($_POST['user_price'][$key_u] * $huili);
+	    					}
+	    					if($is_jimai)
+	    					{
+	    						
+	    					}else 
+	    					{
+	    						$user_price_r = -1;
+	    					}
+	    					$price_list=array(
+	    							'goods_id' => $goods_id,
+	    							'product_sn' => 0,
+	    							'num' => 0,
+	    							'price' => $user_price_r,
+	    							'price_type' => 'user_price',
+	    							'fen_cheng' => $fen_cheng,
+	    							'fencheng_type' => $fenchengtype,
+	    							'areaid' => 0,
+	    							'areaid_rate' => $value['area_exchange_rate_id'],
+	    							'price_code' => $value['symbol_left'],
+	    							'achievements' => 0,
+	    							'achievements_type' => 0,
+	    							'hd_id' => $value_u
+	    					);
+	    					$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	    				}
+    				}
+    			}
+    			//促销价
+    			$checksql_cu = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='promote_price' and areaid_rate=".$value['area_exchange_rate_id'];
+    			$countcheck_cu = $db->getOne($checksql_cu);
+    			if($countcheck_cu)
+    			{}else 
+    			{
+    				if($is_promote)
+    				{
+	    				$price_list=array(
+	    						'goods_id' => $goods_id,
+	    						'product_sn' => 0,
+	    						'num' => 0,
+	    						'price' => $promote_price_r,
+	    						'price_type' => 'promote_price',
+	    						'fen_cheng' => $fen_cheng,
+	    						'fencheng_type' => $fenchengtype,
+	    						'areaid' => 0,
+	    						'areaid_rate' => $value['area_exchange_rate_id'],
+	    						'price_code' => $value['symbol_left'],
+	    						'achievements' => 0,
+	    						'achievements_type' => 0,
+	    						'hd_id' => 0
+	    				);
+	    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    				}
+    				
+    			}
+    			//市场价和店售价
+    			$checksql = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='shop_price' and areaid_rate=".$value['area_exchange_rate_id'];
+    			$countcheck = $db->getOne($checksql);
+    			if($countcheck)
+    			{
+    				
+    			}else 
+    			{
+	    			$price_list=array(
+	    					'goods_id' => $goods_id,
+	    					'product_sn' => 0,
+	    					'num' => 0,
+	    					'price' => $shop_price_r,
+	    					'price_type' => 'shop_price',
+	    					'fen_cheng' => $fen_cheng,
+	    					'fencheng_type' => $fenchengtype,
+	    					'areaid' => 0,
+	    					'areaid_rate' => $value['area_exchange_rate_id'],
+	    					'price_code' => $value['symbol_left'],
+	    					'achievements' => 0,
+	    					'achievements_type' => 0,
+	    					'hd_id' => 0
+	    			);
+	    			$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	    			$price_list=array(
+	    					'goods_id' => $goods_id,
+	    					'product_sn' => 0,
+	    					'num' => 0,
+	    					'price' => $market_price_r,
+	    					'price_type' => 'market_price',
+	    					'fen_cheng' => 0,
+	    					'fencheng_type' => 0,
+	    					'areaid' => 0,
+	    					'areaid_rate' => $value['area_exchange_rate_id'],
+	    					'price_code' => $value['symbol_left'],
+	    					'achievements' => 0,
+	    					'achievements_type' => 0,
+	    					'hd_id' => 0
+	    			);
+	    			$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    			}
+    			$sqlarealist = "SELECT areaid FROM ".$ecs->table('area')." WHERE AreaExchangeRateId=".$value['area_exchange_rate_id'];
+    			$areaid_list = $db->getAll($sqlarealist);
+    			
+    			foreach ($areaid_list as $k=>$v)
+    			{
+    				$checksql = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='shop_price' AND areaid='".$v['areaid']."' and areaid_rate=".$value['area_exchange_rate_id'];
+    				$countcheck = $db->getOne($checksql);
+    				if($countcheck)
+    				{}else 
+    				{
+	    				$price_list=array(
+	    						'goods_id' => $goods_id,
+	    						'product_sn' => 0,
+	    						'num' => 0,
+	    						'price' => $shop_price_r,
+	    						'price_type' => 'shop_price',
+	    						'fen_cheng' => $fen_cheng,
+	    						'fencheng_type' => $fenchengtype,
+	    						'areaid' => $v['areaid'],
+	    						'areaid_rate' => $value['area_exchange_rate_id'],
+	    						'price_code' => $value['symbol_left'],
+	    						'achievements' => 0,
+	    						'achievements_type' => 0,
+	    						'hd_id' => 0
+	    				);
+	    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	    				$price_list=array(
+	    						'goods_id' => $goods_id,
+	    						'product_sn' => 0,
+	    						'num' => 0,
+	    						'price' => $market_price_r,
+	    						'price_type' => 'market_price',
+	    						'fen_cheng' => 0,
+	    						'fencheng_type' => 0,
+	    						'areaid' => $v['areaid'],
+	    						'areaid_rate' => $value['area_exchange_rate_id'],
+	    						'price_code' => $value['symbol_left'],
+	    						'achievements' => 0,
+	    						'achievements_type' => 0,
+	    						'hd_id' => 0
+	    				);
+	    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    				}
+    				
+    				
+    				//促销价
+    				$checksql_cu = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='promote_price'  AND areaid='".$v['areaid']."' and areaid_rate=".$value['area_exchange_rate_id'];
+    				$countcheck_cu = $db->getOne($checksql_cu);
+    				if($countcheck_cu)
+    				{}else
+    				{
+    					if($is_promote)
+    					{
+    						$price_list=array(
+    								'goods_id' => $goods_id,
+    								'product_sn' => 0,
+    								'num' => 0,
+    								'price' => $promote_price_r,
+    								'price_type' => 'promote_price',
+    								'fen_cheng' => $fen_cheng,
+    								'fencheng_type' => $fenchengtype,
+    								'areaid' => $v['areaid'],
+    								'areaid_rate' => $value['area_exchange_rate_id'],
+    								'price_code' => $value['symbol_left'],
+    								'achievements' => 0,
+    								'achievements_type' => 0,
+    								'hd_id' => 0
+    						);
+    						$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    					}
+    					
+    				}
+    				
+    				/* 处理会员价格 */
+    				if (isset($_POST['user_rank']) && isset($_POST['user_price']))
+    				{
+    					foreach ($_POST['user_rank'] as $key_u=>$value_u)
+    					{
+    						$checksql_hui = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='user_price' AND hd_id = '".$value_u."' AND areaid='".$v['areaid']."' and areaid_rate=".$value['area_exchange_rate_id'];
+    						$countcheck_hui = $db->getOne($checksql_hui);
+    						if($countcheck_hui)
+    						{}else
+    						{
+    							if($_POST['user_price'][$key_u] == -1)
+    							{
+    								$user_price_r = round($shop_price*$huili);
+    							}else
+    							{
+    								$user_price_r = round($_POST['user_price'][$key_u] * $huili);
+    							}
+    							if($is_jimai)
+    							{
+    									
+    							}else
+    							{
+    								$user_price_r = -1;
+    							}
+    							$price_list=array(
+    									'goods_id' => $goods_id,
+    									'product_sn' => 0,
+    									'num' => 0,
+    									'price' => $user_price_r,
+    									'price_type' => 'user_price',
+    									'fen_cheng' => $fen_cheng,
+    									'fencheng_type' => $fenchengtype,
+    									'areaid' => $v['areaid'],
+    									'areaid_rate' => $value['area_exchange_rate_id'],
+    									'price_code' => $value['symbol_left'],
+    									'achievements' => 0,
+    									'achievements_type' => 0,
+    									'hd_id' => $value_u
+    							);
+    							$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    						}
+    					}
+    				}
+    				//$give_integral消費積分
+    				$checksql_xiaofen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND areaid='".$v['areaid']. "' AND price_type='give_integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    				$countcheck_xiaofen = $db->getOne($checksql_xiaofen);
+    				if($countcheck_xiaofen)
+    				{}else
+    				{
+    					$price_list=array(
+    							'goods_id' => $goods_id,
+    							'product_sn' => 0,
+    							'num' => 0,
+    							'price' => $give_integral,
+    							'price_type' => 'give_integral',
+    							'fen_cheng' => 0,
+    							'fencheng_type' => 0,
+    							'areaid' => $v['areaid'],
+    							'areaid_rate' => $value['area_exchange_rate_id'],
+    							'price_code' => $value['symbol_left'],
+    							'achievements' => 0,
+    							'achievements_type' => 0,
+    							'hd_id' => 0
+    					);
+    					$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    				}
+    				$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='rank_integral' AND areaid='".$v['areaid']. "' and areaid_rate=".$value['area_exchange_rate_id'];
+    				$countcheck_dengfen = $db->getOne($checksql_dengfen);
+    				if($countcheck_dengfen)
+    				{}else
+    				{
+    					$price_list=array(
+    							'goods_id' => $goods_id,
+    							'product_sn' => 0,
+    							'num' => 0,
+    							'price' => $rank_integral,
+    							'price_type' => 'rank_integral',
+    							'fen_cheng' => 0,
+    							'fencheng_type' => 0,
+    							'areaid' => $v['areaid'],
+    							'areaid_rate' => $value['area_exchange_rate_id'],
+    							'price_code' => $value['symbol_left'],
+    							'achievements' => 0,
+    							'achievements_type' => 0,
+    							'hd_id' => 0
+    					);
+    					$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    				}
+    				//積分購買
+    				$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='integral' AND areaid='".$v['areaid']. "' and areaid_rate=".$value['area_exchange_rate_id'];
+    				$countcheck_dengfen = $db->getOne($checksql_dengfen);
+    				if($countcheck_dengfen)
+    				{}else
+    				{
+    					$price_list=array(
+    							'goods_id' => $goods_id,
+    							'product_sn' => 0,
+    							'num' => 0,
+    							'price' => $_POST[integral],
+    							'price_type' => 'integral',
+    							'fen_cheng' => 0,
+    							'fencheng_type' => 0,
+    							'areaid' => $v['areaid'],
+    							'areaid_rate' => $value['area_exchange_rate_id'],
+    							'price_code' => $value['symbol_left'],
+    							'achievements' => 0,
+    							'achievements_type' => 0,
+    							'hd_id' => 0
+    					);
+    					$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    				}
+    				//属性
+    			foreach ($goods_attr_list as $attr_id => $attr_value_list)
+    			{
+    				foreach ($attr_value_list as $attr_value => $info)
+    				{
+    					if ($info['sign'] == 'insert' ||$info['sign'] == 'update')
+    					{
+    						$checksql_sufen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='attr_price' AND areaid='".$v['areaid']. "'  and areaid_rate=".$value['area_exchange_rate_id']." and hd_id='".$info[goods_attr_id]."'";
+    						$countcheck_sufen = $db->getOne($checksql_sufen);
+    						if($countcheck_sufen)
+    						{}else 
+    						{
+    							$price_list=array(
+    									'goods_id' => $goods_id,
+    									'product_sn' => 0,
+    									'num' => 0,
+    									'price' => round($info[attr_price]*$huili),
+    									'price_type' => 'attr_price',
+    									'fen_cheng' => 0,
+    									'fencheng_type' => 0,
+    									'areaid' => $v['areaid'],
+    									'areaid_rate' => $value['area_exchange_rate_id'],
+    									'price_code' => $value['symbol_left'],
+    									'achievements' => 0,
+    									'achievements_type' => 0,
+    									'hd_id' => $info[goods_attr_id]
+    							);
+    							if($info[goods_attr_id]!=0)
+    							$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    						}
+    					}
+    					else
+    					{
+    						$sql = "DELETE FROM " .$ecs->table('price_area'). " WHERE hd_id = '$info[goods_attr_id]' and goods_id='$goods_id' and areaid_rate=".$value['area_exchange_rate_id']." and areaid=0 LIMIT 1";
+    						$db->query($sql);
+    					}
+    					
+    				}
+    			}
+    			}
+    		}else 
+    		{
+    			
+    		}
+    		
+    	}
+    	
+    
+    
+
+    /* 记录日志 */
+    if ($is_insert)
+    {
+        admin_log($_POST['goods_name'], 'add', 'goods');
+    }
+    else
+    {
+        admin_log($_POST['goods_name'], 'edit', 'goods');
+    }
+
+    
+
+    /* 处理会员价格 */
+    if (isset($_POST['user_rank']) && isset($_POST['user_price']))
+    {
+    	foreach ($_POST['user_price'] as $key=>$value)
+    	{
+    		if($value == -1&&$is_jimai)
+    		{
+    			$_POST['user_price'][$key] = $shop_price;
+    		}
+    	}
+        handle_member_price($goods_id, $_POST['user_rank'], $_POST['user_price']);
+        
+    }
+
+    /* 处理优惠价格 */
+    if (isset($_POST['volume_number']) && isset($_POST['volume_price']))
+    {
+        $temp_num = array_count_values($_POST['volume_number']);
+        foreach($temp_num as $v)
+        {
+            if ($v > 1)
+            {
+                sys_msg($_LANG['volume_number_continuous'], 1, array(), false);
+                break;
+            }
+        }
+
+
+        $area_string = 0;
+
+        if($is_jimai == 1)
+        {
+
+            handle_volume_price($goods_id, $_POST['volume_number'], $_POST['volume_price'],$_POST['volume_j_fc']);
+        }else
+        {
+            handle_volume_price($goods_id, $_POST['volume_number'], $_POST['volume_price'],0);
+        }
+
+    }
+
+    /* 处理扩展分类 */
+    if (isset($_POST['other_cat']))
+    {
+        handle_other_cat($goods_id, array_unique($_POST['other_cat']));
+    }
+
+    if ($is_insert)
+    {
+        /* 处理关联商品 */
+        handle_link_goods($goods_id);
+
+        /* 处理组合商品 */
+        handle_group_goods($goods_id);
+
+        /* 处理关联文章 */
+        handle_goods_article($goods_id);
+    }
+
+    /* 重新格式化图片名称 */
+    $original_img = reformat_image_name('goods', $goods_id, $original_img, 'source');
+    $goods_img = reformat_image_name('goods', $goods_id, $goods_img, 'goods');
+    $goods_thumb = reformat_image_name('goods_thumb', $goods_id, $goods_thumb, 'thumb');
+    if ($goods_img !== false)
+    {
+        $db->query("UPDATE " . $ecs->table('goods') . " SET goods_img = '$goods_img' WHERE goods_id='$goods_id'");
+    }
+
+    if ($original_img !== false)
+    {
+        $db->query("UPDATE " . $ecs->table('goods') . " SET original_img = '$original_img' WHERE goods_id='$goods_id'");
+    }
+
+    if ($goods_thumb !== false)
+    {
+        $db->query("UPDATE " . $ecs->table('goods') . " SET goods_thumb = '$goods_thumb' WHERE goods_id='$goods_id'");
+    }
+
+    /* 如果有图片，把商品图片加入图片相册 */
+    if (isset($img))
+    {
+        /* 重新格式化图片名称 */
+        if (empty($is_url_goods_img))
+        {
+            $img = reformat_image_name('gallery', $goods_id, $img, 'source');
+            $gallery_img = reformat_image_name('gallery', $goods_id, $gallery_img, 'goods');
+        }
+        else
+        {
+            $img = $url_goods_img;
+            $gallery_img = $url_goods_img;
+        }
+
+        $gallery_thumb = reformat_image_name('gallery_thumb', $goods_id, $gallery_thumb, 'thumb');
+        $sql = "INSERT INTO " . $ecs->table('goods_gallery') . " (goods_id, img_url, img_desc, thumb_url, img_original) " .
+            "VALUES ('$goods_id', '$gallery_img', '', '$gallery_thumb', '$img')";
+        $db->query($sql);
+    }
+
+    /* 处理相册图片 */
+    handle_gallery_image($goods_id, $_FILES['img_url'], $_POST['img_desc'], $_POST['img_file']);
+
+    /*处理视频地址*/
+    $sql = "DELETE FROM " .$ecs->table('goods_video'). " WHERE goods_id = '$goods_id' ";
+    $db->query($sql);
+    if(!empty($_POST['video_title']))
+    {
+    	$video_content_list = $_POST['video_content'];
+    	$video_order_by = $_POST['video_orderby'];
+    	foreach ($_POST['video_title'] as $key=>$value)
+    	{
+    		if(!empty($video_content_list[$key]))
+    		{
+    			$sql = "INSERT INTO " . $ecs->table('goods_video') . " (goods_id, video_title, video_content,order_by) " .
+    					"VALUES ('$goods_id', '$value', '$video_content_list[$key]' , '$video_order_by[$key]')";
+    			$db->query($sql);
+    		}
+    	}
+    }
+    /*处理视频地址*/
+    
+    /* 编辑时处理相册图片描述 */
+    if (!$is_insert && isset($_POST['old_img_desc']))
+    {
+        foreach ($_POST['old_img_desc'] AS $img_id => $img_desc)
+        {
+            $sql = "UPDATE " . $ecs->table('goods_gallery') . " SET img_desc = '$img_desc' WHERE img_id = '$img_id' LIMIT 1";
+            $db->query($sql);
+        }
+    }
+
+    /* 不保留商品原图的时候删除原图 */
+    if ($proc_thumb && !$_CFG['retain_original_img'] && !empty($original_img))
+    {
+        $db->query("UPDATE " . $ecs->table('goods') . " SET original_img='' WHERE `goods_id`='{$goods_id}'");
+        $db->query("UPDATE " . $ecs->table('goods_gallery') . " SET img_original='' WHERE `goods_id`='{$goods_id}'");
+        @unlink('../' . $original_img);
+        @unlink('../' . $img);
+    }
+
+    /* 记录上一次选择的分类和品牌 */
+    setcookie('ECSCP[last_choose]', $catgory_id . '|' . $brand_id, gmtime() + 86400);
+    /* 清空缓存 */
+    clear_cache_files();
+
+    /* 提示页面 */
+    $link = array();
+    $link[0] = array('href' => 'goods.php?act=add_price&goods_id=' . $goods_id, 'text' => '設置地區店鋪價格');
+    if (check_goods_specifications_exist($goods_id))
+    {
+        $link[1] = array('href' => 'goods.php?act=product_list&goods_id=' . $goods_id, 'text' => $_LANG['product']);
+    }
+    if ($code == 'virtual_card')
+    {
+        $link[2] = array('href' => 'virtual_card.php?act=replenish&goods_id=' . $goods_id, 'text' => $_LANG['add_replenish']);
+    }
+    if ($is_insert)
+    {
+        $link[3] = add_link($code);
+    }
+    $link[4] = list_link($is_insert, $code);
+
+
+    //$key_array = array_keys($link);
+    /* for($i=0;$i<count($link);$i++)
+     {
+         $key_array[]=$i;
+     }
+     krsort($link);
+     $link = array_combine($key_array, $link);
+ */
+
+    sys_msg($is_insert ? $_LANG['add_goods_ok'] : $_LANG['edit_goods_ok'], 0, $link);
+}
+elseif ($_REQUEST['act'] == 'update_zd')
+{
+	$_REQUEST['act'] = 'update';
+	$goods_id = $_REQUEST['goods_id'];
+	$goods_t = $db->getOne("SELECT count(*) FROM ".$ecs->table('goods')." WHERE goods_id=".$goods_id);
+	if(empty($goods_t)||$goods_t==0)
+	{
+		$goods_id = $goods_id+1;
+		$link[0] = array('href' => 'http://localhost:8081/admin/goods.php?act=edit_zd&goods_id=' . $goods_id, 'text' => '設置地區店鋪價格');
+	}
+	// var_dump($_POST['attr_id_list'],$_POST['attr_value_list']);die();
+	// var_dump( $_POST['attr_value_list']);die();
+	$code = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+
+	/* 是否处理缩略图 */
+	$proc_thumb = (isset($GLOBALS['shop_id']) && $GLOBALS['shop_id'] > 0)? false : true;
+	if ($code == 'virtual_card')
+	{
+		admin_priv('virualcard'); // 检查权限
+	}
+	else
+	{
+		admin_priv('goods_manage'); // 检查权限
+	}
+
+
+	$promote_price = !empty($_POST['promote_price']) ? floatval($_POST['promote_price'] ) : 0;
+	$is_promote = empty($promote_price) ? 0 : 1;
+	//供应商分成  wuxurong
+	$is_jimai = empty($_POST['is_jimai']) ? 0 : trim($_POST['is_jimai']);
+	$fencheng = 0;
+	$fenchengtype = 0;
+	$promote_j_fc = 0;
+	if($is_jimai == 1)
+	{
+		$fenchengtype = $_POST['fenchengtype'];
+
+		$fencheng = $_POST['fen_cheng'];
+
+		if($is_promote)
+		{
+
+			$promote_j_fc = !empty($_POST['promote_j_fc']) ? floatval($_POST['promote_j_fc'] ) : 0;
+
+		}
+
+	}
+	//end   供应商分成
+
+	/* 检查货号是否重复 */
+	if ($_POST['goods_sn'])
+	{
+		$sql = "SELECT COUNT(*) FROM " . $ecs->table('goods') .
+		" WHERE goods_sn = '$_POST[goods_sn]' AND is_delete = 0 AND goods_id <> '$_POST[goods_id]'";
+		if ($db->getOne($sql) > 0)
+		{
+			sys_msg($_LANG['goods_sn_exists'], 1, array(), false);
+		}
+	}
+
+	/* 检查图片：如果有错误，检查尺寸是否超过最大值；否则，检查文件类型 */
+	if (isset($_FILES['goods_img']['error'])) // php 4.2 版本才支持 error
+	{
+		// 最大上传文件大小
+		$php_maxsize = ini_get('upload_max_filesize');
+		$htm_maxsize = '2M';
+
+		// 商品图片
+		if ($_FILES['goods_img']['error'] == 0)
+		{
+			if (!$image->check_img_type($_FILES['goods_img']['type']))
+			{
+				sys_msg($_LANG['invalid_goods_img'], 1, array(), false);
+			}
+		}
+		elseif ($_FILES['goods_img']['error'] == 1)
+		{
+			sys_msg(sprintf($_LANG['goods_img_too_big'], $php_maxsize), 1, array(), false);
+		}
+		elseif ($_FILES['goods_img']['error'] == 2)
+		{
+			sys_msg(sprintf($_LANG['goods_img_too_big'], $htm_maxsize), 1, array(), false);
+		}
+
+		// 商品缩略图
+		if (isset($_FILES['goods_thumb']))
+		{
+			if ($_FILES['goods_thumb']['error'] == 0)
+			{
+				if (!$image->check_img_type($_FILES['goods_thumb']['type']))
+				{
+					sys_msg($_LANG['invalid_goods_thumb'], 1, array(), false);
+				}
+			}
+			elseif ($_FILES['goods_thumb']['error'] == 1)
+			{
+				sys_msg(sprintf($_LANG['goods_thumb_too_big'], $php_maxsize), 1, array(), false);
+			}
+			elseif ($_FILES['goods_thumb']['error'] == 2)
+			{
+				sys_msg(sprintf($_LANG['goods_thumb_too_big'], $htm_maxsize), 1, array(), false);
+			}
+		}
+
+		// 相册图片
+		foreach ($_FILES['img_url']['error'] AS $key => $value)
+		{
+			if ($value == 0)
+			{
+				if (!$image->check_img_type($_FILES['img_url']['type'][$key]))
+				{
+					sys_msg(sprintf($_LANG['invalid_img_url'], $key + 1), 1, array(), false);
+				}
+			}
+			elseif ($value == 1)
+			{
+				sys_msg(sprintf($_LANG['img_url_too_big'], $key + 1, $php_maxsize), 1, array(), false);
+			}
+			elseif ($_FILES['img_url']['error'] == 2)
+			{
+				sys_msg(sprintf($_LANG['img_url_too_big'], $key + 1, $htm_maxsize), 1, array(), false);
+			}
+		}
+	}
+	/* 4.1版本 */
+	else
+	{
+		// 商品图片
+		if ($_FILES['goods_img']['tmp_name'] != 'none')
+		{
+			if (!$image->check_img_type($_FILES['goods_img']['type']))
+			{
+
+				sys_msg($_LANG['invalid_goods_img'], 1, array(), false);
+			}
+		}
+
+		// 商品缩略图
+		if (isset($_FILES['goods_thumb']))
+		{
+			if ($_FILES['goods_thumb']['tmp_name'] != 'none')
+			{
+				if (!$image->check_img_type($_FILES['goods_thumb']['type']))
+				{
+					sys_msg($_LANG['invalid_goods_thumb'], 1, array(), false);
+				}
+			}
+		}
+
+		// 相册图片
+		foreach ($_FILES['img_url']['tmp_name'] AS $key => $value)
+		{
+			if ($value != 'none')
+			{
+				if (!$image->check_img_type($_FILES['img_url']['type'][$key]))
+				{
+					sys_msg(sprintf($_LANG['invalid_img_url'], $key + 1), 1, array(), false);
+				}
+			}
+		}
+	}
+
+	/* 插入还是更新的标识 */
+	$is_insert = $_REQUEST['act'] == 'insert';
+
+	/* 处理商品图片 */
+	$goods_img        = '';  // 初始化商品图片
+	$goods_thumb      = '';  // 初始化商品缩略图
+	$original_img     = '';  // 初始化原始图片
+	$old_original_img = '';  // 初始化原始图片旧图
+
+	// 如果上传了商品图片，相应处理
+	if (($_FILES['goods_img']['tmp_name'] != '' && $_FILES['goods_img']['tmp_name'] != 'none') or (($_POST['goods_img_url'] != $_LANG['lab_picture_url'] && $_POST['goods_img_url'] != 'http://') && $is_url_goods_img = 1))
+	{
+		if ($_REQUEST['goods_id'] > 0)
+		{
+			/* 删除原来的图片文件 */
+			$sql = "SELECT goods_thumb, goods_img, original_img " .
+					" FROM " . $ecs->table('goods') .
+					" WHERE goods_id = '$_REQUEST[goods_id]'";
+			$row = $db->getRow($sql);
+			if ($row['goods_thumb'] != '' && is_file('../' . $row['goods_thumb']))
+			{
+				@unlink('../' . $row['goods_thumb']);
+			}
+			if ($row['goods_img'] != '' && is_file('../' . $row['goods_img']))
+			{
+				@unlink('../' . $row['goods_img']);
+			}
+			if ($row['original_img'] != '' && is_file('../' . $row['original_img']))
+			{
+				/* 先不处理，以防止程序中途出错停止 */
+				//$old_original_img = $row['original_img']; //记录旧图路径
+			}
+			/* 清除原来商品图片 */
+			if ($proc_thumb === false)
+			{
+				get_image_path($_REQUEST[goods_id], $row['goods_img'], false, 'goods', true);
+				get_image_path($_REQUEST[goods_id], $row['goods_thumb'], true, 'goods', true);
+			}
+		}
+
+		if (empty($is_url_goods_img))
+		{
+			$original_img   = $image->upload_image($_FILES['goods_img']); // 原始图片
+		}
+		elseif (copy(trim($_POST['goods_img_url']), ROOT_PATH . 'temp/' . basename($_POST['goods_img_url'])))
+		{
+			$original_img = 'temp/' . basename($_POST['goods_img_url']);
+		}
+
+		if ($original_img === false)
+		{
+			sys_msg($image->error_msg(), 1, array(), false);
+		}
+		$goods_img      = $original_img;   // 商品图片
+
+		/* 复制一份相册图片 */
+		/* 添加判断是否自动生成相册图片 */
+		if ($_CFG['auto_generate_gallery'])
+		{
+			$img        = $original_img;   // 相册图片
+			$pos        = strpos(basename($img), '.');
+			$newname    = dirname($img) . '/' . $image->random_filename() . substr(basename($img), $pos);
+			if (!copy('../' . $img, '../' . $newname))
+			{
+				sys_msg('fail to copy file: ' . realpath('../' . $img), 1, array(), false);
+			}
+			$img        = $newname;
+
+			$gallery_img    = $img;
+			$gallery_thumb  = $img;
+		}
+
+		// 如果系统支持GD，缩放商品图片，且给商品图片和相册图片加水印
+		if ($proc_thumb && $image->gd_version() > 0 && $image->check_img_function($_FILES['goods_img']['type']) || $is_url_goods_img)
+		{
+
+			if (empty($is_url_goods_img))
+			{
+				// 如果设置大小不为0，缩放图片
+				if ($_CFG['image_width'] != 0 || $_CFG['image_height'] != 0)
+				{
+					$goods_img = $image->make_thumb('../'. $goods_img , $GLOBALS['_CFG']['image_width'],  $GLOBALS['_CFG']['image_height']);
+					if ($goods_img === false)
+					{
+						sys_msg($image->error_msg(), 1, array(), false);
+					}
+				}
+
+				/* 添加判断是否自动生成相册图片 */
+				if ($_CFG['auto_generate_gallery'])
+				{
+					$newname    = dirname($img) . '/' . $image->random_filename() . substr(basename($img), $pos);
+					if (!copy('../' . $img, '../' . $newname))
+					{
+						sys_msg('fail to copy file: ' . realpath('../' . $img), 1, array(), false);
+					}
+					$gallery_img        = $newname;
+				}
+
+				// 加水印
+				if (intval($_CFG['watermark_place']) > 0 && !empty($GLOBALS['_CFG']['watermark']))
+				{
+					if ($image->add_watermark('../'.$goods_img,'',$GLOBALS['_CFG']['watermark'], $GLOBALS['_CFG']['watermark_place'], $GLOBALS['_CFG']['watermark_alpha']) === false)
+					{
+						sys_msg($image->error_msg(), 1, array(), false);
+					}
+					/* 添加判断是否自动生成相册图片 */
+					if ($_CFG['auto_generate_gallery'])
+					{
+						if ($image->add_watermark('../'. $gallery_img,'',$GLOBALS['_CFG']['watermark'], $GLOBALS['_CFG']['watermark_place'], $GLOBALS['_CFG']['watermark_alpha']) === false)
+						{
+							sys_msg($image->error_msg(), 1, array(), false);
+						}
+					}
+				}
+			}
+
+			// 相册缩略图
+			/* 添加判断是否自动生成相册图片 */
+			if ($_CFG['auto_generate_gallery'])
+			{
+				if ($_CFG['thumb_width'] != 0 || $_CFG['thumb_height'] != 0)
+				{
+					$gallery_thumb = $image->make_thumb('../' . $img, $GLOBALS['_CFG']['thumb_width'],  $GLOBALS['_CFG']['thumb_height']);
+					if ($gallery_thumb === false)
+					{
+						sys_msg($image->error_msg(), 1, array(), false);
+					}
+				}
+			}
+		}
+		/* 取消该原图复制流程 */
+		// else
+		// {
+		//     /* 复制一份原图 */
+		//     $pos        = strpos(basename($img), '.');
+		//     $gallery_img = dirname($img) . '/' . $image->random_filename() . // substr(basename($img), $pos);
+		//     if (!copy('../' . $img, '../' . $gallery_img))
+		//     {
+		//         sys_msg('fail to copy file: ' . realpath('../' . $img), 1, array(), false);
+		//     }
+		//     $gallery_thumb = '';
+		// }
+	}
+
+
+	// 是否上传商品缩略图
+	if (isset($_FILES['goods_thumb']) && $_FILES['goods_thumb']['tmp_name'] != '' &&
+	isset($_FILES['goods_thumb']['tmp_name']) &&$_FILES['goods_thumb']['tmp_name'] != 'none')
+	{
+		// 上传了，直接使用，原始大小
+		$goods_thumb = $image->upload_image($_FILES['goods_thumb']);
+		if ($goods_thumb === false)
+		{
+			sys_msg($image->error_msg(), 1, array(), false);
+		}
+	}
+	else
+	{
+		// 未上传，如果自动选择生成，且上传了商品图片，生成所略图
+		if ($proc_thumb && isset($_POST['auto_thumb']) && !empty($original_img))
+		{
+			// 如果设置缩略图大小不为0，生成缩略图
+			if ($_CFG['thumb_width'] != 0 || $_CFG['thumb_height'] != 0)
+			{
+				$goods_thumb = $image->make_thumb('../' . $original_img, $GLOBALS['_CFG']['thumb_width'],  $GLOBALS['_CFG']['thumb_height']);
+				if ($goods_thumb === false)
+				{
+					sys_msg($image->error_msg(), 1, array(), false);
+				}
+			}
+			else
+			{
+				$goods_thumb = $original_img;
+			}
+		}
+	}
+
+
+	/* 删除下载的外链原图 */
+	if (!empty($is_url_goods_img))
+	{
+		unlink(ROOT_PATH . $original_img);
+		empty($newname) || unlink(ROOT_PATH . $newname);
+		$url_goods_img = $goods_img = $original_img = htmlspecialchars(trim($_POST['goods_img_url']));
+	}
+
+	$suppliers_id = isset($_POST['suppliers_id']) ? intval($_POST['suppliers_id']) : '0';//供應商ID
+	/* 如果没有输入商品货号则自动生成一个商品货号 */
+	if (empty($_POST['goods_sn']))
+	{
+		$max_id     = $is_insert ? $db->getOne("SELECT MAX(goods_id) + 1 FROM ".$ecs->table('goods')) : $_REQUEST['goods_id'];
+		$goods_sn   = generate_goods_sn_code($max_id,$suppliers_id);
+
+	}
+	else
+	{
+		if($_POST['is_bao']){  //是否重新生成
+			$goods_sn   = generate_goods_sn_code($_REQUEST['goods_id'],$suppliers_id);
+			generate_all_code($_POST['goods_id'],$_POST['suppliers_id'],$_POST['country_id']);
+		}else{
+			$goods_sn=$_REQUEST['goods_sn'];
+		}
+	}
+
+	/* 处理商品数据 */
+	$shop_price = !empty($_POST['shop_price']) ? $_POST['shop_price'] : 0;
+	$market_price = !empty($_POST['market_price']) ? $_POST['market_price'] : 0;
+
+
+
+	$area_string = '';
+	$area_shop_price = '';
+	if(isset($_POST['area_shop_price']))
+	{
+		foreach ($_POST['area_shop_price'] as $key=>$value)
+		{
+			if(count($_POST['area_shop_price'])-1 == $key)
+			{
+				$area_string= $area_string.$value;
+			}else
+			{
+				$area_string= $area_string.$value.",";
+			}
+
+		}
+	}else
+	{
+		$area_string = 0;
+	}
+	$area_shop_price = $area_string;
+
+	$promote_start_date = ($is_promote && !empty($_POST['promote_start_date'])) ? local_strtotime($_POST['promote_start_date']) : 0;
+	$promote_end_date = ($is_promote && !empty($_POST['promote_end_date'])) ? local_strtotime($_POST['promote_end_date']) : 0;
+	$goods_weight = !empty($_POST['goods_weight']) ? $_POST['goods_weight'] * $_POST['weight_unit'] : 0;
+	$is_best = isset($_POST['is_best']) ? 1 : 0;
+	$is_new = isset($_POST['is_new']) ? 1 : 0;
+	$is_hot = isset($_POST['is_hot']) ? 1 : 0;
+	$is_on_sale = isset($_POST['is_on_sale']) ? 1 : 0;
+	$is_alone_sale = isset($_POST['is_alone_sale']) ? 1 : 0;
+	$is_shipping = isset($_POST['is_shipping']) ? 1 : 0;
+	$goods_number = isset($_POST['goods_number']) ? $_POST['goods_number'] : 0;
+	$warn_number = isset($_POST['warn_number']) ? $_POST['warn_number'] : 0;
+	$goods_type = isset($_POST['goods_type']) ? $_POST['goods_type'] : 0;
+	$give_integral = isset($_POST['give_integral']) ? intval($_POST['give_integral']) : '-1';
+	$rank_integral = isset($_POST['rank_integral']) ? intval($_POST['rank_integral']) : '-1';
+
+	$country_id = isset($_POST['country_id']) ? intval($_POST['country_id']) : '0';//國家ID
+	$goods_name_style = $_POST['goods_name_color'] . '+' . $_POST['goods_name_style'];
+
+	$catgory_id = empty($_POST['cat_id']) ? '' : intval($_POST['cat_id']);
+	$brand_id = empty($_POST['brand_id']) ? '' : intval($_POST['brand_id']);
+
+	$is_jimai = $is_jimai;
+	$fen_cheng = $fencheng;
+	$goods_thumb = (empty($goods_thumb) && !empty($_POST['goods_thumb_url']) && goods_parse_url($_POST['goods_thumb_url'])) ? htmlspecialchars(trim($_POST['goods_thumb_url'])) : $goods_thumb;
+	$goods_thumb = (empty($goods_thumb) && isset($_POST['auto_thumb']))? $goods_img : $goods_thumb;
+
+	if($_POST['cm_img_url']!='http://')
+	{
+		$cm_img   = $image->upload_image($_FILES['cm_img']); // 原始图片
+	}else
+	{
+		$cm_img = $_POST['cm_img_url'];
+	}
+
+	$inser_t = 0;
+	/* 入库 */
+	if ($is_insert)
+	{
+		$inser_t = 1;
+		if ($code == '')
+		{
+			$sql = "INSERT INTO " . $ecs->table('goods') . " (goods_name, goods_name_style, goods_sn, " .
+					"cat_id, brand_id, shop_price, market_price, is_promote, promote_price, " .
+					"promote_start_date, promote_end_date, goods_img, goods_thumb, original_img, keywords, goods_brief, " .
+					"seller_note, goods_weight, goods_number, warn_number, integral, give_integral, is_best, is_new, is_hot, " .
+					"is_on_sale, is_alone_sale, is_shipping, goods_desc, add_time, last_update, goods_type, rank_integral, suppliers_id,country_id,is_jimai,fen_cheng,fencheng_type,area_shop_price,promote_j_fc,cm_img)" .
+					"VALUES ('$_POST[goods_name]', '$goods_name_style', '$goods_sn', '$catgory_id', " .
+					"'$brand_id', '$shop_price', '$market_price', '$is_promote','$promote_price', ".
+					"'$promote_start_date', '$promote_end_date', '$goods_img', '$goods_thumb', '$original_img', ".
+					"'$_POST[keywords]', '$_POST[goods_brief]', '$_POST[seller_note]', '$goods_weight', '$goods_number',".
+					" '$warn_number', '$_POST[integral]', '$give_integral', '$is_best', '$is_new', '$is_hot', '$is_on_sale', '$is_alone_sale', $is_shipping, ".
+					" '$_POST[goods_desc]', '" . gmtime() . "', '". gmtime() ."', '$goods_type', '$rank_integral', '$suppliers_id','$country_id','$is_jimai','$fen_cheng','$fenchengtype','$area_shop_price','$promote_j_fc','$cm_img')";
+		}
+		else
+		{
+			$sql = "INSERT INTO " . $ecs->table('goods') . " (goods_name, goods_name_style, goods_sn, " .
+					"cat_id, brand_id, shop_price, market_price, is_promote, promote_price, " .
+					"promote_start_date, promote_end_date, goods_img, goods_thumb, original_img, keywords, goods_brief, " .
+					"seller_note, goods_weight, goods_number, warn_number, integral, give_integral, is_best, is_new, is_hot, is_real, " .
+					"is_on_sale, is_alone_sale, is_shipping, goods_desc, add_time, last_update, goods_type, extension_code, rank_integral,is_jimai,fen_cheng,fencheng_type,area_shop_price,promote_j_fc,cm_img)" .
+					"VALUES ('$_POST[goods_name]', '$goods_name_style', '$goods_sn', '$catgory_id', " .
+					"'$brand_id', '$shop_price', '$market_price', '$is_promote','$promote_price', ".
+					"'$promote_start_date', '$promote_end_date', '$goods_img', '$goods_thumb', '$original_img', ".
+					"'$_POST[keywords]', '$_POST[goods_brief]', '$_POST[seller_note]', '$goods_weight', '$goods_number',".
+					" '$warn_number', '$_POST[integral]', '$give_integral', '$is_best', '$is_new', '$is_hot', 0, '$is_on_sale', '$is_alone_sale', $is_shipping, ".
+					" '$_POST[goods_desc]', '" . gmtime() . "', '". gmtime() ."', '$goods_type', '$code', '$rank_integral','$is_jimai','$fen_cheng','$fenchengtype','$area_shop_price','$promote_j_fc','$cm_img')";
+		}
+
+
+	}
+	else
+	{
+		/* 如果有上传图片，删除原来的商品图 */
+		$sql = "SELECT goods_thumb, goods_img, original_img " .
+				" FROM " . $ecs->table('goods') .
+				" WHERE goods_id = '$_REQUEST[goods_id]'";
+		$row = $db->getRow($sql);
+		if ($proc_thumb && $goods_img && $row['goods_img'] && !goods_parse_url($row['goods_img']))
+		{
+			@unlink(ROOT_PATH . $row['goods_img']);
+			@unlink(ROOT_PATH . $row['original_img']);
+		}
+
+		if ($proc_thumb && $goods_thumb && $row['goods_thumb'] && !goods_parse_url($row['goods_thumb']))
+		{
+			@unlink(ROOT_PATH . $row['goods_thumb']);
+		}
+
+		$sql = "UPDATE " . $ecs->table('goods') . " SET " .
+				"goods_name = '$_POST[goods_name]', " .
+				"goods_name_style = '$goods_name_style', " .
+				"goods_sn = '$goods_sn', " .
+				"cat_id = '$catgory_id', " .
+				"brand_id = '$brand_id', " .
+				"shop_price = '$shop_price', " .
+				"market_price = '$market_price', " .
+				"is_promote = '$is_promote', " .
+				"promote_price = '$promote_price', " .
+				"is_jimai = '$is_jimai', ".
+				"fen_cheng = '$fen_cheng', ".
+				"promote_j_fc = '$promote_j_fc',".
+				"area_shop_price = '$area_shop_price', ".
+				"fencheng_type = '$fenchengtype', ".
+				"promote_start_date = '$promote_start_date', " .
+				"suppliers_id = '$suppliers_id', " .
+				"country_id = '$country_id', " .
+				"cm_img = '$cm_img', " .
+				"promote_end_date = '$promote_end_date', ";
+
+				/* 如果有上传图片，需要更新数据库 */
+				if ($goods_img)
+				{
+				$sql .= "goods_img = '$goods_img', original_img = '$original_img', ";
+				}
+				if ($goods_thumb)
+				{
+				$sql .= "goods_thumb = '$goods_thumb', ";
+				}
+				if ($code != '')
+				{
+				$sql .= "is_real=0, extension_code='$code', ";
+				}
+					$sql .= "keywords = '$_POST[keywords]', " .
+					"goods_brief = '$_POST[goods_brief]', " .
+					"seller_note = '$_POST[seller_note]', " .
+					"goods_weight = '$goods_weight'," .
+					"goods_number = '$goods_number', " .
+					"warn_number = '$warn_number', " .
+					"integral = '$_POST[integral]', " .
+					"give_integral = '$give_integral', " .
+					"rank_integral = '$rank_integral', " .
+					"is_best = '$is_best', " .
+					"is_new = '$is_new', " .
+					"is_hot = '$is_hot', " .
+					"is_on_sale = '$is_on_sale', " .
+					"is_alone_sale = '$is_alone_sale', " .
+					"is_shipping = '$is_shipping', " .
+					"goods_desc = '$_POST[goods_desc]', " .
+					"last_update = '". gmtime() ."', ".
+					"goods_type = '$goods_type' " .
+					"WHERE goods_id = '$_REQUEST[goods_id]' LIMIT 1";
+	}
+
+	$db->query($sql);
+
+	/* 商品编号 */
+    $goods_id = $is_insert ? $db->insert_id() : $_REQUEST['goods_id'];
+    /* 处理属性 */
+    if ((isset($_POST['attr_id_list']) && isset($_POST['attr_value_list'])) || (empty($_POST['attr_id_list']) && empty($_POST['attr_value_list'])))
+    {
+    // 取得原有的属性值
+    $goods_attr_list = array();
+
+    $keywords_arr = explode(" ", $_POST['keywords']);
+
+    		$keywords_arr = array_flip($keywords_arr);
+    		if (isset($keywords_arr['']))
+    		{
+    		unset($keywords_arr['']);
+					}
+
+					$sql = "SELECT attr_id, attr_index FROM " . $ecs->table('attribute') . " WHERE cat_id = '$goods_type'";
+
+					$attr_res = $db->query($sql);
+
+					$attr_list = array();
+
+					while ($row = $db->fetchRow($attr_res))
+    	{
+    		$attr_list[$row['attr_id']] = $row['attr_index'];
+					}
+
+							$sql = "SELECT g.*, a.attr_type
+							FROM " . $ecs->table('goods_attr') . " AS g
+							LEFT JOIN " . $ecs->table('attribute') . " AS a
+								ON a.attr_id = g.attr_id
+								WHERE g.goods_id = '$goods_id'";
+
+								$res = $db->query($sql);
+    	while ($row = $db->fetchRow($res))
+    	{
+    		$goods_attr_list[$row['attr_id']][$row['attr_value']] = array('sign' => 'delete', 'goods_attr_id' => $row['goods_attr_id']);
+					}
+    				// 循环现有的，根据原有的做相应处理
+    				if(isset($_POST['attr_id_list']))
+    		{
+    		//判断货品表有没有，有的话判断属性条数  long
+    		$sql="select count(*) from ".$ecs->table('products') ." where goods_id = ".$goods_id;
+    		$i=0;
+    		if($db->getOne($sql)){
+    				$att_id = array();
+    				$at_id = array();
+    				foreach($goods_attr_list as $k=>$value){
+    					$at_id[]=$k;
+    				}
+    			foreach ($_POST['attr_id_list'] AS $key => $attr_id){
+    					$att_value = $_POST['attr_value_list'][$key];
+    					$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$attr_id."'");
+
+    					if (!empty($att_value) && $panduan_type==1){
+
+
+    					$att_id[]=intval($attr_id);
+    					}
+
+    					}
+    					foreach ($at_id as $k=>$v)
+    					{
+    				$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$v."'");
+    				if( $panduan_type!=1)
+    						{
+    							unset($at_id[$k]);
+    					}
+    					}
+    					$att_id=array_unique($att_id);
+
+    					if(count($att_id)==count($at_id)){
+    				$a=array_diff($att_id,$at_id);
+    						if($a){
+    						$i=1;
+    						}
+    						}else{
+    						$i=1;
+    						}
+    						}
+    						if($i){
+    						sys_msg('该商品的货品已有库存，请清空货品再操作！', 1, array(), false);
+    					}else{
+    					foreach ($_POST['attr_id_list'] AS $key => $attr_id)
+    						{
+    						$attr_value = $_POST['attr_value_list'][$key];
+    						$attr_price = $_POST['attr_price_list'][$key];
+    						if (!empty($attr_value))
+    							{
+    							if (isset($goods_attr_list[$attr_id][$attr_value]))
+    					{
+    					// 如果原来有，标记为更新
+    							$goods_attr_list[$attr_id][$attr_value]['sign'] = 'update';
+    							$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+    							}
+    							else
+    							{
+    								// 如果原来没有，标记为新增
+    								$goods_attr_list[$attr_id][$attr_value]['sign'] = 'insert';
+    								$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+    							}
+    							$val_arr = explode(' ', $attr_value);
+    							foreach ($val_arr AS $k => $v)
+    							{
+    								if (!isset($keywords_arr[$v]) && $attr_list[$attr_id] == "1")
+    								{
+    								$keywords_arr[$v] = $v;
+    					}
+    							}
+    							}
+    							}
+    							}
+    							}
+    							$keywords = join(' ', array_flip($keywords_arr));
+
+    							$sql = "UPDATE " .$ecs->table('goods'). " SET keywords = '$keywords' WHERE goods_id = '$goods_id' LIMIT 1";
+
+    							$db->query($sql);
+
+    							/* 插入、更新、删除数据 */
+    									foreach ($goods_attr_list as $attr_id => $attr_value_list)
+    									{
+    									foreach ($attr_value_list as $attr_value => $info)
+    									{
+    									if ($info['sign'] == 'insert')
+    									{
+    										$sql = "INSERT INTO " .$ecs->table('goods_attr'). " (attr_id, goods_id, attr_value, attr_price)".
+    										"VALUES ('$attr_id', '$goods_id', '$attr_value', '$info[attr_price]')";
+    			}
+    			elseif ($info['sign'] == 'update')
+    			{
+    					$sql = "UPDATE " .$ecs->table('goods_attr'). " SET attr_price = '$info[attr_price]' WHERE goods_attr_id = '$info[goods_attr_id]' LIMIT 1";
+    										}
+    										else
+    										{
+    											$sql = "DELETE FROM " .$ecs->table('goods_attr'). " WHERE goods_attr_id = '$info[goods_attr_id]' LIMIT 1";
+    										}
+    										$db->query($sql);
+    										}
+    										}
+    										}
+
+    										//判断第一次插入数据默认地区和店铺的价格
+
+    										$sql = "SELECT area_exchange_rate_id , symbol_left FROM ".$ecs->table('currencies') ." WHERE area_exchange_rate_id!=0 and area_exchange_rate_id is not null and default_currency=1";
+    	$area_ratelist = $db->getAll($sql);
+    	 
+    	foreach ($area_ratelist as $key=>$value)
+    	{
+    	$huili = $db->getOne("SELECT rate FROM ".$ecs->table('currencies')." WHERE symbol_left='".$value['symbol_left']."' and area_exchange_rate_id = 0");
+
+    		if(!empty($huili))
+					{
+					$shop_price_r = round($shop_price*$huili);
+					$market_price_r = round($market_price*$huili);
+					$promote_price_r = round($promote_price*$huili);
+					 
+					if($is_jimai)
+					{
+					if($fenchengtype == 1)
+					{
+					$fen_cheng_r = round($fen_cheng * $huili);
+					}
+					}
+					 
+					$checksql_sufen1 = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='attr_price' and areaid=0  and areaid_rate=".$value['area_exchange_rate_id']." and hd_id='".$info[goods_attr_id]."'";
+					 
+					$countcheck_sufen1 = $db->getOne($checksql_sufen1);
+					if($countcheck_sufen1)
+					{}else
+					{
+					$inser_t =1;
+					}
+					if($inser_t)
+					{
+					 
+					// 取得原有的属性值
+					$goods_attr_list = array();
+
+					$keywords_arr = explode(" ", $_POST['keywords']);
+
+					$keywords_arr = array_flip($keywords_arr);
+					if (isset($keywords_arr['']))
+					{
+					unset($keywords_arr['']);
+					}
+
+					$sql = "SELECT attr_id, attr_index FROM " . $ecs->table('attribute') . " WHERE cat_id = '$goods_type'";
+
+    	$attr_res = $db->query($sql);
+
+    	$attr_list = array();
+
+    	while ($row = $db->fetchRow($attr_res))
+    	{
+    	$attr_list[$row['attr_id']] = $row['attr_index'];
+					}
+
+					$sql = "SELECT g.*, a.attr_type
+					FROM " . $ecs->table('goods_attr') . " AS g
+    	LEFT JOIN " . $ecs->table('attribute') . " AS a
+    			ON a.attr_id = g.attr_id
+    			WHERE g.goods_id = '$goods_id'";
+
+    	$res = $db->query($sql);
+    	while ($row = $db->fetchRow($res))
+    	{
+    			$goods_attr_list[$row['attr_id']][$row['attr_value']] = array('sign' => 'delete', 'goods_attr_id' => $row['goods_attr_id']);
+					}
+					// 循环现有的，根据原有的做相应处理
+    		if(isset($_POST['attr_id_list']))
+    		{
+    			//判断货品表有没有，有的话判断属性条数  long
+    			$sql="select count(*) from ".$ecs->table('products') ." where goods_id = ".$goods_id;
+    			$i=0;
+    					if($db->getOne($sql)){
+    			$att_id = array();
+    			$at_id = array();
+    			foreach($goods_attr_list as $k=>$value1){
+    			$at_id[]=$k;
+    		}
+    		foreach ($_POST['attr_id_list'] AS $key => $attr_id){
+    		$att_value = $_POST['attr_value_list'][$key];
+    		$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$attr_id."'");
+
+    		if (!empty($att_value) && $panduan_type==1){
+
+
+    		$att_id[]=intval($attr_id);
+    		}
+
+    		}
+    		foreach ($at_id as $k=>$v)
+    		{
+    				$panduan_type = $db->getOne(" SELECT attr_type  FROM ".$ecs->table('attribute')." WHERE attr_id='".$v."'");
+    				if( $panduan_type!=1)
+    				{
+    				unset($at_id[$k]);
+    				}
+    				}
+    				$att_id=array_unique($att_id);
+
+    				if(count($att_id)==count($at_id)){
+    					$a=array_diff($att_id,$at_id);
+    					if($a){
+    						$i=1;
+    					}
+    					}else{
+    					$i=1;
+    		}
+    		}
+    					if($i){
+    					//sys_msg('该商品的货品已有库存，请清空货品再操作！', 1, array(), false);
+    					}else{
+    					foreach ($_POST['attr_id_list'] AS $key => $attr_id)
+    					{
+    					$attr_value = $_POST['attr_value_list'][$key];
+    						$attr_price = $_POST['attr_price_list'][$key];
+    						if (!empty($attr_value))
+					{
+					if (isset($goods_attr_list[$attr_id][$attr_value]))
+					{
+					// 如果原来有，标记为更新
+					$goods_attr_list[$attr_id][$attr_value]['sign'] = 'update';
+					$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+					}
+					else
+						{
+							// 如果原来没有，标记为新增
+							$goods_attr_list[$attr_id][$attr_value]['sign'] = 'insert';
+							$goods_attr_list[$attr_id][$attr_value]['attr_price'] = $attr_price;
+						}
+						$val_arr = explode(' ', $attr_value);
+							foreach ($val_arr AS $k => $v)
+							{
+							if (!isset($keywords_arr[$v]) && $attr_list[$attr_id] == "1")
+					{
+							$keywords_arr[$v] = $v;
+						}
+					}
+					}
+					}
+					}
+					}
+    					}
+    					 
+    					//属性
+    					foreach ($goods_attr_list as $attr_id => $attr_value_list)
+    					{
+    					foreach ($attr_value_list as $attr_value => $info)
+    					{
+    					if ($info['sign'] == 'insert' ||$info['sign'] == 'update')
+    					{
+    					$checksql_sufen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='attr_price' and areaid=0  and areaid_rate=".$value['area_exchange_rate_id']." and hd_id='".$info[goods_attr_id]."'";
+
+    					$countcheck_sufen = $db->getOne($checksql_sufen);
+    							if($countcheck_sufen)
+    						{}else
+    						{
+    							$price_list=array(
+    									'goods_id' => $goods_id,
+    									'product_sn' => 0,
+    					'num' => 0,
+    					'price' => round($info[attr_price]*$huili),
+    					'price_type' => 'attr_price',
+    					'fen_cheng' => 0,
+    						'fencheng_type' => 0,
+    						'areaid' => 0,
+    						'areaid_rate' => $value['area_exchange_rate_id'],
+    						'price_code' => $value['symbol_left'],
+    						'achievements' => 0,
+    						'achievements_type' => 0,
+    								'hd_id' => $info[goods_attr_id]
+    					);
+    					if($info[goods_attr_id]!=0)
+    							$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    					}
+    					}
+    					else
+    					{
+    						$sql = "DELETE FROM " .$ecs->table('price_area'). " WHERE hd_id = '$info[goods_attr_id]' and goods_id='$goods_id' and areaid_rate=".$value['area_exchange_rate_id']." and areaid=0 LIMIT 1";
+    						$db->query($sql);
+    					}
+    						
+    					}
+    					}
+    						//積分購買
+    			$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    						$countcheck_dengfen = $db->getOne($checksql_dengfen);
+    						if($countcheck_dengfen)
+    						{}else
+    			{
+    							$price_list=array(
+    						'goods_id' => $goods_id,
+    						'product_sn' => 0,
+    								'num' => 0,
+    										'price' => $_POST[integral],
+    										'price_type' => 'integral',
+    										'fen_cheng' => 0,
+    										'fencheng_type' => 0,
+    										'areaid' => 0,
+    										'areaid_rate' => $value['area_exchange_rate_id'],
+    										'price_code' => $value['symbol_left'],
+    												'achievements' => 0,
+    														'achievements_type' => 0,
+    														'hd_id' => 0
+    										);
+    												$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    										}
+    														//等級積分數
+    														$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='rank_integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    			$countcheck_dengfen = $db->getOne($checksql_dengfen);
+    			if($countcheck_dengfen)
+    			{}else
+    			{
+    					$price_list=array(
+    							'goods_id' => $goods_id,
+    							'product_sn' => 0,
+    							'num' => 0,
+    							'price' => $rank_integral,
+    								'price_type' => 'rank_integral',
+    								'fen_cheng' => 0,
+    										'fencheng_type' => 0,
+    										'areaid' => 0,
+    										'areaid_rate' => $value['area_exchange_rate_id'],
+    												'price_code' => $value['symbol_left'],
+    												'achievements' => 0,
+    														'achievements_type' => 0,
+    														'hd_id' => 0
+    				);
+    				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+    							}
+    							//$give_integral消費積分
+    							$checksql_xiaofen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='give_integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+    							$countcheck_xiaofen = $db->getOne($checksql_xiaofen);
+    							if($countcheck_xiaofen)
+    												{}else
+    												{
+    												$price_list=array(
+    														'goods_id' => $goods_id,
+    															'product_sn' => 0,
+    																	'num' => 0,
+    																			'price' => $give_integral,
+    																					'price_type' => 'give_integral',
+    																							'fen_cheng' => 0,
+    																							'fencheng_type' => 0,
+    																							'areaid' => 0,
+    						'areaid_rate' => $value['area_exchange_rate_id'],
+    								'price_code' => $value['symbol_left'],
+    						'achievements' => 0,
+    						'achievements_type' => 0,
+    															'hd_id' => 0
+    												);
+    														$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+}
+ 
+/* 处理会员价格 */
+if (isset($_POST['user_rank']) && isset($_POST['user_price']))
+{
+		foreach ($_POST['user_rank'] as $key_u=>$value_u)
+		{
+	    				$checksql_hui = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='user_price' AND hd_id = '".$value_u."' and areaid_rate=".$value['area_exchange_rate_id'];
+	    				$countcheck_hui = $db->getOne($checksql_hui);
+	    				if($countcheck_hui)
+	    				{}else
+	    				{
+	    						if($_POST['user_price'][$key_u] == -1)
+	    					{
+	    					$user_price_r = round($shop_price*$huili);
+	    				}else
+	    					{
+	    					$user_price_r = round($_POST['user_price'][$key_u] * $huili);
+	    				}
+	    				if($is_jimai)
+	    					{
+	    							
+	    				}else
+	    					{
+	    					$user_price_r = -1;
+	    				}
+	    				$price_list=array(
+	    						'goods_id' => $goods_id,
+	    								'product_sn' => 0,
+	    										'num' => 0,
+	    												'price' => $user_price_r,
+	    														'price_type' => 'user_price',
+	    														'fen_cheng' => $fen_cheng,
+	    														'fencheng_type' => $fenchengtype,
+	    																'areaid' => 0,
+	    																		'areaid_rate' => $value['area_exchange_rate_id'],
+	    							'price_code' => $value['symbol_left'],
+	    									'achievements' => 0,
+	    									'achievements_type' => 0,
+	    											'hd_id' => $value_u
+	    				);
+	    													$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	    				}
+}
+}
+//促销价
+$checksql_cu = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='promote_price' and areaid_rate=".$value['area_exchange_rate_id'];
+$countcheck_cu = $db->getOne($checksql_cu);
+if($countcheck_cu)
+{}else
+{
+if($is_promote)
+	{
+		$price_list=array(
+				'goods_id' => $goods_id,
+				'product_sn' => 0,
+				'num' => 0,
+				'price' => $promote_price_r,
+				'price_type' => 'promote_price',
+				'fen_cheng' => $fen_cheng,
+				'fencheng_type' => $fenchengtype,
+				'areaid' => 0,
+				'areaid_rate' => $value['area_exchange_rate_id'],
+				'price_code' => $value['symbol_left'],
+				'achievements' => 0,
+				'achievements_type' => 0,
+				'hd_id' => 0
+		);
+		$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+}
+
+}
+//市场价和店售价
+$checksql = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='shop_price' and areaid_rate=".$value['area_exchange_rate_id'];
+$countcheck = $db->getOne($checksql);
+if($countcheck)
+{
+
+}else
+{
+	$price_list=array(
+			'goods_id' => $goods_id,
+			'product_sn' => 0,
+			'num' => 0,
+			'price' => $shop_price_r,
+			'price_type' => 'shop_price',
+			'fen_cheng' => $fen_cheng,
+			'fencheng_type' => $fenchengtype,
+			'areaid' => 0,
+			'areaid_rate' => $value['area_exchange_rate_id'],
+			'price_code' => $value['symbol_left'],
+			'achievements' => 0,
+			'achievements_type' => 0,
+			'hd_id' => 0
+	);
+	$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	$price_list=array(
+			'goods_id' => $goods_id,
+			'product_sn' => 0,
+			'num' => 0,
+			'price' => $market_price_r,
+			'price_type' => 'market_price',
+			'fen_cheng' => 0,
+			'fencheng_type' => 0,
+			'areaid' => 0,
+			'areaid_rate' => $value['area_exchange_rate_id'],
+			'price_code' => $value['symbol_left'],
+			'achievements' => 0,
+			'achievements_type' => 0,
+			'hd_id' => 0
+	);
+	$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+}
+$sqlarealist = "SELECT areaid FROM ".$ecs->table('area')." WHERE AreaExchangeRateId=".$value['area_exchange_rate_id'];
+$areaid_list = $db->getAll($sqlarealist);
+ 
+foreach ($areaid_list as $k=>$v)
+{
+	$checksql = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='shop_price' AND areaid='".$v['areaid']."' and areaid_rate=".$value['area_exchange_rate_id'];
+	$countcheck = $db->getOne($checksql);
+	if($countcheck)
+	{}else
+	{
+		$price_list=array(
+				'goods_id' => $goods_id,
+				'product_sn' => 0,
+				'num' => 0,
+				'price' => $shop_price_r,
+				'price_type' => 'shop_price',
+				'fen_cheng' => $fen_cheng,
+				'fencheng_type' => $fenchengtype,
+				'areaid' => $v['areaid'],
+				'areaid_rate' => $value['area_exchange_rate_id'],
+				'price_code' => $value['symbol_left'],
+				'achievements' => 0,
+				'achievements_type' => 0,
+				'hd_id' => 0
+		);
+		$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+		$price_list=array(
+				'goods_id' => $goods_id,
+				'product_sn' => 0,
+				'num' => 0,
+				'price' => $market_price_r,
+				'price_type' => 'market_price',
+				'fen_cheng' => 0,
+				'fencheng_type' => 0,
+				'areaid' => $v['areaid'],
+				'areaid_rate' => $value['area_exchange_rate_id'],
+				'price_code' => $value['symbol_left'],
+				'achievements' => 0,
+				'achievements_type' => 0,
+				'hd_id' => 0
+		);
+		$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	}
+
+
+	//促销价
+	$checksql_cu = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='promote_price'  AND areaid='".$v['areaid']."' and areaid_rate=".$value['area_exchange_rate_id'];
+	$countcheck_cu = $db->getOne($checksql_cu);
+	if($countcheck_cu)
+	{}else
+	{
+		if($is_promote)
+		{
+			$price_list=array(
+					'goods_id' => $goods_id,
+					'product_sn' => 0,
+					'num' => 0,
+					'price' => $promote_price_r,
+					'price_type' => 'promote_price',
+					'fen_cheng' => $fen_cheng,
+					'fencheng_type' => $fenchengtype,
+					'areaid' => $v['areaid'],
+					'areaid_rate' => $value['area_exchange_rate_id'],
+					'price_code' => $value['symbol_left'],
+					'achievements' => 0,
+					'achievements_type' => 0,
+					'hd_id' => 0
+			);
+			$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+		}
+			
+	}
+
+	/* 处理会员价格 */
+	if (isset($_POST['user_rank']) && isset($_POST['user_price']))
+	{
+		foreach ($_POST['user_rank'] as $key_u=>$value_u)
+		{
+			$checksql_hui = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='user_price' AND hd_id = '".$value_u."' AND areaid='".$v['areaid']."' and areaid_rate=".$value['area_exchange_rate_id'];
+			$countcheck_hui = $db->getOne($checksql_hui);
+			if($countcheck_hui)
+			{}else
+			{
+				if($_POST['user_price'][$key_u] == -1)
+				{
+					$user_price_r = round($shop_price*$huili);
+				}else
+				{
+					$user_price_r = round($_POST['user_price'][$key_u] * $huili);
+				}
+				if($is_jimai)
+				{
+						
+				}else
+				{
+					$user_price_r = -1;
+				}
+				$price_list=array(
+						'goods_id' => $goods_id,
+						'product_sn' => 0,
+						'num' => 0,
+						'price' => $user_price_r,
+						'price_type' => 'user_price',
+						'fen_cheng' => $fen_cheng,
+						'fencheng_type' => $fenchengtype,
+						'areaid' => $v['areaid'],
+						'areaid_rate' => $value['area_exchange_rate_id'],
+						'price_code' => $value['symbol_left'],
+						'achievements' => 0,
+						'achievements_type' => 0,
+						'hd_id' => $value_u
+				);
+				$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+			}
+		}
+	}
+	//$give_integral消費積分
+	$checksql_xiaofen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND areaid='".$v['areaid']. "' AND price_type='give_integral'  and areaid_rate=".$value['area_exchange_rate_id'];
+	$countcheck_xiaofen = $db->getOne($checksql_xiaofen);
+	if($countcheck_xiaofen)
+	{}else
+	{
+		$price_list=array(
+				'goods_id' => $goods_id,
+				'product_sn' => 0,
+				'num' => 0,
+				'price' => $give_integral,
+				'price_type' => 'give_integral',
+				'fen_cheng' => 0,
+				'fencheng_type' => 0,
+				'areaid' => $v['areaid'],
+				'areaid_rate' => $value['area_exchange_rate_id'],
+				'price_code' => $value['symbol_left'],
+				'achievements' => 0,
+				'achievements_type' => 0,
+				'hd_id' => 0
+		);
+		$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	}
+	$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='rank_integral' AND areaid='".$v['areaid']. "' and areaid_rate=".$value['area_exchange_rate_id'];
+	$countcheck_dengfen = $db->getOne($checksql_dengfen);
+	if($countcheck_dengfen)
+	{}else
+	{
+		$price_list=array(
+				'goods_id' => $goods_id,
+				'product_sn' => 0,
+				'num' => 0,
+				'price' => $rank_integral,
+				'price_type' => 'rank_integral',
+				'fen_cheng' => 0,
+				'fencheng_type' => 0,
+				'areaid' => $v['areaid'],
+				'areaid_rate' => $value['area_exchange_rate_id'],
+				'price_code' => $value['symbol_left'],
+				'achievements' => 0,
+				'achievements_type' => 0,
+				'hd_id' => 0
+		);
+		$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	}
+	//積分購買
+	$checksql_dengfen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='integral' AND areaid='".$v['areaid']. "' and areaid_rate=".$value['area_exchange_rate_id'];
+	$countcheck_dengfen = $db->getOne($checksql_dengfen);
+	if($countcheck_dengfen)
+	{}else
+	{
+		$price_list=array(
+				'goods_id' => $goods_id,
+				'product_sn' => 0,
+				'num' => 0,
+				'price' => $_POST[integral],
+				'price_type' => 'integral',
+				'fen_cheng' => 0,
+				'fencheng_type' => 0,
+				'areaid' => $v['areaid'],
+				'areaid_rate' => $value['area_exchange_rate_id'],
+				'price_code' => $value['symbol_left'],
+				'achievements' => 0,
+				'achievements_type' => 0,
+				'hd_id' => 0
+		);
+		$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	}
+	//属性
+	foreach ($goods_attr_list as $attr_id => $attr_value_list)
+	{
+		foreach ($attr_value_list as $attr_value => $info)
+		{
+			if ($info['sign'] == 'insert' ||$info['sign'] == 'update')
+			{
+				$checksql_sufen = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." AND price_type='attr_price' AND areaid='".$v['areaid']. "'  and areaid_rate=".$value['area_exchange_rate_id']." and hd_id='".$info[goods_attr_id]."'";
+				$countcheck_sufen = $db->getOne($checksql_sufen);
+				if($countcheck_sufen)
+				{}else
+				{
+					$price_list=array(
+							'goods_id' => $goods_id,
+							'product_sn' => 0,
+							'num' => 0,
+							'price' => round($info[attr_price]*$huili),
+							'price_type' => 'attr_price',
+							'fen_cheng' => 0,
+							'fencheng_type' => 0,
+							'areaid' => $v['areaid'],
+							'areaid_rate' => $value['area_exchange_rate_id'],
+							'price_code' => $value['symbol_left'],
+							'achievements' => 0,
+							'achievements_type' => 0,
+							'hd_id' => $info[goods_attr_id]
+					);
+					if($info[goods_attr_id]!=0)
+						$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+				}
+			}
+			else
+			{
+				$sql = "DELETE FROM " .$ecs->table('price_area'). " WHERE hd_id = '$info[goods_attr_id]' and goods_id='$goods_id' and areaid_rate=".$value['area_exchange_rate_id']." and areaid=0 LIMIT 1";
+				$db->query($sql);
+			}
+				
+		}
+	}
+}
+}else
+{
+	 
+}
+
+}
+ 
+
+
+
+/* 记录日志 */
+if ($is_insert)
+{
+	admin_log($_POST['goods_name'], 'add', 'goods');
+}
+else
+{
+	admin_log($_POST['goods_name'], 'edit', 'goods');
+}
+
+
+
+/* 处理会员价格 */
+if (isset($_POST['user_rank']) && isset($_POST['user_price']))
+{
+	foreach ($_POST['user_price'] as $key=>$value)
+	{
+		if($value == -1&&$is_jimai)
+		{
+			$_POST['user_price'][$key] = $shop_price;
+		}
+	}
+	handle_member_price($goods_id, $_POST['user_rank'], $_POST['user_price']);
+
+}
+
+/* 处理优惠价格 */
+if (isset($_POST['volume_number']) && isset($_POST['volume_price']))
+{
+	$temp_num = array_count_values($_POST['volume_number']);
+	foreach($temp_num as $v)
+	{
+		if ($v > 1)
+		{
+			sys_msg($_LANG['volume_number_continuous'], 1, array(), false);
+			break;
+		}
+	}
+
+
+	$area_string = 0;
+
+	if($is_jimai == 1)
+	{
+
+		handle_volume_price($goods_id, $_POST['volume_number'], $_POST['volume_price'],$_POST['volume_j_fc']);
+	}else
+	{
+		handle_volume_price($goods_id, $_POST['volume_number'], $_POST['volume_price'],0);
+	}
+
+}
+
+/* 处理扩展分类 */
+if (isset($_POST['other_cat']))
+{
+	handle_other_cat($goods_id, array_unique($_POST['other_cat']));
+}
+
+if ($is_insert)
+{
+	/* 处理关联商品 */
+	handle_link_goods($goods_id);
+
+	/* 处理组合商品 */
+	handle_group_goods($goods_id);
+
+	/* 处理关联文章 */
+	handle_goods_article($goods_id);
+}
+
+/* 重新格式化图片名称 */
+$original_img = reformat_image_name('goods', $goods_id, $original_img, 'source');
+$goods_img = reformat_image_name('goods', $goods_id, $goods_img, 'goods');
+$goods_thumb = reformat_image_name('goods_thumb', $goods_id, $goods_thumb, 'thumb');
+if ($goods_img !== false)
+{
+	$db->query("UPDATE " . $ecs->table('goods') . " SET goods_img = '$goods_img' WHERE goods_id='$goods_id'");
+}
+
+if ($original_img !== false)
+{
+	$db->query("UPDATE " . $ecs->table('goods') . " SET original_img = '$original_img' WHERE goods_id='$goods_id'");
+}
+
+if ($goods_thumb !== false)
+{
+	$db->query("UPDATE " . $ecs->table('goods') . " SET goods_thumb = '$goods_thumb' WHERE goods_id='$goods_id'");
+}
+
+/* 如果有图片，把商品图片加入图片相册 */
+if (isset($img))
+{
+	/* 重新格式化图片名称 */
+	if (empty($is_url_goods_img))
+	{
+		$img = reformat_image_name('gallery', $goods_id, $img, 'source');
+		$gallery_img = reformat_image_name('gallery', $goods_id, $gallery_img, 'goods');
+	}
+	else
+	{
+		$img = $url_goods_img;
+		$gallery_img = $url_goods_img;
+	}
+
+	$gallery_thumb = reformat_image_name('gallery_thumb', $goods_id, $gallery_thumb, 'thumb');
+	$sql = "INSERT INTO " . $ecs->table('goods_gallery') . " (goods_id, img_url, img_desc, thumb_url, img_original) " .
+			"VALUES ('$goods_id', '$gallery_img', '', '$gallery_thumb', '$img')";
+	$db->query($sql);
+}
+
+/* 处理相册图片 */
+handle_gallery_image($goods_id, $_FILES['img_url'], $_POST['img_desc'], $_POST['img_file']);
+
+/*处理视频地址*/
+$sql = "DELETE FROM " .$ecs->table('goods_video'). " WHERE goods_id = '$goods_id' ";
+$db->query($sql);
+if(!empty($_POST['video_title']))
+{
+	$video_content_list = $_POST['video_content'];
+	$video_order_by = $_POST['video_orderby'];
+	foreach ($_POST['video_title'] as $key=>$value)
+	{
+		if(!empty($video_content_list[$key]))
+		{
+			$sql = "INSERT INTO " . $ecs->table('goods_video') . " (goods_id, video_title, video_content,order_by) " .
+					"VALUES ('$goods_id', '$value', '$video_content_list[$key]' , '$video_order_by[$key]')";
+			$db->query($sql);
+		}
+	}
+}
+/*处理视频地址*/
+
+/* 编辑时处理相册图片描述 */
+if (!$is_insert && isset($_POST['old_img_desc']))
+{
+	foreach ($_POST['old_img_desc'] AS $img_id => $img_desc)
+	{
+		$sql = "UPDATE " . $ecs->table('goods_gallery') . " SET img_desc = '$img_desc' WHERE img_id = '$img_id' LIMIT 1";
+		$db->query($sql);
+	}
+}
+
+/* 不保留商品原图的时候删除原图 */
+if ($proc_thumb && !$_CFG['retain_original_img'] && !empty($original_img))
+{
+	$db->query("UPDATE " . $ecs->table('goods') . " SET original_img='' WHERE `goods_id`='{$goods_id}'");
+	$db->query("UPDATE " . $ecs->table('goods_gallery') . " SET img_original='' WHERE `goods_id`='{$goods_id}'");
+	@unlink('../' . $original_img);
+	@unlink('../' . $img);
+}
+
+/* 记录上一次选择的分类和品牌 */
+setcookie('ECSCP[last_choose]', $catgory_id . '|' . $brand_id, gmtime() + 86400);
+/* 清空缓存 */
+clear_cache_files();
+
+/* 提示页面 */
+$link = array();
+if($goods_id<337) //设最大ID。用与结算设置默认价格。
+{
+	$goods_id = $goods_id+1;
+	$link[0] = array('href' => 'http://localhost:8081/admin/goods.php?act=edit_zd&goods_id=' . $goods_id, 'text' => '設置地區店鋪價格');
+}else 
+{
+	$link[0] = array('href' => 'goods.php?act=add_price&goods_id=' . $goods_id, 'text' => '設置地區店鋪價格');
+}
+if (check_goods_specifications_exist($goods_id))
+{
+	$link[1] = array('href' => 'goods.php?act=product_list&goods_id=' . $goods_id, 'text' => $_LANG['product']);
+}
+if ($code == 'virtual_card')
+{
+	$link[2] = array('href' => 'virtual_card.php?act=replenish&goods_id=' . $goods_id, 'text' => $_LANG['add_replenish']);
+}
+if ($is_insert)
+{
+	$link[3] = add_link($code);
+}
+$link[4] = list_link($is_insert, $code);
+sys_msg($is_insert ? $_LANG['add_goods_ok'] : $_LANG['edit_goods_ok'], 0, $link);
+}
+/*------------------------------------------------------ */
+//-- 批量操作
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'batch')
+{
+    $code = empty($_REQUEST['extension_code'])? '' : trim($_REQUEST['extension_code']);
+
+    /* 取得要操作的商品编号 */
+    $goods_id = !empty($_POST['checkboxes']) ? join(',', $_POST['checkboxes']) : 0;
+
+    /* 批量修改现金卷 */
+    if(isset($_POST['type'])){
+        if($_POST['type']=='edit_bonus'){
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            $bonus=$_POST['bonus']?$_POST['bonus']:0;
+            if($bonus == 'drop_bonus'){
+                update_goods($goods_id, 'bonus_type_id',0);
+            }else{
+                update_goods($goods_id, 'bonus_type_id',$bonus);
+            }
+        }
+    }
+
+    if (isset($_POST['type']))
+    {
+        /* 放入回收站 */
+        if ($_POST['type'] == 'trash')
+        {
+            /* 检查权限 */
+            admin_priv('remove_back');
+
+            update_goods($goods_id, 'is_delete', '1');
+
+            /* 记录日志 */
+            admin_log('', 'batch_trash', 'goods');
+        }
+        /* 上架 */
+        elseif ($_POST['type'] == 'on_sale')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_on_sale', '1');
+        }
+
+        /* 下架 */
+        elseif ($_POST['type'] == 'not_on_sale')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_on_sale', '0');
+        }
+
+        /* 设为精品 */
+        elseif ($_POST['type'] == 'best')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_best', '1');
+        }
+
+        /* 取消精品 */
+        elseif ($_POST['type'] == 'not_best')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_best', '0');
+        }
+
+        /* 设为新品 */
+        elseif ($_POST['type'] == 'new')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_new', '1');
+        }
+
+        /* 取消新品 */
+        elseif ($_POST['type'] == 'not_new')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_new', '0');
+        }
+
+        /* 设为热销 */
+        elseif ($_POST['type'] == 'hot')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_hot', '1');
+        }
+
+        /* 取消热销 */
+        elseif ($_POST['type'] == 'not_hot')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_hot', '0');
+        }
+
+        /* 转移到分类 */
+        elseif ($_POST['type'] == 'move_to')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'cat_id', $_POST['target_cat']);
+        }
+
+        /* 转移到供货商 */
+        elseif ($_POST['type'] == 'suppliers_move_to')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'suppliers_id', $_POST['suppliers_id']);
+        }
+
+        /*折扣促销*/
+        elseif ($_POST['type'] == 'promotion')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            //$sql="UPDATE ecs_goods SET promote_price=shop_price+1";
+            $value='shop_price * '.$_POST['promotion_num']/100;
+            $rate_list = $_POST['pro_rate'];
+            $rate_all = area_exchange_rate_list( );
+            $goodlist = explode(',', $goods_id);
+            foreach($rate_all as $rate){
+                $sql="select areaid from ".$GLOBALS['ecs']->table('area')." where AreaExchangeRateId = ".$rate['area_exchange_rate_id'];
+                $lista = $GLOBALS['db']->getAll($sql);
+                $lista[] = array('areaid'=>0);
+                foreach ($lista as $area){
+                    foreach ($goodlist as $id){
+                        if(is_price($id, 'promote_price', $area['areaid'], $rate['area_exchange_rate_id'])){
+
+                        }
+                        else{
+                            $price_list=array(
+                                'goods_id' => $id,
+                                'product_sn' => 0,
+                                'num' => 0,
+                                'price' => 0,
+                                'price_type' => 'promote_price',
+                                'areaid' => $area['areaid'],
+                                'areaid_rate' => $rate['area_exchange_rate_id'],
+                                'hd_id' => 0
+                            );
+                            $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+                        }
+                    }
+                }
+            }
+
+            foreach($rate_list as $rate){
+                $sql="select areaid from ".$GLOBALS['ecs']->table('area')." where AreaExchangeRateId = ".$rate;
+                $lista = $GLOBALS['db']->getAll($sql);
+                $lista[] = array('areaid'=>0);
+                foreach ($lista as $area){
+                    foreach ($goodlist as $id){
+                        $sql="select price from ".$GLOBALS['ecs']->table('price_area')." where price_type = 'shop_price' and areaid = ".$area['areaid']." and areaid_rate = ".$rate. " and goods_id = ".$id;
+                        $promote_price = $GLOBALS['db']->getOne($sql);
+                        $promote_price = $promote_price * $_POST['promotion_num']/100;
+                        $id = is_price($id, 'promote_price', $area['areaid'], $rate);
+                        $price_date=array(
+                            'price' => $promote_price
+                        );
+                        update_price_area($id,$price_date);
+                    }
+                }
+            }
+
+            update_goods($goods_id, 'promote_price', $value,'1');
+            update_goods($goods_id, 'is_promote', '1');
+            update_goods($goods_id, 'promote_start_date', local_strtotime($_POST['promote_start_date']));
+            update_goods($goods_id, 'promote_end_date', local_strtotime($_POST['promote_end_date']));
+        }
+        /*取消 折扣促销 */
+        elseif ($_POST['type'] == 'not_promotion')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            update_goods($goods_id, 'is_promote', '0');
+            update_goods($goods_id, 'promote_areaid', '0');
+            update_goods($goods_id, 'promote_start_date', '0');
+            update_goods($goods_id, 'promote_end_date', '0');
+        }
+        /*批量編輯商品數量優惠*/
+        elseif ($_POST['type'] == 'volume_price')
+        {
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            $goodlist_volume = explode(',', $goods_id);
+
+
+
+            foreach ($goodlist_volume as $key=>$value)
+            {
+                handle_volume_price_tow($value, $_POST['volume_number'], $_POST['volume_price'],$_POST['volume_type']);
+            }
+
+        }
+        /*批量取消商品數量優惠*/
+        elseif ($_POST['type'] == 'not_volume'){
+            /* 检查权限 */
+            admin_priv('goods_manage');
+            $goodlist = explode(',', $goods_id);
+            foreach($goodlist as $goods){
+                $sql = "DELETE from ".$GLOBALS['ecs']->table('price_area')." where price_type = 'volume_price' and goods_id = ".$goods;
+                $GLOBALS['db']->query($sql);
+            }
+        }
+        /*批量设置online显示商品*/
+        elseif ($_POST['type'] == 'area_shop_price')
+        {
+            $area_string = '';
+            foreach ($_POST['area_shop_price'] as $key=>$value)
+            {
+                if(count($_POST['area_shop_price'])-1 == $key)
+                {
+                    $area_string= $area_string.$value;
+                }else
+                {
+                    $area_string= $area_string.$value.",";
+                }
+
+            }
+            update_goods($goods_id, 'area_shop_price', $area_string);
+        }
+        /*設置供應商分成*/
+        elseif ($_POST['type'] == 'goods_fencheng')
+        {
+            $goods_list_fc = explode(',',$goods_id);
+
+            foreach ($goods_list_fc as $key=>$value)
+            {
+                $sql = "SELECT shop_price FROM ".$ecs->table('goods')." WHERE goods_id=".$value ;
+                $shop_price_fc = $db->getOne($sql);
+                update_goods($goods_id, 'fen_cheng', $_POST['fen_cheng']);
+                /*分成设置周一*/
+                if($_POST['fenchengtype'] == 1)
+                {
+                    update_goods($goods_id, 'fencheng_type', 1);
+
+
+                }else {
+                    update_goods($goods_id, 'fencheng_type', 2);
+                }
+
+            }
+            if($_POST['fencheng_list']!='')
+            {
+                update_goods($goods_id, 'suppliers_id', $_POST['fencheng_list']);
+            }
+            update_goods($goods_id, 'is_jimai', 1);
+
+        }
+
+        /* 还原 */
+        elseif ($_POST['type'] == 'restore')
+        {
+            /* 检查权限 */
+            admin_priv('remove_back');
+
+            update_goods($goods_id, 'is_delete', '0');
+
+            /* 记录日志 */
+            admin_log('', 'batch_restore', 'goods');
+        }
+        /* 删除 */
+        elseif ($_POST['type'] == 'drop')
+        {
+            /* 检查权限 */
+            admin_priv('remove_back');
+
+            delete_goods($goods_id);
+
+            /* 记录日志 */
+            admin_log('', 'batch_remove', 'goods');
+        }
+    }
+
+    /* 清除缓存 */
+    clear_cache_files();
+
+    if ($_POST['type'] == 'drop' || $_POST['type'] == 'restore')
+    {
+        $link[] = array('href' => 'goods.php?act=trash', 'text' => $_LANG['11_goods_trash']);
+    }
+    else
+    {
+        $link[] = list_link(true, $code);
+    }
+    sys_msg($_LANG['batch_handle_ok'], 0, $link);
+}
+
+/*------------------------------------------------------ */
+//-- 显示图片
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'show_image')
+{
+
+    if (isset($GLOBALS['shop_id']) && $GLOBALS['shop_id'] > 0)
+    {
+        $img_url = $_GET['img_url'];
+    }
+    else
+    {
+        if (strpos($_GET['img_url'], 'http://') === 0)
+        {
+            $img_url = $_GET['img_url'];
+        }
+        else
+        {
+            $img_url = '../' . $_GET['img_url'];
+        }
+    }
+    $smarty->assign('img_url', $img_url);
+    $smarty->display('goods_show_image.htm');
+}
+
+/*------------------------------------------------------ */
+//-- 修改商品名称
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_goods_name')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id   = intval($_POST['id']);
+    $goods_name = json_str_iconv(trim($_POST['val']));
+
+    if ($exc->edit("goods_name = '$goods_name', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result(stripslashes($goods_name));
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改商品货号
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_goods_sn')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id = intval($_POST['id']);
+    $goods_sn = json_str_iconv(trim($_POST['val']));
+
+    /* 检查是否重复 */
+    if (!$exc->is_only('goods_sn', $goods_sn, $goods_id))
+    {
+        make_json_error($_LANG['goods_sn_exists']);
+    }
+    $sql="SELECT goods_id FROM ". $ecs->table('products')."WHERE product_sn='$goods_sn'";
+    if($db->getOne($sql))
+    {
+        make_json_error($_LANG['goods_sn_exists']);
+    }
+    if ($exc->edit("goods_sn = '$goods_sn', last_update=" .gmtime(), $goods_id))
+    {
+        $sql="select goods_attr from". $ecs->table('products')." where goods_id = ".$goods_id;
+        $res = $db->getAll($sql);
+        if($res){
+            $sql1="UPDATE ".$ecs->table('products')." SET  product_sn='".$goods_sn."'  where goods_id =".$goods_id;
+            $db->query($sql1);
+            $sql2="UPDATE ".$ecs->table('product_code')." SET  product_sn='".$goods_sn."'  where goods_id =".$goods_id;
+            $db->query($sql2);
+        }
+        clear_cache_files();
+        make_json_result(stripslashes($goods_sn));
+    }
+}
+
+elseif ($_REQUEST['act'] == 'check_goods_sn')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id = intval($_REQUEST['goods_id']);
+    $goods_sn = htmlspecialchars(json_str_iconv(trim($_REQUEST['goods_sn'])));
+
+    /* 检查是否重复 */
+    if (!$exc->is_only('goods_sn', $goods_sn, $goods_id))
+    {
+        make_json_error($_LANG['goods_sn_exists']);
+    }
+    /* if(!empty($goods_sn))
+     {
+         $sql="SELECT goods_id FROM ". $ecs->table('products')."WHERE product_sn='$goods_sn'";
+         if($db->getOne($sql))
+         {
+             make_json_error($_LANG['goods_sn_exists']);
+         }
+     }*/
+    make_json_result('');
+}
+elseif ($_REQUEST['act'] == 'check_products_sl') //货品数量优惠
+{
+
+
+
+
+    $is_jimai_p = $db->getOne("SELECT is_jimai FROM ".$ecs->table('goods')." WHERE goods_id='".$_POST['goods_id']."'");
+    if($is_jimai_p)
+    {
+        foreach ($_POST['checkboxes'] as $key=>$value)
+        {
+
+            handle_volume_price_three($value, $_POST['volume_number'], $_POST['volume_price'],$_POST['volume_type'],$_POST['goods_id'],$_POST['volume_j_fc']);
+        }
+    }else
+    {
+        foreach ($_POST['checkboxes'] as $key=>$value)
+        {
+
+            handle_volume_price_three($value, $_POST['volume_number'], $_POST['volume_price'],$_POST['volume_type'],$_POST['goods_id'],0);
+        }
+    }
+    /* 清除缓存 */
+    clear_cache_files();
+
+    /* 提示信息 */
+    $links = array(
+        array('href' => 'goods.php?act=product_list&goods_id='.$_POST['goods_id'].'&attr=', 'text' => '貨品列表')
+    );
+    sys_msg('修改成功', 0, $links);
+}
+elseif ($_REQUEST['act'] == 'check_products_goods_sn')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id = intval($_REQUEST['goods_id']);
+    $goods_sn = json_str_iconv(trim($_REQUEST['goods_sn']));
+    $products_sn=explode('||',$goods_sn);
+    if(!is_array($products_sn))
+    {
+        make_json_result('');
+    }
+    else
+    {
+        foreach ($products_sn as $val)
+        {
+            if(empty($val))
+            {
+                continue;
+            }
+            if(is_array($int_arry))
+            {
+                if(in_array($val,$int_arry))
+                {
+                    make_json_error($val.$_LANG['goods_sn_exists']);
+                }
+            }
+            $int_arry[]=$val;
+            if (!$exc->is_only('goods_sn', $val, '0'))
+            {
+                make_json_error($val.$_LANG['goods_sn_exists']);
+            }
+            $sql="SELECT goods_id FROM ". $ecs->table('products')."WHERE product_sn='$val'";
+            if($db->getOne($sql))
+            {
+                make_json_error($val.$_LANG['goods_sn_exists']);
+            }
+        }
+    }
+    /* 检查是否重复 */
+    make_json_result('');
+}
+
+/*------------------------------------------------------ */
+//-- 修改商品地区价格
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_goods_rate_price')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = explode('_',$_POST['id']);
+    $price    = floatval($_POST['val']);
+
+    if ($price < 0 || $price == 0 && $_POST['val'] != $price)
+    {
+        make_json_error($_LANG['shop_price_invalid']);
+    }
+    else
+    {
+        if($price){
+            $sql="select symbol_left from ".$ecs->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$goods_id[1];
+            $symbol= $db->getOne($sql);
+            /*店售價*/
+            if(is_price($goods_id[0], 'shop_price', 0, $goods_id[1])){
+                $id = is_price($goods_id[0], 'shop_price', 0, $goods_id[1]);
+                $price_date=array(
+                    'price' => $price,
+                );
+                update_price_area($id,$price_date);
+            }
+            else{
+                $price_list=array(
+                    'goods_id' => $goods_id[0],
+                    'product_sn' => 0,
+                    'num' => 0,
+                    'price' => $price,
+                    'price_type' => 'shop_price',
+                    'areaid' => 0,
+                    'areaid_rate' => $goods_id[1],
+                    'price_code' => $symbol,
+                    'hd_id' => 0
+                );
+                $GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+            }
+        }
+        clear_cache_files();
+        make_json_result(number_format($price, 2, '.', ''));
+    }
+}
+
+
+/*------------------------------------------------------ */
+//-- 修改商品价格
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_goods_price')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $goods_price    = floatval($_POST['val']);
+    $price_rate     = floatval($_CFG['market_price_rate'] * $goods_price);
+
+    if ($goods_price < 0 || $goods_price == 0 && $_POST['val'] != "$goods_price")
+    {
+        make_json_error($_LANG['shop_price_invalid']);
+    }
+    else
+    {
+        if ($exc->edit("shop_price = '$goods_price', market_price = '$price_rate', last_update=" .gmtime(), $goods_id))
+        {
+            clear_cache_files();
+            make_json_result(number_format($goods_price, 2, '.', ''));
+        }
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改商品库存数量
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_goods_number')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id   = intval($_POST['id']);
+    $goods_num  = intval($_POST['val']);
+
+    if($goods_num < 0 || $goods_num == 0 && $_POST['val'] != "$goods_num")
+    {
+        make_json_error($_LANG['goods_number_error']);
+    }
+
+    if(check_goods_product_exist($goods_id) == 1)
+    {
+        make_json_error($_LANG['sys']['wrong'] . $_LANG['cannot_goods_number']);
+    }
+
+    if ($exc->edit("goods_number = '$goods_num', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result($goods_num);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改online显示状态
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_on_rate')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = explode('_',$_POST['id']);
+    $on_sale        = intval($_POST['val']);
+
+    $area_list = array();
+    /* 取出商品信息 */
+    $sql = "SELECT area_shop_price FROM " . $ecs->table('goods') . " WHERE goods_id = $goods_id[0] ";
+    $larea = $db->getOne($sql);
+    if(!empty($larea)){
+        $area_list = explode(',',$larea);
+    }
+
+    if($on_sale){
+        $i = count($area_list);
+        $area_list[$i] = $goods_id[1];
+    }else{
+        $a_list = array();
+        foreach($area_list as $k=>$v){
+            if($v != $goods_id[1]){
+                $a_list[$k] = $v;
+            }
+        }
+        $area_list = $a_list;
+    }
+
+    $str = implode(',',$area_list);
+
+    if ($exc->edit("area_shop_price = '$str', last_update=" .gmtime(), $goods_id[0]))
+    {
+        clear_cache_files();
+        make_json_result($on_sale);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改上架状态
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_on_sale')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $on_sale        = intval($_POST['val']);
+
+    $toggle=0;
+    /* 取出商品信息 */
+    $sql = "SELECT suppliers_id, country_id FROM " . $ecs->table('goods') . " WHERE goods_id = '$goods_id'";
+    $goods = $db->getRow($sql);
+
+    if (empty($goods['suppliers_id']))//是否有供销商ID
+    {
+        $toggle=1;
+        //make_json_result($re);
+        make_json_error('请先选择供货商');
+    }
+    if (empty($goods['country_id']))//是否有国家ID
+    {
+        $toggle=1;
+        //make_json_result($re);
+        make_json_error('请先选择国家');
+    }
+    if(!$toggle){
+        if ($exc->edit("is_on_sale = '$on_sale', last_update=" .gmtime(), $goods_id))
+        {
+            clear_cache_files();
+            make_json_result($on_sale);
+        }
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改精品推荐状态
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_best')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $is_best        = intval($_POST['val']);
+
+    if ($exc->edit("is_best = '$is_best', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result($is_best);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改新品推荐状态
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_new')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $is_new         = intval($_POST['val']);
+
+    if ($exc->edit("is_new = '$is_new', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result($is_new);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改热销推荐状态
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_hot')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $is_hot         = intval($_POST['val']);
+
+    if ($exc->edit("is_hot = '$is_hot', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result($is_hot);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改免运费状态
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_shipping')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $is_shipping         = intval($_POST['val']);
+
+    if ($exc->edit("is_shipping = '$is_shipping', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result($is_shipping);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改商品排序
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_sort_order')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id       = intval($_POST['id']);
+    $sort_order     = intval($_POST['val']);
+
+    if ($exc->edit("sort_order = '$sort_order', last_update=" .gmtime(), $goods_id))
+    {
+        clear_cache_files();
+        make_json_result($sort_order);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改商品相冊排序
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_img_sort_order')
+{
+    check_authz_json('goods_manage');
+
+    $img_id       = intval($_POST['id']);
+    $sort_order     = intval($_POST['val']);
+
+    $sql = "update ".$ecs->table('goods_gallery')." set order_by = $sort_order where img_id = $img_id";
+
+    if ($db->query($sql))
+    {
+        clear_cache_files();
+        make_json_result($sort_order);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 排序、分页、查询
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'query')
+{
+    $is_delete = empty($_REQUEST['is_delete']) ? 0 : intval($_REQUEST['is_delete']);
+    $code = empty($_REQUEST['extension_code']) ? '' : trim($_REQUEST['extension_code']);
+    $goods_list = goods_list($is_delete, ($code=='') ? 1 : 0);
+
+    $handler_list = array();
+    $handler_list['virtual_card'][] = array('url'=>'virtual_card.php?act=card', 'title'=>$_LANG['card'], 'img'=>'icon_send_bonus.gif');
+    $handler_list['virtual_card'][] = array('url'=>'virtual_card.php?act=replenish', 'title'=>$_LANG['replenish'], 'img'=>'icon_add.gif');
+    $handler_list['virtual_card'][] = array('url'=>'virtual_card.php?act=batch_card_add', 'title'=>$_LANG['batch_card_add'], 'img'=>'icon_output.gif');
+
+    if (isset($handler_list[$code]))
+    {
+        $smarty->assign('add_handler',      $handler_list[$code]);
+    }
+    $smarty->assign('code',         $code);
+    $smarty->assign('goods_list',   $goods_list['goods']);
+    $smarty->assign('filter',       $goods_list['filter']);
+    $smarty->assign('record_count', $goods_list['record_count']);
+    $smarty->assign('page_count',   $goods_list['page_count']);
+    $smarty->assign('list_type',    $is_delete ? 'trash' : 'goods');
+    $smarty->assign('use_storage',  empty($_CFG['use_storage']) ? 0 : 1);
+
+    /* 排序标记 */
+    $sort_flag  = sort_flag($goods_list['filter']);
+    $smarty->assign($sort_flag['tag'], $sort_flag['img']);
+
+    /* 获取商品类型存在规格的类型 */
+    $specifications = get_goods_type_specifications();
+    $smarty->assign('specifications', $specifications);
+    $rate_id         = empty($_REQUEST['rate_id']) ? 0 : intval($_REQUEST['rate_id']);
+    if($rate_id>0)
+    {
+
+        $tpl = $is_delete ? 'goods_trash.htm' : 'goods_list_rate.htm';
+
+        make_json_result($smarty->fetch($tpl), '',
+            array('filter' => $goods_list['filter'], 'page_count' => $goods_list['page_count']));
+
+
+    }else
+    {
+        $tpl = $is_delete ? 'goods_trash.htm' : 'goods_list.htm';
+
+        make_json_result($smarty->fetch($tpl), '',
+            array('filter' => $goods_list['filter'], 'page_count' => $goods_list['page_count']));
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 放入回收站
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'remove')
+{
+    $goods_id = intval($_REQUEST['id']);
+
+    /* 检查权限 */
+    check_authz_json('remove_back');
+
+    if ($exc->edit("is_delete = 1", $goods_id))
+    {
+        clear_cache_files();
+        $goods_name = $exc->get_name($goods_id);
+
+        admin_log(addslashes($goods_name), 'trash', 'goods'); // 记录日志
+
+        $url = 'goods.php?act=query&' . str_replace('act=remove', '', $_SERVER['QUERY_STRING']);
+
+        ecs_header("Location: $url\n");
+        exit;
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 还原回收站中的商品
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'restore_goods')
+{
+    $goods_id = intval($_REQUEST['id']);
+
+    check_authz_json('remove_back'); // 检查权限
+
+    $exc->edit("is_delete = 0, add_time = '" . gmtime() . "'", $goods_id);
+    clear_cache_files();
+
+    $goods_name = $exc->get_name($goods_id);
+
+    admin_log(addslashes($goods_name), 'restore', 'goods'); // 记录日志
+
+    $url = 'goods.php?act=query&' . str_replace('act=restore_goods', '', $_SERVER['QUERY_STRING']);
+
+    ecs_header("Location: $url\n");
+    exit;
+}
+
+/*------------------------------------------------------ */
+//-- 彻底删除商品
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'drop_goods')
+{
+    // 检查权限
+    check_authz_json('remove_back');
+
+    // 取得参数
+    $goods_id = intval($_REQUEST['id']);
+    if ($goods_id <= 0)
+    {
+        make_json_error('invalid params');
+    }
+
+    /* 取得商品信息 */
+    $sql = "SELECT goods_id, goods_name, is_delete, is_real, goods_thumb, " .
+        "goods_img, original_img " .
+        "FROM " . $ecs->table('goods') .
+        " WHERE goods_id = '$goods_id'";
+    $goods = $db->getRow($sql);
+    if (empty($goods))
+    {
+        make_json_error($_LANG['goods_not_exist']);
+    }
+
+    if ($goods['is_delete'] != 1)
+    {
+        make_json_error($_LANG['goods_not_in_recycle_bin']);
+    }
+
+    /* 删除商品图片和轮播图片 */
+    if (!empty($goods['goods_thumb']))
+    {
+        @unlink('../' . $goods['goods_thumb']);
+    }
+    if (!empty($goods['goods_img']))
+    {
+        @unlink('../' . $goods['goods_img']);
+    }
+    if (!empty($goods['original_img']))
+    {
+        @unlink('../' . $goods['original_img']);
+    }
+    /* 删除商品 */
+    $exc->drop($goods_id);
+
+    /* 删除商品的货品记录 */
+    $sql = "DELETE FROM " . $ecs->table('products') .
+        " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+
+    /* 记录日志 */
+    admin_log(addslashes($goods['goods_name']), 'remove', 'goods');
+
+    /* 删除商品相册 */
+    $sql = "SELECT img_url, thumb_url, img_original " .
+        "FROM " . $ecs->table('goods_gallery') .
+        " WHERE goods_id = '$goods_id'";
+    $res = $db->query($sql);
+    while ($row = $db->fetchRow($res))
+    {
+        if (!empty($row['img_url']))
+        {
+            @unlink('../' . $row['img_url']);
+        }
+        if (!empty($row['thumb_url']))
+        {
+            @unlink('../' . $row['thumb_url']);
+        }
+        if (!empty($row['img_original']))
+        {
+            @unlink('../' . $row['img_original']);
+        }
+    }
+
+    $sql = "DELETE FROM " . $ecs->table('goods_gallery') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+
+    /* 删除相关表记录 */
+    $sql = "DELETE FROM " . $ecs->table('collect_goods') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('goods_article') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('goods_attr') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('goods_cat') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('member_price') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('group_goods') . " WHERE parent_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('group_goods') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('link_goods') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('link_goods') . " WHERE link_goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('tag') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('comment') . " WHERE comment_type = 0 AND id_value = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('collect_goods') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('booking_goods') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+    $sql = "DELETE FROM " . $ecs->table('goods_activity') . " WHERE goods_id = '$goods_id'";
+    $db->query($sql);
+
+    /* 如果不是实体商品，删除相应虚拟商品记录 */
+    if ($goods['is_real'] != 1)
+    {
+        $sql = "DELETE FROM " . $ecs->table('virtual_card') . " WHERE goods_id = '$goods_id'";
+        if (!$db->query($sql, 'SILENT') && $db->errno() != 1146)
+        {
+            die($db->error());
+        }
+    }
+
+    clear_cache_files();
+    $url = 'goods.php?act=query&' . str_replace('act=drop_goods', '', $_SERVER['QUERY_STRING']);
+
+    ecs_header("Location: $url\n");
+
+    exit;
+}
+
+/*------------------------------------------------------ */
+//-- 切换商品类型
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'get_attr')
+{
+    check_authz_json('goods_manage');
+
+    $goods_id   = empty($_GET['goods_id']) ? 0 : intval($_GET['goods_id']);
+    $goods_type = empty($_GET['goods_type']) ? 0 : intval($_GET['goods_type']);
+
+    $content    = build_attr_html($goods_type, $goods_id);
+
+    make_json_result($content);
+}
+
+/*------------------------------------------------------ */
+//-- 删除图片
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'drop_image')
+{
+    check_authz_json('goods_manage');
+
+    $img_id = empty($_REQUEST['img_id']) ? 0 : intval($_REQUEST['img_id']);
+
+    /* 删除图片文件 */
+    $sql = "SELECT img_url, thumb_url, img_original " .
+        " FROM " . $GLOBALS['ecs']->table('goods_gallery') .
+        " WHERE img_id = '$img_id'";
+    $row = $GLOBALS['db']->getRow($sql);
+
+    if ($row['img_url'] != '' && is_file('../' . $row['img_url']))
+    {
+        @unlink('../' . $row['img_url']);
+    }
+    if ($row['thumb_url'] != '' && is_file('../' . $row['thumb_url']))
+    {
+        @unlink('../' . $row['thumb_url']);
+    }
+    if ($row['img_original'] != '' && is_file('../' . $row['img_original']))
+    {
+        @unlink('../' . $row['img_original']);
+    }
+
+    /* 删除数据 */
+    $sql = "DELETE FROM " . $GLOBALS['ecs']->table('goods_gallery') . " WHERE img_id = '$img_id' LIMIT 1";
+    $GLOBALS['db']->query($sql);
+
+    clear_cache_files();
+    make_json_result($img_id);
+}
+
+/*------------------------------------------------------ */
+//-- 搜索商品，仅返回名称及ID
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'get_goods_list')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    $filters = $json->decode($_GET['JSON']);
+
+    $arr = get_goods_list($filters);
+    $opt = array();
+
+    foreach ($arr AS $key => $val)
+    {
+        $opt[] = array('value' => $val['goods_id'],
+            'text' => $val['goods_name'],
+            'data' => $val['shop_price']);
+    }
+
+    make_json_result($opt);
+}
+
+/*------------------------------------------------------ */
+//-- 把商品加入关联
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'add_link_goods')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    check_authz_json('goods_manage');
+
+    $linked_array   = $json->decode($_GET['add_ids']);
+    $linked_goods   = $json->decode($_GET['JSON']);
+    $goods_id       = $linked_goods[0];
+    $is_double      = $linked_goods[1] == true ? 0 : 1;
+
+    foreach ($linked_array AS $val)
+    {
+        if ($is_double)
+        {
+            /* 双向关联 */
+            $sql = "INSERT INTO " . $ecs->table('link_goods') . " (goods_id, link_goods_id, is_double, admin_id) " .
+                "VALUES ('$val', '$goods_id', '$is_double', '$_SESSION[admin_id]')";
+            $db->query($sql, 'SILENT');
+        }
+
+        $sql = "INSERT INTO " . $ecs->table('link_goods') . " (goods_id, link_goods_id, is_double, admin_id) " .
+            "VALUES ('$goods_id', '$val', '$is_double', '$_SESSION[admin_id]')";
+        $db->query($sql, 'SILENT');
+    }
+
+    $linked_goods   = get_linked_goods($goods_id);
+    $options        = array();
+
+    foreach ($linked_goods AS $val)
+    {
+        $options[] = array('value'  => $val['goods_id'],
+            'text'      => $val['goods_name'],
+            'data'      => '');
+    }
+
+    clear_cache_files();
+    make_json_result($options);
+}
+
+/*------------------------------------------------------ */
+//-- 删除关联商品
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'drop_link_goods')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    check_authz_json('goods_manage');
+
+    $drop_goods     = $json->decode($_GET['drop_ids']);
+    $drop_goods_ids = db_create_in($drop_goods);
+    $linked_goods   = $json->decode($_GET['JSON']);
+    $goods_id       = $linked_goods[0];
+    $is_signle      = $linked_goods[1];
+
+    if (!$is_signle)
+    {
+        $sql = "DELETE FROM " .$ecs->table('link_goods') .
+            " WHERE link_goods_id = '$goods_id' AND goods_id " . $drop_goods_ids;
+    }
+    else
+    {
+        $sql = "UPDATE " .$ecs->table('link_goods') . " SET is_double = 0 ".
+            " WHERE link_goods_id = '$goods_id' AND goods_id " . $drop_goods_ids;
+    }
+    if ($goods_id == 0)
+    {
+        $sql .= " AND admin_id = '$_SESSION[admin_id]'";
+    }
+    $db->query($sql);
+
+    $sql = "DELETE FROM " .$ecs->table('link_goods') .
+        " WHERE goods_id = '$goods_id' AND link_goods_id " . $drop_goods_ids;
+    if ($goods_id == 0)
+    {
+        $sql .= " AND admin_id = '$_SESSION[admin_id]'";
+    }
+    $db->query($sql);
+
+    $linked_goods = get_linked_goods($goods_id);
+    $options      = array();
+
+    foreach ($linked_goods AS $val)
+    {
+        $options[] = array(
+            'value' => $val['goods_id'],
+            'text'  => $val['goods_name'],
+            'data'  => '');
+    }
+
+    clear_cache_files();
+    make_json_result($options);
+}
+
+/*------------------------------------------------------ */
+//-- 增加一个配件
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'add_group_goods')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    check_authz_json('goods_manage');
+
+    $fittings   = $json->decode($_GET['add_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $goods_id   = $arguments[0];
+    $price      = $arguments[1];
+    $sql = "SELECT area_exchange_rate_id , symbol_left FROM ".$ecs->table('currencies') ." WHERE area_exchange_rate_id!=0 and area_exchange_rate_id is not null and default_currency=1";
+    $area_ratelist = $db->getAll($sql);
+    foreach ($fittings AS $val)
+    {
+        $sql = "INSERT INTO " . $ecs->table('group_goods') . " (parent_id, goods_id, goods_price, admin_id) " .
+            "VALUES ('$goods_id', '$val', '$price', '$_SESSION[admin_id]')";
+        $db->query($sql, 'SILENT');
+        
+        foreach ($area_ratelist as $key=>$value) //设置配件地区和店铺默认价格
+        {
+        	$huili = $db->getOne("SELECT rate FROM ".$ecs->table('currencies')." WHERE symbol_left='".$value['symbol_left']."' and area_exchange_rate_id = 0");
+        	$checksql = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." and hd_id=".$val." AND price_type='pei_price' AND areaid=0 and areaid_rate=".$value['area_exchange_rate_id'];
+        	$countcheck = $db->getOne($checksql);
+        	if($countcheck){}else 
+        	{
+	        	$price_list=array(
+	    							'goods_id' => $goods_id,
+	    							'product_sn' => 0,
+	    							'num' => 0,
+	    							'price' => round($price*$huili),
+	    							'price_type' => 'pei_price',
+	    							'fen_cheng' => 0,
+	    							'fencheng_type' => 0,
+	    							'areaid' => 0,
+	    							'areaid_rate' => $value['area_exchange_rate_id'],
+	    							'price_code' => $value['symbol_left'],
+	    							'achievements' => 0,
+	    							'achievements_type' => 0,
+	    							'hd_id' => $val
+	    					);
+	        	$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+        	}
+        	$sqlarealist = "SELECT areaid FROM ".$ecs->table('area')." WHERE AreaExchangeRateId=".$value['area_exchange_rate_id'];
+        	$areaid_list = $db->getAll($sqlarealist);
+        	foreach ($areaid_list as $k=>$v)
+        	{
+        		$checksql = "SELECT count(*) FROM ".$ecs->table('price_area')." WHERE goods_id =".$goods_id." and hd_id=".$val." AND price_type='pei_price' AND areaid=".$v['areaid']." and areaid_rate=".$value['area_exchange_rate_id'];
+	        	$countcheck = $db->getOne($checksql);
+	        	if($countcheck)
+	        	{}else {
+	        	$price_list=array(
+    							'goods_id' => $goods_id,
+    							'product_sn' => 0,
+    							'num' => 0,
+    							'price' => round($price*$huili),
+    							'price_type' => 'pei_price',
+    							'fen_cheng' => 0,
+    							'fencheng_type' => 0,
+    							'areaid' => $v['areaid'],
+    							'areaid_rate' => $value['area_exchange_rate_id'],
+    							'price_code' => $value['symbol_left'],
+    							'achievements' => 0,
+    							'achievements_type' => 0,
+    							'hd_id' => $val
+    					);
+	        	$GLOBALS['db']->autoExecute($GLOBALS['ecs']->table('price_area'), $price_list, 'INSERT');
+	        	}
+        	}
+        }
+    }
+
+    $arr = get_group_goods($goods_id);
+    $opt = array();
+
+    foreach ($arr AS $val)
+    {
+        $opt[] = array('value'      => $val['goods_id'],
+            'text'      => $val['goods_name'],
+            'data'      => '');
+    }
+
+    clear_cache_files();
+    make_json_result($opt);
+}
+
+/*------------------------------------------------------ */
+//-- 删除一个配件
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'drop_group_goods')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    check_authz_json('goods_manage');
+
+    $fittings   = $json->decode($_GET['drop_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $goods_id   = $arguments[0];
+    $price      = $arguments[1];
+    $fitlist = explode(',', $_GET['drop_ids']);
+foreach ($fitlist as $keys=>$values)
+{
+	$str = $str = preg_replace( '/[^\d]/ ', '' ,$values);
+	$sql = "SELECT area_exchange_rate_id , symbol_left FROM ".$ecs->table('currencies') ." WHERE area_exchange_rate_id!=0 and area_exchange_rate_id is not null and default_currency=1";
+	$area_ratelist = $db->getAll($sql);
+	foreach ($area_ratelist as $key=>$value)
+	{
+		$sql = "DELETE FROM " .$ecs->table('price_area') ." WHERE goods_id =".$goods_id." and hd_id=".$str." AND price_type='pei_price' AND areaid=0 and areaid_rate=".$value['area_exchange_rate_id'];
+		$db->query($sql);
+		$sqlarealist = "SELECT areaid FROM ".$ecs->table('area')." WHERE AreaExchangeRateId=".$value['area_exchange_rate_id'];
+		$areaid_list = $db->getAll($sqlarealist);
+		foreach ($areaid_list as $k=>$v)
+		{
+			$sql = "DELETE FROM " .$ecs->table('price_area') ." WHERE goods_id =".$goods_id." and hd_id=".$str." AND price_type='pei_price' AND areaid=".$v['areaid']." and areaid_rate=".$value['area_exchange_rate_id'];
+			$db->query($sql);
+		}
+	}
+}
+    
+    $sql = "DELETE FROM " .$ecs->table('group_goods') .
+        " WHERE parent_id='$goods_id' AND " .db_create_in($fittings, 'goods_id');
+    if ($goods_id == 0)
+    {
+        $sql .= " AND admin_id = '$_SESSION[admin_id]'";
+    }
+    $db->query($sql);
+
+    $arr = get_group_goods($goods_id);
+    $opt = array();
+
+    foreach ($arr AS $val)
+    {
+        $opt[] = array('value'      => $val['goods_id'],
+            'text'      => $val['goods_name'],
+            'data'      => '');
+    }
+
+    clear_cache_files();
+    make_json_result($opt);
+}
+
+/*------------------------------------------------------ */
+//-- 搜索文章
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'get_article_list')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    $filters =(array) $json->decode(json_str_iconv($_GET['JSON']));
+
+    $where = " WHERE cat_id > 0 ";
+    if (!empty($filters['title']))
+    {
+        $keyword  = trim($filters['title']);
+        $where   .=  " AND title LIKE '%" . mysql_like_quote($keyword) . "%' ";
+    }
+
+    $sql        = 'SELECT article_id, title FROM ' .$ecs->table('article'). $where.
+        'ORDER BY article_id DESC LIMIT 50';
+    $res        = $db->query($sql);
+    $arr        = array();
+
+    while ($row = $db->fetchRow($res))
+    {
+        $arr[]  = array('value' => $row['article_id'], 'text' => $row['title'], 'data'=>'');
+    }
+
+    make_json_result($arr);
+}
+
+/*------------------------------------------------------ */
+//-- 添加关联文章
+/*------------------------------------------------------ */
+
+elseif ($_REQUEST['act'] == 'add_goods_article')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    check_authz_json('goods_manage');
+
+    $articles   = $json->decode($_GET['add_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $goods_id   = $arguments[0];
+
+    foreach ($articles AS $val)
+    {
+        $sql = "INSERT INTO " . $ecs->table('goods_article') . " (goods_id, article_id, admin_id) " .
+            "VALUES ('$goods_id', '$val', '$_SESSION[admin_id]')";
+        $db->query($sql);
+    }
+
+    $arr = get_goods_articles($goods_id);
+    $opt = array();
+
+    foreach ($arr AS $val)
+    {
+        $opt[] = array('value'      => $val['article_id'],
+            'text'      => $val['title'],
+            'data'      => '');
+    }
+
+    clear_cache_files();
+    make_json_result($opt);
+}
+
+/*------------------------------------------------------ */
+//-- 删除关联文章
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'drop_goods_article')
+{
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    check_authz_json('goods_manage');
+
+    $articles   = $json->decode($_GET['drop_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $goods_id   = $arguments[0];
+
+    $sql = "DELETE FROM " .$ecs->table('goods_article') . " WHERE " . db_create_in($articles, "article_id") . " AND goods_id = '$goods_id'";
+    $db->query($sql);
+
+    $arr = get_goods_articles($goods_id);
+    $opt = array();
+
+    foreach ($arr AS $val)
+    {
+        $opt[] = array('value'      => $val['article_id'],
+            'text'      => $val['title'],
+            'data'      => '');
+    }
+
+    clear_cache_files();
+    make_json_result($opt);
+}
+
+/*------------------------------------------------------ */
+//-- 订货录入
+/*------------------------------------------------------ */
+elseif($_REQUEST['act'] == 'info_order_num'){
+    /* 是否存在商品id */
+    if (empty($_GET['goods_id']))
+    {
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['cannot_found_goods']);
+        sys_msg($_LANG['cannot_found_goods'], 1, $link);
+    }else{
+        $goods_id = intval($_GET['goods_id']);
+    }
+    /* 取出商品信息 */
+    $sql = "SELECT goods_sn, goods_name, goods_type, shop_price FROM " . $ecs->table('goods') . " WHERE goods_id = '$goods_id'";
+    $goods = $db->getRow($sql);
+    if (empty($goods))
+    {
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+        sys_msg($_LANG['cannot_found_goods'], 1, $link);
+    }
+    $smarty->assign('sn', sprintf($_LANG['good_goods_sn'], $goods['goods_sn']));
+    $smarty->assign('price', sprintf($_LANG['good_shop_price'], $goods['shop_price']));
+    $smarty->assign('goods_name', sprintf($_LANG['products_title'], $goods['goods_name']));
+    $smarty->assign('goods_sn', sprintf($_LANG['products_title_2'], $goods['goods_sn']));
+
+    //收银店铺列表  long start
+    $sql  = 'SELECT areaid, areaname '.
+        'FROM ' .$GLOBALS['ecs']->table('area').' ORDER BY areaid asc';
+    $area_list = $GLOBALS['db']->getAll($sql);
+    $smarty->assign('area_list',     $area_list);
+    //long end
+    $sql="select product_sn from ".$ecs->table('products')." where goods_id = ".$goods_id;
+    $sn=$db->getCol($sql);
+    if($sn){
+        $psn=array_unique($sn);
+        foreach($area_list as $va){
+            foreach($psn as $v){
+                $sql="select count(*) from ".$ecs->table('yindent')." where goods_id = ".$goods_id." and areaid = ".$va['areaid']." and product_sn = "."'$v'";
+                $re=$db->getOne($sql);
+                if(!$re){
+                    /* 插入订货表 */
+                    $sql = "INSERT INTO " . $GLOBALS['ecs']->table('yindent') . " (uid, areaid, goods_id, product_sn, num, snum)  VALUES ('" . $_SESSION['admin_id'] . "', '".$va['areaid']."', '$goods_id', '$v','0','0')";
+                    //var_dump($sql);
+                    if (!$GLOBALS['db']->query($sql))
+                    {
+                        continue;
+                        //sys_msg($_LANG['sys']['wrong'] . $_LANG['cannot_add_products'], 1, array(), false);
+                    }
+                }
+            }
+
+        }
+    }else{
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+        sys_msg('该商品还没有填写货品列表', 1, $link);
+    }
+    $sql="select * from ".$ecs->table('yindent')." where goods_id = ".$goods_id." ORDER BY areaid asc";
+    $res=$db->getAll($sql);
+    //var_dump($res);
+    //var_dump($area_list);
+    $info_list[]=array();
+    foreach($res as $key=>$v){
+        if(!$key){
+            $info_list[$key]['d_id'][$v['areaid']]=$v['d_id'];
+            $info_list[$key]['product_sn']=$v['product_sn'];
+            $info_list[$key]['num'][$v['areaid']]=$v['num'];
+            $sql  = 'SELECT  areaname '.
+                'FROM ' .$GLOBALS['ecs']->table('area').' where areaid = '.$v['areaid'];
+            $info_list[$key]['areaname'][$v['areaid']]=$GLOBALS['db']->getOne($sql);
+        }else{
+            $i=-1;
+            foreach($info_list as $k=>$value){
+                if($value['product_sn']==$v['product_sn']){
+                    $i=$k;
+                }
+            }
+            if($i==-1){
+                $inf['d_id'][$v['areaid']]=$v['d_id'];
+                $inf['product_sn']=$v['product_sn'];
+                $inf['num'][$v['areaid']]=$v['num'];
+                $sql  = 'SELECT  areaname '.
+                    'FROM ' .$GLOBALS['ecs']->table('area').' where areaid = '.$v['areaid'];
+                $inf['areaname'][$v['areaid']]=$GLOBALS['db']->getOne($sql);
+                $info_list[]=$inf;
+            }else{
+                $info_list[$i]['d_id'][$v['areaid']]=$v['d_id'];
+                $info_list[$i]['product_sn']=$v['product_sn'];
+                $info_list[$i]['num'][$v['areaid']]=$v['num'];
+                $sql  = 'SELECT  areaname '.
+                    'FROM ' .$GLOBALS['ecs']->table('area').' where areaid = '.$v['areaid'];
+                $info_list[$i]['areaname'][$v['areaid']]=$GLOBALS['db']->getOne($sql);
+            }
+        }
+    }
+    //var_dump($info_list);
+    $smarty->assign('ur_here',      '订货录入');
+    $smarty->assign('action_link',  array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']));
+    $smarty->assign('action_link2',  array('href' => 'goods.php?act=info_empty&goods_id='.$goods_id, 'text' => '清空订货'));
+    $smarty->assign('goods_id',     $goods_id);
+    $smarty->assign('info_list',     $info_list);
+    $smarty->assign('full_page',     1);
+    /* 显示商品列表页面 */
+    assign_query_info();
+
+    $smarty->display('info_order_num.htm');
+}
+
+/*------------------------------------------------------ */
+//-- 修改订货数量
+/*------------------------------------------------------ */
+elseif($_REQUEST['act'] == 'edit_order_num'){
+
+    $id       = intval($_POST['id']);
+    $number       = intval($_POST['val']);
+
+    /* 修改货品库存 */
+    $sql = "UPDATE " . $ecs->table('yindent') . " SET num = '$number', up_time = ".gmtime()." WHERE d_id = '$id'";
+    $result = $db->query($sql);
+
+    if ($result)
+    {
+        clear_cache_files();
+        make_json_result($number);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 订货数量清空
+/*------------------------------------------------------ */
+elseif($_REQUEST['act'] == 'info_empty'){
+    /* 是否存在商品id */
+    if (empty($_REQUEST['goods_id']))
+    {
+        make_json_error($_LANG['product_id_null']);
+    }
+    else
+    {
+        $goods_id = $_REQUEST['goods_id'];
+    }
+
+    /* 删除货品 */
+    $sql = "DELETE FROM " . $ecs->table('yindent') . " WHERE goods_id = '$goods_id'";
+    $result = $db->query($sql);
+    if($result){
+        $url = 'goods.php?act=list';
+
+        ecs_header("Location: $url\n");
+    }
+}
+/*------------------------------------------------------ */
+//-- 货品列表 舊webpos貨品庫存歸檔查詢页面
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_list_old_list')
+{
+
+    if($_REQUEST['sea_type']){
+        $result = get_filter();
+        if($result === false){
+            $filter['suppliers_id'] = intval($_REQUEST['suppliers_id']);
+            $filter['area_id'] = intval($_REQUEST['area_id']);
+            $filter['is_old_number'] = intval($_REQUEST['is_old_number']);
+            $where = '';
+            if($filter['suppliers_id']){
+                $where .=" and g.suppliers_id = ".$filter['suppliers_id'];
+            }else{
+                $where .=" and g.suppliers_id > ".$filter['suppliers_id'];
+            }
+
+            if($filter['area_id']){
+                $where .=" and p.areaid = ".$filter['area_id'];
+            }else{
+                $where .=" and p.areaid > ".$filter['area_id'];
+            }
+            /* 分页总数 */
+            $sql = "SELECT count(*) FROM " .$ecs->table('goods')." as g, ".$ecs->table('products')." as p where p.goods_id = g.goods_id and p.is_old_number = ".$filter['is_old_number'].$where;
+            $filter['record_count'] = $GLOBALS['db']->getOne($sql);
+            $filter = page_and_size($filter);
+
+            $sql="select g.goods_id,g.goods_sn, g.goods_name , p.* from ".$ecs->table('goods')." as g, ".$ecs->table('products')." as p where p.goods_id = g.goods_id and p.is_old_number = ".$filter['is_old_number'].$where." order by g.goods_id desc"." LIMIT " . $filter['start'] . ",$filter[page_size]";
+            set_filter($filter, $sql);
+        }else{
+            $sql    = $result['sql'];
+            $filter = $result['filter'];
+        }
+        $res = $db->getAll($sql);
+        foreach($res as $k=>$value){
+            $res[$k]['area_name'] = get_areaname($value['areaid']);
+            if(!empty($value['goods_attr'])){
+                $res[$k]['attr_value'] = get_attr_value($value['goods_attr'],$value['goods_id']);
+            }
+        }
+        $smarty->assign('goods_list', $res);
+        $smarty->assign('filter',       $filter);
+        $smarty->assign('record_count', $filter['record_count']);
+        $smarty->assign('page_count',   $filter['page_count']);
+        $smarty->assign('suppliers_id', $filter['suppliers_id']);
+        $smarty->assign('area_id', $filter['area_id']);
+        $smarty->assign('is_old_number', $filter['is_old_number']);
+        $sort_flag  = sort_flag($filter);
+        $smarty->assign($sort_flag['tag'], $sort_flag['img']);
+        
+    }
+    $suppliers_list_name = suppliers_list_name();
+    $areaname_list = areanames_list_hou();
+    $smarty->assign('suppliers_list_name', $suppliers_list_name);
+    $smarty->assign('areaname_list', $areaname_list);
+    assign_query_info();
+    if(!empty($_REQUEST['sm'])){
+        make_json_result($smarty->fetch('goods_list_old_list.htm'), '',
+            array('filter' => $filter, 'page_count' => $filter['page_count']));
+    }else{
+        $smarty->assign('full_page',    1);
+        $smarty->display('goods_list_old_list.htm');
+    }
+	
+}
+
+/*------------------------------------------------------ */
+//-- 货品列表 舊webpos貨品庫存歸檔
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_list_old')
+{
+	
+$suppliers_list_name = suppliers_list_name();
+$areaname_list = areanames_list_hou();
+$smarty->assign('suppliers_list_name', $suppliers_list_name);
+$smarty->assign('areaname_list', $areaname_list);
+$smarty->assign('full_page',    1);
+assign_query_info();
+
+$smarty->display('goods_list_old.htm');
+}
+
+elseif ($_REQUEST['act'] == 'product_ajax'){
+	include_once(ROOT_PATH . 'includes/cls_json.php');
+	$json = new JSON;
+	ini_set('max_execution_time', 500);
+    $suppliers_id = intval($_GET['suppliers_id']);
+    $area_id = intval($_GET['area_id']);
+    $goods_id = intval($_GET['goods_id']);
+    $wherep = ' and areaid !=0 ';
+    if($area_id!=0)
+    {
+    	$wherep = " and areaid =".$area_id;
+    }
+    $message = '';
+    //开始处理倒库一个个商品来处理
+    if($goods_id>0)
+    {
+    	//查询该商品是否已经有过倒库。有就跳过.沒有的則去舊webpos查詢并同步到庫里
+<<<<<<< .mine
+    	$sql = "SELECT product_sn,goods_attr ,is_old_number,old_number,product_sn_code,areaid from ".$GLOBALS['ecs']->table('products')." where is_old_number>0 and goods_id=".$goods_id.$wherep;
+=======
+    	$sql = "SELECT product_sn,goods_attr ,is_old_number,old_number,product_sn_code,areaid from ".$GLOBALS['ecs']->table('products')." where is_old_number=0 and goods_id=".$goods_id.$wherep;
+>>>>>>> .r498
+    	
+    	$product_list = $db->getAll($sql);
+    	foreach ($product_list as $k=>$v)
+    	{
+    		
+    		
+    			/*$dbhost = 'WUBENBENZHU-PC\SQLEXPRESS';
+    			$dbuser = 'sa'; //你的mssql用户名
+    			$dbpass = '123456'; //你的mssql密码
+    			$dbname = 'WebPosDB'; //你的mssql库名*/
+	    		$dbhost = '(local)';
+	    		$dbuser = 'webpos'; //你的mssql用户名
+	    		$dbpass = 'webpos'; //你的mssql密码
+	    		$dbname = 'WebPosDB'; //你的mssql库名
+    			$connect=odbc_connect("Driver={SQL Server};Server=$dbhost;Database=$dbname","$dbuser","$dbpass");
+    			if($v['areaid']==3)
+    			{
+    				$area_ids = 4;
+    			}else
+    			{
+    				$area_ids =$v['areaid'];
+    			}
+    			
+    			$wherems = " and b.ShopID=".$area_ids;//這裡還得關聯上新舊webpos不同店鋪ID設置。
+    			$sql="SELECT  a.ProductBarCode,b.ProductAmount,b.ShopID FROM dbo.ProductInfo as a,dbo.ShopProductNotes as b  where a.ProductID=b.ProductID  AND a.ProductBarCode='".$v['product_sn_code']."' ".$wherems;
+    			
+    			$rs=odbc_exec($connect,$sql);
+    			$jiurs = array();
+    			$i = 1 ;
+    			
+    			while (odbc_fetch_row($rs))
+    			{
+    				
+    				$ProductAmount=odbc_result($rs,"ProductAmount");
+    				$ProductBarCode=odbc_result($rs,"ProductBarCode");
+    				$ShopID = odbc_result($rs, "ShopID");
+    				if($v['areaid']>0)
+    				{
+	    				$sql = "update ".$GLOBALS['ecs']->table('products')." set is_old_number=1,old_number = '".$ProductAmount."',product_number=$ProductAmount where product_sn_code='".$v['product_sn_code']."' and areaid=".$v['areaid'];
+	    				$GLOBALS['db']->query($sql);
+    				}
+    				$sql = "SELECT sum(product_number) as product_number from ".$GLOBALS['ecs']->table('products')." where areaid !=0 and product_sn_code='".$v['product_sn_code']."'";
+    				$znum = $db->getOne($sql);
+    				$sql = "update ".$GLOBALS['ecs']->table('products')." set product_number=$znum where product_sn_code='".$v['product_sn_code']."' and areaid =0";
+    				$GLOBALS['db']->query($sql);
+    				$sql = "SELECT sum(product_number) as product_number from ".$GLOBALS['ecs']->table('products')." where areaid =0 and goods_id=".$goods_id;
+    				$gnum = $db->getOne($sql);
+    				$sql = "update ".$GLOBALS['ecs']->table('goods')." set goods_number=$gnum where goods_id=".$goods_id;
+    				$GLOBALS['db']->query($sql);
+    				$sql = "SELECT goods_name from ".$GLOBALS['ecs']->table('goods')."where goods_id=".$goods_id;
+    				$goods_name = $db->getOne($sql);
+    				
+    				$sql = "SELECT areaname from ".$GLOBALS['ecs']->table('area')."where areaid=".$v['areaid'];
+    				$areaname = $db->getOne($sql);
+    				if(!empty($v['goods_attr']))
+    				{
+    					 
+    					 
+    					$goods_attr = str_replace('|',',',$v['goods_attr']);
+    					$sqlattr = "SELECT attr_value FROM ".$GLOBALS['ecs']->table('goods_attr')." WHERE goods_attr_id in(".$goods_attr.")";
+    					$goods_attr_list = $db->getAll($sqlattr);
+    					$goods_attr_string = "(";
+    					foreach ($goods_attr_list as $key=>$value)
+    					{
+    						$goods_attr_string = $goods_attr_string.$value['attr_value']." ";
+    					}
+    					$goods_attr_string = $goods_attr_string.")";
+    					if(empty($goods_attr_list))
+    					{
+    						$goods_attr_string = '';
+    					}
+    					
+    				}
+    				$message = $message.'<ul class="tbody clearfix">';
+    				$message = $message.'<li>'.$goods_id.'</li>';
+    				$message = $message.'<li>'.$v['product_sn'].'</li>';
+    				$message = $message.'<li>'.$areaname.'</li>';
+    				$message = $message.'<li>'.$goods_name.'   '.$goods_attr_string.'</li>';
+    				$message = $message.'<li>'.$v['product_sn_code'].'</li>';
+    				$message = $message.'<li>'.$ProductAmount.'</li>';
+    				$message = $message.'<li>'.'是'.'</li>';
+    				$message = $message.'</ul>';
+    			
+    			
+    		}
+    	}
+    	
+    }
+    
+    $where = ' where 1=1 ';
+    if($suppliers_id!=0)
+    {
+    	$where = $where."  and suppliers_id = ".$suppliers_id;
+    }
+    $where = $where." AND goods_id>=".$goods_id;
+    $where = $where." order by goods_id  limit 2";
+    
+    $sql = "SELECT goods_id from ".$GLOBALS['ecs']->table('goods').$where;
+   
+    $gn = $db->getAll($sql);
+    $ggs = count($gn);
+  
+   
+   
+    if($ggs<1)
+    {
+    	$gns = -1;
+    	$message = '導入完成';
+    }else 
+    {
+    	if($ggs==1)
+    	{
+    		$gns = $gn[0]['goods_id'];//最后一个商品
+    	}elseif($goods_id==0)
+		{
+			$gns = $gn[0]['goods_id'];//最后一个商品
+		}
+		else 
+    	{
+    		$gns = $gn[0]['goods_id'];//获取第二个商品用于下次进这个方法踢掉前面的商品继续查询
+    	}
+    }
+	if($goods_id==$gns)
+	{
+		$gns = -1;
+    	$message = '導入完成';
+	}
+    $res['error'] = $suppliers_id."+".$area_id;
+    $res['goods_id']= $gns;
+    $res['message'] = $message;
+    clear_cache_files();
+    make_json_result($res);
+   // make_json_error($res);
+}
+elseif ($_REQUEST['act'] == 'update_product_date_test'){
+	$goods_id = $_REQUEST['id'];
+		$sql = "select * from ".$GLOBALS['ecs']->table('products')." where goods_id = ".$goods_id." group by goods_attr ";
+		$attr_list = $GLOBALS['db']->getAll($sql);
+		foreach($attr_list as $v){
+			if(empty($v['goods_attr'])){
+				$where = '';
+			}else{
+				$where = " and  goods_attr = '".$v['goods_attr']."'";
+			}
+			$psn = generate_goods_sn_code($goods_id, 0,$where);
+			$sql =" update ".$GLOBALS['ecs']->table('products')." set product_sn = '".$psn."' where goods_id = ".$goods_id.$where;
+			if ($GLOBALS['db']->query($sql))
+			{
+				$sql =" update ".$GLOBALS['ecs']->table('product_code')." set product_sn = '".$psn."',product_sn_code = '".$v['product_sn_code'].
+				"' where goods_id = ".$goods_id.$where;
+				$GLOBALS['db']->query($sql);
+			}
+		}
+	
+	var_dump(gmtime());
+}
+/*------------------------------------------------------ */
+//-- 货品列表
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_list')
+{
+    admin_priv('goods_manage');
+
+    /* 是否存在商品id */
+    if (empty($_GET['goods_id']))
+    {
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['cannot_found_goods']);
+        sys_msg($_LANG['cannot_found_goods'], 1, $link);
+    }
+    else
+    {
+        $goods_id = intval($_GET['goods_id']);
+    }
+
+    $sql = "select count(*) from ".$GLOBALS['ecs']->table('product_code')." where goods_id = ".$goods_id;
+    $gn = $db->getOne($sql);
+    if(empty($gn)){
+        backup_product($goods_id);
+    }
+
+    /* 取出商品信息 */
+    $sql = "SELECT goods_sn, goods_name, goods_type,suppliers_id,is_jimai, shop_price,warn_number, country_id FROM " . $ecs->table('goods') . " WHERE goods_id = '$goods_id'";
+    $goods = $db->getRow($sql);
+    $volume_price_list = array('0'=>array('number'=>'','price'=>''));
+    $smarty->assign('is_jimai',$goods['is_jimai']);
+    $smarty->assign('volume_price_list', $volume_price_list);
+    $areaname_list =  areaname_list();
+    $smarty->assign('areaname_list_sl',$areaname_list);
+    if (empty($goods))
+    {
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+        sys_msg($_LANG['cannot_found_goods'], 1, $link);
+    }
+    if (empty($goods['suppliers_id']))//是否有供销商ID
+    {
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+        sys_msg('请先选择供货商', 1, $link);
+    }
+    if (empty($goods['country_id']))//是否有国家ID
+    {
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+        sys_msg('请先选择国家', 1, $link);
+    }
+    //generate_all_code($goods_id,$goods['suppliers_id'],$goods['country_id']);
+//var_dump($goods['suppliers_id']);die();
+    $smarty->assign('sn', sprintf($_LANG['good_goods_sn'], $goods['goods_sn']));
+    $smarty->assign('price', sprintf($_LANG['good_shop_price'], $goods['shop_price']));
+    $smarty->assign('goods_name', sprintf($_LANG['products_title'], $goods['goods_name']));
+    $smarty->assign('goods_sn', sprintf($_LANG['products_title_2'], $goods['goods_sn']));
+
+    //收银店铺列表  long start
+    $sql  = 'SELECT areaid, areaname '.
+        'FROM ' .$GLOBALS['ecs']->table('area').' ORDER BY areaid DESC';
+    $area_list = $GLOBALS['db']->getAll($sql);
+    $smarty->assign('area_list',     $area_list);
+    //long end
+    /* 获取商品规格列表 */
+    $attribute = get_goods_specifications_list($goods_id);
+
+    if(!empty($attribute)){
+        foreach ($attribute as $attribute_value)
+        {
+            //转换成数组
+            $_attribute[$attribute_value['attr_id']]['attr_values'][] = $attribute_value['attr_value'];
+            $_attribute[$attribute_value['attr_id']]['attr_id'] = $attribute_value['attr_id'];
+            $_attribute[$attribute_value['attr_id']]['attr_name'] = $attribute_value['attr_name'];
+        }
+
+        $stringt = "";
+        $zz = 0;
+        $tt = array();
+        foreach ($attribute as $key=>$attribute_value)
+        {
+            if($stringt != $attribute_value['attr_name'])
+            {
+                $stringt = $attribute_value['attr_name'];
+                $zz++;
+            }
+            $tt[$zz][$key] = $attribute_value;
+        }
+
+        $alltest = array();
+        for($l=1;$l<=count($tt);$l++)
+        {
+            if($l == 1)
+            {
+                $alltest = $tt[$l];
+                $l++;
+
+                $alltest = tt($alltest,$tt[$l],0);
+            }else
+            {
+                $alltest = tt($alltest,$tt[$l],1);
+            }
+
+        }
+
+        $product = product_list($goods_id, '');
+        //数据库是否有应该属性的数据
+
+        $sql="select product_sn from ".$GLOBALS['ecs']->table('products')." where goods_id =".$goods_id." group by goods_attr";
+        $sum_attr = $db->getAll($sql);
+        if(count($alltest)>=count($sum_attr)){
+            foreach($alltest as $value){
+                $k=1;
+                $attr='';
+                foreach($value as $v){
+                    if($k==1){
+                        $attr=$v['goods_attr_id'];
+                    }else{
+                        $attr.="|".$v['goods_attr_id'];
+                    }
+                    $k++;
+                }
+                $i=0;
+                foreach($product['product'] as $vp){
+                    if($vp['goods_attr_text']==$attr){
+                        $i=1;
+                    }
+                }
+                if(!$i){
+                    $sql = "select * from ".$GLOBALS['ecs']->table('product_code')." where goods_id = ".$goods_id." and goods_attr = '".$attr."'";
+                    $re_p = $GLOBALS['db']->getRow($sql);
+                    if(!empty($re_p)){
+                        $valuess = $re_p['product_sn'];
+                        $code = $re_p['product_sn_code'];
+                        $ap_id = unserialize($re_p['areaid_product_id']);
+                        if(!empty($ap_id)){
+                            foreach($ap_id as $ka=>$vap){
+                                $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (product_id,goods_id, goods_attr, product_sn, product_number,areaid,product_sn_code,warn_number)  VALUES ('" .
+                                    $vap . "','".$goods_id."', '$attr', '$valuess', '0','".$ka."','".$code."',$goods[warn_number])";
+                                $GLOBALS['db']->query($sql);
+                            }
+                        }
+                    }
+                    else{
+                        $valuess = '';
+                        $gn=array();
+                        foreach($area_list as $va){
+                            /* 插入货品表 */
+                            $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (goods_id, goods_attr, product_sn, product_number,areaid,product_sn_code,warn_number)  VALUES ('" .
+                                $goods_id . "', '$attr', '$valuess', '0','".$va['areaid']."','',$goods[warn_number])";
+                            // var_dump($sql);
+
+                            if (!$GLOBALS['db']->query($sql))
+                            {
+                                continue;
+                                //sys_msg($_LANG['sys']['wrong'] . $_LANG['cannot_add_products'], 1, array(), false);
+                            }
+                            $gn[]=$GLOBALS['db']->insert_id();
+                        }
+                        if(empty($valuess)){
+                            $p_sn = generate_goods_sn_code($goods_id);
+                            $pn_id = implode(",",$gn);
+                            $sql = "update ".$GLOBALS['ecs']->table('products')." set product_sn = '".$p_sn."' where product_id in (".$pn_id.")";
+                            $GLOBALS['db']->query($sql);
+                        }
+                    }
+                }
+                //根据店铺判断数据是否完整
+                $al=array();
+                $sql="select areaid from ".$GLOBALS['ecs']->table('products')." where goods_id = ".$goods_id." and goods_attr = '".$attr."'";
+                $al= $db->getAll($sql);
+
+                if(count($al) != count($area_list)&& count($al)!=0){
+                    $arl=array();
+                    $arli=array();
+                    $di=array();
+                    $prod=array();
+                    foreach($area_list as $v){
+                        $arli[]=$v['areaid'];
+                    }
+                    foreach($al as $v){
+                        $arl[]=$v['areaid'];
+                    }
+                    $di=array_diff($arli,$arl);
+                    $sql="select product_sn, product_sn_code from " . $GLOBALS['ecs']->table('products') . " where goods_attr = '".$attr."' and goods_id = ".$goods_id;
+                    $prod= $db->getRow($sql);
+                    foreach($di as $kv){
+                        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (goods_id, goods_attr, product_sn, product_number,areaid,product_sn_code,warn_number)  VALUES ('" .
+                            $goods_id . "', '$attr', '".$prod['product_sn']."', '0','".$kv."','".$prod['product_sn_code']."',$goods[warn_number])";
+                        $GLOBALS['db']->query($sql);
+                    }
+                    backup_product($goods_id);
+                }
+            }
+        }
+        //货品條碼为空 自动补号
+        if(empty($product['product'])){
+            generate_all_code($goods_id,$goods['suppliers_id'],$goods['country_id']);
+        }elseif(count($alltest)>count($sum_attr)){
+            generate_all_code($goods_id,$goods['suppliers_id'],$goods['country_id']);
+        }
+        $product = product_list($goods_id, '');
+        //var_dump($product['product']);
+        $pro_list=array();
+        foreach($product['product'] as $k=>$v){
+
+            $sql_sl = "SELECT * FROM ".$GLOBALS['ecs']->table('volume_price')." WHERE product_sn='".$v['product_sn']."'";
+            $sl_v = $GLOBALS['db']->getAll($sql_sl);
+
+            $sl_string ="";
+            $areaname_can = '';
+            if(!empty($sl_v))
+            {
+                foreach ($sl_v as $key=>$value)
+                {
+                    $sl_string = '('.$value['volume_number'].'件:'.$value['volume_price'].') '.$sl_string;
+                    if($value['volume_j_fc']!=0)
+                    {
+                        $sl_string = $sl_string.'供应商分成减少'.$value['volume_j_fc'];
+                    }
+                }
+                $areaname_can = areanames_list($sl_v[0]['volume_areaid']);
+            }
+
+            if($k==0){
+                $pro_list[$k]['product_id'][$v['areaid']]=$v['product_id'];
+                $pro_list[$k]['product_id_test']=$v['product_id'];
+                $pro_list[$k]['goods_id']=$v['goods_id'];
+                $pro_list[$k]['product_status']=$v['product_status'];
+                $pro_list[$k]['product_sn']=$v['product_sn'];
+                $pro_list[$k]['goods_attr']=$v['goods_attr'];
+                $pro_list[$k]['goods_attr_text']=$v['goods_attr_text'];
+                $pro_list[$k]['product_number'][$v['areaid']]=$v['product_number'];
+                $pro_list[$k]['areaname'][$v['areaid']]=$v['areaname'].'('.$v['product_number'].')';
+                $pro_list[$k]['sl_string'] = $sl_string;
+                $pro_list[$k]['areaname_can'] = $areaname_can;
+                $pro_list[$k]['shop_price'] = $goods['shop_price'];
+                $pro_list[$k]['product_sn_code']=$v['product_sn_code'];
+            }else{
+                $i=-1;
+                foreach($pro_list as $kp=>$vp){
+                    if($vp['goods_attr_text']==$v['goods_attr_text']){
+                        $i=$kp;
+                    }
+                }
+                if($i!=-1){
+                    $pro_list[$i]['product_id'][$v['areaid']]=$v['product_id'];
+                    $pro_list[$i]['product_id_test'].="|".$v['product_id'];
+                    $pro_list[$i]['product_number'][$v['areaid']]=$v['product_number'];
+                    $pro_list[$i]['areaname'][$v['areaid']]=$v['areaname'].'('.$v['product_number'].')';
+                    $pro_list[$i]['sl_string'] = $sl_string;
+                    $pro_list[$i]['product_status']=$v['product_status'];
+                    $pro_list[$i]['areaname_can'] = $areaname_can;
+                    $pro_list[$i]['shop_price'] = $goods['shop_price'];
+                    $pro_list[$i]['product_sn_code']=$v['product_sn_code'];
+                }else{
+                    $pro['product_id'][$v['areaid']]=$v['product_id'];
+                    $pro['product_id_test']=$v['product_id'];
+                    $pro['goods_id']=$v['goods_id'];
+                    $pro['product_status']=$v['product_status'];
+                    $pro['product_sn']=$v['product_sn'];
+                    $pro['goods_attr']=$v['goods_attr'];
+                    $pro['goods_attr_text']=$v['goods_attr_text'];
+                    $pro['product_number'][$v['areaid']]=$v['product_number'];
+                    $pro['areaname'][$v['areaid']]=$v['areaname'].'('.$v['product_number'].')';
+                    $pro['sl_string'] = $sl_string;
+                    $pro['areaname_can'] = $areaname_can;
+                    $pro['shop_price'] = $goods['shop_price'];
+                    $pro_list[]=$pro;
+                }
+            }
+        }
+        $product['product']=$pro_list;
+        //long end
+        //var_dump($product['product']);
+        $attribute_count = count($_attribute);
+        
+        $_attribute = array_reverse_order($_attribute);
+      
+        $smarty->assign('attribute_count',          $attribute_count);
+        $smarty->assign('attribute_count_3',        ($attribute_count + 4));
+        $smarty->assign('attribute',                $_attribute);
+
+        $smarty->assign('attr',                $_GET['attr']);
+    }
+    else{
+        $smarty->assign('attribute_count_3',         4);
+        /* 取商品的货品 */
+        $product = product_list($goods_id, '');
+        if(empty($product['product'])){
+            $sql = "select * from ".$GLOBALS['ecs']->table('product_code')." where goods_id = ".$goods_id;
+            $re_p = $GLOBALS['db']->getRow($sql);
+            if(!empty($re_p)){
+                $vass = $re_p['product_sn'];
+                $code = $re_p['product_sn_code'];
+                $ap_id = unserialize($re_p['areaid_product_id']);
+                if(!empty($ap_id)){
+                    foreach($ap_id as $ka=>$vap){
+                        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (product_id,goods_id, goods_attr, product_sn, product_number,areaid,product_sn_code,warn_number)  VALUES ('" .
+                            $vap . "','".$goods_id."', '', '$vass', '0','".$ka."','".$code."',$goods[warn_number])";
+                        $GLOBALS['db']->query($sql);
+                    }
+                }
+            }
+            else{
+                foreach($area_list as $area){
+                    $i=1;
+                    foreach($product['product'] as $v){
+                        if($v['areaid']==$area['areaid']){
+                            $i=0;
+                        }
+                    }
+                    if($i){
+                        /* 插入货品表 */
+                        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (goods_id, goods_attr, product_sn, product_number,areaid,product_sn_code,warn_number)  VALUES ('" .
+                            $goods_id . "', '', '".$valuess."', '0','".$area['areaid']."','".$code."',$goods[warn_number])";
+                        if (!$GLOBALS['db']->query($sql))
+                        {
+                            continue;
+                            //sys_msg($_LANG['sys']['wrong'] . $_LANG['cannot_add_products'], 1, array(), false);
+                        }
+                        $gn=$GLOBALS['db']->insert_id();
+                    }
+                }
+                //货品号为空 自动补货品号
+                if (empty($valuess))
+                {
+                    $sqls="select product_id from " . $GLOBALS['ecs']->table('products') . " where goods_id = ".$goods_id;
+                    $produ= $db->getAll($sqls);
+                    foreach($produ as $k=>$vpr){
+                        if($k==0){
+                            $p_id="(".$vpr['product_id'];
+                        }elseif($k==count($produ)-1){
+                            $p_id.=",".$vpr['product_id'].")";
+                        }else{
+                            $p_id.=",".$vpr['product_id'];
+                        }
+                    }
+                    $p_sn = $goods['goods_sn'];
+
+                    $sql3 = "UPDATE " . $GLOBALS['ecs']->table('products') . " SET product_sn = '" .$p_sn . "' WHERE product_id in " . $p_id . "";
+                    $GLOBALS['db']->query($sql3);
+
+                }
+                //货品條碼为空 自动补号
+                if(empty($code)){
+                    generate_all_code($goods_id,$goods['suppliers_id'],$goods['country_id']);
+                }
+            }
+        }
+        //根据店铺判断数据是否完整
+        $sql="select areaid from ".$GLOBALS['ecs']->table('products')." where goods_id = ".$goods_id;
+        $al= $db->getAll($sql);
+        if(count($al) != count($area_list)){
+            foreach($area_list as $v){
+                $arli[]=$v['areaid'];
+            }
+            foreach($al as $v){
+                $arl[]=$v['areaid'];
+            }
+            $di=array_diff($arli,$arl);
+            $sql="select product_sn, product_sn_code from " . $GLOBALS['ecs']->table('products') . " where goods_attr = '".$attr."' and goods_id = ".$goods_id;
+            $prod= $db->getRow($sql);
+            foreach($di as $kv){
+                $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (goods_id, goods_attr, product_sn, product_number,areaid,product_sn_code,warn_number)  VALUES ('" .
+                    $goods_id . "', '', '".$prod['product_sn']."', '0','".$kv."','".$prod['product_sn_code']."',$goods[warn_number])";
+                $GLOBALS['db']->query($sql);
+            }
+            backup_product($goods_id);
+        }
+        $product = product_list($goods_id, '');
+
+        $pro_list=array();
+        foreach($product['product'] as $k=>$v){
+            $sql_sl = "SELECT * FROM ".$GLOBALS['ecs']->table('volume_price')." WHERE product_sn='".$v['product_sn']."'";
+            $sl_v = $GLOBALS['db']->getAll($sql_sl);
+
+            $sl_string ="";
+            $areaname_can = '';
+            if(!empty($sl_v))
+            {
+                foreach ($sl_v as $key=>$value)
+                {
+                    $sl_string = '('.$value['volume_number'].'件:'.$value['volume_price'].') <br/>'.$sl_string;
+                    if($value['volume_j_fc']!=0)
+                    {
+                        $sl_string = '供应商分成减少'.$value['volume_j_fc'].$sl_string;
+                    }
+                }
+                $areaname_can = areanames_list($sl_v[0]['volume_areaid']);
+            }
+
+            if($k==0){
+                $pro_list[$k]['product_id'][$v['areaid']]=$v['product_id'];
+                $pro_list[$k]['product_id_test']=$v['product_id'];
+                $pro_list[$k]['goods_id']=$v['goods_id'];
+                $pro_list[$k]['product_sn']=$v['product_sn'];
+                $pro_list[$k]['product_status']=$v['product_status'];
+                $pro_list[$k]['sl_string']=$sl_string;
+                $pro_list[$k]['areaname_can']=$areaname_can;
+                $pro_list[$k]['shop_price']=$goods['shop_price'];
+                $pro_list[$k]['goods_attr']=$v['goods_attr'];
+                $pro_list[$k]['goods_attr_text']=$v['goods_attr_text'];
+                $pro_list[$k]['product_number'][$v['areaid']]=$v['areaname'].$v['product_number'];
+                $pro_list[$k]['areaname'][$v['areaid']]=$v['areaname'].'('.$v['product_number'].')';
+
+                $pro_list[$k]['product_sn_code']=$v['product_sn_code'];
+
+
+            }else{
+                $i=-1;
+                foreach($pro_list as $kp=>$vp){
+                    if($vp['goods_attr_text']==$v['goods_attr_text']){
+                        $i=$kp;
+                    }
+                }
+                if($i!=-1){
+                    $pro_list[$i]['product_id'][$v['areaid']]=$v['product_id'];
+                    $pro_list[$i]['product_id_test'].="|".$v['product_id'];
+                    $pro_list[$i]['sl_string']=$sl_string;
+                    $pro_list[$i]['areaname_can']=$areaname_can;
+                    $pro_list[$i]['shop_price']=$goods['shop_price'];
+                    $pro_list[$i]['product_number'][$v['areaid']]=$v['areaname'].$v['product_number'];
+                    $pro_list[$i]['areaname'][$v['areaid']]=$v['areaname'].'('.$v['product_number'].')';
+                    $pro_list[$i]['product_sn_code']=$v['product_sn_code'];
+                    $pro_list[$i]['product_status']=$v['product_status'];
+                }else{
+                    $pro['product_id'][$v['areaid']]=$v['product_id'];
+                    $pro['product_id_test']=$v['product_id'];
+                    $pro['goods_id']=$v['goods_id'];
+                    $pro['product_sn']=$v['product_sn'];
+                    $pro['product_status']=$v['product_status'];
+                    $pro['sl_string']=$sl_string;
+                    $pro['areaname_can']=$areaname_can;
+                    $pro['goods_attr']=$v['goods_attr'];
+                    $pro['shop_price'] = $goods['shop_price'];
+                    $pro['goods_attr_text']=$v['goods_attr_text'];
+                    $pro['product_number'][$v['areaid']]=$v['areaname'].$v['product_number'];
+                    $pro['areaname'][$v['areaid']]=$v['areaname'].'('.$v['product_number'].')';
+                    $pro_list[]=$pro;
+                }
+            }
+        }
+        $product['product']=$pro_list;
+
+    }
+    foreach ($product['product'] as $key=>$value)
+    {
+    	$product['product'][$key]['goods_attr'] = array_reverse_order($value['goods_attr']);
+    }
+    
+    generate_code($goods_id);
+    $smarty->assign('product_sn',               $goods['goods_sn'] . '_');
+    $smarty->assign('product_number',           $_CFG['default_storage']);
+
+    $smarty->assign('ur_here',      $_LANG['18_product_list']);
+    $smarty->assign('action_link',  array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']));
+    $smarty->assign('action_link2',  array('href' => 'goods.php?act=product_empty&goods_id='.$goods_id, 'text' => '清空貨品'));
+   // $smarty->assign('action_link3',  array('href' => 'goods.php?act=product_code_empty&goods_id='.$goods_id, 'text' => '清空貨品备份'));
+    $smarty->assign('product_list', $product['product']);
+    $smarty->assign('product_null', empty($product['product']) ? 0 : 1);
+    $smarty->assign('use_storage',  empty($_CFG['use_storage']) ? 0 : 1);
+    $smarty->assign('goods_id',     $goods_id);
+    $smarty->assign('filter',       $product['filter']);
+    $smarty->assign('full_page',    1);
+    /* 显示商品列表页面 */
+    assign_query_info();
+
+    $smarty->display('product_info.htm');
+}
+
+//修正货品问题 long
+elseif ($_REQUEST['act'] == 'update_product_date'){
+    $sql = "select * from ".$GLOBALS['ecs']->table('products')." group by goods_id ";
+    $goods_list = $GLOBALS['db']->getAll($sql);
+    ini_set('max_execution_time', '600');
+    foreach($goods_list as $value){
+        $sql = "select * from ".$GLOBALS['ecs']->table('products')." where goods_id = ".$value['goods_id']." group by goods_attr ";
+        $attr_list = $GLOBALS['db']->getAll($sql);
+        foreach($attr_list as $v){
+            if(empty($v['goods_attr'])){
+                $where = '';
+            }else{
+                $where = " and  goods_attr = '".$v['goods_attr']."'";
+            }
+            $psn = generate_goods_sn_code($value['goods_id'], 0,$where);
+            $sql =" update ".$GLOBALS['ecs']->table('products')." set product_sn = '".$psn."' where goods_id = ".$value['goods_id'].$where;
+            if ($GLOBALS['db']->query($sql))
+            {
+                $sql =" update ".$GLOBALS['ecs']->table('product_code')." set product_sn = '".$psn."',product_sn_code = '".$v['product_sn_code'].
+                    "' where goods_id = ".$value['goods_id'].$where;
+                $GLOBALS['db']->query($sql);
+            }
+        }
+    }
+    var_dump(gmtime());
+}
+<<<<<<< .mine
+
+
+=======
+
+//修正货品条码问题 long
+elseif ($_REQUEST['act'] == 'update_product_code'){
+    $sql = "SELECT goods_id, product_sn_code, count(product_sn_code) as num FROM ".$GLOBALS['ecs']->table('products')." where areaid = 0 group by  product_sn_code order by goods_id";
+    $code_list = $GLOBALS['db']->getAll($sql);
+    foreach($code_list as $k=>$value){
+        if($value['num'] > 1){
+            $sql = "select goods_id from ".$GLOBALS['ecs']->table('products')." where areaid = 0 and  product_sn_code = '".$value['product_sn_code']."' order by goods_id,product_id";
+            $goods = $GLOBALS['db']->getAll($sql);
+            if(!empty($goods[0])){
+                $id = $goods[0]['goods_id'];
+                //var_dump($value['product_sn_code'],$id);die();
+                $sql = " select suppliers_id, country_id from ".$GLOBALS['ecs']->table('goods')." where goods_id = ".$id;
+                $goods_info = $GLOBALS['db']->getRow($sql);
+
+                $sql="select bakcose from ". $GLOBALS['ecs']->table('suppliers')." where suppliers_id = ".$goods_info['suppliers_id'];
+                $bakcose=$GLOBALS['db']->getOne($sql);
+                $sql="select CountryCode from ". $GLOBALS['ecs']->table('country')." where id = ".$goods_info['country_id'];
+                $countrycode=$GLOBALS['db']->getOne($sql);
+
+                $sn=substr($countrycode,-3).$GLOBALS['_CFG']['ent_code'].substr($bakcose,-4);
+
+                $sql="select product_sn_code from " . $GLOBALS['ecs']->table('products') . " where product_sn_code like '".$sn."%' order by product_id desc LIMIT 0 , 1" ;
+                $re=$GLOBALS['db']->getRow($sql);
+
+                if(!$re){
+                    $cn=0;
+                }else{
+                    $an=(int)substr($re['product_sn_code'],8, 4);
+                    $cn=$an+1;
+
+                }
+
+                $s=0;
+                $i = 1;
+                $code = '';
+                while($i){
+                    $nn=(string)($cn+$s);
+                    $an=$sn.str_repeat('0', 4 - strlen($nn)) . $nn;
+                    $m=getCheckCode($an);
+                    $sql = "select count(*) from ".$GLOBALS['ecs']->table('products')." where product_sn_code = '".$an.$m."'";
+                    $ren=$GLOBALS['db']->getOne($sql);
+                    $sql = "select count(*) from ".$GLOBALS['ecs']->table('product_code')." where product_sn_code = '".$an.$m."'";
+                    $rem=$GLOBALS['db']->getOne($sql);
+                    if(empty($ren) && empty($rem)){
+                        $i = 0;
+                        $code = $an.$m;
+                    }else{
+                        $s++;
+                    }
+                }
+
+                $sql="update ".$GLOBALS['ecs']->table('products')." set product_sn_code ='".$code."' where goods_id = ".$id." and product_sn_code ='".$value['product_sn_code']."'";
+                $GLOBALS['db']->query($sql);
+
+                $sql="UPDATE ".$GLOBALS['ecs']->table('product_code')." SET product_sn_code ='".$code."'  where goods_id = ".$id." and product_sn_code ='".$value['product_sn_code']."'";
+                $GLOBALS['db']->query($sql);
+
+            }
+        }
+    }
+}
+>>>>>>> .r498
+/*------------------------------------------------------ */
+//-- 货品备份清空
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_code_empty')
+{
+    $link = array();
+    /* 是否存在商品id */
+    if (empty($_REQUEST['goods_id']))
+    {
+        //make_json_error($_LANG['product_id_null']);
+        /* 提示页面 */
+        $link[0] = array('href' => 'goods.php?act=list', 'text' => '商品列表');
+
+        sys_msg('找不到该商品', 0, $link);
+    }
+    else
+    {
+        $goods_id = $_REQUEST['goods_id'];
+
+        $sql="select count(*) from ".$ecs->table('yindent')." where goods_id = ".$goods_id;
+        $yi =$db->getOne($sql);
+        $sql1="select sum(product_number) from ".$ecs->table('products')." where goods_id = ".$goods_id;
+        $pn =$db->getOne($sql1);
+        if($yi > 0){
+            $link[0] = array('href' => 'goods.php?act=list', 'text' => '商品列表');
+            sys_msg('訂貨單中有記錄不能清空', 0, $link);
+        }
+        elseif( $pn > 0){
+            $link[0] = array('href' => 'goods.php?act=list', 'text' => '商品列表');
+            sys_msg('貨品表中有庫存不能清空', 0, $link);
+        }
+        else{
+            $sql1 = "DELETE FROM ".$ecs->table('volume_price')." WHERE goods_id='$goods_id' AND product_sn != '0'";
+
+            $db->query($sql1);
+            /* 删除货品 */
+            $sql = "DELETE FROM " . $ecs->table('products') . " WHERE goods_id = '$goods_id'";
+            $result = $db->query($sql);
+
+            if($result){
+                /* 删除货品备份 */
+                $sql = "DELETE FROM " . $ecs->table('product_code') . " WHERE goods_id = '$goods_id'";
+                $db->query($sql);
+
+                $sqls = "UPDATE " . $GLOBALS['ecs']->table('goods') . "
+                    SET goods_number = 0, last_update = '". gmtime() ."'
+                    WHERE goods_id = '$goods_id'";
+                if($GLOBALS['db']->query($sqls)){
+                    //记录日志
+                    admin_log('', 'update', 'goods');
+                }
+                //记录日志
+                admin_log('', 'trash', 'products');
+
+                $url = 'goods.php?act=list';
+
+                $link[0] = array('href' => $url, 'text' => '商品列表');
+
+                sys_msg('清空貨品成功', 0, $link);
+            }
+        }
+
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 货品排序、分页、查询
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_query')
+{
+    /* 是否存在商品id */
+    if (empty($_REQUEST['goods_id']))
+    {
+        make_json_error($_LANG['sys']['wrong'] . $_LANG['cannot_found_goods']);
+    }
+    else
+    {
+        $goods_id = intval($_REQUEST['goods_id']);
+    }
+
+    /* 取出商品信息 */
+    $sql = "SELECT goods_sn, goods_name, goods_type, shop_price FROM " . $ecs->table('goods') . " WHERE goods_id = '$goods_id'";
+    $goods = $db->getRow($sql);
+    if (empty($goods))
+    {
+        make_json_error($_LANG['sys']['wrong'] . $_LANG['cannot_found_goods']);
+    }
+    $smarty->assign('sn', sprintf($_LANG['good_goods_sn'], $goods['goods_sn']));
+    $smarty->assign('price', sprintf($_LANG['good_shop_price'], $goods['shop_price']));
+    $smarty->assign('goods_name', sprintf($_LANG['products_title'], $goods['goods_name']));
+    $smarty->assign('goods_sn', sprintf($_LANG['products_title_2'], $goods['goods_sn']));
+
+
+    /* 获取商品规格列表 */
+    $attribute = get_goods_specifications_list($goods_id);
+   
+    if (empty($attribute))
+    {
+        make_json_error($_LANG['sys']['wrong'] . $_LANG['cannot_found_goods']);
+    }
+    foreach ($attribute as $attribute_value)
+    {
+        //转换成数组
+        $_attribute[$attribute_value['attr_id']]['attr_values'][] = $attribute_value['attr_value'];
+        $_attribute[$attribute_value['attr_id']]['attr_id'] = $attribute_value['attr_id'];
+        $_attribute[$attribute_value['attr_id']]['attr_name'] = $attribute_value['attr_name'];
+    }
+    $attribute_count = count($_attribute);
+    
+    $smarty->assign('attribute_count',          $attribute_count);
+    $smarty->assign('attribute',                $_attribute);
+    $smarty->assign('attribute_count_3',        ($attribute_count + 3));
+    $smarty->assign('product_sn',               $goods['goods_sn'] . '_');
+    $smarty->assign('product_number',           $_CFG['default_storage']);
+
+    /* 取商品的货品 */
+    $product = product_list($goods_id, '');
+
+    $smarty->assign('ur_here', $_LANG['18_product_list']);
+    $smarty->assign('action_link', array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']));
+    $smarty->assign('product_list',  $product['product']);
+    $smarty->assign('use_storage',  empty($_CFG['use_storage']) ? 0 : 1);
+    $smarty->assign('goods_id',    $goods_id);
+    $smarty->assign('filter',       $product['filter']);
+
+    /* 排序标记 */
+    $sort_flag  = sort_flag($product['filter']);
+    $smarty->assign($sort_flag['tag'], $sort_flag['img']);
+
+    make_json_result($smarty->fetch('product_info.htm'), '',
+        array('filter' => $product['filter'], 'page_count' => $product['page_count']));
+}
+
+/*------------------------------------------------------ */
+//-- 货品删除
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_remove')
+{
+    /* 检查权限 */
+    check_authz_json('remove_back');
+
+    /* 是否存在商品id */
+    if (empty($_REQUEST['id']))
+    {
+        make_json_error($_LANG['product_id_null']);
+    }
+    else
+    {
+        $product_id_text = $_REQUEST['id'];
+    }
+    $products_id_list=explode('|',$product_id_text);
+    $i=0;
+    foreach($products_id_list as $value){
+        /* 货品库存 */
+        $product = get_product_info($value, 'product_number, goods_id');
+
+        /* 删除货品 */
+        $sql = "DELETE FROM " . $ecs->table('products') . " WHERE product_id = '$value'";
+        $result = $db->query($sql);
+        if ($result)
+        {
+            /* 修改商品库存 */
+            if (update_goods_stock($product['goods_id'], $product_number - $product['product_number']))
+            {
+                //记录日志
+                admin_log('', 'update', 'goods');
+            }
+            $i=1;
+        }
+    }
+    if ($i)
+    {
+        //记录日志
+        admin_log('', 'trash', 'products');
+
+        $url = 'goods.php?act=product_query&' . str_replace('act=product_remove', '', $_SERVER['QUERY_STRING']);
+
+        ecs_header("Location: $url\n");
+        exit;
+    }
+
+}
+
+/*------------------------------------------------------ */
+//-- 货品清空
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_empty')
+{
+    $link = array();
+    /* 是否存在商品id */
+    if (empty($_REQUEST['goods_id']))
+    {
+        //make_json_error($_LANG['product_id_null']);
+        /* 提示页面 */
+        $link[0] = array('href' => 'goods.php?act=list', 'text' => '商品列表');
+
+        sys_msg('找不到该商品', 0, $link);
+    }
+    else
+    {
+        $goods_id = $_REQUEST['goods_id'];
+
+
+        $sql="select count(*) from ".$ecs->table('yindent')." where goods_id = ".$goods_id;
+        $yi =$db->getOne($sql);
+        $sql1="select sum(product_number) from ".$ecs->table('products')." where goods_id = ".$goods_id;
+        $pn =$db->getOne($sql1);
+        if($yi > 0){
+            $link[0] = array('href' => 'goods.php?act=list', 'text' => '商品列表');
+            sys_msg('訂貨單中有記錄不能清空', 0, $link);
+        }
+        elseif( $pn > 0){
+            $link[0] = array('href' => 'goods.php?act=list', 'text' => '商品列表');
+            sys_msg('貨品表中有庫存不能清空', 0, $link);
+        }
+        else{
+            $sql1 = "DELETE FROM ".$ecs->table('volume_price')." WHERE goods_id='$goods_id' AND product_sn != '0'";
+
+            $db->query($sql1);
+            /* 删除货品 */
+            $sql = "DELETE FROM " . $ecs->table('products') . " WHERE goods_id = '$goods_id'";
+            $result = $db->query($sql);
+
+            if($result){
+                $sqls = "UPDATE " . $GLOBALS['ecs']->table('goods') . "
+                    SET goods_number = 0, last_update = '". gmtime() ."'
+                    WHERE goods_id = '$goods_id'";
+                if($GLOBALS['db']->query($sqls)){
+                    //记录日志
+                    admin_log('', 'update', 'goods');
+                }
+                //记录日志
+                admin_log('', 'trash', 'products');
+
+                $url = 'goods.php?act=list';
+
+                $link[0] = array('href' => $url, 'text' => '商品列表');
+
+                sys_msg('清空貨品成功', 0, $link);
+            }
+        }
+
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改货品价格
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_product_sn')
+{
+    check_authz_json('goods_manage');
+    $product_id_text       = $_POST['id'];
+    $product_sn       = json_str_iconv(trim($_POST['val']));
+    $product_sn       = ($_LANG['n_a'] == $product_sn) ? '' : $product_sn;
+    $products_id_list=explode('|',$product_id_text);
+    $i=0;
+    foreach($products_id_list as $value){
+        /* long货号可以相同
+        if (check_product_sn_exist($product_sn, $product_id))
+        {
+            make_json_error($_LANG['sys']['wrong'] . $_LANG['exist_same_product_sn']);
+        }
+        */
+
+
+        /* 修改 */
+        $sql = "UPDATE " . $ecs->table('products') . " SET product_sn = '$product_sn' WHERE product_id = '$value'";
+        $result = $db->query($sql);
+        if($result){
+            $i=1;
+        }
+    }
+    if ($i)
+    {
+        clear_cache_files();
+        make_json_result($product_sn);
+    }
+}
+/*------------------------------------------------------ */
+//-- 修改货品条码
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_product_sn_code')
+{
+    check_authz_json('goods_manage');
+    $product_id_text       = $_POST['id'];
+    $product_sn_code       = json_str_iconv(trim($_POST['val']));
+    $products_id_list=explode('|',$product_id_text);
+    $i=0;
+    $sql = "select count(*) from ".$ecs->table('products')." where areaid = 0 and product_sn_code = '".$product_sn_code."'";
+    if($db->getOne($sql)){
+        make_json_error('条码重复');
+    }
+    foreach($products_id_list as $value){
+        /* long货号可以相同
+        if (check_product_sn_exist($product_sn, $product_id))
+        {
+            make_json_error($_LANG['sys']['wrong'] . $_LANG['exist_same_product_sn']);
+        }
+        */
+
+
+        /* 修改 */
+        $sql = "UPDATE " . $ecs->table('products') . " SET product_sn_code = '$product_sn_code' WHERE product_id = '$value'";
+        $result = $db->query($sql);
+        if($result){
+            $i=1;
+        }
+    }
+    $sql="select * from ".$ecs->table('products')." where product_id =".$products_id_list[0];
+    $res = $db->getRow($sql);
+    $sql = "UPDATE " . $ecs->table('product_code') . " SET product_sn_code = '$product_sn_code' WHERE goods_id = ".$res['goods_id'].
+        " and product_sn ='".$res['product_sn']."'";
+    $reult = $db->query($sql);
+
+    if ($i)
+    {
+        clear_cache_files();
+        make_json_result($product_sn_code);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 修改货品库存
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'edit_product_number')
+{
+    check_authz_json('goods_manage');
+
+    $product_id       = intval($_POST['id']);
+    $product_number       = intval($_POST['val']);
+
+    /* 货品库存 */
+    $product = get_product_info($product_id, 'product_number, goods_id');
+
+    /* 修改货品库存 */
+    $sql = "UPDATE " . $ecs->table('products') . " SET product_number = '$product_number' WHERE product_id = '$product_id'";
+    $result = $db->query($sql);
+    if ($result)
+    {
+        /* 修改商品库存 */
+        if (update_goods_stock($product['goods_id'], $product_number - $product['product_number']))
+        {
+            clear_cache_files();
+            make_json_result($product_number);
+        }
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 货品添加 执行
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'product_add_execute')
+{
+    admin_priv('goods_manage');
+
+    $product['goods_id']        = intval($_POST['goods_id']);
+    $product['attr']            = $_POST['attr'];
+    $product['product_sn']      = $_POST['product_sn']? $_POST['product_sn']:array();
+    $product['product_number']  = $_POST['product_number'];
+
+    /* 是否存在商品id */
+    if (empty($product['goods_id']))
+    {
+        sys_msg($_LANG['sys']['wrong'] . $_LANG['cannot_found_goods'], 1, array(), false);
+    }
+
+    /* 判断是否为初次添加 */
+    $insert = true;
+    if (product_number_count($product['goods_id']) > 0)
+    {
+        $insert = false;
+    }
+
+    /* 取出商品信息 */
+    $sql = "SELECT goods_sn, goods_name, goods_type, shop_price FROM " . $ecs->table('goods') . " WHERE goods_id = '" . $product['goods_id'] . "'";
+    $goods = $db->getRow($sql);
+    if (empty($goods))
+    {
+        sys_msg($_LANG['sys']['wrong'] . $_LANG['cannot_found_goods'], 1, array(), false);
+    }
+
+    /*  */
+    foreach($product['product_sn'] as $key => $value)
+    {
+        //过滤
+        $product['product_number'][$key] = empty($product['product_number'][$key]) ? (empty($_CFG['use_storage']) ? 0 : $_CFG['default_storage']) : trim($product['product_number'][$key]); //库存
+
+        //获取规格在商品属性表中的id
+        foreach($product['attr'] as $attr_key => $attr_value)
+        {
+            /* 检测：如果当前所添加的货品规格存在空值或0 */
+            if (empty($attr_value[$key]))
+            {
+                continue 2;
+            }
+
+            $is_spec_list[$attr_key] = 'true';
+
+            $value_price_list[$attr_key] = $attr_value[$key] . chr(9) . ''; //$key，当前
+
+            $id_list[$attr_key] = $attr_key;
+        }
+        $goods_attr_id = handle_goods_attr($product['goods_id'], $id_list, $is_spec_list, $value_price_list);
+
+        /* 是否为重复规格的货品 */
+        $goods_attr = sort_goods_attr_id_array($goods_attr_id);
+        $goods_attr = implode('|', $goods_attr['sort']);
+        if (check_goods_attr_exist($goods_attr, $product['goods_id']))
+        {
+            continue;
+            //sys_msg($_LANG['sys']['wrong'] . $_LANG['exist_same_goods_attr'], 1, array(), false);
+        }
+        //货品号不为空
+        if (!empty($value))
+        {
+            /* 检测：货品货号是否在商品表和货品表中重复 */
+            if (check_goods_sn_exist($value))
+            {
+                continue;
+                //sys_msg($_LANG['sys']['wrong'] . $_LANG['exist_same_goods_sn'], 1, array(), false);
+            }
+            if (check_product_sn_exist($value))
+            {
+                continue;
+                //sys_msg($_LANG['sys']['wrong'] . $_LANG['exist_same_product_sn'], 1, array(), false);
+            }
+        }
+
+        /* 插入货品表 */
+        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('products') . " (goods_id, goods_attr, product_sn, product_number)  VALUES ('" . $product['goods_id'] . "', '$goods_attr', '$value', '" . $product['product_number'][$key] . "')";
+        if (!$GLOBALS['db']->query($sql))
+        {
+            continue;
+            //sys_msg($_LANG['sys']['wrong'] . $_LANG['cannot_add_products'], 1, array(), false);
+        }
+
+        //货品号为空 自动补货品号
+        if (empty($value))
+        {
+            $sql = "UPDATE " . $GLOBALS['ecs']->table('products') . "
+                    SET product_sn = '" . $goods['goods_sn'] . "g_p" . $GLOBALS['db']->insert_id() . "'
+                    WHERE product_id = '" . $GLOBALS['db']->insert_id() . "'";
+            $GLOBALS['db']->query($sql);
+        }
+
+        /* 修改商品表库存 */
+        $product_count = product_number_count($product['goods_id']);
+        if (update_goods($product['goods_id'], 'goods_number', $product_count))
+        {
+            //记录日志
+            admin_log($product['goods_id'], 'update', 'goods');
+        }
+    }
+
+    clear_cache_files();
+
+    /* 返回 */
+    if ($insert)
+    {
+        $link[] = array('href' => 'goods.php?act=add', 'text' => $_LANG['02_goods_add']);
+        $link[] = array('href' => 'goods.php?act=list', 'text' => $_LANG['01_goods_list']);
+        $link[] = array('href' => 'goods.php?act=product_list&goods_id=' . $product['goods_id'], 'text' => $_LANG['18_product_list']);
+    }
+    else
+    {
+        $link[] = array('href' => 'goods.php?act=list&uselastfilter=1', 'text' => $_LANG['01_goods_list']);
+        $link[] = array('href' => 'goods.php?act=edit&goods_id=' . $product['goods_id'], 'text' => $_LANG['edit_goods']);
+        $link[] = array('href' => 'goods.php?act=product_list&goods_id=' . $product['goods_id'], 'text' => $_LANG['18_product_list']);
+    }
+    sys_msg($_LANG['save_products'], 0, $link);
+}
+
+/*------------------------------------------------------ */
+//-- 货品是否显示操作
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'toggle_product_status')
+{
+
+    $product       = $_POST['id'];
+    $status         = intval($_POST['val']);
+
+    $sql="UPDATE ".$GLOBALS['ecs']->table('products')." set product_status =".$status." where product_sn = '".$product."'";
+
+    if ($GLOBALS['db']->query($sql))
+    {
+        clear_cache_files();
+        make_json_result($status);
+    }
+}
+
+/*------------------------------------------------------ */
+//-- 货品批量操作
+/*------------------------------------------------------ */
+elseif ($_REQUEST['act'] == 'batch_product')
+{
+    /* 定义返回 */
+    $link[] = array('href' => 'goods.php?act=product_list&goods_id=' . $_POST['goods_id'], 'text' => $_LANG['item_list']);
+
+    /* 批量操作 - 批量删除 */
+    if ($_POST['type'] == 'drop')
+    {
+        //检查权限
+        admin_priv('remove_back');
+
+        //取得要操作的商品编号
+        $product_id = !empty($_POST['checkboxes']) ? join(',', $_POST['checkboxes']) : 0;
+        $product_bound = db_create_in($product_id);
+
+        //取出货品库存总数
+        $sum = 0;
+        $goods_id = 0;
+        $sql = "SELECT product_id, goods_id, product_number FROM  " . $GLOBALS['ecs']->table('products') . " WHERE product_id $product_bound";
+        $product_array = $GLOBALS['db']->getAll($sql);
+        if (!empty($product_array))
+        {
+            foreach ($product_array as $value)
+            {
+                $sum += $value['product_number'];
+            }
+            $goods_id = $product_array[0]['goods_id'];
+
+            /* 删除货品 */
+            $sql = "DELETE FROM " . $ecs->table('products') . " WHERE product_id $product_bound";
+            if ($db->query($sql))
+            {
+                //记录日志
+                admin_log('', 'delete', 'products');
+            }
+
+            /* 修改商品库存 */
+            if (update_goods_stock($goods_id, -$sum))
+            {
+                //记录日志
+                admin_log('', 'update', 'goods');
+            }
+
+            /* 返回 */
+            sys_msg($_LANG['product_batch_del_success'], 0, $link);
+        }
+        else
+        {
+            /* 错误 */
+            sys_msg($_LANG['cannot_found_products'], 1, $link);
+        }
+    }
+    elseif($_POST['type'] == 'show'){
+        $product_id = !empty($_POST['checkboxes']) ? join(',', $_POST['checkboxes']) : 0;
+        $product_bound = db_create_in($product_id);
+
+        $sql="update ".$ecs->table('products')." set product_status = 1 where product_sn ".$product_bound;
+
+        $db->query($sql);
+
+        /* 返回 */
+        sys_msg('修改成功', 0, $link);
+    }
+    elseif($_POST['type'] == 'is_show'){
+        $product_id = !empty($_POST['checkboxes']) ? join(',', $_POST['checkboxes']) : 0;
+        $product_bound = db_create_in($product_id);
+
+        $sql="update ".$ecs->table('products')." set product_status = 0 where product_sn ".$product_bound;
+
+        $db->query($sql);
+
+        /* 返回 */
+        sys_msg('修改成功', 0, $link);
+    }
+
+    /* 返回 */
+    sys_msg($_LANG['no_operation'], 1, $link);
+}
+
+/*------------------------------------------------------ */
+//-- 商品店铺调拔
+/*------------------------------------------------------ */
+elseif($_REQUEST['act'] == 'goods_area'){
+
+    $sql  = 'SELECT areaid, areaname '.
+        'FROM ' .$GLOBALS['ecs']->table('area').' ORDER BY areaid DESC';
+    $list = $GLOBALS['db']->getAll($sql);
+
+    $smarty->assign('dianpu',     $list);
+
+    $smarty->assign('ur_here',     $_LANG['03_goods_area']);
+    $smarty->assign('action_link', array('href'=>'goods.php?act=list', 'text' =>  $_LANG['01_goods_list']));
+
+    /* 显示商品列表页面 */
+    assign_query_info();
+
+    $smarty->display('goods_area.htm');
+}
+//取得数量
+elseif($_REQUEST['act'] == 'get_area_num'){
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    //$fittings   = $json->decode($_GET['add_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $val_array = explode('_', $arguments->id);
+    if(!$val_array[1]){
+        make_json_error("请先添加货品");
+    }else{
+        $sql="select * from ".$ecs->table('products')." where product_id =".$val_array[1];
+        $pro = $db->getRow($sql);
+        if($arguments->area){
+            //make_json_error("请先添加货品");
+            if(!empty($arguments->area_start)){
+                $sql="select product_number from ".$ecs->table('products')." where product_sn = '".$pro['product_sn']."' and goods_attr ='".$pro['goods_attr']."' and areaid =".$arguments->area_start;
+                $start_num = $db->getOne($sql);
+            }
+            if(!empty($arguments->area_end)){
+                $sql="select product_number from ".$ecs->table('products')." where product_sn = '".$pro['product_sn']."' and goods_attr ='".$pro['goods_attr']."' and areaid =".$arguments->area_end;
+                $end_num = $db->getOne($sql);
+            }
+            if(empty($start_num))
+            {
+                $start_num = 0;
+            }
+            if(empty($end_num))
+            {
+                $end_num = 0;
+            }
+            $re['start_num']=$start_num;
+            $re['end_num']=$end_num;
+            clear_cache_files();
+            make_json_result($re);
+
+        }else{
+            $sql="select sum(product_number) from ".$ecs->table('products')." where product_sn = '".$pro['product_sn']."' and goods_attr ='".$pro['goods_attr']."' and areaid =".$arguments->areaid;
+            $num = $db->getOne($sql);
+            //make_json_error($sql);
+            $re['num']=$num;
+            $re['name']=$arguments->hname;
+            clear_cache_files();
+            make_json_result($re);
+        }
+    }
+
+}
+//转移数量
+elseif($_REQUEST['act'] == 'add_goods_area'){
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    //$fittings   = $json->decode($_GET['add_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $val_array = explode('_', $arguments->id);
+    if(empty($arguments->id)){
+        make_json_error("请选择商品");
+    }
+    if(empty($arguments->area_start)){
+        make_json_error("请选择调出店铺");
+    }
+    if(empty($arguments->number)){
+        make_json_error("请输入数量");
+    }
+    if(empty($arguments->area_end)){
+        make_json_error("请选择调入店铺");
+    }
+    if(!$val_array[1]){
+        make_json_error("请先添加货品");
+    }
+    $sql="select * from ".$ecs->table('products')." where product_id =".$val_array[1];
+    $pro = $db->getRow($sql);
+
+    $sql="select * from ".$ecs->table('products')." where product_sn = '".$pro['product_sn']."' and goods_attr ='".$pro['goods_attr']."' and areaid =".$arguments->area_start;
+    $start_pro = $db->getRow($sql);
+    $sql="select * from ".$ecs->table('products')." where product_sn = '".$pro['product_sn']."' and goods_attr ='".$pro['goods_attr']."' and areaid =".$arguments->area_end;
+    $end_pro = $db->getRow($sql);
+
+    if($arguments->number>$start_pro['product_number']){
+        make_json_error("输入数量大于调出数量，请更改数量");
+    }
+    $dr=$start_pro['product_number']-$arguments->number;
+    $add=$end_pro['product_number']+$arguments->number;
+
+    $sql = "UPDATE " . $ecs->table('products') . " SET product_number = ".$dr."  WHERE product_id = ".$start_pro['product_id'];
+    //make_json_error($sql);
+    $resu = $db->query($sql);
+    $sql = "UPDATE " . $ecs->table('products') . " SET product_number = ".$add."  WHERE product_id = ".$end_pro['product_id'];
+    $resus=$db->query($sql);
+
+    //写入日志
+    if($resu&$resus){
+        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('ygoods_log') . " (uid, yindent_sn, time_log, areaid, do_log, product_sn, mes_log) " .
+            "VALUES ('$_SESSION[admin_id]', '调拔', '" . gmtime() . "', '$arguments->area_start', '-$arguments->number', '".$pro['product_sn']."', '调出')";
+        $GLOBALS['db']->query($sql);
+        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('ygoods_log') . " (uid, yindent_sn, time_log, areaid, do_log, product_sn, mes_log) " .
+            "VALUES ('$_SESSION[admin_id]', '调拔', '" . gmtime() . "', '$arguments->area_end', '$arguments->number', '".$pro['product_sn']."', '调入')";
+        $GLOBALS['db']->query($sql);
+    }
+
+
+    $sql="select goods_id, goods_name from ".$ecs->table('goods')."  where goods_id = ".$val_array[0];
+    $good=$db->getRow($sql);
+    $attr = get_good_products($val_array[0]," and areaid = '".$arguments->area_start."'  and product_sn='". $pro['product_sn']."'");
+    $good['goods_attr']=$attr[0]['goods_attr_str'];
+
+    $opt = array( 'value' => $start_pro['product_id']."_".$arguments->number."_".$end_pro['product_id'],
+        'text' => $good['goods_name']." [".$good['goods_attr']."] ".get_areaname($arguments->area_start)."->".get_areaname($arguments->area_end)." : ".$arguments->number,
+        'start_num'=>$dr,
+        'end_num'=>$add,
+        'data' => '');
+
+    clear_cache_files();
+    make_json_result($opt);
+}
+//删除转移
+elseif ($_REQUEST['act'] == 'drop_goods_area'){
+    include_once(ROOT_PATH . 'includes/cls_json.php');
+    $json = new JSON;
+
+    //$fittings   = $json->decode($_GET['add_ids']);
+    $arguments  = $json->decode($_GET['JSON']);
+    $val = explode('_', $arguments->id);
+
+    $sql="select * from ".$ecs->table('products')." where product_id =".$val[0];
+    $start_pro = $db->getRow($sql);
+    $sql="select * from ".$ecs->table('products')." where product_id =".$val[2];
+    $end_pro = $db->getRow($sql);
+
+    $st_num=$start_pro['product_number']+$val[1];
+    $en_num=$end_pro['product_number']-$val[1];
+
+    $sql = "UPDATE " . $ecs->table('products') . " SET product_number = ".$st_num."  WHERE product_id = ".$val[0];
+    //make_json_error($sql);
+    $resu = $db->query($sql);
+    $sql = "UPDATE " . $ecs->table('products') . " SET product_number = ".$en_num."  WHERE product_id = ".$val[2];
+    $resus=$db->query($sql);
+
+    //写入日志
+    if($resu&$resus){
+        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('ygoods_log') . " (uid, yindent_sn, time_log, areaid, do_log, product_sn, mes_log) " .
+            "VALUES ('$_SESSION[admin_id]', '调拔', '" . gmtime() . "', '".$start_pro['areaid']."', '$val[1]', '".$start_pro['product_sn']."', '调入')";
+        $GLOBALS['db']->query($sql);
+        $sql = "INSERT INTO " . $GLOBALS['ecs']->table('ygoods_log') . " (uid, yindent_sn, time_log, areaid, do_log, product_sn, mes_log) " .
+            "VALUES ('$_SESSION[admin_id]', '调拔', '" . gmtime() . "', '".$end_pro['areaid']."', '-$val[1]', '".$end_pro['product_sn']."', '调出')";
+        $GLOBALS['db']->query($sql);
+    }
+
+    $opt['index']=$arguments->index;
+    $opt['start']=$st_num;
+    $opt['end']=$en_num;
+
+    clear_cache_files();
+    make_json_result($opt);
+
+}
+
+/* 获取店铺名 */
+function get_areaname($areaid){
+    $sql="select areaname from ".$GLOBALS['ecs']->table('area')." where areaid = ".$areaid;
+
+    return $GLOBALS['db']->getOne($sql);
+}
+/**
+ * 列表链接
+ * @param   bool    $is_add         是否添加（插入）
+ * @param   string  $extension_code 虚拟商品扩展代码，实体商品为空
+ * @return  array('href' => $href, 'text' => $text)
+ */
+function list_link($is_add = true, $extension_code = '')
+{
+    $href = 'goods.php?act=list';
+    if (!empty($extension_code))
+    {
+        $href .= '&extension_code=' . $extension_code;
+    }
+    if (!$is_add)
+    {
+        $href .= '&' . list_link_postfix();
+    }
+
+    if ($extension_code == 'virtual_card')
+    {
+        $text = $GLOBALS['_LANG']['50_virtual_card_list'];
+    }
+    else
+    {
+        $text = $GLOBALS['_LANG']['01_goods_list'];
+    }
+
+    return array('href' => $href, 'text' => $text);
+}
+
+/**
+ * 添加链接
+ * @param   string  $extension_code 虚拟商品扩展代码，实体商品为空
+ * @return  array('href' => $href, 'text' => $text)
+ */
+function add_link($extension_code = '')
+{
+    $href = 'goods.php?act=add';
+    if (!empty($extension_code))
+    {
+        $href .= '&extension_code=' . $extension_code;
+    }
+
+    if ($extension_code == 'virtual_card')
+    {
+        $text = $GLOBALS['_LANG']['51_virtual_card_add'];
+    }
+    else
+    {
+        $text = $GLOBALS['_LANG']['02_goods_add'];
+    }
+
+    return array('href' => $href, 'text' => $text);
+}
+
+
+function tt($a1="",$a2="",$type=0)
+{
+    $a3 = array();
+    $i = 0;
+    if(empty($a2))
+    {
+    	
+    	foreach ($a1 as $key=>$value)
+    	{
+    		$a4[$key][] = $value;
+    	}
+    	
+    	return $a4;
+    }
+    foreach ($a1 as $key=>$value)
+    {
+
+        foreach ($a2 as $k=>$v)
+        {
+            $i++;
+            if($type == 0)
+            {
+                $a3[$i][] = $value;
+                $a3[$i][] = $v;
+            }else
+            {
+                $tttt = count($value)+1;
+                $a3[$i] = $value;
+                $a3[$i][$tttt] = $v;
+            }
+        }
+    }
+    
+    return $a3;
+}
+/**
+ * 检查图片网址是否合法
+ *
+ * @param string $url 网址
+ *
+ * @return boolean
+ */
+function goods_parse_url($url)
+{
+    $parse_url = @parse_url($url);
+    return (!empty($parse_url['scheme']) && !empty($parse_url['host']));
+}
+function array_reverse_order($array){
+	$array_key = array_keys($array);
+	$array_value = array_values($array);
+
+	$array_return = array();
+	for($i=1, $size_of_array=sizeof($array_key);$i<=$size_of_array;$i++){
+		$array_return[$array_key[$size_of_array-$i]] = $array_value[$size_of_array-$i];
+	}
+
+	return $array_return;
+}
+/**
+ * 保存某商品的优惠价格
+ * @param   int     $goods_id    商品编号
+ * @param   array   $number_list 优惠数量列表
+ * @param   array   $price_list  价格列表
+ * @return  void
+ */
+function handle_volume_price($goods_id, $number_list, $price_list,$volume_j_fc)
+{
+    $sql = "DELETE FROM " . $GLOBALS['ecs']->table('volume_price') .
+        " WHERE price_type = '1' AND goods_id = '$goods_id'";
+    $GLOBALS['db']->query($sql);
+
+
+    /* 循环处理每个优惠价格 */
+    foreach ($price_list AS $key => $price)
+    {
+        /* 价格对应的数量上下限 */
+        $volume_number = $number_list[$key];
+
+        if (!empty($price))
+        {
+            $sql = "INSERT INTO " . $GLOBALS['ecs']->table('volume_price') .
+                " (price_type, goods_id, volume_number, volume_price,volume_j_fc) " .
+                "VALUES ('1', '$goods_id', '$volume_number', '$price','$volume_j_fc[$key]')";
+            $GLOBALS['db']->query($sql);
+        }
+    }
+}
+/**
+ * 批量保存某商品的优惠价格
+ * @param   int     $goods_id    商品编号
+ * @param   array   $number_list 优惠数量列表
+ * @param   array   $price_list  价格列表
+ * @return  void
+ */
+function handle_volume_price_tow($goods_id, $number_list, $price_list,$type)
+{
+    $sql = "DELETE FROM " . $GLOBALS['ecs']->table('volume_price') .
+        " WHERE price_type = '1' AND goods_id = '$goods_id'";
+    $GLOBALS['db']->query($sql);
+
+    $sql = "SELECT shop_price FROM ".$GLOBALS['ecs']->table('goods')."  WHERE goods_id=".$goods_id;
+    $rows  = $GLOBALS['db']->getRow($sql);
+    /* 循环处理每个优惠价格 */
+    foreach ($price_list AS $key => $price)
+    {
+        /* 价格对应的数量上下限 */
+        $volume_number = $number_list[$key];
+
+        if (!empty($price))
+        {
+            if($type[$key] == 1)
+            {
+                $price = $rows['shop_price'] - $price*$rows['shop_price']/100;
+            }else if($type[$key] == 2)
+            {
+                $price = $rows['shop_price'] - $price;
+            }
+            $sql = "INSERT INTO " . $GLOBALS['ecs']->table('volume_price') .
+                " (price_type, goods_id, volume_number, volume_price) " .
+                "VALUES ('1', '$goods_id', '$volume_number', '$price')";
+            $GLOBALS['db']->query($sql);
+        }
+    }
+}
+
+
+/**
+ * 批量保存某货品的优惠价格
+ * @param   int     $goods_id    商品编号
+ * @param   array   $number_list 优惠数量列表
+ * @param   array   $price_list  价格列表
+ * @return  void
+ */
+function handle_volume_price_three($product_sn, $number_list, $price_list,$type,$goods,$volume_j_fc)
+{
+    $sql = "DELETE FROM " . $GLOBALS['ecs']->table('volume_price') .
+        " WHERE price_type = '1' AND product_sn = '$product_sn'";
+    $GLOBALS['db']->query($sql);
+
+    $sql = "SELECT shop_price FROM ".$GLOBALS['ecs']->table('goods')."  WHERE goods_id=".$goods;
+    $rows  = $GLOBALS['db']->getRow($sql);
+    /* 循环处理每个优惠价格 */
+    foreach ($price_list AS $key => $price)
+    {
+        /* 价格对应的数量上下限 */
+        $volume_number = $number_list[$key];
+
+        if (!empty($price))
+        {
+            if($type[$key] == 1)
+            {
+                $price = $rows['shop_price'] - $price*$rows['shop_price']/100;
+            }else if($type[$key] == 3)
+            {
+                $price = $rows['shop_price'] - $price;
+
+            }
+
+            $sql = "INSERT INTO " . $GLOBALS['ecs']->table('volume_price') .
+                " (price_type, goods_id, volume_number, volume_price,product_sn,volume_j_fc) " .
+                "VALUES ('1', '$goods', '$volume_number', '$price','$product_sn','$volume_j_fc[$key]')";
+            $GLOBALS['db']->query($sql);
+        }
+    }
+}
+/**
+ * 修改商品库存
+ * @param   string  $goods_id   商品编号，可以为多个，用 ',' 隔开
+ * @param   string  $value      字段值
+ * @return  bool
+ */
+function update_goods_stock($goods_id, $value)
+{
+    if ($goods_id)
+    {
+        /* $res = $goods_number - $old_product_number + $product_number; */
+        $sql = "UPDATE " . $GLOBALS['ecs']->table('goods') . "
+                SET goods_number = goods_number + $value,
+                    last_update = '". gmtime() ."'
+                WHERE goods_id = '$goods_id'";
+        $result = $GLOBALS['db']->query($sql);
+
+        /* 清除缓存 */
+        clear_cache_files();
+
+        return $result;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+
+/**
+ * 取得價格列表
+ * @param   string  $goods_id   商品ID
+ * @param   string  $areaid_rate_id 地區ID
+ * @return  array   $list
+ */
+function get_price_area_list($goods_id, $areaid_rate_id = ''){
+    $sql ="select * from ".$GLOBALS['ecs']->table('price_area')." where goods_id = ".$goods_id;
+    if($areaid_rate_id){
+        $sql.=" and areaid_rate = ".$areaid_rate_id;
+    }
+    $sql.="  order by areaid_rate,areaid";
+    $res=$GLOBALS['db']->getAll($sql);
+    
+    $a_list = array();
+    $p_price=array();
+    foreach($res as $k=>$value){
+
+        switch($value['price_type'])
+        {
+            case 'user_price':
+                $r=array();
+                $r['pa_id']=$value['id'];
+                $r['id']=$value['hd_id'];
+                $r['price']=$value['price'];
+                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']][$value['hd_id']] = $r;
+                break;
+            case 'pei_price':
+                $r=array();
+                $r['pa_id']=$value['id'];
+                $r['id']=$value['hd_id'];
+                $r['price']=$value['price'];
+                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']][$value['hd_id']] = $r;
+                break;
+            case 'group_price':
+            	$now = gmtime();
+            	$sql = "SELECT count(*) FROM ".$GLOBALS['ecs']->table('goods_activity')." WHERE act_id =".$value['hd_id']."  AND end_time >= '$now'";
+            	
+            	$pan = $GLOBALS['db']->getOne($sql);
+            	if($pan)
+            	{
+	                $r=array();
+	                $r['pa_id']=$value['id'];
+	                $r['id']=$value['hd_id'];
+	                $r['num']=$value['num'];
+	                $r['price']=$value['price'];
+	                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']][$value['hd_id']][] = $r;
+            	}
+                break;
+            case 'volume_price':
+                $r=array();
+                $r['pa_id']=$value['id'];
+                $r['num']=$value['num'];
+                $r['price']=$value['price'];
+                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']][$value['num']] = $r;
+                break;
+            case 'sn_volume_price':
+                $r=array();
+                $r['pa_id']=$value['id'];
+                $r['num']=$value['num'];
+                $r['product_sn']=$value['product_sn'];
+                $r['price']=$value['price'];
+                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']][$r['product_sn']][] = $r;
+                break;
+            case 'attr_price':
+                $r=array();
+                $r['pa_id']=$value['id'];
+                $r['id']=$value['hd_id'];
+                $r['price']=$value['price'];
+                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']][$value['hd_id']] = $r;
+                break;
+            default:
+                $p_price[$value['areaid_rate']][$value['areaid']][$value['price_type']] = $value['price'];
+
+        }
+        $p_price[$value['areaid_rate']][$value['areaid']]['code'] = $value['price_code'];
+    }
+
+    foreach($p_price as $key=>$value){
+        foreach($value as $k=>$v){
+
+            if(isset($v['user_price'])){
+                $user='';
+                foreach($v['user_price'] as $va){
+                    $sql="select rank_name,discount from ".$GLOBALS['ecs']->table('user_rank')." where rank_id =".$va['id'];
+                    $name=$GLOBALS['db']->getRow($sql);
+                    if(round($va['price']) == -1 )
+                    {
+                        if($name['discount'] ==0)
+                        {
+                            $name['discount'] = 100;
+                        }
+                        $uprice = $v['shop_price']*$name['discount']/100;
+                    }else
+                    {
+                        $uprice = $va['price'];
+                    }
+                    $user.=$name['rank_name'].':<span onclick='."listTable.edit(this,'edit_price_area_goods_list',".$va['pa_id'].")>$uprice</span><br>";
+                }
+                $v['user_price']=$user;
+            }
+            if(isset($v['pei_price'])){
+                $pei='';
+                foreach($v['pei_price'] as $vp){
+                    $pei.="商品ID".$vp['id'].':<span onclick='."listTable.edit(this,'edit_price_area_goods_list',".$vp['pa_id'].")>".$vp['price']."</span><br>";
+                }
+                $v['pei_price']=$pei;
+            }
+            if(isset($v['group_price'])){
+                $group='';
+                foreach($v['group_price'] as $kg=>$vg){
+                    foreach($vg as $vgg){
+                        $group.="團購".$kg."數量".$vgg['num'].':<span onclick='."listTable.edit(this,'edit_price_area_goods_list',".$vgg['pa_id'].")>".$vgg['price']."</span><br>";
+                    }
+                }
+                $v['group_price']=$group;
+
+            }
+            if(isset($v['volume_price'])){
+                $volume='';
+                foreach($v['volume_price'] as $vv){
+                    $volume.="數量".$vv['num'].':<span onclick='."listTable.edit(this,'edit_price_area_goods_list',".$vv['pa_id'].")>".$vv['price']."</span><br>";
+                }
+                $v['volume_price']=$volume;
+            }
+            if(isset($v['sn_volume_price'])){
+
+                $sn_volume='';
+                foreach($v['sn_volume_price'] as $vs){
+                    foreach($vs as $vss){
+                        $sql="select goods_attr from ".$GLOBALS['ecs']->table('products')." where product_sn = ".$vss['product_sn'];
+                        $goods_attr = $GLOBALS['db']->getOne($sql);
+                        $attr_name=array();
+                        if($goods_attr){
+                            $pr_id=explode("|", $goods_attr);
+                            foreach($pr_id as $va){
+                                $sql="select attr_value from ".$GLOBALS['ecs']->table('goods_attr')." where goods_attr_id = ".$va;
+                                $attr_name[]=$GLOBALS['db']->getOne($sql);
+                            }
+                            $att_name = implode("/",$attr_name);
+                        }
+                        $sn_volume.=$att_name."數量".$vss['num'].':<span onclick='."listTable.edit(this,'edit_price_area_goods_list',".$vss['pa_id'].")>".$vss['price']."</span><br>";
+                    }
+                }
+                $v['sn_volume_price']=$sn_volume;
+            }
+            if(isset($v['attr_price'])){
+                $attr='';
+                foreach($v['attr_price'] as $vaa){
+                    $sql="select a.attr_name, g.attr_value from ".$GLOBALS['ecs']->table('goods_attr')." as g,".$GLOBALS['ecs']->table('attribute').
+                        " as a where g.attr_id=a.attr_id and goods_attr_id = ".$vaa['id'];
+                    $re=$GLOBALS['db']->getRow($sql);
+                    $attr.=$re['attr_name'].$re['attr_value'].':<span onclick='."listTable.edit(this,'edit_price_area_goods_list',".$vaa['pa_id'].")>".$vaa['price']."</span><br>";
+                }
+                $v['attr_price']=$attr;
+            }
+            if(round($v['give_integral']) == -1)
+            {
+                $v['give_integral'] = round($v['shop_price']);
+            }else
+            {
+                $v['give_integral']=round($v['give_integral']);
+            }
+            if(round($v['rank_integral'] )== -1)
+            {
+                $v['rank_integral'] = round($v['shop_price']);
+            } else
+            {
+                $v['rank_integral']=round($v['rank_integral']);
+            }
+
+            $v['integral']=round($v['integral']);
+
+
+            $sql="select area_name from ".$GLOBALS['ecs']->table('area_exchange_rate')." where area_exchange_rate_id = ".$key;
+            $v['name']=$GLOBALS['db']->getOne($sql);
+            if($k){
+                $v['name']=get_areaname($k)."(".$v['name'].")";
+            }
+            $v['areaid_rate'] = $key;
+            $v['areaid'] = $k;
+            $a_list[$key][$k]=$v;
+        }
+    }
+    $sql="select area_exchange_rate_id,area_name as name from ".$GLOBALS['ecs']->table('area_exchange_rate')."  order by area_exchange_rate_id";
+    $area_rate_list = $GLOBALS['db']->getAll($sql);
+    
+    $all_list = array();
+    foreach ($area_rate_list as $k=>$v)
+    {
+
+        $sql="select symbol_left from ".$GLOBALS['ecs']->table('currencies')." where default_currency = 1 and area_exchange_rate_id = ".$v['area_exchange_rate_id'];
+        $symbol= $GLOBALS['db']->getOne($sql);
+        
+        $area_rate_list[$k]['areaid'] = 0;
+        $area_rate_list[$k]['code'] = $symbol;
+        $all_list[] = $area_rate_list[$k];
+        $sql = "select areaname as name,areaid,AreaExchangeRateId as area_exchange_rate_id from ".$GLOBALS['ecs']->table('area')." WHERE AreaExchangeRateId='".$v['area_exchange_rate_id']."'  order by areaid ";
+        $area_list = $GLOBALS['db']->getAll($sql);
+        
+        foreach ($area_list as $key=>$value)
+        {
+            $area_list[$key]['name'] = $area_list[$key]['name'].'('.$v['name'].')';
+            $area_list[$key]['code'] = $symbol;
+            $all_list[] = $area_list[$key];
+        }
+    }
+    
+    $a_list_c =array();
+    foreach ($a_list as $k=>$v)
+    {
+        foreach ($v as $key=>$value)
+        {
+            $a_list_c[] = $value;
+        }
+    }
+    
+    foreach ($all_list as $k=>$v)
+    {
+        foreach ($a_list_c as $key=>$value)
+        {
+            //print_r($v['area_exchange_rate_id'].'   '.$value['areaid_rate']);
+            //var_dump('<br/>');
+            if($v['area_exchange_rate_id'] == $value['areaid_rate'] && $v['areaid'] == $value['areaid'])
+
+            {
+                $a_list_c[$key]['area_exchange_rate_id'] = $value['areaid_rate'];
+                $a_list_c[$key]['code'] = $all_list[$k]['code'];
+                $all_list[$k] = $a_list_c[$key];
+            }
+        }
+    }
+
+    
+
+    $list['list']=$p_price;
+    $list['list_value']=$all_list;
+    
+    return $list;
+}
+?>

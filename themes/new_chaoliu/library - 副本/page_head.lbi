@@ -1,0 +1,18 @@
+
+<!-- QUNMARA 統一 CSS 引入區 -->
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/layout.css" />
+<link rel="stylesheet" href="/css/theme.css" />
+<link rel="stylesheet" href="/css/components.css" />
+
+{* 條件引入 Swiper 輪播樣式 *}
+{if $script_name eq 'index' or $script_name eq 'category' or $script_name eq 'goods'}
+  <link rel="stylesheet" href="/css/swiper.css" />
+{/if}
+
+{* 僅商品詳頁需要引入 goods.css *}
+{if $script_name eq 'goods'}
+  <link rel="stylesheet" href="/css/goods.css" />
+{/if}
+
+{* 如日後擴充 store.dwt 有輪播，可在這裡加入 store 判斷 *}

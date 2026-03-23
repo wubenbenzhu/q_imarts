@@ -1,0 +1,48 @@
+{if $user_info}
+                 <a href="#" class="user-center-btn"><i class="iconfont icon-user"></i>個人中心</a>
+            <div class="dropmenu">
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=order_list&type=order_list">訂單管理</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=address_list">收貨地址</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=account_log">資金管理</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=bonus">現金券管理</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php">用戶中心</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=profile">用戶信息</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=message_list">我的留言</a>
+                </div>
+              </div>
+              <div class="sort-bar">
+                <div class="title">
+                  <a href="user.php?act=logout">退出</a>
+                </div>
+              </div>
+            </div>
+            {else}
+            	<a href="user.php?act=login" class="btn">登錄/註冊</a>
+            {/if}
+

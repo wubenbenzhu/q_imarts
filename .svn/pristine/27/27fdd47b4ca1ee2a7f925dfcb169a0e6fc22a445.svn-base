@@ -1,0 +1,578 @@
+
+
+.banner-box {
+    text-align: center;
+    .swiper-pagination {
+        letter-spacing: -4px;
+        span {
+            background: $main-bg-text;
+            display: inline-block;
+            border: .2rem solid $main-bg;
+            letter-spacing: 0;
+            opacity: .5;
+            cursor: pointer;
+            &:hover {
+                opacity: .8;
+            }
+            &.active,
+            &.active:hover {
+                opacity: 1;
+            }
+        }
+        img {
+            height: 3rem;
+        }
+        &.swiper-pagination-custom {
+            bottom: 3rem;
+        }
+    }
+}
+
+.discount-list {
+    position: relative;
+    .box-w33 {
+        min-width: 33.33%;
+        max-width: 33.33%;
+        margin-bottom: 1.5rem;
+    }
+    .swiper-container .swiper-pagination {
+        bottom: 0;
+    }
+    .swiper-pagination-bullet-active {
+        background: $main-bg;
+    }
+}
+
+.discount-box {
+    display: table;
+    width: 100%;
+    background: #fff;
+    table-layout: fixed;
+    box-shadow: 0 0 0.3rem #dfdfdf;;
+    >div {
+        display: table-cell;
+        vertical-align: middle;
+    }
+    .content {
+        padding: .7rem;
+        .title {
+            display: block;
+            margin-bottom: .5rem;
+            @extend %text-overflow;
+            color: $text-color;
+            &:hover {
+                color: $main-text-color;
+            }
+        }
+        .num {
+            color: $main-text-color;
+            font-size: .8rem;
+            margin-bottom: .5rem;
+            span {
+                font-size: 150%;
+            }
+        }
+        .time {
+            color: #888;
+            font-size: .6rem;
+            @extend %text-overflow;
+        }
+    }
+    .cover {
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        padding: .5rem;
+        border-left: 1px dashed #ddd;
+        text-align: center;
+        width: 6rem;
+        .info {
+            color: #fff;
+            text-shadow: 0 0 .1rem #000;
+        }
+        .btn {
+            min-width: 3.5rem;
+            margin-bottom: .5rem;
+            margin-top: 1rem;
+        }
+    }
+}
+
+.activity-list {
+    position: relative;
+    .box-w33 {
+        min-width: 33.33%;
+        max-width: 33.33%;
+    }
+}
+
+.activity-box {
+    overflow: hidden;
+    box-shadow: 0 0 .3rem #dfdfdf;
+    margin: 1px 0;
+    background: #fff;
+    &:hover {
+        border-color: $main-bg;
+    }
+    a {
+        display: block;
+    }
+    .content {
+        padding: .5rem;
+    }
+    .title {
+        @extend %text-overflow;
+        color: $text-color;
+        &:hover {
+            color: $main-text-color;
+        }
+    }
+    .cover {
+        height: 5rem;
+        background-size: cover;
+        background-position: center;
+    }
+    .time {
+        color: $main-text-color;
+        padding: .5rem 0;
+        line-height: 1;
+        overflow: hidden;
+        font-size: .6rem;
+    }
+}
+
+.ad-list {
+    .box-w33 {
+        min-width: 33.33%;
+    }
+    .box-w50 {
+        min-width: 50%;
+    }
+    a {
+        display: block;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        padding-bottom: 100%;
+    }
+    .box-w100 a {
+        padding-bottom:0 ;
+    }
+}
+
+.circle-bg {
+    background-image: radial-gradient(at 50% 50%, transparent 0%, $background 0%, $background 65%, transparent 70%);
+    background-size: 1rem 1rem;
+    background-repeat: repeat-x;
+    height: 1rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    //为了兼容性估计要换成图片，暂时放着
+    &.top {
+        top: -.5rem;
+    }
+    &.bottom {
+        bottom: -.5rem;
+    }
+}
+
+.ranking-list {
+    background: rgba($rank-bg,.5);
+    position: relative;
+    overflow: visible;
+    padding: 1rem 0 .5rem;
+    .product-box {   
+        padding: .2rem;
+        background: rgba(255, 255, 255, .3);
+        border-radius: .2rem;   
+        .title{
+            color: #fff;
+        }
+        .rank {
+            position: absolute;
+            top: .5rem;
+            right: .5rem;
+            font-size: .9rem;
+        }
+        .rank span {
+            background: $main-bg;
+            color: $main-bg-text;
+            display: inline-block;
+            height: 1.6rem;
+            width: 1.6rem;
+            text-align: center;
+            border-radius: 100px;
+            line-height: 1.6rem;
+            font-weight: bold;
+            box-shadow: 0 0 .3rem $shadow-color;
+        }
+        .info {
+            visibility: hidden;
+            position: absolute;
+            bottom: -2rem;
+            left: .2rem;
+            right: .2rem;
+            opacity: 0;
+            background: $mask-bg;
+            transition: all .3s ease-in;
+            padding: .5rem;
+            color: $mask-bg-text;
+        }
+        .add-shopcart {
+            visibility: hidden;
+            position: absolute;
+            top: .5rem;
+            left: .5rem;
+            opacity: 0;
+            transition: all .3s ease-in;
+        }
+        .price {
+            color: $main-text-color;
+            .num {
+                font-size: 150%;
+            }
+        }
+        &:hover {
+            .info {
+                visibility: visible;
+                opacity: 1;
+                bottom: .2rem;
+            }
+            .add-shopcart {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+        &.top {
+            .cover {
+                margin-bottom: 4.2rem;
+            }
+            .title{
+                color: $text-color;
+            }
+            .rank {
+                transform: rotate(-45deg);
+                left: 1rem;
+                top: .75rem;
+                right: auto;
+                font-size: 1.6rem;
+                color: $main-text-color;
+                text-shadow: 0 0 .1rem $shadow-color;
+            }
+            .add-shopcart {
+                left: auto;
+                top: .75rem;
+                right: .5rem;
+                font-size: .8rem;
+                padding: .3rem 1rem;
+                visibility: visible;
+                opacity: 1;
+            }
+            .content {
+                position: absolute;
+                bottom: .2rem;
+                left: .2rem;
+                right: .2rem;
+                background: $background;
+                padding: .5rem;
+                font-size: .8rem;
+            }
+            .title {
+                padding-bottom: .5rem;
+            }
+            .info {
+                font-size: .8rem;
+            }
+        }
+    }
+}
+
+.hot-search {
+    padding: .2rem;
+    background: rgba(255, 255, 255, .3);
+    border-radius: .2rem;
+    position: relative;
+    .content {
+        background: #fff;
+        padding: 1rem 1rem .5rem;
+    }
+    .title {
+        color: #F26746;
+        font-size: .8rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+}
+
+.tag-list {
+    letter-spacing: .25rem;
+    .tag {
+        display: inline-block;
+        letter-spacing: 0;
+        color: #fff;
+        background: $hot-tag;
+        padding: .25rem .5rem;
+        margin-bottom: .5rem;
+        border-radius: .1rem;
+        &:nth-child(2n) {
+            background: $hot-tag2;
+        }
+        &:nth-child(3n) {
+            background: $hot-tag3;
+        }
+        &:nth-child(5n) {
+            background: $hot-tag5;
+        }
+    }
+}
+
+.index-title {
+    background: $index-title-bg;
+    color: $index-title-text;
+    padding: .5rem 0;
+    font-size: .9rem;
+    i {
+        font-weight: bold;
+    }
+    a {
+        color: $index-title-text;
+        &:hover {
+            color: lighten($index-title-text, 15%);
+        }
+    }
+}
+
+.video-list {
+    font-size: .8rem;
+    
+    iframe {
+        width: 100%;
+        height: 100%;
+    }
+    .box-w50 {
+        font-size: .9rem;
+        .video {
+            height: 15rem;
+        }
+    }
+    .swiper-wrapper{
+        display: block;
+    }
+}
+
+.video-box {
+    position: relative;
+    margin-bottom: 1rem;
+    z-index: 0;
+    overflow: hidden;
+    .title {
+        visibility: hidden;
+        position: absolute;
+        background: $mask-bg;
+        color: $mask-bg-text;
+        top: -2rem;
+        left: 0;
+        right: 0;
+        padding: 10px;
+        z-index: 1;
+        opacity: 0;
+        transition: all .3s ease-in;
+    }
+    .video{
+        height: 16rem;
+        overflow: hidden;
+    }
+    &:hover .title {
+        visibility: visible;
+        opacity: 1;
+        top: 0;
+    }
+}
+
+.new-product-list{
+    .box-w20{
+        min-width: 20%;
+    }
+    
+    .product-box{
+        background: #fff;
+        box-shadow: 0 0 5px #dfdfdf;
+        padding: 0;
+        margin: 5px 0;
+        a{
+            color: $text-color;
+            display: block;
+            &:hover{
+                color: $main-text-color;
+            }
+        }
+    }
+    .content{
+        padding: .5rem;
+    }
+    
+    .title{
+        line-height: 1rem;
+        height: 2rem;
+        margin-bottom: .5rem;
+        @extend %text-overflow-two;
+    }
+    .activity-name{
+        color: $main-text-color;
+        text-align: center;
+        line-height: 1rem;
+        height: 2rem;
+        font-size: .6rem;
+        @extend %text-overflow-two;
+    }
+    .original-price{
+        text-align: center;
+    }
+    .price{
+        color: $main-text-color;
+        text-align: center;
+        font-weight: bold;
+    }
+    
+}
+.order-search{
+    border:1px solid $main-bg;
+    background: rgba(255,255,255,.5);
+    box-shadow: 0 0 5px #dfdfdf;
+    padding: .6rem .5rem;
+    border-radius: .2rem;
+    .title{
+        font-size: .8rem;
+    }
+    .input{
+        margin-bottom: .5rem;
+        overflow: hidden;
+    }
+    .vip{
+        border-top:1px solid $main-bg ;
+        padding-top: .7rem ;
+        margin-top: .7rem;
+    }
+    .input{
+        overflow: hidden;
+    }
+    input{
+        width: 100%;
+        border-radius: .1rem;
+    }
+    .pull-left{
+        margin-right:.25rem;
+        input{
+            width: 2.4rem;
+            text-align: center;
+        }
+        
+    }
+}
+.like-share-list{
+    .box-w25{
+        min-width: 25%;
+    }
+    .square-box{
+        cursor: pointer;
+    }
+    .prev-btn,.next-btn{
+        top: 0;
+        bottom: 0;
+        height: auto;
+        border-radius: 0;
+        margin: 0;
+        width: 1.2rem;
+        i{
+            top: 42%;
+            position: relative;
+        }
+    }
+    .prev-btn{
+        left: 0;
+    }
+    .next-btn{
+        right: 0;
+    }
+}
+.square-box{
+    display: block;
+    padding-bottom: 100%;
+    background-size:cover ;
+    background-position:center ;
+    background-repeat:no-repeat ;
+}
+.facebook-article-title{
+    font-size: .9rem;
+    text-align: center;
+    color: $index-title-text;
+    margin-bottom: 1rem;
+    .name{
+        overflow: hidden;
+    }
+    .line{
+        background:linear-gradient(to right,transparent,$index-title-text) ;
+        width: 35%;
+        height: 2px;
+        margin: .4rem 0;
+        position: relative;
+        &:before{
+            content: '';
+            width: .5rem;
+            height: .5rem;
+            top: -.2rem;
+            position: absolute;
+            background: $index-title-text;
+            border-radius: 50%;
+            right: 0;
+        }
+        &.pull-right{
+            background:linear-gradient(to left,transparent,$index-title-text) ;
+            &:before{
+                left: 0;
+                right: auto;
+            }
+        }
+    }
+}
+.facebook-article-list{
+    .box-w20{
+        min-width: 20%;
+    }
+    .square-box{
+        margin-bottom: 1.5rem;
+        cursor: pointer;
+    }
+    .swiper-container .swiper-pagination {
+        bottom: 0rem;
+    }
+    .swiper-pagination-bullet-active {
+        background: $main-bg;
+    }
+    .next-btn,.prev-btn{
+        margin-top: -1.55rem;
+    }
+}
+.article-modal{
+    .content{
+        padding: 0;
+        min-width: 50rem;
+    }
+    .cover{
+        background-size:cover ;
+        background-position:top center;
+        background-repeat:no-repeat ;
+        padding-bottom: 100%;
+    }
+    .title{
+        font-size: .8rem;
+        padding: 1rem;
+        margin-bottom: 0;
+        color: $main-text-color;
+    }
+    .text{
+        padding: 0 1rem;
+        line-height: 130%;
+    }
+}

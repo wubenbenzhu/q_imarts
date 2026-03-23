@@ -1,0 +1,43 @@
+{include file="pageheader.htm"}
+
+<div class="main-div">
+<form method="post" action="alt_manage.php?act={$form_act}" name="theForm" onsubmit="return check()">
+<input type="hidden" name="tag_id" value="{$alt.tag_id}" />
+
+<table width="100%" cellspacing="1" cellpadding="3" class="table">
+  <tr>
+    <td class="label">中文标签 *</td>
+    <td><input type="text" name="tag_name_cn" value="{$alt.tag_name_cn}" size="40" /></td>
+  </tr>
+  <tr>
+    <td class="label">英文标签 *</td>
+    <td><input type="text" name="tag_name_en" value="{$alt.tag_name_en}" size="40" /></td>
+  </tr>
+  <tr>
+    <td class="label">排序</td>
+    <td><input type="text" name="sort" value="{$alt.sort}" size="10" /></td>
+  </tr>
+  <tr>
+    <td class="label">启用</td>
+    <td><input type="checkbox" name="is_enable" value="1" {if $alt.is_enable}checked{/if}></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" value="确定" class="button" />
+      <input type="button" value="返回" class="button" onclick="location.href='alt_manage.php?act=list'" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+
+<script type="text/javascript">
+function check(){
+    var f = document.forms['theForm'];
+    if(!f.tag_name_cn.value){alert('请输入中文标签');return false;}
+    if(!f.tag_name_en.value){alert('请输入英文标签');return false;}
+    return true;
+}
+</script>
+
+{include file="pagefooter.htm"}

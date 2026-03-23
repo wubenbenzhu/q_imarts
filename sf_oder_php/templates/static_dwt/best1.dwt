@@ -1,0 +1,200 @@
+<!--{foreach from=$parent_cat item=parent_cat_value name=parent_cat_value }--> 
+<div class="new-product-list">
+            <div class="index-title index-title_left ">
+              <i class="iconfont icon-new"></i> {$parent_cat_value.cat_name}
+			  
+            </div>
+			<div class="index-title index-title_left"><a class="title_morebutton1" href="./category.php?id={$parent_cat_value.cat_id}">查看更多&gt;&gt;</a></div>
+            <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+                            <!--新增banner图轮播开始-->
+							<!-- {if $smarty.foreach.parent_cat_value.index%2==0}-->
+                            <div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+	<!--{foreach from=$parent_cat_value.goods_list.goods_list  item=goods name=name}-->
+	<!-- {if $smarty.foreach.name.index> 3}-->
+      <div class="swiper-slide1"><a href="{$goods.url}"><img src="./.././{$goods.thumb}"></a></div>
+	   <!--{/if}-->
+      <!--{/foreach}--> 
+    </div>
+  
+    <div class="box_productbanner_button"><a href="https://www.qunmara.com/category.php?id={$parent_cat_value.cat_id}" style="color:#fff;"> <button style="">查看更多>></button></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+							 <!--{else}-->
+						
+						<!--{/if}-->
+							   <!--新增banner图轮播结束-->
+
+<!--{foreach from=$parent_cat_value.goods_list.goods_list1 item=goods_list1 name=name1}-->
+<!--{if $goods_list1.url}-->
+							<div class="product-box ">
+								<a href="{$goods_list1.url}" class="cover" style="background-image:url(./.././{$goods_list1.thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods_list1.url}" class="title">{$goods_list1.short_style_name}</a>
+									
+									
+									
+									
+									<!-- {if $goods_list1.promotion_type} -->
+									<div class="act">
+									 										<p>{$goods_list1.promotion_type.act_name}</p>
+																			
+																				
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onClick="addcart_modal({$goods_list1.id})"></i></div>
+										<span class="original-price">
+				                           {$goods_list1.shop_price}
+				                        </span>
+										<b class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods_list1.min_price} 起</b>
+									</div>
+									 <!--{/if}-->
+                   					 <!-- {if $goods_list1.shop_price_mes} -->
+									 <div class="act">
+									 										<p>{$goods_list1.shop_price_mes}</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onClick="addcart_modal({$goods_list1.id})"></i></div>
+										<span class="original-price">
+				                            {$goods_list1.shop_price}
+				                        </span>
+										<b class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods_list1.shop_price_mes_price} 起</b>
+									</div>
+									<!--{/if}-->
+									<!-- {if $goods_list1.promotion_type ||$goods_list1.shop_price_mes} -->
+									 <!-- {else}-->
+									 <div class="act">
+									 										<p></p>
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onClick="addcart_modal({$goods_list1.id})"></i></div>
+										<span class="original-price">
+				                            {$goods_list1.market_price}
+				                        </span>
+										<b class="priceon" style="color: #f26746;text-align: center;font-weight: bold;"><!-- {if $goods_list1.promote_price neq ""} -->
+                          {$goods_list1.promote_price}
+                          <!-- {else}-->
+                          {$goods_list1.shop_price}
+                          <!--{/if}--></b>
+									</div>
+									  <!--{/if}-->
+									
+								</div>
+							</div>
+                           <!--{/if}-->
+						    <!--{/foreach}--> 
+                            							
+                             
+                            						</div>
+                        
+                        						<div class="box-w50 right" style="
+">
+
+							<!-- {if $smarty.foreach.parent_cat_value.index%2==0}-->
+                           
+							 <!--{else}-->
+						 <div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+	<!--{foreach from=$parent_cat_value.goods_list.goods_list  item=goods name=name}-->
+	<!-- {if $smarty.foreach.name.index> 3}-->
+      <div class="swiper-slide1"><a href="{$goods.url}"><img src="./.././{$goods.thumb}"></a></div>
+	   <!--{/if}-->
+      <!--{/foreach}--> 
+    </div>
+  
+    <div class="box_productbanner_button"><a href="https://www.qunmara.com/category.php?id={$parent_cat_value.cat_id}" style="color:#fff;"> <button style="">查看更多>></button></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+						<!--{/if}-->
+														<!--{foreach from=$parent_cat_value.goods_list.goods_list2 item=goods_list2 name=name2}-->
+														<!--{if $goods_list2}-->
+														<!--{if $goods_list2.id}-->
+							<div class="product-box ">
+								<a href="{$goods_list2.url}" class="cover" style="background-image:url(./.././{$goods_list2.thumb}) ;"></a>
+								<div class="info">
+									<a href="{$goods_list2.url}" class="title">{$goods_list2.short_style_name}</a>
+									
+									
+									
+									
+									<!-- {if $goods_list2.promotion_type} -->
+									<div class="act">
+									 										<p>{$goods_list2.promotion_type.act_name}</p>
+																			
+																				
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onClick="addcart_modal({$goods_list2.id})"></i></div>
+										<span class="original-price">
+				                           {$goods_list2.shop_price}
+				                        </span>
+										<b class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods_list2.min_price} 起</b>
+									</div>
+									 <!--{/if}-->
+                   					 <!-- {if $goods_list2.shop_price_mes} -->
+									 <div class="act">
+									 										<p>{$goods_list2.shop_price_mes}</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onClick="addcart_modal({$goods_list2.id})"></i></div>
+										<span class="original-price">
+				                            {$goods_list2.shop_price}
+				                        </span>
+										<b class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods_list2.shop_price_mes_price} 起</b>
+									</div>
+									<!--{/if}-->
+									<!-- {if $goods_list2.promotion_type ||$goods_list2.shop_price_mes} -->
+									 <!-- {else}-->
+									 <div class="act">
+									 										<p></p>
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onClick="addcart_modal({$goods_list2.id})"></i></div>
+										<span class="original-price">
+				                            {$goods_list2.market_price}
+				                        </span>
+										<b class="priceon" style="color: #f26746;text-align: center;font-weight: bold;"><!-- {if $goods_list2.promote_price neq ""} -->
+                          {$goods_list2.promote_price}
+                          <!-- {else}-->
+                          {$goods_list2.shop_price}
+                          <!--{/if}--></b>
+									</div>
+									  <!--{/if}-->
+									
+								</div>
+							</div>
+                          <!--{/if}-->
+						   <!--{/if}-->
+						    <!--{/foreach}--> 
+                            							
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+          </div>
+		  
+		  <!--{/foreach}--> 

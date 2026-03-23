@@ -1,0 +1,7 @@
+<div class="content">
+      	<i class="iconfont icon-close"></i>
+          <div class="article-content">
+            <div class="title">{$info.title}</div>
+            <div class="text">{$info.content}</div>
+          </div><!-- box-w40 -->
+</div><!-- content -->

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+         {insert_scripts files=''../js/json2.js,'../js/common.js,'../js/transport.js'}
+	</head>
+
+	<body>
+		
+		<div class="main-wrapper">
+			<div class="text-center">
+				<img src="https://www.qunmara.com/themes/new_chaoliu/img/logo.png" />
+			</div>
+			<br />
+			<br />
+			<div class="gap">
+				<div class="coupon-box">
+					<div class="title">輸入電話號碼 領取${$bonus.type_money}電子優惠券{if $bonus.is_show eq 1}（活動時間未到，請期待！）{/if}{if $bonus.is_show eq 2}（活動已結束！）{/if}</div>
+					<div class="coupon-content">
+						<div class="item">
+                        <select name="rate" id="rate" class="select" >
+          					<option value="853">澳門</option>
+         				    <option value="852">香港</option>
+         				 </select>
+          				</div>
+						<div class="item"><input type="text"  name="tel" id="tel" placeholder="輸入電話號碼" ></div>
+						<div class="item"><input type="text"  name="repeat_tel" id="repeat_tel" placeholder="再次輸入電話號碼" ></div>
+						<div class="item">
+                        <input type="hidden" id="bonus_id" name="bonus_id" value="{$bonus.type_id}">
+          {if $bonus.is_show}
+           <button class="btn" id="submit" >立即兌換</button>
+           {else}
+          <button class="btn" id="submit" onClick="get_bonus()" >立即兌換</button>
+          {/if}</div>
+						<div class="tips">*參與本活動表明您已經完全同意此活動的條款及細則</div>
+                         <P id="alt" style="display:none;"><a id="dow_img" href="#" download="Coupon"><button class="btn blue">保存圖片</button></a> </P>
+					</div>
+				</div>
+			</div>
+			<br />
+			<div class="gap">
+				<div class="coupon-box">
+					<div class="title">活動條款</div>
+					<div class="coupon-rules">
+						<ol>
+				          <li>本次活動以電話號碼作登記，每個電話號碼只可領取一次。</li>
+				          <li>購買icmarts產品滿${$bonus.min_goods_amount}即可使用一張。不能兌換現金。</li>
+				          <li>活動期間，如發現作弊或違反我司相關條款及規則的行為，我司有權取消違規客戶的活動參與資格，不作另行通知。</li>
+				          <li>本公司保留最終決定權。</li>
+				        </ol>
+					</div>
+				</div>
+			</div>
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="../js/main.js"></script>
+	<link rel="stylesheet" href="../js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="../js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="../js/slideout.min.js"></script>
+	<script type="text/javascript" src="../js/select-box.js"></script>
+	
+<script>
+
+function get_bonus()
+{
+  var rate = document.getElementById('rate').value;
+  var tel = document.getElementById('tel').value;
+  var repeat_tel = document.getElementById('repeat_tel').value;
+  var id = document.getElementById('bonus_id').value;
+  var i = 0;
+  
+  if(tel.length>0)
+  {
+	  if(tel == repeat_tel)
+	  {
+		   i=1;
+	  }else{
+		  alert('兩次輸入電話號碼不相同');
+	  }
+  }else{
+	  alert('請輸入電話號碼');
+  }
+  if(i>0){
+	  document.getElementById('submit').onclick = false;
+	  document.getElementById('submit').innerHTML = '領取現金卷';
+ 	 Ajax.call('../api/bonus.php', 'id=' + id + '&tel=' + tel+ '&rate=' + rate+ '&repeat_tel=' + repeat_tel + '', bonusResponse, 'POST', 'JSON');
+	}
+}
+
+/**
+ * 接收返回的信息
+ */
+function bonusResponse(res)
+{
+  if (res.error > 0)
+  {
+	  alert('已领取');
+    //document.getElementById('vip_image').src="http://localhost/webpost/data/bonus/"+res.mes;
+  }
+  else
+  {
+    //document.getElementById('vip_image').src="./data/bonus/"+res.mes;
+	new ImgToast(res.mes);
+	document.getElementById('dow_img').href=res.mes;
+	document.getElementById('alt').style.display="";
+	$(".coupons-img,.coupons-bg").fadeIn();
+	$(".tips").fadeIn(1000).delay(1500).fadeOut();
+  }
+  
+}
+
+window.ImgToast = class ImgToast {
+		  constructor(imgsrc) {
+		    this.imgsrc = imgsrc ? imgsrc : '';
+		    if(imgsrc != '') {
+		      this.show(imgsrc);
+		    }
+		
+		  }
+		  show(imgsrc) {
+		    const div = document.createElement("div");
+		    const that = this;
+		    div.style.position = "fixed";
+		    div.style.bottom = "0";
+		    div.style.top = "0";
+		    div.style.right = "0";
+		    div.style.left = "0";
+		    div.style.zIndex = "10000000";
+		    div.style.background = "rgba(0,0,0,.5)";
+		    div.style.cursor = "zoom-out";
+		
+		    const img = document.createElement("img");
+		    img.src = imgsrc;
+		    img.style.width = "80%"
+		    img.style.position = "absolute";
+		    img.style.top = "50%";
+		    img.style.left = "50%";
+		    img.style.transform = "translate(-50%,-50%)";
+		    img.style.cursor = "zoom-out";
+		
+		    div.appendChild(img);
+		    document.body.appendChild(div);
+		    div.addEventListener('click', function() {
+		      div.parentNode.removeChild(div);
+		    })
+		  }
+		
+		}
+
+
+
+
+
+
+</script>
+
+</html>

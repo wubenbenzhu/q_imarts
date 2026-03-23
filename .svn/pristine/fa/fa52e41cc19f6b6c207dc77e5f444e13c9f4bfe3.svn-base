@@ -1,0 +1,104 @@
+<!-- 📄 library/search_header.lbi｜頂部搜尋列（含內嵌 CSS + 小型互動） -->
+<div class="search-header">
+  <div class="search-bar-container">
+    <form action="search.php" method="get" class="search-bar" role="search" aria-label="站內搜尋">
+      <!-- 關鍵字輸入 -->
+      <input type="text" name="keywords" value="{$search_query|escape}" placeholder="搜尋產品 / 文章 / 優惠…" aria-label="搜尋關鍵字" />
+
+      <!-- 類型選擇（同步右側 Tabs） -->
+      <select name="tab" id="searchType" aria-label="搜尋類型">
+        <option value="all" {if $tab=='all'}selected{/if}>全部</option>
+        <option value="goods" {if $tab=='goods'}selected{/if}>產品</option>
+        <option value="articles" {if $tab=='articles'}selected{/if}>文章</option>
+      </select>
+
+      <!-- 保留排序參數，避免送出時丟失 -->
+      <input type="hidden" name="sort" value="{$sort}" />
+
+      <!-- 清除與送出 -->
+      <button type="button" id="btnClearKeywords" class="btn" title="清除關鍵字">清除</button>
+      <button type="submit" class="btn-primary" aria-label="送出搜尋">🔍搜尋</button>
+    </form>
+
+    <!-- 統計數 -->
+    <div class="search-count" aria-live="polite">共 <span>{$total_count}</span> 筆結果</div>
+  </div>
+
+  <!-- 熱門搜尋建議（可選） -->
+  <!--{if $popular_keywords|@count > 0}-->
+  <div class="search-suggestions" aria-label="熱門搜尋">
+    <!--{foreach from=$popular_keywords item=kw}-->
+    <a class="chip" href="search.php?keywords={$kw|escape:url}"># {$kw}</a>
+    <!--{/foreach}-->
+  </div>
+  <!--{/if}-->
+
+  <!-- 手機：打開左側篩選抽屜 -->
+  <div class="filter-toggle-mobile">
+    <button type="button" class="btn" onclick="toggleSearchFilters(true)" aria-controls="filtersDrawer" aria-expanded="false">顯示篩選與關鍵字 ▾</button>
+  </div>
+</div>
+
+<style>
+/* ====== 頂部搜尋列專用樣式（與 search.css 一致風格） ====== */
+.search-header{ background:#fff; border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.05); padding:12px; margin-bottom:12px; }
+.search-bar-container{ display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; }
+.search-count{ font-size:13px; color:#7b5b4b; }
+.filter-toggle-mobile{ display:none; margin-top:6px; }
+
+/* 搜尋表單 */
+.search-bar{ display:flex; align-items:center; border:1px solid #efd9cf; border-radius:14px; overflow:hidden; flex:1; min-width:260px; background:#fff; }
+.search-bar input[type="text"]{ flex:1; padding:8px 12px; border:0; outline:none; font-size:14px; min-width:120px; }
+.search-bar select{ height:100%; padding:0 10px; border:0; outline:none; font-size:14px; background:#fff; border-left:1px solid #efd9cf; }
+
+/* 按鈕 */
+.btn{ border:1px solid #e5e7eb; background:#fff; color:#5a2e1f; border-radius:10px; padding:8px 10px; cursor:pointer; font-size:14px; }
+.btn:hover{ background:#fff6f0; }
+.btn-primary{ background:#c88b6e; color:#fff; border:0; border-radius:10px; padding:8px 14px; font-size:14px; cursor:pointer; }
+.btn-primary:hover{ background:#a86f52; }
+
+/* 清除鍵：與輸入框並列時的分隔線 */
+#btnClearKeywords{ border:0; border-left:1px solid #efd9cf; border-radius:0; height:100%; background:#fff; }
+#btnClearKeywords:hover{ background:#fff6f0; }
+
+/* 熱門搜尋建議：水平滑動 chips */
+.search-suggestions{ margin-top:8px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+.search-suggestions::-webkit-scrollbar{ display:none; }
+.chip{ display:inline-block; padding:4px 10px; border:1px solid #e5e7eb; border-radius:999px; font-size:12px; color:#5a2e1f; text-decoration:none; background:#fff; white-space:nowrap; }
+.chip:hover{ background:#fff3ec; border-color:#efd9cf; }
+
+/* RWD：手機顯示抽屜按鈕 */
+@media (max-width: 768px){
+  .filter-toggle-mobile{ display:block; }
+}
+</style>
+
+<script>
+
+
+// 清除關鍵字
+(function(){
+  var clearBtn = document.getElementById('btnClearKeywords');
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      var input = document.querySelector('.search-bar input[name="keywords"]');
+      if(input){ input.value=''; input.focus(); }
+    });
+  }
+})();
+
+// 類型選擇：同步右側分頁（若存在）與隱藏欄位
+(function(){
+  var typeSel = document.getElementById('searchType');
+  if(!typeSel) return;
+  typeSel.addEventListener('change', function(){
+    // 更新左側 filters 的隱藏欄位（如果有）
+    var tabField = document.getElementById('activeTabField');
+    if(tabField) tabField.value = this.value;
+    // 若有前端 tabs 切換函式就同步切換；否則由提交表單處理
+    if(typeof switchTab === 'function'){
+      switchTab(this.value);
+    }
+  });
+})();
+</script>

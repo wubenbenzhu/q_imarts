@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		{include file='head.html'}
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<br />
+				<div class="container">
+					<div class="page-sort-list">
+						<!--{foreach from=$catList item=cat}-->  
+                        {if $cat.goodLists||$cat.goodListshot} 
+						<div class="sort-box">
+							<small class="pull-right"><a href="{$cat.url}">全部</a></small>
+							<div class="title"><a href="{$cat.url}">{$cat.cat_name}</a></div>
+							<div class="next-sort-box">
+								<!--{foreach from=$cat.children_cat_list item=children_cat_list name=ccl}-->  
+				                <a href="{$children_cat_list.cat_url}">{$children_cat_list.cat_name}</a> 
+				                <!--{if !$smarty.foreach.ccl.last}-->|<!--{/if}-->
+				                <!--{/foreach}-->
+							</div>
+							<div class="box nogap">
+								<div class="box-w66 nogap">
+									<div class="swiper-container">
+										<div class="swiper-wrapper">
+											<!--{foreach from=$cat.goodListshot item=goodshot}--> 
+											<div class="swiper-slide">
+												<a href="{$cat.url}" class="square-box" style="background-image:url(../{$goodshot.thumb}) ;"></a>
+											</div>
+											<!--{/foreach}-->	
+										</div>
+									</div>
+								</div>
+								<!--{foreach from=$cat.goodLists item=goods}--> 
+								<div class="box-w33 nogap">
+									<a class="square-box" href="{$cat.url}" style="background-image:url(../{$goods.thumb}) ;"></a>
+								</div>
+								<!--{/foreach}-->
+							</div>
+						</div>
+					    {/if}
+                        <!--{/foreach}-->
+					</div>
+				</div><!-- container-->
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			var order_banner = new Swiper('.sort-box .swiper-container', {
+			    speed: 400,
+			    autoHeight: true,
+			    slidesPerView: 'auto',
+			    centeredSlides: true,
+			    autoplay: {
+			      delay: 5000
+			    }
+			   
+			  });
+		})
+	</script>
+
+</html>

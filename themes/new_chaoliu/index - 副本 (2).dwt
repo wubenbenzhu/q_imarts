@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+{include file="head.dwt"}
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+{insert_scripts files='json2.js,common.js,transport.js'}
+<script src="https://cdn.tailwindcss.com"></script>
+<body >
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem --> 
+
+
+  {include file="library/index_banner.lbi"}
+  {include file="library/index_coupon.lbi"}
+  {include file="library/category_layout.lbi"}
+
+
+
+
+
+  {include file="library/index_category.lbi"}
+   {include file="library/index_store_block.lbi"}
+  {include file="library/index_promo.lbi"}
+{include file="library/index_promo_blocks.lbi"}
+
+{include file="library/index_restock.lbi"}
+  {include file="library/index_new.lbi"}
+  {include file="library/index_ads.lbi"}
+  {include file="library/index_rank.lbi"}
+   {include file="library/vip_product_comments.lbi"}
+  {include file="library/brand.lbi"}
+
+{include file="library/popup_ads.lbi"}
+
+
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem --> 
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+
+
+</body>
+</html>

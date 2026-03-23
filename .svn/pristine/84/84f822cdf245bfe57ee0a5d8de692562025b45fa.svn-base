@@ -1,0 +1,601 @@
+<!--PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本-->
+{insert_scripts files='region22.js,utils.js'} 
+<script type="text/javascript">
+    {foreach from=$lang.flow_js item=item key=key}
+      var {$key} = "{$item}";
+    {/foreach}
+
+    // ========== 修复1：缓存Key增加{$sn}，避免多场景冲突 ==========
+    const ADDRESS_CACHE_KEY = 'checkout_address_cache_{$sn}';
+    
+    // 1. 保存表单数据到localStorage
+    function saveAddressCache() {
+        const formData = {
+            consignee: document.getElementById('consignee_{$sn}')?.value || '',
+            tel: document.getElementById('tel_{$sn}')?.value || '',
+            zipcode: document.getElementById('zipcode_{$sn}')?.value || '',
+            email: document.getElementById('email_{$sn}')?.value || '',
+            address: document.getElementById('address_{$sn}')?.value || '',
+            country: document.getElementById('selCountries_{$sn}')?.value || '',
+            province: document.getElementById('selProvinces_{$sn}')?.value || '',
+            city: document.getElementById('selCities_{$sn}')?.value || '',
+            district: document.getElementById('selDistricts_{$sn}')?.value || '',
+            shdz: document.getElementById('shdz')?.value || '',
+            dqcontent: document.getElementById('dqcontent')?.value || '',
+            se_sf: document.getElementById('se_sf')?.value || '',
+            se_sff: document.getElementById('se_sff')?.value || '',
+            se_jd: document.getElementById('se_jd')?.value || '',
+            letao_address_one: document.getElementById('letao_address_one')?.value || '',
+            letao_moblie: document.getElementById('letao_moblie')?.value || '',
+            letao_address_tow: document.getElementById('letao_address_tow')?.value || '',
+            ebuy_address_one: document.getElementById('ebuy_address_one')?.value || '',
+            ebuy_moblie: document.getElementById('ebuy_moblie')?.value || '',
+            ebuy_address_tow: document.getElementById('ebuy_address_tow')?.value || ''
+        };
+        localStorage.setItem(ADDRESS_CACHE_KEY, JSON.stringify(formData));
+    }
+
+    // 2. 从localStorage恢复表单数据（修复2：触发级联事件 + 优先后端值）
+    function restoreAddressCache() {
+        const cacheStr = localStorage.getItem(ADDRESS_CACHE_KEY);
+        if (!cacheStr) return;
+        const formData = JSON.parse(cacheStr);
+
+        // ========== 关键修复：优先使用后端赋值，缓存仅作为兜底 ==========
+        const countryObj = document.getElementById('selCountries_{$sn}');
+        const hasBackendValue = countryObj && countryObj.value != 0;
+        if (hasBackendValue) return; // 后端已有选中值，跳过缓存恢复
+
+        // 回填基础信息
+        if (formData.consignee) document.getElementById('consignee_{$sn}').value = formData.consignee;
+        if (formData.tel) document.getElementById('tel_{$sn}').value = formData.tel;
+        if (formData.zipcode) document.getElementById('zipcode_{$sn}').value = formData.zipcode;
+        if (formData.email) document.getElementById('email_{$sn}').value = formData.email;
+        if (formData.address) document.getElementById('address_{$sn}').value = formData.address;
+
+        // 回填地区+主动触发级联逻辑
+        const provinceObj = document.getElementById('selProvinces_{$sn}');
+        const cityObj = document.getElementById('selCities_{$sn}');
+        const districtObj = document.getElementById('selDistricts_{$sn}');
+
+        if (formData.country && countryObj) {
+            countryObj.value = formData.country;
+            countryObj.onchange();
+            if (typeof Event === 'function') {
+                countryObj.dispatchEvent(new Event('change'));
+            }
+
+            setTimeout(() => {
+                if (formData.province && provinceObj) {
+                    provinceObj.value = formData.province;
+                    provinceObj.onchange();
+                    if (typeof Event === 'function') {
+                        provinceObj.dispatchEvent(new Event('change'));
+                    }
+
+                    setTimeout(() => {
+                        if (formData.city && cityObj) {
+                            cityObj.value = formData.city;
+                            cityObj.onchange();
+                            if (typeof Event === 'function') {
+                                cityObj.dispatchEvent(new Event('change'));
+                            }
+
+                            setTimeout(() => {
+                                if (formData.district && districtObj) {
+                                    districtObj.value = formData.district;
+                                    districtObj.onchange();
+                                    if (typeof Event === 'function') {
+                                        districtObj.dispatchEvent(new Event('change'));
+                                    }
+                                }
+                            }, 100);
+                        }
+                    }, 100);
+                }
+            }, 100);
+        }
+
+        // 回填其他字段
+        if (formData.shdz && document.getElementById('shdz')) {
+            document.getElementById('shdz').value = formData.shdz;
+            dzxz();
+        }
+        if (formData.dqcontent && document.getElementById('dqcontent')) {
+            document.getElementById('dqcontent').value = formData.dqcontent;
+        }
+        if (formData.se_sf) document.getElementById('se_sf').value = formData.se_sf;
+        if (formData.se_sff) document.getElementById('se_sff').value = formData.se_sff;
+        if (formData.se_jd) document.getElementById('se_jd').value = formData.se_jd;
+        if (formData.letao_address_one) document.getElementById('letao_address_one').value = formData.letao_address_one;
+        if (formData.letao_moblie) document.getElementById('letao_moblie').value = formData.letao_moblie;
+        if (formData.letao_address_tow) document.getElementById('letao_address_tow').value = formData.letao_address_tow;
+        if (formData.ebuy_address_one) document.getElementById('ebuy_address_one').value = formData.ebuy_address_one;
+        if (formData.ebuy_moblie) document.getElementById('ebuy_moblie').value = formData.ebuy_moblie;
+        if (formData.ebuy_address_tow) document.getElementById('ebuy_address_tow').value = formData.ebuy_address_tow;
+    }
+
+    // 3. 清理地址缓存
+    function clearAddressCache() {
+        localStorage.removeItem(ADDRESS_CACHE_KEY);
+    }
+
+    // ========== 原有方法修复 ==========
+    function dzxz() {
+        var shdz = document.getElementById("shdz");
+        if (!shdz) return; // 修复：增加DOM判空，避免报错
+
+        var indexs = shdz.selectedIndex;
+        var z = shdz.options[indexs].value;
+        saveAddressCache();
+
+        if(z==1) { // 順豐
+            document.getElementById('sfzqd').style.display = '';
+            document.getElementById('sfqtsss').style.display = '';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        } else if(z==2) { // 自己地址
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('xxdz').style.display = '';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        } else if(z==3) {
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('sfqt').style.display = '';
+            document.getElementById('sfqtss').style.display = '';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        } else if(z==4) {
+            document.getElementById('zqdp').style.display = '';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        } else if(z==5) {
+            document.getElementById('zqdptl').style.display = '' ;
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        } else if(z==6) {
+            document.getElementById('zqdpeb').style.display = '' ;
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        } else if(z==7) {
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('jdqtsss').style.display = '';
+            document.getElementById('jdzqd').style.display = '';
+        } else {
+            document.getElementById('zqdpeb').style.display = 'none' ;
+            document.getElementById('zqdptl').style.display = 'none' ;
+            document.getElementById('zqdp').style.display = 'none';
+            document.getElementById('sfqtss').style.display = 'none';
+            document.getElementById('sfzqd').style.display = 'none';
+            document.getElementById('xxdz').style.display = 'none';
+            document.getElementById('sfqt').style.display = 'none';
+            document.getElementById('sfqtsss').style.display = 'none';
+            document.getElementById('jdqtsss').style.display = 'none';
+            document.getElementById('jdzqd').style.display = 'none';
+        }
+    }
+
+    function sf_find() {
+        var se_sf = document.getElementById('se_sf').value;
+        saveAddressCache();
+        Ajax.call('flow.php', 'step=select_sf&se_sf='+se_sf, show_sf, 'GET', 'JSON');  
+    }
+    function show_sf(res) {
+        document.getElementById('fds').innerHTML = res.mess;
+        saveAddressCache();
+    }
+    function sf_finds() {
+        var se_sf = document.getElementById('se_sff').value;
+        saveAddressCache();
+        Ajax.call('flow.php', 'step=select_sfs&se_sf='+se_sf, show_sfs, 'GET', 'JSON');  
+    }
+    function show_sfs(res) {
+        document.getElementById('ds').innerHTML = res.mess;
+        saveAddressCache();
+    }
+    
+    function jd_finds() {
+        var se_jd = document.getElementById('se_jd').value;
+        saveAddressCache();
+        Ajax.call('flow.php', 'step=select_jd&se_jd='+se_jd, show_jd, 'GET', 'JSON');  
+    }
+    function show_jd(res) {
+        document.getElementById('jd').innerHTML = res.mess;
+        saveAddressCache();
+    }
+    
+    function changenr() {
+        var addressEl = document.getElementById('address_{$sn}');
+        if (!addressEl) return;
+        var address = addressEl.value;
+        document.getElementById('address1').value = address;
+        document.getElementById('address2').value =  address;
+        saveAddressCache();
+    }
+    function changenr1() {
+        var address = document.getElementById('address1').value;
+        var addressEl = document.getElementById('address_{$sn}');
+        if (addressEl) addressEl.value = address;
+        document.getElementById('address2').value =  address;
+        saveAddressCache();
+    }
+    function changenr2() {
+        var address = document.getElementById('address2').value;
+        document.getElementById('address1').value = address;
+        var addressEl = document.getElementById('address_{$sn}');
+        if (addressEl) addressEl.value = address;
+        saveAddressCache();
+    }
+    function changenr3() {
+        var address = document.getElementById('address4').value;
+        var addressEl = document.getElementById('address_{$sn}');
+        if (addressEl) addressEl.value = address;
+        saveAddressCache();
+    }
+
+    // 修复3：tzye()函数语法错误 + 增加DOM判空 + 修正注释
+    function tzye(dq) {
+        var consigneeEl = document.getElementById('consignee_{$sn}');
+        var telEl = document.getElementById('tel_{$sn}');
+        var zipcodeEl = document.getElementById('zipcode_{$sn}');
+        var emailEl = document.getElementById('email_{$sn}');
+        var addressEl = document.getElementById('address_{$sn}');
+        var consignee = consigneeEl ? consigneeEl.value : '';
+        var tel = telEl ? telEl.value : '';
+        var zipcode = zipcodeEl ? zipcodeEl.value : '';
+        var email = emailEl ? emailEl.value : '';
+        var address = addressEl ? addressEl.value : '';
+        var shdz = document.getElementById("shdz");
+        if (!shdz) return; // 增加判空，避免报错
+
+        var indexs = shdz.selectedIndex;
+        var z = shdz.options[indexs].value;
+
+        // 修复核心：先获取DOM对象，再取属性（原代码直接取value后调selectedIndex报错）
+        var selCountriesObj = document.getElementById('selCountries_{$sn}');
+        var cvalue = 0;
+        if (selCountriesObj) {
+            var cindexs = selCountriesObj.selectedIndex;
+            if(cindexs) cvalue = selCountriesObj.options[cindexs].value;
+        }
+
+        var selProvincesObj = document.getElementById('selProvinces_{$sn}');
+        var pvalue = 0;
+        if (selProvincesObj) {
+            var pindexs = selProvincesObj.selectedIndex;
+            if(pindexs) pvalue = selProvincesObj.options[pindexs].value; // 修正注释错误
+        }
+
+        var selCitiesObj = document.getElementById('selCities_{$sn}');
+        var tvalue = 0;
+        if (selCitiesObj) {
+            var tindexs = selCitiesObj.selectedIndex;
+            if(tindexs) tvalue = selCitiesObj.options[tindexs].value;
+        }
+
+        saveAddressCache();
+        
+        var params = new URLSearchParams();
+        params.set('step', 'consignee');
+        params.set('direct_shopping', '1');
+        params.set('rate_id', dq == 852 ? '4' : '1');
+        params.set('consignee', consignee);
+        params.set('tel', tel);
+        params.set('zipcode', zipcode);
+        params.set('email', email);
+        params.set('address', address);
+        params.set('shdz', z);
+        params.set('selCountries', cvalue);
+        params.set('selProvinces', pvalue);
+        params.set('selCities', tvalue);
+        window.location = "./flow.php?" + params.toString();
+    }
+    
+    function check_tel_order(t) {
+        if(t.length>0){
+            var callback = function(result) {
+              if(result) {
+                  var addressEl = document.getElementById('address_{$sn}');
+                  var address = addressEl ? addressEl.value : '';
+                  if(address!=='') {
+                    if (addressEl) addressEl.value = result;
+                  }
+                  saveAddressCache();
+              }
+            }
+            Ajax.call('user.php?act=is_tel_address', 'tel=' + t, callback, 'GET', 'JSON');
+        }
+    }
+
+    // ========== 页面加载初始化 ==========
+    window.onload = function() {
+        restoreAddressCache();
+
+        // 绑定实时保存事件
+        const inputElements = document.querySelectorAll('input[type="text"], select');
+        inputElements.forEach(el => {
+            el.addEventListener('input', saveAddressCache);
+            el.addEventListener('change', saveAddressCache);
+        });
+
+        // 表单提交处理
+        const theForm = document.getElementById('theForm');
+        if (theForm) {
+            theForm.addEventListener('submit', function(e) {
+                if (checkConsignee1(this)) {
+                    clearAddressCache();
+                } else {
+                    e.preventDefault();
+                }
+            });
+        }
+    };
+</script>
+
+<form action="flow.php" method="post" name="theForm" id="theForm" onsubmit="return checkConsignee1(this)">
+<!--購物車結算S-->
+<div class="product_page">
+    <div class="cart-container1"> 
+        <div class="setting-block">  
+            <!--產品標題 s-->
+            <div class="hot_product_title">
+                <h2 class="user-title">{if $consignee }{$xgshdz}{else}{$xzshdz}{/if}</h2>
+            </div>
+            <!--產品標題e-->
+            
+            <div class="address_pf witdth_100 mt1">
+                <div class="input_container mb1">
+                    <div class="input_container50  mb_1">
+                        <h3 class="login_h3"><span>{$shrxm}：</span></h3>
+                        <input name="consignee" type="text"  class="login_input" id="consignee_{$sn}" placeholder="{$srxm}" value="{$consignee.consignee|escape}" />
+                    </div>
+
+                    <div class="input_container50 mb_1">
+                        <h3 class="login_h3"><span>{$sjjl}：</span></h3>
+                        <select class="select_address" id="dqcontent" name="dqcontent" {if $consignee.user_id==0}onChange="tzye(this.value)"{/if}>
+                            <option value="852" {if $dq_rate eq 4}selected{/if}>{$xgq}</option>
+                            <option value="853" {if $dq_rate neq 4}selected{/if}>{$amq}</option>
+                            <option value="86">{$zgdl}</option>
+                            <option value="81">{$adly}</option>
+                        </select> 
+                        <input name="tel" type="text" placeholder="{$srsj}" class="address_input"  pattern="\d*" id="tel_{$sn}" value="{$consignee.tel|escape}" onblur="check_tel_order(this.value);" oninput="this.value = this.value.replace(/\D/g, '')" required  />
+                        <br/><span>{$rgpsd}</span>
+                    </div>
+                    
+                    <div class="input_container50  mb_1">
+                        <h3 class="login_h3"><span>{$yzbm}：</span></h3>
+                        <input name="zipcode" type="text" class="login_input" pattern="\d*"  placeholder="{$sryzpm}" id="zipcode_{$sn}" value="{$consignee.zipcode|escape}" oninput="this.value = this.value.replace(/\D/g, '')" required />
+                    </div>
+                    
+                    <div class="input_container50  mb_1">
+                        <h3 class="login_h3"><span>{$dzyjdz}：</span></h3>
+                        <input name="email"   type="text" class="eamil_input" placeholder="example@email.com"  id="email_{$sn}" value="{if $consignee.email }{$consignee.email|escape} {else}{$email}{/if}" />
+                        <br/><span>{$ddxxjg}</span>
+                    </div>
+                    
+                    <div class="input_container50  mb1_5">
+                        <h3 class="login_h3"><span>{$psqy}：</span></h3>
+                        <input type="hidden" name="area_rate_id_t" value="{$area_rate_id_t}" id="area_rate_id_t"/>
+                        <input type="hidden" name="provinces_type" value="0" id="provinces_type"/>
+                        <input type="hidden" name="citiess_type" value="0" id="citiess_type"/>
+                        <input type="hidden" name="districts_type" value="0" id="districts_type"/>
+                        <input type="hidden" name="online_sale_z" value="{$online_sale_z}" id="online_sale_z"/>
+                        
+                        <!-- ========== 关键修复：省市区下拉框选中逻辑 ========== -->
+                        <select name="country" class="select_address" id="selCountries_{$sn}" onchange="region.changed(this, 1, 'selProvinces_{$sn}')">
+                            <option value="0">{$lang.please_select}{$name_of_region[0]}</option>
+                            {foreach from=$country_list item=country}
+                            <option value="{$country.region_id}" {if $selected_country eq $country.region_id}selected{/if}>{$country.region_name}</option>
+                            {/foreach}
+                        </select>
+                        
+                        <select name="province" class="select_address" id="selProvinces_{$sn}" onchange="region.changed(this, 2, 'selCities_{$sn}')">
+                            <option value="0">{$lang.please_select}{$name_of_region[1]}</option>
+                            {foreach from=$province_list.$sn item=province}
+                            <option value="{$province.region_id}" {if $selected_province eq $province.region_id}selected{/if}>{$province.region_name}</option>
+                            {/foreach}
+                        </select>
+                        
+                        <select name="city" class="select_address" id="selCities_{$sn}" onchange="region.changed(this, 3, 'selDistricts_{$sn}')">
+                            <option value="0">{$lang.please_select}{$name_of_region[2]}</option>
+                            {foreach from=$city_list.$sn item=city}
+                            <option value="{$city.region_id}" {if $selected_city eq $city.region_id}selected{/if}>{$city.region_name}</option>
+                            {/foreach}
+                        </select>
+                        
+                        <select name="district" class="select_address" id="selDistricts_{$sn}" {if !$district_list.$sn}style="display:none"{/if}>
+                            <option value="0">{$lang.please_select}{$name_of_region[3]}</option>
+                            {foreach from=$district_list.$sn item=district}
+                            <option value="{$district.region_id}" {if $selected_district eq $district.region_id}selected{/if}>{$district.region_name}</option>
+                            {/foreach}
+                        </select>
+                    </div>
+                    
+                    <div class="input_container50  mb_1">
+                        <h3 class="login_h3"><span>{$shdzxz}：</span></h3>
+                        <select name="shdz" class="select_address1" id="shdz" onChange="dzxz()">
+                            <option value="2" {if $address_type eq 2}selected{/if}>{$zjdz}{$dq_rate eq}</option>
+                            <option value="1" {if $address_type eq 1}selected{/if}>{$sfz}</option>
+                            <option value="3" {if $address_type eq 3}selected{/if}>{$zngfwzx}</option>
+                            <option value="7" {if $address_type eq 7}selected{/if}>{$lang.jddsd}</option>
+                            <option value="4" {if $address_type eq 4}selected{/if}{if $online_sale_z neq 0}style="display:none"{/if}{if $men_qisong eq 0}style="display:none"{/if}>{$ddzq}</option>
+                            <option value="6" {if $address_type eq 6}selected{/if} {if $area_rate_id eq 4}style="display:none"{/if}>EBUY</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" id="xxdz" {if $address_type neq 2}style="display:none"{/if}>
+                        <h3 class="login_h3"><span>{$xxdz}：</span></h3>
+                        <input name="address" type="text" class="login_input" placeholder="{$qsrxxdz}"  id="address_{$sn}" value="{$consignee.address|escape}" />
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 1}style="display:none"{/if}  id="sfqtsss">
+                        <h3 class="login_h3"><span></span></h3>
+                        {$srzdmcz}：<input type="text" class="login_input" name="se_sff" id="se_sff" />
+                        <button type="button" class="btn" onClick="sf_finds()" id="ttt" name="tttt">{$czsss}</button>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 1}style="display:none"{/if} id="sfzqd">
+                        <h3 class="login_h3"><span>{$sfz}：</span></h3>
+                        <span id="ds">{$ds}</span>
+                        <em class="keynote">*</em>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 7}style="display:none"{/if}  id="jdqtsss">
+                        <label class="label-title"></label>
+                        {$srzdmcz}：<input type="text" class="login_input" name="se_jd" id="se_jd" />
+                        <button type="button" class="btn" onClick="jd_finds()" id="btn_se_jd">{$czsss}</button>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 7}style="display:none"{/if}  id="jdzqd">
+                        <h3 class="login_h3"><span>{$lang.jddsd}：</span></h3>
+                        <span id="jd">{$jdds}</span>
+                        <em class="keynote">*</em>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 3}style="display:none"{/if}  id="sfqtss">
+                        <label class="label-title"></label>
+                        {$srzdmcz}：<input type="text" class="login_input" name="se_sf" id="se_sf" />
+                        <button type="button" class="btn" onClick="sf_find()" id="ttt" name="tttt">{$czsss}</button>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 3}style="display:none"{/if}  id="sfqt">
+                        <h3 class="login_h3"><span>{$sfzqd}：</span></h3>
+                        <span id="fds">{$fds}</span>
+                        <em class="keynote">*</em>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 4}style="display:none"{/if}  id="zqdp">
+                        <h3 class="login_h3"><span>{$qhdp}：</span></h3>
+                        <span id="zqct"><select name="areaname" class="select_address" id="areaname" >
+                            {foreach from=$arealist item=area}
+                            <option value="{$area.areaid}" >{$area.areaname}</option>
+                            {/foreach}
+                        </select></span>
+                        <em class="keynote">*</em>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 5}style="display:none"{/if}  id="zqdptl">
+                        <div >
+                            <div class="aomen_zhandian">
+                                <div class="letao_title">{$ltamzd}：</div>
+                                <div><input type="text" name="letao_address_one" id="letao_address_one" class="login_input" placeholder="{$qtxndzd}！"></div>
+                                <div class="letao_flex"  style="display:none"> 
+                                    <label class="label-title">樂淘/letao：</label>
+                                    <span id="letao">{$letao}</span>
+                                    <em class="keynote">*</em>
+                                </div>
+                            </div>
+                            
+                            <div class="neidi_zhandian">
+                                <div class="letao_title">{$ltndzd}：</div>
+                                <div class="neidi_box" id="sfqtsss_letao">
+                                    <div><label class="label-title"></label>{$dh}：<input type="text" class="address_input" name="letao_moblie" id="letao_moblie"></div>
+                                    <div style="padding-left: 10px;display:none"  ><label class="label-title"></label>{$zhhhh}：<input type="text" class="u-input" name="se_sff" id="se_sff"></div>
+                                </div>
+                                
+                                <div><input type="text" name="letao_address_tow" id="letao_address_tow" class="login_input" placeholder="{$qtxgndsd}！"></div>
+                                <div class="letao_flex"  style="display:none">
+                                    <label class="label-title">樂淘/letao：</label>
+                                    <span id="letao">{$letao}</span>
+                                    <em class="keynote">*</em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input_container50  mb_1" {if $address_type neq 6}style="display:none"{/if}  id="zqdpeb">
+                        <div >
+                            <div class="aomen_zhandian">
+                                <div class="letao_title">EBUY澳門站點/EBUY Macau Station：</div>
+                                <div><input type="text" name="ebuy_address_one" id="ebuy_address_one" class="login_input" placeholder="{$qtxndzd}！"></div>
+                                <div class="letao_flex"  style="display:none"> 
+                                    <label class="label-title">EBUY：</label>
+                                    <span id="letao">{$letao}</span>
+                                    <em class="keynote">*</em>
+                                </div>
+                            </div>
+                            
+                            <div class="neidi_zhandian">
+                                <div class="letao_title">EBUY內地站點/EBUY inland station：</div>
+                                <div class="neidi_box" id="sfqtsss_ebuy">
+                                    <div><label class="label-title"></label>{$dh}：<input type="text" class="address_input" name="ebuy_moblie" id="ebuy_moblie"></div>
+                                    <div style="padding-left: 10px;display:none"  ><label class="label-title"></label>{$zhhhh}：<input type="text" class="login_input" name="se_sff" id="se_sff"></div>
+                                </div>
+                                
+                                <div><input type="text" name="ebuy_address_tow" id="ebuy_address_tow" class="login_input" placeholder="{$qtxgndsd}！"></div>
+                                <div class="letao_flex"  style="display:none">
+                                    <label class="label-title">EBUY：</label>
+                                    <span id="letao">{$letao}</span>
+                                    <em class="keynote">*</em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="personal_denglu mb1">
+                    <!-- {if $smarty.session.user_id gt 0 and $consignee.address_id gt 0} -->
+                    <input class="user-btn" name="button" type="button" onclick="if (confirm('{$lang.drop_consignee_confirm}')) {
+                        clearAddressCache();
+                        location.href='flow.php?step=drop_consignee&amp;id={$consignee.address_id}';
+                    }"  class="section_btn cart_button_sty" value="{$lang.drop}" />
+                    <!-- {/if} -->
+                    <input type="hidden" name="step" value="consignee" />
+                    <input type="hidden" name="act" value="checkout" />
+                    <input name="address_id" type="hidden" value="{$consignee.address_id}" />
+                    <button class="user-btn" type="submit">{$bsbjx}</button>
+                </div>
+            </div>               
+        </div>
+    </div>
+</div>
+<!--購物車結算E-->
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+</form>
+<!--PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本PC版本-->

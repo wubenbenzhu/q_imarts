@@ -1,0 +1,99 @@
+<!-- 📄 index_vip_news_adv.lbi -->
+<style>
+.vip-announcement {
+  background-color: #fdf6ee;
+  border-radius: clamp(12px, 1vw, 18px);
+  padding: clamp(14px, 1.2vw, 22px) clamp(16px, 1.2vw, 24px);
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  color: #6d3d27;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* 標題列：屏大時字體增大，與尺碼／門市區比例一致 */
+.vip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(15px, 0.7vw + 14px, 22px);
+  font-weight: bold;
+  border-bottom: 1px solid #f1e4d8;
+  padding-bottom: clamp(6px, 0.5vw, 10px);
+  margin-bottom: clamp(10px, 0.8vw, 14px);
+}
+
+.vip-header .links {
+  display: flex;
+  gap: clamp(10px, 0.9vw, 16px);
+  font-size: clamp(13px, 0.5vw + 12px, 17px);
+  font-weight: normal;
+}
+
+.vip-header .links a {
+  color: #a07455;
+  text-decoration: none;
+}
+
+/* 走馬燈區（無縫循環） */
+.vip-marquee {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+}
+
+.vip-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 14s linear infinite;
+  will-change: transform;
+}
+
+.vip-list {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.vip-list a {
+  margin-right: clamp(24px, 2vw, 40px);
+  text-decoration: none;
+  color: #5e392d;
+  font-size: clamp(12px, 0.5vw + 11px, 17px);
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* 只移動一半寬度（因為內容複製了兩份） */
+}
+</style>
+
+<div class="vip-announcement">
+  <div class="vip-header">
+    <div class="vip-header-title">{$lang.vipyh}</div>
+    <div class="links">
+      <!-- 先放佔位連結；稍後補正式 URL -->
+      {if $pan_k}<a href="{$pan_k}" aria-disabled="true">{$lang.vipfk}</a>{/if}
+      <a href="https://www.qunmara.com/guide/how-to-join-as-a-vip" target="_blank" rel="noopener noreferrer">{$lang.viprh}？</a>
+    </div>
+  </div>
+
+  <!-- 無縫循環跑馬燈：內容 × 2 -->
+  <div class="vip-marquee" aria-live="polite">
+    <div class="vip-track">
+      <div class="vip-list">
+        {foreach from=$vip_news item=article}
+          <a href="{$article.url}" target="_blank" rel="noopener">{$article.title}</a>
+        {/foreach}
+      </div>
+      <div class="vip-list" aria-hidden="true">
+        {foreach from=$vip_news item=article}
+          <a href="{$article.url}" target="_blank" rel="noopener">{$article.title}</a>
+        {/foreach}
+      </div>
+    </div>
+  </div>
+</div>

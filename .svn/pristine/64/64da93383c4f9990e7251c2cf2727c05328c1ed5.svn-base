@@ -1,0 +1,195 @@
+{if !empty($restock_goods)}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+
+<style>
+/* 📐 Slide 寬度控制（iPad: 250px / PC: 300px） */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .restock-swiper-desktop .swiper-slide {
+    width: 250px !important;
+  }
+}
+@media (min-width: 1024px) {
+  .restock-swiper-desktop .swiper-slide {
+    width: 310px !important;
+  }
+}
+
+/* ✅ 固定白字按鈕樣式 */
+.restock-button {
+  background-color: #a86f52;
+  color: #ffffff !important;
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 10px;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+.restock-button:hover {
+  background-color: #935d44;
+}
+</style>
+
+<!-- 🧺 最新補貨 標題 -->
+<div class="text-center text-2xl font-bold text-[#c88b6e] my-6 flex items-center justify-center gap-2">
+  🧺 {$lang.zxph}
+</div>
+
+<!-- 💻 桌機／iPad Swiper -->
+<div class="hidden md:block max-w-[1280px] mx-auto px-2">
+  <div class="swiper restock-swiper-desktop relative">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$restock_goods item=goods}-->
+      <div class="swiper-slide px-1">
+        <div class="text-center group transition-transform hover:-translate-y-1 rounded-md shadow bg-white p-3 h-full flex flex-col">
+          <a href="{$goods.url}" class="block flex-grow" title="{$goods.goods_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}">
+            <img src="/{$goods.goods_thumb}" alt="{$goods.goods_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}" loading="lazy"
+                 class="w-full aspect-square object-cover rounded-md transition-transform duration-300 group-hover:scale-105" />
+            <div class="font-bold text-[#4d2c1d] mt-3 mb-1 text-base group-hover:text-[#a86f52]">
+              {$goods.goods_name}
+            </div>
+            <div class="text-sm text-gray-600"></div>
+            <div class="mt-1 text-[#c88b6e] text-base font-semibold">
+              {if $goods.promote_price}
+                {$goods.promote_price}
+                <span class="text-sm line-through text-gray-400 ml-2">{$goods.shop_price}</span>
+              {else}
+                {$goods.shop_price}
+              {/if}
+            </div>
+          </a>
+          <a href="{$goods.url}" class="restock-button" title="{$goods.goods_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}">{$lang.ljck}</a>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+
+    <!-- Swiper Arrow -->
+    <div class="swiper-button-prev restock-prev-desktop !text-[#c88b6e] w-8 h-8"></div>
+    <div class="swiper-button-next restock-next-desktop !text-[#c88b6e] w-8 h-8"></div>
+  </div>
+</div>
+
+<!-- 📱 手機版 Swiper（2x2 格） -->
+<div class="block md:hidden w-full px-1">
+  <div class="swiper restock-swiper-desktop w-full relative">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$restock_goods_mobile_groups item=group}-->
+      <div class="swiper-slide w-full shrink-0">
+        <div class="grid grid-cols-2 gap-[10px] w-full">
+          <!--{foreach from=$group item=goods}-->
+          <div class="group text-center transition-transform hover:-translate-y-1 p-2 rounded-md shadow bg-white">
+            <a href="{$goods.url}" class="block" title="{$goods.goods_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}">
+              <img src="{$goods.goods_thumb}" alt="{$goods.goods_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}" loading="lazy"
+                   class="w-full aspect-square object-cover rounded-md transition-transform duration-300 group-hover:scale-105" />
+              <div class="font-bold text-[#4d2c1d] mt-2 mb-1 text-sm group-hover:text-[#a86f52]">
+                {$goods.goods_name}
+              </div>
+              <div class="text-xs text-gray-600"></div>
+              <div class="mt-1 text-[#c88b6e] text-sm font-semibold">
+                {if $goods.promote_price}
+                  {$goods.promote_price}
+                  <span class="text-xs line-through text-gray-400 ml-1">{$goods.shop_price}</span>
+                {else}
+                  {$goods.shop_price}
+                {/if}
+              </div>
+            </a>
+            <a href="{$goods.url}" title="{$goods.goods_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}" class="restock-button text-sm px-3 py-2">{$lang.ljck}</a>
+          </div>
+          <!--{/foreach}-->
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+<script>
+  new Swiper('.restock-swiper-desktop', {
+    loop: true,
+    spaceBetween: 6,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false
+    },
+    navigation: {
+      nextEl: '.restock-next-desktop',
+      prevEl: '.restock-prev-desktop',
+    },
+    slidesPerView: 'auto'
+  });
+
+  new Swiper('.restock-swiper-mobile', {
+    loop: true,
+    spaceBetween: 6,
+    slidesPerView: 'auto',
+    centeredSlides: true
+  });
+  
+  // 设置默认图片路径
+const DEFAULT_IMAGE = 'images/no_picture.gif';
+
+// 处理商品图片加载失败的情况
+function handleImageError(imgElement) {
+    if (!imgElement.src.includes(DEFAULT_IMAGE)) {
+        // 替换图片源
+        imgElement.src = DEFAULT_IMAGE;
+        
+        // 保持原有图片布局
+        imgElement.style.objectFit = 'contain';
+        imgElement.classList.add('bg-gray-100', 'p-2');
+        
+        // 移除悬停动画效果
+        imgElement.classList.remove('group-hover:scale-105');
+        
+        // 防止默认图也加载失败导致循环
+        imgElement.onerror = null;
+    }
+}
+
+// 初始化Swiper时添加图片错误处理
+document.addEventListener('DOMContentLoaded', function() {
+    // 处理桌面版Swiper的图片
+    const desktopImages = document.querySelectorAll('.restock-swiper-desktop img');
+    desktopImages.forEach(img => {
+        img.onerror = () => handleImageError(img);
+        
+        // 检查缓存中已加载失败的图片
+        if (img.complete && img.naturalHeight === 0 && !img.src.includes(DEFAULT_IMAGE)) {
+            img.src = DEFAULT_IMAGE;
+        }
+    });
+
+    // 处理移动版Swiper的图片
+    const mobileImages = document.querySelectorAll('.restock-swiper-mobile img');
+    mobileImages.forEach(img => {
+        img.onerror = () => handleImageError(img);
+        
+        // 检查缓存中已加载失败的图片
+        if (img.complete && img.naturalHeight === 0 && !img.src.includes(DEFAULT_IMAGE)) {
+            img.src = DEFAULT_IMAGE;
+        }
+    });
+});
+
+// 处理动态加载的Swiper图片（如果有）
+new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+        mutation.addedNodes.forEach(node => {
+            if (node.nodeType === 1 && node.matches('.swiper-slide')) {
+                const images = node.querySelectorAll('img');
+                images.forEach(img => {
+                    img.onerror = () => handleImageError(img);
+                });
+            }
+        });
+    });
+}).observe(document.body, { childList: true, subtree: true });
+</script>
+{/if}

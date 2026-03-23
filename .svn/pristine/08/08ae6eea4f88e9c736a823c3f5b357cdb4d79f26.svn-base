@@ -1,0 +1,153 @@
+<input type="hidden" id="act_idc" value="{$act_idc}"/>
+<input type="hidden" id="page" value="{$page}"/>
+<input type="hidden" id="filter_attr" value="{$filter_attr}"/>
+<input type="hidden" id="sx" value="{$sx}"/>
+
+<style>
+  .activity-headline{
+    margin:10px 0 24px;
+  }
+  .activity-headline-line{
+    height:1px;
+    background:rgba(90,46,31,.12);
+  }
+  .activity-headline-title{
+    margin-top:10px;
+    text-align:center;
+    font-size:16px;
+    font-weight:800;
+    color:#5a2e1f;
+  }
+  @media (max-width:640px){
+    .activity-headline{margin:6px 0 18px;}
+    .activity-headline-title{font-size:15px;}
+  }
+  /* 新增：加载中按钮样式 */
+  .load-more-btn-disabled {
+    background: #ccc !important;
+    color: #999 !important;
+    cursor: not-allowed !important;
+    border: none !important;
+  }
+  #loading {
+    display: none; /* 默认隐藏加载中提示 */
+    text-align: center;
+    padding: 10px;
+    color: #5a2e1f;
+  }
+</style>
+
+<div class="activity-headline">
+  <div class="activity-headline-line"></div>
+  <div class="activity-headline-title">{$val.act_name}</div>
+</div>
+
+<div class="product_list">
+      <div class="activitysetting-block">
+        <div class="title" style="display:none;"> 
+          <!--{if $val.favourable_banner}--> 
+          <img loading="lazy" src="/data/actlogo/{$val.favourable_banner}" alt="{$val.act_name}{if $val.keywords} - {$val.keywords}{/if}"  /> 
+          <!--{/if}-->
+          <div class="active_box_title">{$val.act_name}</div>
+        </div>
+        
+        
+        <!--新加的活動列表 starts-->
+          <div class="products-grid activity-mt2" id="product-grid">
+		  
+		  <!-- {if $val.act_range_ext } --> 
+          <!-- {foreach from=$val.act_range_ext item=goods} -->
+            {include file="library/activity_promo_card.lbi" goods=$goods val=$val}
+		   <!--{/foreach}--> 
+          <!-- {/if} --> 
+            
+          </div>
+        
+        
+        <div class="load-more-container" id="jzzz">
+           <button id="load-more" onclick="jzym()">{$jzgd}</button>
+           <div id="loading">{$lang.jzz}...</div>
+        </div>
+  
+        <!--新加的活動列表 end-->
+        
+        
+      </div>
+      
+      <!--产品e--> 
+      
+      
+      <!--右侧产品e--> 
+    </div>
+	
+<script>
+// 状态变量：
+// page_append：0没页面追加，1有可以追加，2进行中
+// isLoading：标记是否正在加载，防止连续点击
+page_append = 1;
+var isLoading = false;
+
+function jzym() {
+    // 1. 检查是否正在加载，若是则直接返回
+    if (isLoading) {
+        return;
+    }
+    // 2. 检查是否还有更多数据可加载
+    if (page_append !== 1) {
+        document.getElementById("jzzz").style.display = "none";
+        alert('{$mygddsp}！');
+        return;
+    }
+
+    // 3. 获取参数
+    var act_idc = document.getElementById('act_idc').value;
+    var page = document.getElementById('page').value;
+    var filter_attr = document.getElementById('filter_attr').value;
+    
+    // 4. 标记为加载中，修改UI状态
+    isLoading = true;
+    var loadBtn = document.getElementById('load-more');
+    var loadingDiv = document.getElementById('loading');
+    // 禁用按钮+显示加载中
+    loadBtn.disabled = true;
+    loadBtn.classList.add('load-more-btn-disabled');
+    loadBtn.innerHTML = '{$lang.jzz}...';
+    loadingDiv.style.display = 'block';
+
+    // 5. 发起Ajax请求
+    Ajax.call(
+        'activity_son.php', 
+        'step=page_list&act_idc=' + act_idc + '&filter_attr=' + filter_attr + '&page=' + page, 
+        show_goodsResponse, 
+        'GET', 
+        'JSON'
+    );
+}
+
+// 修改后的Ajax回调函数（添加加载状态重置）
+function show_goodsResponse(res) {  
+    // 1. 无论成功/失败，先重置加载状态和UI
+    isLoading = false;
+    var loadBtn = document.getElementById('load-more');
+    var loadingDiv = document.getElementById('loading');
+    // 恢复按钮状态
+    loadBtn.disabled = false;
+    loadBtn.classList.remove('load-more-btn-disabled');
+    loadBtn.innerHTML = '{$jzgd}';
+    loadingDiv.style.display = 'none';
+
+    // 2. 处理请求结果
+    if(res.err_msg == 0) {       
+        // 添加新内容
+        $("#product-grid").append(res.result);
+        // 更新页码
+        document.getElementById("page").value = parseInt(document.getElementById("page").value) + 1;
+        page_append = 1;
+    } else {  
+        // 没有更多数据
+        page_append = 0;
+        document.getElementById("jzzz").style.display = "none";
+        alert('{$mygddsp}！');
+    }
+}
+</script>

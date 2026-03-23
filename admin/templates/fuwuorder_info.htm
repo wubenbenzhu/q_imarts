@@ -1,0 +1,438 @@
+<!-- $Id: order_info.htm 17060 2010-03-25 03:44:42Z liuhui $ -->
+
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/admin/js/topbar.js"></script>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/../js/common.js"></script>
+
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+{if $user}
+<div id="topbar">
+  <div align="right"><a href="" onclick="closebar(); return false"><img src="images/close.gif" border="0" /></a></div>
+  <table width="100%" border="0">
+    <caption><strong> {$lang.buyer_info} </strong></caption>
+    <tr>
+      <td> {$lang.email} </td>
+      <td> <a href="mailto:{$user.email}">{$user.email}</a> </td>
+    </tr>
+    <tr>
+      <td> {$lang.user_money} </td>
+      <td> {$user.formated_user_money} </td>
+    </tr>
+    <tr>
+      <td> {$lang.pay_points} </td>
+      <td> {$user.pay_points} </td>
+    </tr>
+    <tr>
+      <td> {$lang.rank_points} </td>
+      <td> {$user.rank_points} </td>
+    </tr>
+    <tr>
+      <td> {$lang.rank_name} </td>
+      <td> {$user.rank_name} </td>
+    </tr>
+    <tr>
+      <td> {$lang.bonus_count} </td>
+      <td> {$user.bonus_count} </td>
+    </tr>
+  </table>
+
+  {foreach from=$address_list item=address}
+  <table width="100%" border="0">
+    <caption><strong> {$lang.consignee} : {$address.consignee|escape} </strong></caption>
+    <tr>
+      <td> {$lang.email} </td>
+      <td> <a href="mailto:{$address.email}">{$address.email}</a> </td>
+    </tr>
+    <tr>
+      <td> {$lang.address} </td>
+      <td> {$address.address|escape} </td>
+    </tr>
+    <tr>
+      <td> {$lang.zipcode} </td>
+      <td> {$address.zipcode|escape} </td>
+    </tr>
+    <tr>
+      <td> {$lang.tel} </td>
+      <td> {$address.tel|escape} </td>
+    </tr>
+    <tr>
+      <td> {$lang.mobile} </td>
+      <td> {$address.mobile|escape} </td>
+    </tr>
+  </table>
+  {/foreach}
+</div>
+{/if}
+
+<form action="fuwuorder.php?act=user_fuwu" method="post" name="theForm"  onsubmit="javascript:return checkpaynum();">
+<div class="list-div" style="margin-bottom: 5px">
+<table width="100%" cellpadding="3" cellspacing="1">
+  <tr>
+    <th colspan="4">{$lang.base_info}</th>
+  </tr>
+  <tr>
+    <td width="18%"><div align="right"><strong>{$lang.label_order_sn}</strong></div></td>
+    <td width="34%">{$order.order_sn}</td>
+    <td width="15%"><div align="right"><strong>{$lang.label_order_status}</strong></div></td>
+    <td>{$order.status}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_user_name}</strong></div></td>
+    <td>{$order.user_name|default:$lang.anonymous}</td>
+    <td><div align="right"><strong>{$lang.label_order_time}</strong></div></td>
+    <td>{$order.formated_add_time}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_payment}</strong></div></td>
+    <td>{if $order.pay_id > 0}{$order.pay_name}{else}{$lang.require_field}{/if}
+    ({$lang.action_note}:{if $order.pay_note}{$order.pay_note}{else}N/A{/if})</td>
+    <td><div align="right"><strong>{$lang.label_pay_time}</strong></div></td>
+    <td>{$order.pay_time}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_shipping}</strong></div></td>
+    <td>{if $exist_real_goods}{if $order.shipping_id > 0}{$order.shipping_name}{else}{$lang.require_field}{/if}&nbsp;&nbsp; 
+    {if $order.insure_fee > 0}（{$lang.label_insure_fee}{$order.formated_insure_fee}）{/if}
+    {/if}</td>
+    <td><div align="right"><strong>{$lang.label_shipping_time}</strong></div></td>
+    <td>{$order.shipping_time}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_invoice_no}</strong></div></td>
+    <td>{if $order.shipping_id>0 and $order.shipping_status>0}<span>{if $order.invoice_no}{$order.invoice_no}{else}N/A{/if}</span><a href="order.php?act=edit&order_id={$order.order_id}&step=shipping" class="special">{$lang.edit}</a>{/if}</td>
+    <td><div align="right"><strong>{$lang.from_order}</strong></div></td>
+    <td>{$order.referer}</td>
+  </tr>
+  <tr>
+    <th colspan="4">{$lang.consignee_info}</th>
+    </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_consignee}</strong></div></td>
+    <td>{$order.consignee|escape}</td>
+    <td><div align="right"><strong>{$lang.label_email}</strong></div></td>
+    <td>{$order.email}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_address}</strong></div></td>
+    <td>[{$order.region}] {$order.address|escape}</td>
+    <td><div align="right"><strong>{$lang.label_zipcode}</strong></div></td>
+    <td>{$order.zipcode|escape}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{$lang.label_tel}</strong></div></td>
+    <td>{$order.tel}</td>
+    <td><div align="right"><strong>{$lang.label_mobile}</strong></div></td>
+    <td>{$order.mobile|escape}</td>
+  </tr>
+  <tr>
+    <td><div align="right"><strong>{if $order.shipping_id eq 5}取貨站點：{else}{$lang.label_sign_building}{/if}</strong></div></td>
+    <td>{if $order.shipping_id eq 5}
+    {$order.sf_address}
+    {else}
+    {$order.sign_building|escape}
+    {/if}</td>
+    <td><div align="right"><strong>{$lang.label_best_time}</strong></div></td>
+    <td>{$order.best_time|escape}</td>
+  </tr>
+</table>
+</div>
+
+<div class="list-div" style="margin-bottom: 5px">
+<table width="100%" cellpadding="3" cellspacing="1">
+  <tr>
+    <th colspan="8" scope="col">{$lang.goods_info}</th>
+    </tr>
+  <tr>
+    <td scope="col"><div align="center"><strong>{$lang.goods_name_brand}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.goods_sn}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.product_sn}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.goods_price}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.goods_number}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.goods_attr}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.storage}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.subtotal}</strong></div></td>
+  </tr>
+  {foreach from=$goods_list item=goods}
+  <tr>
+    <td>
+    {if $goods.goods_id gt 0 && $goods.extension_code neq 'package_buy'}
+    <a href="../goods.php?id={$goods.goods_id}" target="_blank">{$goods.goods_name} {if $goods.brand_name}[ {$goods.brand_name} ]{/if}
+    {if $goods.is_gift}{if $goods.goods_price > 0}{$lang.remark_favourable}{else}{$lang.remark_gift}{/if}{/if}
+    {if $goods.parent_id > 0}{$lang.remark_fittings}{/if}</a>
+    {elseif $goods.goods_id gt 0 && $goods.extension_code eq 'package_buy'}
+    <a href="javascript:void(0)" onclick="setSuitShow({$goods.goods_id})">{$goods.goods_name}<span style="color:#FF0000;">{$lang.remark_package}</span></a>
+    <div id="suit_{$goods.goods_id}" style="display:none">
+        {foreach from=$goods.package_goods_list item=package_goods_list}
+          <a href="../goods.php?id={$package_goods_list.goods_id}" target="_blank">{$package_goods_list.goods_name}</a><br />
+        {/foreach}
+    </div>
+    {/if}
+    </td>
+    <td>{$goods.goods_sn}</td>
+    <td>{$goods.product_sn}</td>
+    <td><div align="right">{$goods.formated_goods_price}</div></td>
+    <td><div align="right">{$goods.goods_number}
+    </div></td>
+    <td>{$goods.goods_attr|nl2br}</td>
+    <td><div align="right">{$goods.storage}</div></td>
+    <td><div align="right">{$goods.formated_subtotal}</div></td>
+  </tr>
+  {/foreach}
+  <tr>
+    <td></td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>{if $order.total_weight}<div align="right"><strong>{$lang.label_total_weight}
+    </strong></div>{/if}</td>
+    <td>{if $order.total_weight}<div align="right">{$order.total_weight}
+    </div>{/if}</td>
+    <td>&nbsp;</td>
+    <td><div align="right"><strong>{$lang.label_total}</strong></div></td>
+    <td><div align="right">{$order.formated_goods_amount}</div></td>
+  </tr>
+</table>
+</div>
+
+<div class="list-div" style="margin-bottom: 5px">
+<table width="100%" cellpadding="3" cellspacing="1">
+  <tr>
+    <th>{$lang.fee_info}</th>
+  </tr>
+  <tr>
+    <td><div align="right">{$lang.label_goods_amount}<strong>{$order.formated_goods_amount}</strong>
+- {$lang.label_discount}<strong>{$order.formated_discount}</strong>     + {$lang.label_tax}<strong>{$order.formated_tax}</strong>
+      + {$lang.label_shipping_fee}<strong>{$order.formated_shipping_fee}</strong>
+      + {$lang.label_insure_fee}<strong>{$order.formated_insure_fee}</strong>
+      + {$lang.label_pay_fee}<strong>{$order.formated_pay_fee}</strong>
+      + {$lang.label_pack_fee}<strong>{$order.formated_pack_fee}</strong>
+      + {$lang.label_card_fee}<strong>{$order.formated_card_fee}</strong></div></td>
+  <tr>
+    <td><div align="right"> = {$lang.label_order_amount}<strong>{$order.formated_total_fee}</strong></div></td>
+  </tr>
+  <tr>
+    <td><div align="right">
+      - {$lang.label_money_paid}<strong>{$order.formated_money_paid}</strong> - {$lang.label_surplus} <strong>{$order.formated_surplus}</strong>
+      - {$lang.label_integral} <strong>{$order.formated_integral_money}</strong>
+      - {$lang.label_bonus} <strong>{$order.formated_bonus}</strong>
+    </div></td>
+  <tr>
+    <td><div align="right"> = {if $order.order_amount >= 0}{$lang.label_money_dues}<strong>{$order.formated_order_amount}</strong>
+      {else}{$lang.label_money_refund}<strong>{$order.formated_money_refund}</strong>
+      <input name="refund" type="button" value="{$lang.refund}" onclick="location.href='order.php?act=process&func=load_refund&anonymous={if $order.user_id <= 0}1{else}0{/if}&order_id={$order.order_id}&refund_amount={$order.money_refund}'" />
+      {/if}{if $order.extension_code eq "group_buy"}<br />{$lang.notice_gb_order_amount}{/if}</div></td>
+  </tr>
+  {if $order.ktol  >0}
+  <tr>
+  <td align="right">现金支付：{if $order.xianjin > 0}{$order.xianjin}{else}0{/if}元<br/>信用卡支付：{if $order.xinyongka >0 }{$order.xinyongka}{else}0{/if}元<br/>客户给钱总金额：{$order.ktol}元</td>
+
+  </tr>
+  {/if}
+</table>
+</div>
+{if $user1.areaid == 0}
+<div class="list-div" style="margin-bottom: 5px">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th colspan="6">{$lang.action_info}</th>
+  </tr>
+  <tr>
+    <td><div align="right"></div>
+      <div align="right"><strong>{$lang.label_operable_act}</strong> </div></td>
+    <td colspan="5">
+      {if $fuwu}
+      <input name="confirm" id="confirm" type="button" value="使用" class="button" onclick="show_fuwu();"/>
+      {else}
+      {/if}
+      {if $order.shipping_status eq 2}
+      <input name="tuconfirm" id="tuconfirm" type="button" value="退货" class="button" onclick="show_tufuwu();"/>
+      {/if}
+      <input type="hidden" name="areaid" id="areaid" value="{$order.areaid}" />
+      <input type="hidden" name="order_id" id="order_id" value="{$order.order_id}" />
+        </td>
+    </tr>
+    <tr id="fuwu_goods" style="display:none">
+    <td><div align="right"></div>
+      <div align="right"><strong>填寫服務信息：</strong> </div></td>
+    <td colspan="5">
+      <select name="fuwu_goods_id">
+      {foreach from=$fuwu_list item = fu }
+      {if $fu.goods_number > $fu.use_number}
+      <option value="{$fu.rec_id}">{$fu.goods_name}</option>
+      {/if}
+      {/foreach}
+      </select>
+      服務員：
+      {foreach from=$waiter_list key=key item=waiter}
+     <input id="user_fuwu" name="user_fuwu[]" type="checkbox" value="{$waiter.user_id}" />{$waiter.user_name}
+      {/foreach}
+   全選<input id="qxareaid_online" name="qxareaid_online" type="checkbox" onclick="handlePromote3(this.checked);">
+     
+      時間：<input name="date" type="text" id="date" size="12" value='' readonly="readonly" /><input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('date', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>
+      <input type="submit" name="use_one"  value="使用一次" class="button"/>
+    </td>
+    </tr>
+    <tr id="fuwu_goods_note" style="display:none">
+    <td><div align="right"></div>
+      <div align="right"><strong>备注：</strong> </div></td>
+      <td colspan="5"><textarea name="action_note" cols="80" rows="3"></textarea></td>
+    </tr>
+    
+    <tr id="tufuwu_goods" style="display:none">
+    <td><div align="right"></div>
+      <div align="right"><strong>选择退货商品：</strong> </div></td>
+    <td colspan="5">
+      <select name="tufuwu_goods_id" id="tufuwu_goods_id">
+      {foreach from=$tu_fuwu item = fu }
+      <option value="{$fu.rec_id}">{$fu.goods_name}</option>
+      {/foreach}
+      </select>
+      <input type="button" name="use_one" value="退货" class="button" onclick="tu_user();"/>
+    </td>
+    </tr>
+  <tr>
+    <th>{$lang.action_user}</th>
+    <th>商品貨號</th>
+    <th>{$lang.action_time}</th>
+    <th>服務員</th>
+    <th>使用時間</th>
+    <th>{$lang.action_note}</th>
+  </tr>
+  {foreach from=$action_list item=action}
+  <tr>
+    <td><div align="center">{$action.action_user}({$areaname})</div></td>
+    <td><div align="center">{$action.goods_sn}</div></td>
+    <td><div align="center">{$action.action_time}</div></td>
+    <td><div align="center">{$action.user_name}</div></td>
+    <td><div align="center">{$action.use_time}</div></td>
+    <td>{$action.beizu|nl2br}</td>
+  </tr>
+  {/foreach}
+</table>
+</div>
+</form>
+{else}
+
+{/if}
+{literal}
+<script language="JavaScript">
+{/literal}
+  var oldAgencyId = {$order.agency_id|default:0};
+{literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+  
+  function show_fuwu(){
+	  if(document.getElementById('fuwu_goods').style.display == 'none'){
+		  document.getElementById('fuwu_goods').style.display = '';
+		  document.getElementById('fuwu_goods_note').style.display = '';
+		  document.getElementById('confirm').value = '取消';
+	  }else{
+		  document.getElementById('fuwu_goods').style.display = 'none';
+		  document.getElementById('fuwu_goods_note').style.display = 'none';
+		  document.getElementById('confirm').value = '使用';
+	  }
+  }
+   function show_tufuwu(){
+	  if(document.getElementById('tufuwu_goods').style.display == 'none'){
+		  document.getElementById('tufuwu_goods').style.display = '';
+		  document.getElementById('tuconfirm').value = '取消';
+	  }else{
+		  document.getElementById('tufuwu_goods').style.display = 'none';
+		  document.getElementById('tuconfirm').value = '退货';
+	  }
+  }
+  
+  function tu_user(){
+	  var areaid = document.getElementById('areaid').value;
+	  var order_id = document.getElementById('order_id').value;
+	  var tufuwu_goods = document.getElementById('tufuwu_goods_id').value;
+
+	  window.location.href="fuwuorder.php?act=tu_fuwu&areaid="+areaid+"&order_id="+order_id+"&tufuwu_goods="+tufuwu_goods;
+  }
+
+  function checkpaynum()
+  {
+	  var user_fuwu = document.getElementById('user_fuwu').value;
+	  var date = document.getElementById('date').value;
+	  if(user_fuwu.length == 0)
+		  {
+		  	alert('請填寫服務員');
+		  	return false;
+		  }
+	   if(date.length == 0)
+		  {
+		  	alert('時間不能爲空');
+		  	return false;
+		  }
+	  return true;
+  }
+  
+  function handlePromote3(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('user_fuwu[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('user_fuwu[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+  
+  /**
+   * 把订单指派给某办事处
+   * @param int agencyId
+   */
+  function assignTo(agencyId)
+  {
+    if (agencyId == 0)
+    {
+      alert(pls_select_agency);
+      return false;
+    }
+    if (oldAgencyId != 0 && agencyId == oldAgencyId)
+    {
+      alert(pls_select_other_agency);
+      return false;
+    }
+    return true;
+  }
+  
+  function chang_rate(){
+	  var rate = document.getElementById('rate_id').value;
+	  
+	  var callback = function(res)
+     {
+      if (res.error > 0)
+      {
+        alert(res.message);
+      }
+      else
+      {
+		  document.getElementById('arealist').innerHTML = res.content.selects;
+      }
+	 }
+	 Ajax.call('order.php?is_ajax=1&act=chang_area', "rate=" + rate, callback, "GET", "JSON");
+  }
+</script>
+{/literal}
+
+{include file="pagefooter.htm"}

@@ -1,0 +1,93 @@
+<!-- QUNMARA 三欄式推廣活動展示區塊 -->
+<link rel="stylesheet" href="/themes/new_chaoliu/css/promo-shared.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+<style>
+  .promo-wrapper {
+    background-color: #f7ece8;
+    padding: 20px 0;
+  }
+  .index-promo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0px;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 5%;
+  }
+
+  .promo-col {
+    width: 100%;
+    max-width: 100%;
+  }
+@media (min-width: 768px) {
+   .promo-col {
+      width: 32% !important;
+    }
+  }
+ @media (min-width: 480px) {
+   .promo-col {
+      width: 50%;
+    }
+  }
+</style>
+
+
+
+
+<div class="promo-wrapper">
+  <div class="index-promo-row">
+
+    <!-- 捆綁優惠 -->
+    <div class="promo-col">
+      <!--{if $bundle_list|@count > 0}-->
+        <!--{include file="library/index_promo_bundle_shared.lbi"}-->
+      <!--{else}-->
+        <!--{include file="library/index_fallback_best_carousel_optimized.lbi"}-->
+      <!--{/if}-->
+    </div>
+
+    <!-- 件數優惠 -->
+    <div class="promo-col">
+      <!--{if $volume_goods_list|@count > 0}-->
+        <!--{include file="library/index_promo_quantity_shared.lbi"}-->
+      <!--{else}-->
+        <!--{include file="library/index_fallback_hot_carousel_optimized.lbi"}-->
+      <!--{/if}-->
+    </div>
+
+    <!-- 限時特價 -->
+    <div class="promo-col">
+      <!--{if $promotion_goods_list|@count > 0}-->
+        <!--{include file="library/index_promo_limited_shared.lbi"}-->
+      <!--{else}-->
+        <!--{include file="library/index_fallback_new_carousel_optimized.lbi"}-->
+      <!--{/if}-->
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  ['.bundle-swiper', '.quantity-swiper', '.limited-swiper',
+   '.best-product-swiper', '.hot-product-swiper', '.new-product-swiper'
+  ].forEach(function(cls) {
+    if (document.querySelector(cls)) {
+      new Swiper(cls, {
+        spaceBetween: 12,
+        loop: true,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false
+        },
+        breakpoints: {
+          0: { slidesPerView: 'auto', freeMode: true },
+          768: { slidesPerView: 1, freeMode: false }
+        }
+      });
+    }
+  });
+</script>
+

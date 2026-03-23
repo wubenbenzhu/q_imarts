@@ -1,0 +1,321 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Keywords" content="{$keywords}" />
+<meta name="Description" content="{$description}" />
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>{$page_title}</title>
+<!-- TemplateEndEditable --><!-- TemplateBeginEditable name="head" --><!-- TemplateEndEditable -->
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="icon" href="animated_favicon.gif" type="image/gif" />
+<link href="{$ecs_css_path}" rel="stylesheet" type="text/css" />
+{* 包含脚本文件 *}
+{insert_scripts files='json2.js,common.js,compare.js'}
+</head>
+<body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<div id="category">
+  <div id="cate_align">
+    <div id="index_left">
+      <div id="index_lclass">
+        <!-- #BeginLibraryItem "/library/category_tree_icg.lbi" -->
+        <!-- #EndLibraryItem -->
+      </div>
+      <div id="cate_history">
+        <!-- #BeginLibraryItem "/library/history.lbi" -->
+	<!-- #EndLibraryItem -->
+      </div>
+    </div>
+  <!--right start-->
+  <div class="AreaR">
+  
+ <div id="ur_here">
+  <!-- #BeginLibraryItem "/library/ur_here.lbi" --><!-- #EndLibraryItem -->
+ </div>
+    <div class="box">
+     <div class="box_1">
+      <h3><span>{$brand.brand_name}</span></h3>
+      <div class="boxCenterList">
+        <table width="100%" border="0" cellpadding="5" cellspacing="1" bgcolor="#dddddd">
+        <tr>
+          <td bgcolor="#ffffff" width="200" align="center" valign="middle">
+          <div style="width:200px; overflow:hidden;">
+          <!-- {if $brand.brand_logo} -->
+            <img src="/data/brandlogo/{$brand.brand_logo}" />
+            <!-- {/if} -->
+          </div>
+          </td>
+          <td bgcolor="#ffffff">
+          {$brand.brand_desc|nl2br}<br />
+            <!-- {if $brand.site_url} -->
+            {$lang.official_site} <a href="{$brand.site_url}" target="_blank" class="f6">{$brand.site_url}</a><br />
+            <!-- {/if} -->
+            {$lang.brand_category}<br />
+            <div class="brandCategoryA">
+              <!-- {foreach from=$brand_cat_list item=cat} -->
+            <a href="{$cat.url}" class="f6">{$cat.cat_name|escape:html} {if $cat.goods_count}({$cat.goods_count}){/if}</a>
+              <!-- {/foreach} -->
+            </div>  
+         </td>
+        </tr>
+      </table>
+      </div>
+     </div>
+    </div>
+    <div class="blank5"></div>
+  
+   <!-- TemplateBeginEditable name="右边区域" -->
+<!-- TemplateEndEditable -->
+<div id="cate_goods">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<div class="box">
+ <div class="box_1" style="border:#FFF;">
+ <!--{if $goods_hot}-->
+<div class="clearfix_center">
+                    	<div class="jcarousel" >
+                    		<ul class="bxslider bxsliderNew">
+                            <!--{foreach from=$goods_hot item=goods name=name}-->
+                                <!--{if $smarty.foreach.name.iteration eq 1}-->
+                                <li>
+                               <!--{elseif $smarty.foreach.name.iteration % 4 eq 1}-->
+                                <li>
+                                <!--{/if}-->
+                    				<div class="SingleProductItem width187-vertical">
+                    					<div class="GOOD-img">
+                    						<div class="imgSrc">
+                                            <a href="{$goods.url}">
+     <!-- {if $goods.is_book} -->
+   <div style="position:absolute; z-index:71;"> 
+   <img src="/images/navis.png" width="40" /> </div>
+<!-- {/if} -->
+<!-- {if $goods.is_group} -->
+   <div  style="position:absolute; z-index:71;"> 
+   <img src="/images/navi.png" width="40" /> </div>
+   <!-- {/if} -->
+   <!-- {if $goods.is_rank} -->
+   <div style="position:absolute; z-index:71; margin-left:50px;margin-top:-5px;"> <img src="/images/navish.png" width="40" /> </div>
+<!-- {/if} -->
+   <!--{if $goods.volume_price_list} 多件优惠标记-->
+    <div  style="position:absolute; z-index:71; margin-left:30px; margin-top:30px;"> <img src="/images/navs.png" width="60" /> </div>
+<!--{/if}-->
+      <!-- {if $goods.is_shipping} -->
+   <div style="position:absolute; z-index:71; margin-left:30px;margin-top:40px;"> <img src="/images/shipping.png" /> </div>
+   <!-- {/if} -->
+                    							
+                    								<img width="90" img src="/{$goods.goods_thumb}">
+                    							</a>
+                    						</div>
+                    						<div class="garend">	
+                    							<a href="{$goods.url}">
+                    								<font class="Gd-name">{$goods.goods_name}</font>
+                    							</a>
+                                             </div>
+                    							<div style="margin:10px 0"></div>
+                    							<div class="price_rows">
+                    								<a href="{$goods.url}">
+                    									<span class="our_prices">
+                    										<font class="span2"> <!--{if $goods.promote_price neq "" } -->{$goods.promote_price}<!--{else}-->{$goods.shop_price}<!--{/if}--></font>
+                    									</span>
+                    								</a>
+                    							</div>
+                    						
+                    					</div>
+                    				</div>
+                                 <!--{if $smarty.foreach.name.iteration % 4 eq 0}-->
+                    				<div class="clearfix"></div>
+                    			</li>
+                                <!--{elseif $smarty.foreach.name.last eq 1}-->
+                                <div class="clearfix"></div>
+                    			</li>
+                                <!--{/if}-->
+                                <!--{/foreach}-->
+                            </ul>
+                        </div>
+                    </div>
+<!--{/if}-->
+<!--{if $goods_best}-->
+<div class="GetCategoryThreeProducts">
+                    	<div class="jcarouse2" >
+                    		<ul class="bxslider bxsliderNew">
+                            <!--{foreach from=$goods_best item=goods name=name}-->
+                                <!--{if $smarty.foreach.name.iteration eq 1}-->
+                                <li>
+                               <!--{elseif $smarty.foreach.name.iteration % 4 eq 1}-->
+                                <li>
+                                <!--{/if}-->
+                    				<div class="SingleProductItemes width250-vertical SingleProductItemCount0">
+                    					<div class="GOOD-img">
+                    						<div class="imgSrce">
+                                            <a href="{$goods.url}">
+                 <!-- {if $goods.is_book} -->
+   <div style="position:absolute; z-index:71;"> 
+   <img src="/images/navis.png"/> </div>
+<!-- {/if} -->
+<!-- {if $goods.is_group} -->
+   <div  style="position:absolute; z-index:71;"> 
+   <img src="/images/navi.png"/> </div>
+   <!-- {/if} -->
+   <!-- {if $goods.is_rank} -->
+   <div style="position:absolute; z-index:71; margin-left:100px;margin-top:-5px;"> <img src="/images/navish.png" /> </div>
+<!-- {/if} -->
+   <!--{if $goods.volume_price_list} 多件优惠标记-->
+    <div  style="position:absolute; z-index:71; margin-left:50px; margin-top:50px;"> <img src="/images/navs.png" /> </div>
+<!--{/if}-->
+      <!-- {if $goods.is_shipping} -->
+   <div style="position:absolute; z-index:71; margin-left:90px;margin-top:100px;"> <img src="/images/shipping.png" /> </div>
+   <!-- {/if} -->
+                    							                    								<img width="150" img src="/{$goods.goods_thumb}">
+                    							</a>
+                    						</div>
+                                            <div class="productName_row" style="width:150px; font-weight:bold;">
+                    				<a href="{$goods.url}">
+                    					<font class="GOOD-NM">{$goods.goods_name}</font>
+                    				</a>
+                    			</div>
+                                <div class="GOOD-SMS" style="height:75px; overflow:hidden; width:150px;">
+                    				{$goods.goods_brief}
+                    			</div>
+                                <div class="price_row" style="width:150px;">
+                    				<a href="{$goods.url}">
+                    					<span class="rrp_span">
+                    						<font class="rrp">售價：</font>
+                    					</span>
+                    					<span class="our_price">
+                    						<font class="span2"><!--{if $goods.promote_price neq "" } -->{$goods.promote_price}<!--{else}-->{$goods.shop_price}<!--{/if}--></font>
+                    					</span>
+                    				</a>
+                    			</div>
+                    						
+                    					</div>
+                    				</div>
+                                 <!--{if $smarty.foreach.name.iteration % 4 eq 0}-->
+                    				<div class="clearfix"></div>
+                    			</li>
+                                <!--{elseif $smarty.foreach.name.last eq 1}-->
+                                <div class="clearfix"></div>
+                    			</li>
+                                <!--{/if}-->
+                                <!--{/foreach}-->
+                            </ul>
+                        </div>
+                    </div>
+<!--{/if}-->
+    <!-- {if $category > 0} -->
+  <form name="compareForm" action="compare.php" method="post" onSubmit="return compareGoods(this);">
+    <!-- {/if} -->
+    <div class="centerPadd">
+    <div class="clearfix goodsBox" style="border:none;">
+    <!--{foreach from=$goods_list item=goods}-->
+    <!-- {if $goods.goods_id} -->
+    <div class="SingleProductItem width187-verticales">
+                    		<div class="GOOD-imges">
+                    			<div class="imgSrces">
+                                <a href="{$goods.url}">
+                      <!-- {if $goods.is_book} -->
+   <div style="position:absolute; z-index:71;"> 
+   <img src="/images/navis.png"/> </div>
+<!-- {/if} -->
+<!-- {if $goods.is_group} -->
+   <div  style="position:absolute; z-index:71;"> 
+   <img src="/images/navi.png"/> </div>
+   <!-- {/if} -->
+   <!-- {if $goods.is_rank} -->
+   <div style="position:absolute; z-index:71; margin-left:100px;margin-top:-5px;"> <img src="/images/navish.png" /> </div>
+<!-- {/if} -->
+   <!--{if $goods.volume_price_list} 多件优惠标记-->
+    <div  style="position:absolute; z-index:71; margin-left:50px; margin-top:50px;"> <img src="/images/navs.png" /> </div>
+<!--{/if}-->
+      <!-- {if $goods.is_shipping} -->
+   <div style="position:absolute; z-index:71; margin-left:90px;margin-top:100px;"> <img src="/images/shipping.png" /> </div>
+   <!-- {/if} -->
+                    				<img width="150" src="/{$goods.goods_thumb}"></a>
+                    			</div>
+                    			
+                    			<div class="productName_row" style="width:150px; font-weight:bold;">
+                    				<font class="alin"><a href="{$goods.url}"> {$goods.goods_name}</a></font>
+                    			</div>
+                                <div class="GOOD-SMS" style="height:45px; overflow:hidden;">
+                                    {$goods.goods_brief}
+                                </div>
+                    			<div class="prices_box">
+                    			    <div class="price_row1">
+                    				    <span class="rrp_span">
+                    					    <font class="rrp">售價：</font>
+                    				    </span>
+                    				    <span class="our_price">
+                    					    <font class="span2"> {$goods.market_price}</font>
+                    				    </span>
+                    			    </div>
+                    		        <div class="price_row1">
+                    				    <span class="rrp_span"> 
+                    					    <font class="rrp">本店售價：</font>
+                    				    </span>
+                    				    <span class="our_price">
+                    					    <font class="span2"><!--{if $goods.promote_price neq "" } -->{$goods.promote_price}<!--{else}-->{$goods.shop_price}<!--{/if}--></font>
+                    			        </span>
+                    			    </div>
+                                    <!--{if $goods.promote_vip } -->
+                    			    <div class="price_row1">
+                    			        <span class="rrp_span"> 
+                    			    	    <font class="rrp">門市VIP：</font>
+                    			        </span>
+                    			        <span class="our_price">
+                    			    	    <font class="span2">{$goods.promote_vip}</font>
+                    			        </span>
+                    			    </div>
+                                    <!--{/if}-->
+                    			</div>
+                    		</div>
+                    	</div>
+     
+    <!--{/if}-->
+    <!--{/foreach}-->
+    </div>
+    </div>
+  <!-- {if $category > 0} -->
+  </form>
+  <!-- {/if} -->
+
+ </div>
+</div>
+<div class="blank5"></div>
+<script type="Text/Javascript" language="JavaScript">
+<!--
+{literal}
+function selectPage(sel)
+{
+  sel.form.submit();
+}
+{/literal}
+//-->
+</script>
+<script type="text/javascript">
+window.onload = function()
+{
+  Compare.init();
+  fixpng();
+}
+{foreach from=$lang.compare_js item=item key=key}
+{if $key neq 'button_compare'}
+var {$key} = "{$item}";
+{else}
+var button_compare = '';
+{/if}
+{/foreach}
+var compare_no_goods = "{$lang.compare_no_goods}";
+var btn_buy = "{$lang.btn_buy}";
+var is_cancel = "{$lang.is_cancel}";
+var select_spe = "{$lang.select_spe}";
+</script>
+  <!-- #BeginLibraryItem "/library/pages.lbi" --><!-- #EndLibraryItem -->
+</div>
+
+
+  </div>  
+  <!--right end-->
+  </div>
+</div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+		<meta name="format-detection" content="telephone=no">
+			
+		
+		<title>{$page_title}</title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<div class="user-order-list">
+					<div class="title">待付款 ({$record_count_pay})</div>
+					<!--{foreach from=$orders item=item}-->
+					<div  class="user-order-box">
+						<div class="item">訂單號：
+							<a href="reg.php?act=order_detail&order_id={$item.order_id}&rate_id={$item.cart_rate}" target="_blank" style="color:#eb1414;">{$item.order_sn}</a>
+						</div>
+						<div class="item">訂單金額：<!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--> <span class="pull-right">數量：{$item.order_num}</span>
+						</div>
+						<div class="item">下單時間：{$item.order_time}</div>
+						<div class="item">狀態：{$item.order_status}</div>
+						{if $action_type eq 'fuwu_order'}
+                        <div class="item">使用:
+                        	{if $action_type eq 'fuwu_order'}
+                            {if $item.is_fuwu }未用{else}已用{/if}
+                            {/if}
+                        </div>
+                        {/if}
+                        <!-- {if $action_type eq 'await_shipped_x'} -->
+                        <div class="item">那個店下的單:{$item.referer}</div>
+                        <!-- {else} -->
+                        <div class="item">操作 :{$item.handler}</div>
+                        <!-- {/if} -->
+					</div>
+					<!--{/foreach}-->
+				</div>
+				{include file='foot.html'}
+				
+			</div>
+		</div>
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+
+</html>

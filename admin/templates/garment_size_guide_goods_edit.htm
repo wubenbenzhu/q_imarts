@@ -1,0 +1,59 @@
+{include file="pageheader.htm"}
+
+<div style="margin:8px 0;">
+  <a href="garment_size_guide.php?act=list_goods" class="action-link">&laquo; {$lang.garment_size_guide_goods_list}</a>
+</div>
+
+<form method="post" action="{$form_action}" name="theForm">
+  <table width="100%" cellspacing="1" cellpadding="3">
+    <tr>
+      <td class="label">{$lang.garment_size_guide_goods_col_id}</td>
+      <td>{$g.goods_id} — {$g.goods_name|escape}（{$g.goods_sn|escape}）</td>
+    </tr>
+    <tr>
+      <td class="label">{$lang.garment_size_guide_col_type_name}</td>
+      <td>{if $gt.cat_name}{$gt.cat_name|escape}{else}-{/if}</td>
+    </tr>
+    <tr>
+      <td class="label" colspan="2" style="background:#f5f0ec;">
+        <strong>{$lang.garment_size_guide_goods_merge_hint}</strong>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">{$lang.garment_size_guide_col_code}</td>
+      <td>
+        <input type="text" name="type_code" value="{$guide.type_code|escape}" size="32" maxlength="32" />
+      </td>
+    </tr>
+    <tr>
+      <td class="label">{$lang.garment_size_guide_col_title}</td>
+      <td><input type="text" name="title" value="{$guide.title|escape}" size="80" maxlength="255" style="width:90%" /></td>
+    </tr>
+    <tr>
+      <td class="label" valign="top">{$lang.garment_size_guide_reference_html}</td>
+      <td>
+        <textarea name="reference_html" rows="12" style="width:95%">{$guide.reference_html|escape}</textarea>
+      </td>
+    </tr>
+    <tr>
+      <td class="label" valign="top">{$lang.garment_size_guide_recommend_json}</td>
+      <td>
+        <textarea name="recommend_json" rows="14" style="width:95%;font-family:monospace;font-size:12px;">{$guide.recommend_json|escape}</textarea>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>
+        <input type="submit" value="{$lang.button_submit}" class="button" />
+        <input type="hidden" name="goods_id" value="{$guide.goods_id}" />
+        <input type="button" value="{$lang.garment_size_guide_clear_btn}" class="button" onclick="if(confirm('確定清除本商品覆寫？將恢復為該商品類型之預設。'))location.href='garment_size_guide.php?act=clear_goods&goods_id={$guide.goods_id}';" />
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td class="notice">{$lang.garment_size_guide_goods_empty_hint}</td>
+    </tr>
+  </table>
+</form>
+
+{include file="pagefooter.htm"}

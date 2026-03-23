@@ -1,0 +1,125 @@
+ <!-- 📦 category.lbi -->
+<div class="max-w-[1280px] mx-auto px-2">
+  <div id="product-grid" class="grid gap-0 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+    <!-- 商品卡片將由 JS 載入插入，初始由 category.php 載入 12 件 -->
+    <!--{foreach from=$goods_list item=goods}-->
+    {include file="library/goods_card.lbi"}
+    <!--{/foreach}-->
+  </div>
+
+  <!-- 🔘 查看更多按鈕 -->
+  <div class="text-center mt-6">
+    <button id="load-more-btn" class="bg-[#a86f52] text-white font-bold py-2 px-6 rounded-full text-sm hover:bg-[#935d44] transition">
+      查看更多
+    </button>
+  </div>
+</div>
+
+<script>
+  // 分頁狀態管理
+  let currentPage = 1;
+  let loading = false;
+  let hasMore = true;
+  let retryCount = 0;
+  const maxRetries = 3;
+  
+  // 獲取DOM元素
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const productGrid = document.getElementById('product-grid');
+  
+  // 獲取當前分類ID（假設URL參數係id）
+  function getCategoryId() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('id') || 0;
+  }
+  
+  // 加載商品嘅核心函數
+  async function loadMoreProducts() {
+    if (loading || !hasMore) return;
+    
+    loading = true;
+    const originalText = loadMoreBtn.textContent;
+    loadMoreBtn.textContent = '加載中...';
+    loadMoreBtn.disabled = true;
+    
+    try {
+      currentPage++;
+      
+      // 構建請求URL
+      const params = new URLSearchParams({
+        ajax: 1,
+        page: currentPage,
+        id: getCategoryId()
+      });
+      
+      const response = await fetch(`category.php?${params.toString()}`);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const html = await response.text();
+      
+      // 檢查係咪冇更多商品
+      if (!html || html.trim() === '' || html.includes('no-more-products')) {
+        hasMore = false;
+        loadMoreBtn.remove();
+      } else {
+        productGrid.insertAdjacentHTML('beforeend', html);
+        retryCount = 0; // 成功時重置重試計數
+      }
+    } catch (error) {
+      console.error('載入商品失敗:', error);
+      
+      // 錯誤處理
+      loadMoreBtn.textContent = '載入失敗，點擊重試';
+      loadMoreBtn.classList.add('bg-red-500');
+      
+      // 重試機制
+      if (retryCount < maxRetries) {
+        retryCount++;
+        setTimeout(() => {
+          loadMoreBtn.textContent = originalText;
+          loadMoreBtn.classList.remove('bg-red-500');
+        }, 2000);
+      } else {
+        loadMoreBtn.textContent = '已達重試上限';
+        loadMoreBtn.disabled = true;
+      }
+    } finally {
+      loading = false;
+      loadMoreBtn.disabled = false;
+    }
+  }
+  
+  // 點擊按鈕事件
+  loadMoreBtn?.addEventListener('click', function() {
+    const now = Date.now();
+    if (now - (this.lastClickTime || 0) < 1000) return;
+    this.lastClickTime = now;
+    loadMoreProducts();
+  });
+  
+  // 滾動自動加載（移動端優化）
+  let scrollTimeout;
+  window.addEventListener('scroll', function() {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      if (
+        !loading && 
+        hasMore && 
+        loadMoreBtn.isConnected &&
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 500
+      ) {
+        loadMoreProducts();
+      }
+    }, 200);
+  });
+  
+  // 初始加載後檢查係咪需要顯示按鈕
+  window.addEventListener('DOMContentLoaded', () => {
+    if (productGrid.children.length < 12) {
+      loadMoreBtn.remove();
+    }
+  });
+</script>

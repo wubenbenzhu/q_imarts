@@ -1,0 +1,128 @@
+<!-- $Id: ads_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+<style type="text/css">
+<!--
+.thumbnail span{position:relative;z-index:0;}
+.thumbnail:hover{background-color:transparent;z-index:50;}
+.thumbnail span{}
+.thumbnail span img{border-width:0;padding:2px;position:absolute;background-color:#FFFFE0;left:-1000px;border:1px dashed gray;visibility:hidden;color:#000;text-decoration:none;padding:5px;  width: 300px;height: 300px;}
+.thumbnail:hover img{visibility:visible;top:-30px;left:0px;}
+p{margin-top:200px}
+-->
+</style>
+{if $full_page}
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<div class="form-div">
+<form action="javascript:searchAd()" method="get" name="searchForm">
+<img src="images/icon_search.gif" width="26" height="22" border="0" alt="SEARCH" />
+<select name="pid" id="pid">
+<option value="0">廣告位置(Advertising location)</option>
+{foreach from=$ad item=al}
+<option value="{$al.position_id}">{$al.position_name}</option>
+{/foreach}
+</select>
+<select name="rate_areaid" id="rate_areaid">
+<option value="0">地區(Area)</option>
+{foreach from=$areaname_online item=area}
+<option value="{$area.area_exchange_rate_id}">{$area.area_name}</option>
+{/foreach}
+</select>
+<select name="select_type" id="select_type">
+<option value="0">篩選條件</option>
+<option value="start_time">開始日期</option>
+<option value="end_time">結束日期</option>
+<option value="click_count">點擊次數</option>
+<option value="media_type">媒介類型</option>
+<option value="sort_order">排序</option>
+</select>
+<input type="submit" value="{$lang.button_search}(search)" class="button" />
+</form>
+</div>
+
+<form method="post" action="" name="listForm">
+<!-- start ads list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>{$lang.ad_name}{$sort_ad_name}</th>
+    <th>英文名称<br/>(English Advertisement name)</th>
+    <th>{$lang.position_id}{$sort_position_id}</th>
+    <th>{$lang.media_type}{$sort_media_type}</th>
+    <th>{$lang.start_date}{$sort_start_date}</th>
+    <th>{$lang.end_date}{$sort_end_date}</th>
+    <th>{$lang.click_count}{$sort_click_count}</th>
+    <th>online顯示地區<br/>(Online display area)</th>
+    <th>排序<br/>(order)</th>
+    <th>高度设置<br/>(Height setting)</th>
+    <th>{$lang.ads_stats}</th>
+    <th>{$lang.handler}<br/>(operation)</th>
+  </tr>
+  {foreach from=$ads_list item=list}
+  <tr>
+    <td class="first-cell">
+    <span onclick="javascript:listTable.edit(this, 'edit_ad_name', {$list.ad_id})">
+    <a class="thumbnail" href="#">
+    {$list.ad_name|escape:html}
+    {if $list.media_type !=2}<span><img src="../data/afficheimg/{$list.ad_code}"  /></span>{/if}</a>
+    </span>
+    </td>
+     <td align="left"><span>{$list.ad_name_en|escape:html}</span></td>
+    <td align="left"><span>{if $list.position_id eq 0}{$lang.outside_posit}{else}{$list.position_name}{/if}</span>
+    </td>
+    <td align="left"><span>{$list.type}</span></td>
+    <td align="center"><span>{$list.start_date}</span></td>
+    <td align="center"><span>{$list.end_date}</span></td>
+    <td align="right"><span>{$list.click_count}</span></td>
+    <td align="center">{$list.rate}</td>
+    <td align="center"><span onclick="listTable.edit(this, 'edit_sort_order', {$list.ad_id})">{$list.sort_order}</span></td>
+    <td align="center">{$list.heights}</td>
+    <td align="right"><span>{$list.ad_stats}</span></td>
+    <td align="right"><span>
+      {if $list.position_id eq 0}
+      <a href="ads.php?act=add_js&type={$list.media_type}&id={$list.ad_id}" title="{$lang.add_js_code}"><img src="images/icon_js.gif" border="0" height="16" width="16" /></a>
+      {/if}
+      <a href="ads.php?act=edit&id={$list.ad_id}" title="{$lang.edit}"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+      <a href="javascript:;" onclick="listTable.remove({$list.ad_id}, '{$lang.drop_confirm}')" title="{$lang.remove}"><img src="images/icon_drop.gif" border="0" height="16" width="16" /></a></span>
+    </td>
+  </tr>
+  {foreachelse}
+    <tr><td class="no-records" colspan="10">{$lang.no_ads}</td></tr>
+  {/foreach}
+  <tr>
+    <td align="right" nowrap="true" colspan="10">{include file="page.htm"}</td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+<!-- end ad_position list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    //startCheckOrder();
+  }
+  function searchAd(){
+	  listTable.filter['pid'] = document.forms['searchForm'].elements['pid'].value;
+	  listTable.filter['rate_areaid'] = document.forms['searchForm'].elements['rate_areaid'].value;
+	  listTable.filter['select_type'] = document.forms['searchForm'].elements['select_type'].value;
+	  listTable.filter.page = 1;
+      listTable.loadList();
+  }
+  {/literal}
+</script>
+{include file="pagefooter.htm"}
+{/if}

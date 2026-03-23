@@ -1,0 +1,65 @@
+<!-- $Id: shipping_area_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{if $full_page}
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<!-- start shipping area list -->
+<form method="post" action="shipping_area.php" name="listForm" onsubmit="return confirm('{$lang.remove_confirm}')">
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellspacing='1' cellpadding='3' id='listTable'>
+  <tr>
+    <th><input type="checkbox" onclick="listTable.selectAll(this, 'currency_list')" />{$lang.record_id}</th>
+    <th>地區</th>
+    <th>货币名称</th>
+    <th>匯率<span style="color:red">(直接點擊數字編輯)[列子：1是葡幣，港幣則填寫1.04，1港幣兌換1.04葡幣]</span>  </th>
+   <th></th>
+  </tr>
+
+  {foreach from=$currency_list item=currency_list}
+  <tr>
+    <td>
+     <input type="checkbox" name="currency_list" value="{$id}" />{$currency_list.currencyid} {if $currency_list.moren eq 1}<span style="color:red">(默認)</span>{/if}
+    </td>
+    <td class="first-cell">
+     {$currency_list.area_name}
+    </td>
+    <td class="first-cell">
+    1{$currency_list.currencyName} 兌換多少{$mr_areaname}
+    </td>
+    <td> {if $currency_list.moren eq 1}
+    {$currency_list.huili}{else}<span onclick="listTable.edit(this, 'edit_area_hll', '{$currency_list.currencyid}_{$id}'); return false;">
+    {$currency_list.huili}</span>{/if}  </td>
+    
+  </tr>
+  {/foreach}
+
+
+</table>
+
+{if $full_page}
+</div>
+</form>
+<!-- end shipping area list -->
+{literal}
+<script language="JavaScript">
+<!--
+
+onload = function()
+{
+  // 开始检查订单
+  startCheckOrder();
+}
+
+//-->
+
+
+function edit_huili(id,cid)
+{
+	
+}
+</script>
+{/literal}
+{include file="pagefooter.htm"}
+{/if}

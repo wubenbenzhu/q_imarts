@@ -1,0 +1,54 @@
+<!-- Footer -->
+<section class="footer_list">
+ <div class="container">
+  <h2 class="footer-title "><img src="themes/new_chaoliu/img/logos1.png" class="monaka-logo-dark"></h2>
+  <div class="footer-grid">
+  <!-- {foreach from=$helps item=help_cat name=name} -->
+          <div class="footer_sections">
+          <p class="heading is-7" data-test="lblTitele_Footerbar">{$help_cat.cat_name}</p>
+          <ul class="links-list">
+		   <!-- {foreach from=$help_cat.article item=item} -->
+                <li class="">
+			        <a href="{$item.url}" class="link footer_navigation">{$item.short_title}</a>
+		        </li>
+			 <!-- {/foreach} -->
+          </ul>
+         </div>
+  <!-- {/foreach} -->
+ 
+       
+         
+        
+         
+         
+        
+         
+       
+
+         
+         
+         
+  </div>
+  
+  
+  <div class="footerbottom-grid footerLast_container mt_20">
+          <div class="footer__language col-24 col-m-12 " role="listitem">
+             <div class="control is-horizontal" data-test="lblLanguage_Footerbar">
+                <div class="control-label">
+                  <p class="change-language-label" lang="en">Copyright ©2018 QUNMARY</p>
+                </div>
+             </div>
+          </div>
+
+          <div class="footer__end-links  is-light" role="listitem">
+            <img src="{$ecs_html_path}/img/icon/icon-wechat.png"/>
+            <img src="{$ecs_html_path}/img/icon/icon-facebook.png"/>
+            <img src="{$ecs_html_path}/img/icon/icon-instagram.png"/>
+          </div>
+   </div>
+        
+        
+        
+ </div>
+</section>
+<!--footer-->

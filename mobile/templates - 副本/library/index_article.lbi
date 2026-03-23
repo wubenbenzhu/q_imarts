@@ -1,0 +1,4 @@
+<div class="article-content">
+	<div class="title">{$info.title}</div>
+	<div class="text">{$info.content}</div>
+</div>

@@ -1,0 +1,90 @@
+<?php
+define('IN_ECS', true);
+
+require(dirname(__FILE__) . '/includes/init.php');
+require_once(dirname(__FILE__) . '/includes/lib_slug.php');
+
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+$path = trim($path, '/');
+
+// 去掉可能的 .html
+$path = preg_replace('/\.html$/', '', $path);
+
+/**
+ * 支援：
+ * /product/{slug}
+ * /guide/{slug}
+ * /category/{slug}
+ /activity/{slug}
+ /topics/{slug}
+ * /brand/{slug}  (可先只做 404 或跳到品牌頁)
+ */
+
+if (preg_match('#^product/([a-z0-9\-]+)$#', $path, $m)) {
+    // 修复：使用 mysqli_real_escape_string 替代已废弃的函数
+    $slug = mysqli_real_escape_string($db->link_id, $m[1]);
+    $id = $db->getOne("SELECT goods_id FROM ecs_goods WHERE slug='$slug' LIMIT 1");
+    if ($id) {
+        $_GET['id'] = intval($id);
+		$_REQUEST['id'] = $_GET['id']; // 显式设置 REQUEST
+        require(dirname(__FILE__) . '/goods.php');
+        exit;
+    }
+}
+elseif (preg_match('#^guide/([a-z0-9\-]+)$#', $path, $m)) {
+    // 修复：使用 mysqli_real_escape_string 替代已废弃的函数
+    $slug = mysqli_real_escape_string($db->link_id, $m[1]);
+    $id = $db->getOne("SELECT article_id FROM ecs_article WHERE slug='$slug' LIMIT 1");
+    if ($id) {
+        $_GET['id'] = intval($id);
+		$_REQUEST['id'] = $_GET['id']; // 显式设置 REQUEST
+        require(dirname(__FILE__) . '/article.php');
+        exit;
+    }
+}
+elseif (preg_match('#^category/([a-z0-9\-]+)$#', $path, $m)) {
+    // 修复：使用 mysqli_real_escape_string 替代已废弃的函数
+    $slug = mysqli_real_escape_string($db->link_id, $m[1]);
+    $id = $db->getOne("SELECT cat_id FROM ecs_category WHERE slug='$slug' LIMIT 1");
+    if ($id) {
+        $_GET['id'] = intval($id);
+		$_REQUEST['id'] = $_GET['id']; // 显式设置 REQUEST
+        require(dirname(__FILE__) . '/category.php');
+        exit;
+    }
+}
+elseif (preg_match('#^topics/([a-z0-9\-]+)$#', $path, $m)) {
+    // 修复：使用 mysqli_real_escape_string 替代已废弃的函数
+    $slug = mysqli_real_escape_string($db->link_id, $m[1]);
+    $id = $db->getOne("SELECT cat_id FROM ecs_article_cat WHERE slug='$slug' LIMIT 1");
+    if ($id) {
+        $_GET['id'] = intval($id);
+		$_REQUEST['id'] = $_GET['id']; // 显式设置 REQUEST
+        require(dirname(__FILE__) . '/article_cat.php');
+        exit;
+    }
+}
+elseif (preg_match('#^activity/([a-z0-9\-]+)$#', $path, $m)) {
+    // 修复：使用 mysqli_real_escape_string 替代已废弃的函数
+    $slug = mysqli_real_escape_string($db->link_id, $m[1]);
+    $id = $db->getOne("SELECT act_id FROM ecs_favourable_activity WHERE slug='$slug' LIMIT 1");
+    if ($id) {
+        $_GET['id'] = intval($id);
+		$_REQUEST['id'] = $_GET['id']; // 显式设置 REQUEST
+		$_REQUEST['step'] = 'show_goods';
+		$_GET['step'] = 'show_goods';
+        require(dirname(__FILE__) . '/activity_son.php');
+        exit;
+    }
+}
+elseif (preg_match('#^brand/([a-z0-9\-]+)$#', $path, $m)) {
+    // 你之後可以做 brand page；暫時可導去 /category/ 或 CMS 頁
+    // 暫時：404（避免誤導）
+}
+
+/* 404 */
+header("HTTP/1.0 404 Not Found");
+echo "404 Not Found";
+exit;
+?>

@@ -1,0 +1,62 @@
+<!-- QUNMARA 🔥 捆綁優惠展示區塊（圖片與外框同寬版） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+<div class="bg-[#fdf4eb] py-6 px-4 rounded-xl">
+  <div class="text-[20px] font-bold text-[#c88b6e] text-center mb-4">🔥 {$lang.kbyh}</div>
+
+  <div class="swiper bundle-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$bundle_list item=bundle}-->
+      <div class="swiper-slide w-[85%] sm:w-[250px]">
+        <div class="bg-[#fdf4eb] rounded-xl shadow-md overflow-hidden mx-auto font-sans flex flex-col max-w-[380px] transition duration-200">
+
+          <!-- 圖片區：全寬正方形 -->
+          <a href="{$bundle.url}" class="block" title="{$bundle.name|escape}{if $bundle.keywords} - {$bundle.keywords}{/if}">
+            <img loading="lazy"
+              src="./{$bundle.goods_thumb}"
+              alt="{$bundle.name|escape}{if $bundle.keywords} - {$bundle.keywords}{/if}"
+              loading="lazy"
+              class="w-full aspect-square object-cover transition duration-300 hover:scale-105 hover:shadow-lg"
+            />
+          </a>
+
+          <!-- 文字區 -->
+          <div class="p-4 flex flex-col gap-2 text-center text-sm text-[#444]">
+            <p class="font-semibold text-base text-[#4d2c1d] truncate">{$bundle.name}</p>
+            <p class="text-xs text-gray-500 truncate">{$bundle.item_names}</p>
+            <p class="text-sm text-gray-400 line-through mt-1">{$lang.yj}：{$bundle.original_price}</p>
+            <p class="text-sm text-red-600 font-semibold">{$lang.kbj}：{$bundle.bundle_price}</p>
+            <p class="text-sm text-green-600 font-semibold">{$lang.yhjssss}：{$bundle.save_amount}</p>
+           <a href="{$bundle.url}" title="{$bundle.name|escape}{if $bundle.keywords} - {$bundle.keywords}{/if}" class="inline-block text-center bg-[#a86f52] !text-white font-bold py-2 px-5 rounded-lg text-base hover:bg-[#935d44] hover:!text-white transition">
+  {$lang.button_buy}
+</a>
+          </div>
+
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.bundle-swiper', {
+    spaceBetween: 12,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      0: {
+        slidesPerView: 'auto',
+        freeMode: false
+      },
+      768: {
+        slidesPerView: 1,
+        freeMode: false
+      }
+    }
+  });
+</script>

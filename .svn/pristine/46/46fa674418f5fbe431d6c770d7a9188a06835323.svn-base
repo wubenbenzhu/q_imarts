@@ -1,0 +1,47 @@
+
+<!-- QUNMARA 件數優惠展示區塊：index_promo_quantity.lbi -->
+<link rel="stylesheet" href="/themes/new_chaoliu/css/swiper-bundle.css" />
+<link rel="stylesheet" href="/themes/new_chaoliu/css/promo-shared.css" />
+
+<div class="promo-quantity-section">
+  <div class="quantity-title">📦 件數優惠</div>
+  <div class="swiper quantity-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$volume_goods_list item=volume}-->
+      <div class="swiper-slide">
+        <div class="quantity-content">
+          <div class="quantity-image" style="background-image: url('{$volume.goods_thumb}');"></div>
+          <div class="quantity-name">{$volume.name}</div>
+          <div class="quantity-desc">{$volume.keywords}</div>
+          <div class="quantity-original-price">原價：{$volume.shop_price}</div>
+          <div class="quantity-deal">優惠價：{$volume.volume_price}</div>
+          <div class="bundle-save">節省：{$volume.save_amount}</div>
+          <a href="goods.php?id={$volume.goods_id}" class="btn-buy">立即購買</a>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.quantity-swiper', {
+    spaceBetween: 12,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      0: {
+        slidesPerView: 'auto',
+        freeMode: true
+      },
+      768: {
+        slidesPerView: 3,
+        freeMode: false
+      }
+    }
+  });
+</script>

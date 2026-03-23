@@ -1,0 +1,195 @@
+<div class="inside-page">
+      <div class="container clearfix">
+        <div class="right-side box-w85">
+          <div class="right-content">
+          <br/>
+            <div class="mod-main" id="address-form">
+              <div class="title title-add"> {if $consignee }修改收货地址{else}新增收货地址{/if}</div>
+              <div class="boxs ">
+                <p><small class="tips">請填上你希望收貨的住址，之後會因應你的地址給你選擇最近的交收站點。 帶<em class="keynote">*</em>為必填項</small></p>
+                <div class="u-form">
+                  <div class="u-form-row">
+                    <label class="label-title">收貨人姓名：</label>
+                    <input name="consignee" type="text"  class="u-input" id="consignee_{$sn}" value="{$consignee.consignee|escape}" /><em class="keynote">*</em>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">手機：</label>
+                   <select class="address-select" id="dqcontent" name="dqcontent" {if $consignee.user_id==0}onChange="tzye(this.value)"{/if}>
+                   <option value="852" {if $dq_rate eq 4}selected{/if}>香港區</option>
+                   <option value="853" {if $dq_rate neq 4}selected{/if}>澳門區</option>
+                    <option value="86">中國大陸</option>
+                   </select> <input name="tel" type="text" class="u-input"  id="tel_{$sn}" value="{$consignee.tel|escape}" onblur="check_tel_order(this.value);" />
+                    <em class="keynote">如要配送到其他國家請直接填上當地區號加電話號碼</em>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">郵政編碼：</label>
+                    <input name="zipcode" type="text" class="u-input"  id="zipcode_{$sn}" value="{$consignee.zipcode|escape}" />
+                    <em class="keynote"></em>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">電子郵件地址：</label>
+                    <input name="email" type="text" class="u-input"  id="email_{$sn}" value="{if $consignee.email }{$consignee.email|escape} {else}{$email}{/if}" />
+                    訂單信息及跟進情況會直接發送到妳所填寫的電子郵件
+                    <em class="keynote"></em>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">配送區域：</label>
+                 	<input type="hidden" name="area_rate_id_t" value="{$area_rate_id_t}" id="area_rate_id_t"/>
+                    <input type="hidden" name="provinces_type" value="0" id="provinces_type"/>
+                    <input type="hidden" name="citiess_type" value="0" id="citiess_type"/>
+                    <input type="hidden" name="districts_type" value="0" id="districts_type"/>
+					<input type="hidden" name="online_sale_z" value="{$online_sale_z}" id="online_sale_z"/>
+                    <select name="country" class="address-select" id="selCountries_{$sn}" onchange="region.changed(this, 1, 'selProvinces_{$sn}')">
+                      <option value="0">{$lang.please_select}{$name_of_region[0]}</option>
+                      <!-- {foreach from=$country_list item=country} -->
+                     
+                      <option value="{$country.region_id}" >{$country.region_name}</option>
+                     
+                      <!-- {/foreach} -->
+                    </select>
+                    <select name="province" class="address-select" id="selProvinces_{$sn}" onchange="region.changed(this, 2, 'selCities_{$sn}')">
+                    <option value="0">{$lang.please_select}{$name_of_region[1]}</option>
+                    <!-- {foreach from=$province_list.$sn item=province} -->
+                    <option value="{$province.region_id}" {if $consignee.province eq $province.region_id}selected{/if}>{$province.region_name}</option>
+                    <!-- {/foreach} -->
+                  </select>
+                  <select name="city" class="address-select" id="selCities_{$sn}" onchange="region.changed(this, 3, 'selDistricts_{$sn}')">
+                    <option value="0">{$lang.please_select}{$name_of_region[2]}</option>
+                    <!-- {foreach from=$city_list.$sn item=city} -->
+                    <option value="{$city.region_id}" {if $consignee.city eq $city.region_id}selected{/if}>{$city.region_name}</option>
+                    <!-- {/foreach} -->
+                  </select>
+                  <select name="district" class="address-select" id="selDistricts_{$sn}" {if !$district_list.$sn}style="display:none"{/if}>
+                    <option value="0">{$lang.please_select}{$name_of_region[3]}</option>
+                    <!-- {foreach from=$district_list.$sn item=district} -->
+                    <option value="{$district.region_id}" {if $consignee.district eq $district.region_id}selected{/if}>{$district.region_name}</option>
+                    <!-- {/foreach} -->
+                  </select>
+                    <em class="keynote">*</em>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">收貨地址選擇：</label>
+                    <select name="shdz" id="shdz" onChange="dzxz()">
+                    	<option value="2" {if $address_type eq 2}selected{/if}>自己地址{$dq_rate eq}</option>
+                    	<option value="1" {if $address_type eq 1}selected{/if}>順豐站</option>
+                        <option value="3" {if $address_type eq 3}selected{/if}>智能櫃、服務中心、OK、7-11、Shell油站、紅茶館、個體商店</option>
+                     <option value="4" {if $address_type eq 4}selected{/if}{if $online_sale_z neq 0}style="display:none"{/if}>門市地址</option>
+					<option value="5" {if $address_type eq 5}selected{/if} {if $area_rate_id eq 4}style="display:none"{/if}>樂淘</option>
+					<option value="6" {if $address_type eq 6}selected{/if} {if $area_rate_id eq 4}style="display:none"{/if}>EBUY</option>
+                    </select>
+                    <em class="keynote">*</em>
+                  </div>
+                  
+                  <div class="u-form-row"  id="xxdz" {if $address_type neq 2}style="display:none"{/if}>
+                    <label class="label-title">詳細地址：</label>
+                    <input name="address" type="text" class="u-input long"  id="address_{$sn}" value="{$consignee.address|escape}" />
+                    <em class="keynote">*</em>
+                  </div>
+                  <div class="u-form-row" {if $address_type neq 1}style="display:none"{/if}  id="sfqtsss">
+                  <label class="label-title"></label>
+                  輸入站點碼查找：<input type="text" class="u-input" name="se_sff" id="se_sff" />
+                 <button type="button" class="btn" onClick="sf_finds()" id="ttt" name="tttt">查找</button>
+                  </div>
+                  <div class="u-form-row" {if $address_type neq 1}style="display:none"{/if} id="sfzqd">
+                    <label class="label-title">順豐站：</label>
+                    <span id="ds">{$ds}</span>
+                    <em class="keynote">*</em>
+                  </div>
+                  <div class="u-form-row" {if $address_type neq 3}style="display:none"{/if}  id="sfqtss">
+                  <label class="label-title"></label>
+                  輸入站點碼查找：<input type="text" class="u-input" name="se_sf" id="se_sf" />
+                 <button type="button" class="btn" onClick="sf_find()" id="ttt" name="tttt">查找</button>
+                  </div>
+                  <div class="u-form-row" {if $address_type neq 3}style="display:none"{/if}  id="sfqt">
+                  
+                    <label class="label-title">順豐自取點：</label>
+                    <span id="fds">{$fds}</span>
+                    <em class="keynote">*</em>
+                  </div>
+                  <div class="u-form-row" {if $address_type neq 4}style="display:none"{/if}  id="zqdp">
+                  
+                    <label class="label-title">取貨店鋪：</label>
+                    <span id="zqct"><select name="areaname" class="address-select" id="areaname" >
+                  
+                    <!-- {foreach from=$arealist item=area} -->
+                    <option value="{$area.areaid}" >{$area.areaname}</option>
+                    <!-- {/foreach} -->
+                  </select></span>
+                    <em class="keynote">*</em>
+                  </div>
+				  
+				  <div class="u-form-row" {if $address_type neq 5}style="display:none"{/if}  id="zqdptl">
+				  <div >
+                <div class="aomen_zhandian">
+                    <div class="letao_title">樂淘澳門站點：</div>
+                    <div><input type="text" name="letao_address_one" id="letao_address_one" class="letao_input" placeholder="請填寫你的站點！"></div>
+                    <div class="letao_flex"  style="display:none"> 
+                       <label class="label-title">樂淘：</label>
+                       <span id="letao">{$letao}</span>
+                       <em class="keynote">*</em>
+                    </div>
+                </div>
+                
+                <div class="neidi_zhandian">
+                   <div class="letao_title">樂淘內地站點：</div>
+                   <div class="neidi_box" id="sfqtsss">
+                        <div><label class="label-title"></label>電話：<input type="text" class="u-input" name="letao_moblie" id="letao_moblie"></div>
+                        <div style="padding-left: 10px;display:none"  ><label class="label-title"></label>賬號：<input type="text" class="u-input" name="se_sff" id="se_sff"></div>
+                   </div>
+                  
+                    <div><input type="text" name="letao_address_tow" id="letao_address_tow" class="letao_input" placeholder="請填寫國內代收件地址！"></div>
+                    <div class="letao_flex"  style="display:none">
+                       <label class="label-title">樂淘：</label>
+                       <span id="letao">{$letao}</span>
+                       <em class="keynote">*</em>
+                    </div>
+                </div>
+				</div>
+</div>
+				  
+				  <div class="u-form-row" {if $address_type neq 6}style="display:none"{/if}  id="zqdpeb">
+					<div >
+                <div class="aomen_zhandian">
+                    <div class="letao_title">EBUY澳門站點：</div>
+                    <div><input type="text" name="ebuy_address_one" id="ebuy_address_one" class="letao_input" placeholder="請填寫你的站點！"></div>
+                    <div class="letao_flex"  style="display:none"> 
+                       <label class="label-title">EBUY：</label>
+                       <span id="letao">{$letao}</span>
+                       <em class="keynote">*</em>
+                    </div>
+                </div>
+                
+                <div class="neidi_zhandian">
+                   <div class="letao_title">EBUY內地站點：</div>
+                   <div class="neidi_box" id="sfqtsss">
+                        <div><label class="label-title"></label>電話：<input type="text" class="u-input" name="ebuy_moblie" id="ebuy_moblie"></div>
+                        <div style="padding-left: 10px;display:none"  ><label class="label-title"></label>賬號：<input type="text" class="u-input" name="se_sff" id="se_sff"></div>
+                   </div>
+                  
+                    <div><input type="text" name="ebuy_address_tow" id="ebuy_address_tow" class="letao_input" placeholder="請填寫國內代收件地址！"></div>
+                    <div class="letao_flex"  style="display:none">
+                       <label class="label-title">EBUY：</label>
+                       <span id="letao">{$letao}</span>
+                       <em class="keynote">*</em>
+                    </div>
+                </div>
+				</div>
+                  </div>
+				  
+                  <div class="u-submit-btn">
+                    <button type="submit" class="btn">下一步</button>
+                      <!-- {if $smarty.session.user_id gt 0 and $consignee.address_id gt 0} -->
+                      <!-- 如果登录了，显示删除按钮 -->
+                      <input name="button" type="button" onclick="if (confirm('{$lang.drop_consignee_confirm}')) location.href='flow.php?step=drop_consignee&amp;id={$consignee.address_id}'"  class="btn" value="{$lang.drop}" />
+                      <!-- {/if} -->
+                      <input type="hidden" name="step" value="consignee" />
+                      <input type="hidden" name="act" value="checkout" />
+                      <input name="address_id" type="hidden" value="{$consignee.address_id}" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

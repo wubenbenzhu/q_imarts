@@ -1,0 +1,83 @@
+<!-- $Id: agency_info.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+{insert_scripts files="validator.js,../js/transport.js,../js/region.js"}
+<div class="main-div">
+<form method="post" action="country.php" name="theForm" enctype="multipart/form-data" onsubmit="return validate()">
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">名字</td>
+    <td><input type="text" name="CountryName" maxlength="60" value="{$suppliers.CountryName}" />{$lang.require_field}</td>
+  </tr>
+
+    <tr>
+    <td class="label">code</td>
+    <td><input type="text" name="CountryCode" id="CountryCode" maxlength="60" value="{$suppliers.CountryCode}" onchange="check_bakcose();"/>
+    <span id="noticeAdmins" class="notice-span">請輸入3位數字   ()***)xxxxxxxxx *代表国家生成 前3位为国家+自定义1位+供应商后4位+商品ID4位一共12位计算13位生成条码</span>
+    </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" class="button" value="{$lang.button_submit}" id="sub"  onsubmit="return validate()"/>
+      <input type="reset" class="button" value="{$lang.button_reset}" />
+      <input type="hidden" name="act" value="{$form_action}" />
+      <input type="hidden" name="id" value="{$suppliers.id}" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+{insert_scripts files="../js/utils.js,validator.js"}
+{literal}
+<script language="JavaScript">
+<!--
+document.forms['theForm'].elements['suppliers_name'].focus();
+
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+    
+}
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+    validator = new Validator("theForm");
+   
+    if(document.getElementById('CountryCode').value == '')
+	  {
+		 alert('code必須填寫');
+		 return false;
+	  }
+    
+    return validator.passed();
+}
+function check_bakcose(){
+	var bakcose = document.getElementById("CountryCode").value;
+	
+	if (!isNaN(bakcose)){
+	/*alert("是数字");*/
+		if(bakcose.length!=3){
+			alert("请输入3位数字");
+			var su=document.getElementById('sub');
+			su.disabled=true; 
+			}else{
+				var su=document.getElementById('sub');
+				su.disabled=false;
+				}
+	}
+	else
+	{
+	alert("请输入数字");
+	var su=document.getElementById('sub');
+	su.disabled=true;
+	}
+}
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

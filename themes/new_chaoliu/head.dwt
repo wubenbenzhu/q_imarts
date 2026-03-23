@@ -1,0 +1,60 @@
+
+<!-- QUNMARA 頁首 head.dwt 模板 -->
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="keywords" content="{$keywords}" />
+  <meta name="description" content="{$description}" />
+  <meta name="author" content="QUNMARA" />
+  <meta property="og:title" content="{$page_title}" />
+  <meta property="og:description" content="{$description}" />
+<meta property="og:image" content="{if $page_img && $page_img neq ''}{$page_img}{else}/images/logo.png{/if}" />
+  <meta property="og:url" content="{$page_url}" />
+  <meta name="format-detection" content="telephone=no" />
+  {if isset($canonical_path) && $canonical_path}
+  <link rel="canonical" href="{$canonical_base_url}{$canonical_path}" />
+  {/if}
+
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <!-- 語言與地區 -->
+  <link rel="alternate" hreflang="zh-HK" href="{$current_url}" />
+  <link rel="alternate" hreflang="zh-CN" href="{$current_url_cn}" />
+  <link rel="alternate" hreflang="en" href="{$current_url_en}" />
+
+  <!-- 引入統一 CSS 模組 -->
+  
+  {include file="library/page_head.lbi"}
+  <title>{$page_title}</title>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+
+</head>

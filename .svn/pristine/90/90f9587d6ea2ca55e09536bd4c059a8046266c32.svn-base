@@ -1,0 +1,134 @@
+{insert_scripts files='transport.js,utils.js'}
+<!--用户评论 START-->
+<div class="comment-list">
+<!-- {if $comments} -->
+	<!-- {foreach from=$comments item=comment} -->
+    <div class="comment-box">
+							<div class="user">
+								<div class="cover"></div>
+								<!-- {if $comment.username} -->{$comment.username|escape:html}<!-- {else} -->匿名用戶<!-- {/if} -->
+							</div>
+							<div class="content">
+								{$comment.content}
+                                <!-- {if $comment.re_content} -->
+                            <p><font style="color:red;">{$lang.admin_username}</font>{$comment.re_content}</p>
+                             <!-- {/if} -->
+							</div>
+						</div>
+    	
+    <!-- {/foreach} -->
+<!--{else}-->
+{$lang.no_comments}
+<!--{/if}-->
+    <div class="comment-box">
+    <form action="javascript:;" onsubmit="submitComment(this)" method="post" name="commentForm" id="commentForm">
+						<div class="name">你的評價</div>
+                        <br>
+                        <div class="comment-content">
+        <p>用戶名：<!--{if $smarty.session.user_name}-->{$smarty.session.user_name}<!--{else}-->匿名用戶<!--{/if}--></p>
+        <p>Email：</p>
+        <div><input type="text" class="input-block" name="email" id="email" value="{$smarty.session.email|escape}" size="20"></div>
+        <br>
+        <p>評論內容：</p>
+        <div>
+            <textarea name="content" class="input-block" rows="4"></textarea>
+            <input type="hidden" name="cmt_type" value="{$comment_type}">
+            <input type="hidden" name="id" value="{$id}">
+        </div>
+        <br>
+        <p>驗證碼：</p>
+        <div><input type="text" name="captcha" />
+          <img src="captcha.php?{$rand}" alt="captcha" onClick="this.src='captcha.php?'+Math.random()" class="captcha"></div>
+        <br>
+        <div class="text-center"><button type="submit" class="btn btn-md">提交評論</button></div>
+							
+							
+	</div>
+						</form>
+    </div>
+</div>
+  <!--用户评论 END-->
+<script type="text/javascript">
+//<![CDATA[
+{foreach from=$lang.cmt_lang item=item key=key}
+var {$key} = "{$item}";
+{/foreach}
+{literal}
+/**
+ * 提交评论信息
+*/
+
+function submitComment(frm)
+{
+  var cmt = new Object;
+
+  //cmt.username        = frm.elements['username'].value;
+  cmt.email           = frm.elements['email'].value;
+  cmt.content         = frm.elements['content'].value;
+  cmt.type            = frm.elements['cmt_type'].value;
+  cmt.id              = frm.elements['id'].value;
+  cmt.enabled_captcha = frm.elements['enabled_captcha'] ? frm.elements['enabled_captcha'].value : '0';
+  cmt.captcha         = frm.elements['captcha'] ? frm.elements['captcha'].value : '';
+  //cmt.rank            = frm.elements['comment_rank'].value;
+  cmt.rank = 5;
+  //for (i = 0; i < frm.elements['comment_rank'].length; i++)
+//  {
+//    if (frm.elements['comment_rank'][i].checked)
+//    {
+//       cmt.rank = frm.elements['comment_rank'][i].value;
+//     }
+//  }
+
+//  if (cmt.username.length == 0)
+//  {
+//     alert(cmt_empty_username);
+//     return false;
+//  }
+
+
+
+   if (cmt.content.length == 0)
+   {
+      alert(cmt_empty_content);
+      return false;
+   }
+   
+    if (cmt.rank == 0)
+   {
+      alert("請選擇評論等級");
+      return false;
+   }
+
+   if (cmt.enabled_captcha > 0 && cmt.captcha.length == 0 )
+   {
+      alert(captcha_not_null);
+      return false;
+   }
+
+   Ajax.call('comment.php', 'cmt=' + objToJSONString(cmt), commentResponse, 'POST', 'JSON');
+   return false;
+}
+
+/**
+ * 处理提交评论的反馈信息
+*/
+  function commentResponse(result)
+  {
+    if (result.message)
+    {
+      alert(result.message);
+    }
+
+    if (result.error == 0)
+    {
+      var layer = document.getElementById('ECS_COMMENT');
+
+      if (layer)
+      {
+        layer.innerHTML = result.content;
+      }
+    }
+  }
+{/literal}
+//]]>
+</script>

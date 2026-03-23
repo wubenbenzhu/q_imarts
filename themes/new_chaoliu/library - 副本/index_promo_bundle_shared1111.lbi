@@ -1,0 +1,48 @@
+
+<!-- QUNMARA 捆綁銷售展示區塊：index_promo_bundle.lbi -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+<link rel="stylesheet" href="/themes/new_chaoliu/css/promo-shared.css" />
+
+<div class="promo-bundle-section">
+  <div class="bundle-title">🔥 捆綁優惠</div>
+  <div class="swiper bundle-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$bundle_list item=bundle}-->
+      <div class="swiper-slide">
+        <div class="bundle-content">
+          <div class="bundle-image" style="background-image: url('{$bundle.goods_thumb}');"></div>
+          <div class="bundle-name">{$bundle.name}</div>
+          <div class="bundle-items">{$bundle.item_names}</div>
+          <div class="bundle-price-line">原價：{$bundle.original_price}</div>
+          <div class="bundle-price">捆綁價：{$bundle.bundle_price}</div>
+          <div class="bundle-save">節省：{$bundle.save_amount}</div>
+          <a href="{$bundle.url}" class="btn-buy">立即購買</a>
+        </div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.bundle-swiper', {
+
+    spaceBetween: 12,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      0: {
+        slidesPerView: 'auto',
+        freeMode: true
+      },
+      768: {
+        slidesPerView: 3,
+        freeMode: false
+      }
+    }
+  });
+</script>

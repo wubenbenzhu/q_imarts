@@ -1,0 +1,102 @@
+
+<style>
+  .buy-now-button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    background-color: #d63333;
+    color: white;
+    border-radius: 20px;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+  }
+</style>
+
+<div class="product-grid" id="product-grid">
+  <input type="hidden" id="cat_id_now" value="{$category}"/>
+  <input type="hidden" id="page" value="1"/>
+  <input type="hidden" id="size" value="4"/>
+  <input type="hidden" id="brand" value="{$brand}"/>
+  <input type="hidden" id="price_max" value="{$price_max}"/>
+  <input type="hidden" id="price_min" value="{$price_min}"/>
+  <input type="hidden" id="sort" value="{$sort}"/>
+  <input type="hidden" id="order" value="{$order}"/>
+  <input type="hidden" id="filter_attr" value="{$filter_attr}"/>
+  <input type="hidden" id="online_sale_z" name="online_sale_z" value="{$online_sale_z}" />
+  <input type="hidden" id="zb_goods" name="zb_goods" value="{$zb_goods}" />
+
+ 
+
+  <!--{foreach from=$goods_list item=goods name=goods_loop}-->
+  <!--{if $goods.goods_id}-->
+  <div class="product-card">
+    <div class="product-image-container">
+      <a href="/{$goods.url}"><img loading="lazy" src="/{$goods.thumb}" alt="{$goods.goods_name}" /></a>
+      {if $goods.number == 0}<div class="sold-out-label">{$ussww}</div>{/if}
+    </div>
+    <div class="product-info">
+      <p class="product-name"><a href="/{$goods.url}">{$goods.goods_name}</a></p>
+      <p class="product-desc"><a href="/{$goods.url}">{$goods.goods_brief}</a></p>
+      <div class="product-price-info">
+        <!--{if $goods.min_price}-->
+        <span class="original-price">{$goods.shop_price}</span>
+        <span class="sale-price">{$goods.min_price_format}{$rise}</span>
+        <!--{else}-->
+        <span class="original-price">{$goods.market_price}</span>
+        <span class="sale-price">
+          <!--{if $goods.promote_price neq "" }-->
+          {$goods.promote_price}
+          <!--{else}-->
+          {$goods.shop_price}
+          <!--{/if}-->
+        </span>
+        <!--{/if}-->
+      </div>
+      <div style="text-align: center;"><a href="/{$goods.url}" class="buy-now-button">{$lang.ljxg}</a></div>
+    </div>
+  </div>
+  <!--{/if}-->
+  <!--{/foreach}-->
+</div>
+
+<!-- LOAD MORE 按鈕區塊 -->
+<div class="load-more-container" id="jzzz" style="display: none;">
+  <button id="load-more" onClick="jzym()">{$lang.jzgd}</button>
+  <div id="loading">{$lang.jzz}...</div>
+</div>
+
+<script>
+  function checkLoadMoreVisibility() {
+    const jzzzBox = document.getElementById('jzzz');
+    const totalItems = document.querySelectorAll('.product-card').length;
+    const pageSize = 4;
+
+    if (totalItems >= pageSize) {
+      jzzzBox.style.display = 'block';
+    } else {
+      jzzzBox.style.display = 'none';
+    }
+  }
+
+  // 初始化立即檢查
+  checkLoadMoreVisibility();
+
+  window.show_goodsResponse = function (res) {
+    const jzzzBox = document.getElementById('jzzz');
+    const pageInput = document.getElementById('page');
+
+    if (res.err_msg === 0 && res.result) {
+      const container = document.querySelector('.product-grid');
+      container.insertAdjacentHTML('beforeend', res.result);
+      pageInput.value = parseInt(pageInput.value) + 1;
+      page_append = 1;
+      checkLoadMoreVisibility();
+    } else {
+      page_append = 0;
+      jzzzBox.style.display = "none";
+      console.warn("已無更多商品或回傳資料格式錯誤");
+      alert('{$lang.mygddsp}！');
+    }
+  }
+</script>

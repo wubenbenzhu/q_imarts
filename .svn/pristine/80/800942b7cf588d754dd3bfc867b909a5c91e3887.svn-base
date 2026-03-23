@@ -1,0 +1,387 @@
+<div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="
+">
+                            <div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+			  		  		  		  	      <div class="swiper-slide1"><a href="goods.php?id=5"><img src="./.././images/202003/thumb_img/5_thumb_G_1584897438877.jpg"></a></div>
+	  	  	      <div class="swiper-slide1"><a href="goods.php?id=3546"><img src="./.././images/202007/thumb_img/3546_thumb_G_1594239176106.jpg"></a></div>
+	  	  	      <div class="swiper-slide1"><a href="goods.php?id=594"><img src="./.././images/202003/thumb_img/594_thumb_G_1585017138886.jpg"></a></div>
+	  	  	      <div class="swiper-slide1"><a href="goods.php?id=595"><img src="./.././images/202003/thumb_img/595_thumb_G_1584660883337.jpg"></a></div>
+	  	  	      <div class="swiper-slide1"><a href="goods.php?id=288"><img src="./.././images/202004/thumb_img/288_thumb_G_1586138459828.jpg"></a></div>
+	  	       
+    </div>
+  
+    <div class="box_productbanner_button"><button style=""><a href="/category.php?id=1&amp;online_sale_z=1" style="color:#fff;">查看更多>></a></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+							 
+
+							
+                          
+	<div class="product-box ">
+		<div class="content">
+						 <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+			<div class="monopoly_contentbox">
+               <div style="width:100%">
+                    <a href="goods.php?id=3546" class="monopoly_contentbox_in" style="background-image: url(.././images/202007/thumb_img/3546_thumb_G_1594239176106.jpg);"></a>
+                </div>
+           
+                
+           </div>
+		  	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=3546" class="title">Care 優樂加護凝膠*新一代*</a>
+																						
+					 <div class="act">
+									 										
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(3546)"></i></div>
+										<span class="original-price">
+				                            MOP  $182				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">                          MOP  $140                          </b>
+									</div>
+					  								</div>
+							</div>
+                            							
+                          
+	<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=594" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/594_P_1585017138360.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=594" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/594_P_1585017139544.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=594" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/594_P_1585017139804.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=594" class="monopoly_contentbox_in" style="background-image: url(.././images/201602/goods_img/594_P_1454448190075.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=594" class="title">色色俱備美背內衣 配套內褲</a>
+																		<div class="act">
+									 										<p>內褲優惠3件8折</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(594)"></i></div>
+										<span class="original-price">
+				                            MOP  $80				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $64 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+                            							
+                          
+	<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=595" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/595_P_1584660883784.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=595" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/595_P_1584660883494.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=595" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/595_P_1584660883813.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=595" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/595_P_1584660883221.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=595" class="title">搖滾閃爍蕾絲胸罩. 唯美聚焦. 浪漫提托. A/B/C/D ...</a>
+																		<div class="act">
+									 										<p>內褲優惠3件8折</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(595)"></i></div>
+										<span class="original-price">
+				                            MOP  $80				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $64 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+                            							
+                          
+	<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=288" class="monopoly_contentbox_in" style="background-image: url(.././images/202004/goods_img/288_P_1586138459847.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=288" class="monopoly_contentbox_in" style="background-image: url(.././images/202004/goods_img/288_P_1586138459605.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=288" class="monopoly_contentbox_in" style="background-image: url(.././images/202004/goods_img/288_P_1586138459028.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=288" class="monopoly_contentbox_in" style="background-image: url(.././images/202004/goods_img/288_P_1586138460229.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=288" class="title">紫蝶深V內衣。A.B.C.D罩</a>
+																		<div class="act">
+									 										<p>齊心抗疫大行動，全場2件65折 3件6折 4件5.5折 5件5折！</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(288)"></i></div>
+										<span class="original-price">
+				                            MOP  $320				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $160 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+                            							
+                             
+                            						</div>
+                        
+                        <div class="box-w50 right" style="">
+																				<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=1897" class="monopoly_contentbox_in" style="background-image: url(.././images/202002/goods_img/1897_P_1582329654889.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=1897" class="monopoly_contentbox_in" style="background-image: url(.././images/201905/goods_img/1897_P_1559237065037.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=1897" class="monopoly_contentbox_in" style="background-image: url(.././images/201905/goods_img/1897_P_1559237065849.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=1897" class="monopoly_contentbox_in" style="background-image: url(.././images/201905/goods_img/1897_P_1559237066604.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=288" class="title">【無鋼圈輕鬆穿】休閒運動夜寢呼吸內衣 紫膚黃</a>
+																		<div class="act">
+									 										<p>齊心抗疫大行動，全場2件65折 3件6折 4件5.5折 5件5折！</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(1897)"></i></div>
+										<span class="original-price">
+				                            MOP  $240				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $120 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+																					<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=307" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/307_P_1585017094597.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=307" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/307_P_1585017095105.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=307" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/307_P_1585017095393.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=307" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/307_P_1585017095257.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=288" class="title">色色俱備美背內衣。A.B.C.D罩</a>
+																		<div class="act">
+									 										<p>齊心抗疫大行動，全場2件65折 3件6折 4件5.5折 5件5折！</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(307)"></i></div>
+										<span class="original-price">
+				                            MOP  $256				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $128 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+																					<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=303" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/303_P_1585188754602.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=303" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/303_P_1585188754315.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=303" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/303_P_1585188755692.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=303" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/303_P_1585188755212.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=288" class="title">古典美背咖啡紗調整型內衣</a>
+																		<div class="act">
+									 										<p>齊心抗疫大行動，全場2件65折 3件6折 4件5.5折 5件5折！</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(303)"></i></div>
+										<span class="original-price">
+				                            MOP  $320				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $160 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+																					<div class="product-box ">
+		<div class="content">
+						 <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+			<div class="monopoly_contentbox">
+               <div style="width:100%">
+                    <a href="goods.php?id=3697" class="monopoly_contentbox_in" style="background-image: url(.././images/202011/thumb_img/3697_thumb_G_1605584053044.jpg);"></a>
+                </div>
+           
+                
+           </div>
+		  	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=288" class="title">扣鈎款硅膠乳專用棉布袋</a>
+																						
+					 <div class="act">
+									 										
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(3697)"></i></div>
+										<span class="original-price">
+				                            MOP  $99				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">                          MOP  $82                          </b>
+									</div>
+					  								</div>
+							</div>
+																					<div class="product-box ">
+		<div class="content">
+			    
+           <div class="monopoly_fudong"><img src="./templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   				   <div style="width:50%">
+						<a href="goods.php?id=5" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/5_P_1584897438654.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=5" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/5_P_1584758751007.jpg);"></a>
+					</div>
+			              </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  				   <div style="width:50%">
+						<a href="goods.php?id=5" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/5_P_1584758752113.jpg);"></a>
+					</div>
+			   				   <div style="width:50%">
+						<a href="goods.php?id=5" class="monopoly_contentbox_in" style="background-image: url(.././images/202003/goods_img/5_P_1584758752129.jpg);"></a>
+					</div>
+			              </div>
+           	           
+         </div>
+								<div class="info">
+									<a href="goods.php?id=288" class="title">繽紛馬卡龍-日系青春小花調整型內衣</a>
+																		<div class="act">
+									 										<p>齊心抗疫大行動，全場2件65折 3件6折 4件5.5折 5件5折！</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal(5)"></i></div>
+										<span class="original-price">
+				                            MOP  $318				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">MOP  $159 起</b>
+									</div>
+																						
+                     								</div>
+							</div>
+												
+                             
+						</div>
+											</div>
+				
+				</div>

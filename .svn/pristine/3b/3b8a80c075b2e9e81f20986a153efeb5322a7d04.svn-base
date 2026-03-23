@@ -1,0 +1,186 @@
+<div class="product-card activity-promo-card">
+  <div class="activity-promo-inner">
+
+    <!-- 初始：3:5 比例優惠卡（大圖） -->
+    <a href="/{$goods.url}"
+       class="promo-layer promo-layer-basic"
+       title="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}">
+      <div class="promo-image-wrapper">
+        {if $goods.goods_thumb}
+        <img loading="lazy"
+             src="/{$goods.goods_thumb}"
+             alt="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}"
+             onerror="this.style.display='none'; var p=this.nextElementSibling; if(p&&p.classList.contains('promo-img-placeholder')) p.style.display='block';" />
+        <div class="promo-img-placeholder" style="display:none" aria-hidden="true"></div>
+        {else}
+        <div class="promo-img-placeholder" aria-hidden="true"></div>
+        {/if}
+
+        {if $val.act_name}
+        <div class="promo-badge">
+          {$val.act_name}
+        </div>
+        {/if}
+      </div>
+    </a>
+
+    <!-- hover：切換成 goods_card.lbi 版型 -->
+    <div class="promo-layer promo-layer-detail">
+      {include file="library/goods_card.lbi" goods=$goods}
+    </div>
+
+  </div>
+</div>
+
+<style>
+.activity-promo-card{
+  position: relative;
+  background: #f6f3f1;
+}
+
+.activity-promo-inner{
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  border-radius: 16px;
+  overflow: visible;
+  background: #f6f3f1;
+}
+
+.activity-promo-card .promo-layer-detail{
+  position: relative;
+  min-height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity .25s ease;
+}
+
+.activity-promo-card .promo-layer-basic{
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity .25s ease;
+}
+
+.activity-promo-card:hover .promo-layer-basic{
+  opacity: 0;
+  pointer-events: none;
+}
+
+.activity-promo-card:hover .promo-layer-detail{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.activity-promo-card .promo-image-wrapper{
+  width: 100%;
+  aspect-ratio: 251 / 436;
+  position: relative;
+}
+
+.activity-promo-card .promo-image-wrapper img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.activity-promo-card .promo-img-placeholder{
+  position: absolute;
+  inset: 0;
+  background: #f0ebe8;
+  display: block;
+}
+
+.activity-promo-card .promo-badge{
+  display: none;
+}
+
+/* goods_card 保持原本樣式；圖片高度跟住 goods_card 自然高度 */
+.activity-promo-card .promo-layer-detail .main-image{
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* 活動卡內：壓平 .card 視覺，填滿高度避免底下露一層 */
+.activity-promo-card .promo-layer-detail .card{
+  margin: 0;
+  min-height: 100%;
+  box-shadow: none;
+  border: none;
+}
+.activity-promo-card .promo-layer-detail .card:hover{
+  transform: none;
+  box-shadow: none;
+}
+
+/* 活動卡內：唔用 hover 展開屬性區，改用按鈕彈出（手機方式） */
+.activity-promo-card .attrs{
+  display: none !important;
+}
+
+@media (max-width: 640px){
+  .activity-promo-inner{
+    border-radius: 12px;
+  }
+}
+</style>
+
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.cart-btn');
+    if (!btn) return;
+    var card = btn.closest('.activity-promo-card');
+    if (!card) return;
+    var popup = card.querySelector('.popup-attrs');
+    if (popup) popup.classList.remove('hidden');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  function initPromoCardFallback(){
+    document.querySelectorAll('.activity-promo-card').forEach(function(card){
+      var mainImg = card.querySelector('.promo-layer-detail .main-img');
+      if (!mainImg || mainImg.dataset.promoFallback) return;
+      mainImg.dataset.promoFallback = '1';
+      mainImg.addEventListener('error', function(){
+        this.style.display = 'none';
+        var wrap = this.closest('.main-image');
+        if (!wrap) return;
+        var ph = wrap.querySelector('.main-img-placeholder');
+        if (!ph) {
+          ph = document.createElement('div');
+          ph.className = 'main-img-placeholder';
+          ph.setAttribute('aria-hidden', 'true');
+          wrap.appendChild(ph);
+        }
+        ph.style.display = 'block';
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPromoCardFallback);
+  } else {
+    initPromoCardFallback();
+  }
+  if (typeof window.initAllCards === 'function') {
+    var orig = window.initAllCards;
+    window.initAllCards = function(){ orig(); initPromoCardFallback(); };
+  }
+})();
+</script>
+<style>
+.activity-promo-card .main-image .main-img-placeholder{
+  position: absolute;
+  inset: 0;
+  background: #f0ebe8;
+  display: none;
+}
+</style>

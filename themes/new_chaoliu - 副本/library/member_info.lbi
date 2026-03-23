@@ -1,0 +1,21 @@
+{if $user_info}
+					 <!--個人中心 starts-->
+          <li class="monaka-menu-item monaka-submenu-right">
+            <a href="/user.php">{$grzx}<span class="monaka-menu-arrow"></span></a>
+              <ul>
+              <li class="monaka-menu-item"><a href="user.php?act=profile"><span>{$yhxx}</span></a></li>
+              <li class="monaka-menu-item"><a href="user.php?act=address_list"><span>{$shdz}</span></a></li>
+			  <li class="monaka-menu-item"><a href="user.php?act=message_list"><span>{$wdly}</span></a></li>
+			  <li class="monaka-menu-item"><a href="user.php?act=account_log"><span>{$zjgl}</span></a></li>
+			  <li class="monaka-menu-item"><a href="user.php?act=bonus">
+              <span>{$xjjgl}</span></a></li> 
+			  <li class="monaka-menu-item"><a href="user.php?act=logout"><span>{$tc}</span></a></li>
+            </ul>
+          </li>
+          <!--個人中心 end-->
+					 
+					 
+            {else}
+			<a href="/user.php?act=login"><span>{$dlzc}</span></a>
+            {/if}
+

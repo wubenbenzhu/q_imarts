@@ -1,0 +1,35 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<div class="new-product-list">
+        <div class="box">
+         <div class="box-w100">
+     <img src="https://www.qunmara.com/images/homepageimg/NewsProducts.png"><div class="index-title">
+    <div class="activity_index_titleleft">
+      <div class="activity_index_titleleft_context"><span>新品介紹</span></div>
+    </div>
+     </div>
+</div>
+          <div class="swiper-container">
+            <div class="swiper-wrapper">
+                          <div class="box-w25">
+                <div class="product-box">
+                  <a href="goods.php?id=391" class="cover" style="background-image:url(https://www.qunmara.com/images/202504/thumb_img/391_thumb_G_1745539894523.jpg)"></a>
+                  <div class="content">
+                    <a href="goods.php?id=391" class="title">霧中花</a>
+                                                                                 <p class="activity-name"></p>
+                    <p class="original-price">HKD  $599</p>
+                    <p class="price">
+                    	                            HKD  $499                                               </p>
+                                       </div>
+                </div>
+              </div>
+             
+              
+            </div>
+            
+            <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+            <div class="next-btn"><i class="iconfont icon-right"></i></div>
+          </div>
+          
+        </div>
+        
+      </div>

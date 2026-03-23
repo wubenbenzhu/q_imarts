@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+		<meta name="format-detection" content="telephone=no">
+			
+		
+		<title>{$page_title}</title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper" style="padding-top:7.3rem" >
+			<div class="slideout-mask">
+				<div class="user-order-list">
+					<div class="title">訂單詳情 </div>
+					<div class="user-order-box">
+						<span class="label label-gray">{$order.order_status}{$order.pay_status}{$order.shipping_status}</span>
+						<div class="item">訂單號：{$order.order_sn}</div>
+						<div class="item">下單時間：{$order.add_time}</div>
+						<div class="item">付款金額：<!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}--></div>
+						<div class="item">付款時間：{$order.pay_time}</div>
+						<div class="item">發貨時間：{$order.shipping_time}</div>
+						<div class="item">收貨地址：{$order.shipping_name}   {$order.code}  {$order.address}</div>
+                        <div class="item">快遞單號：{$order.invoice_no}</div>
+						<div class="item">留言備註：{$order.postscript}</div>
+					</div>
+					<div class="title">商品清單 </div>
+				</div>
+				
+				<div class="submit-shopcart">
+                <!-- {foreach from=$goods_list item=goods} -->
+					<div class="shopcart-box">
+						<div class="cover" style="background-image:url(../{$goods.img})"></div>
+						<div class="content">
+							<div class="title">{$goods.goods_name}</div>
+							<div class="type"><span class="num pull-right">x{$goods.goods_number}</span>{$goods.goods_attr|nl2br}</div>
+							<div class="price">{$goods.goods_price}<span class="original-price">{$goods.market_price}</span></div>
+						</div>
+					</div>
+                <!-- {/foreach} -->
+				</div>
+				<div class="user-order-list">
+					<div class="title">付款信息 </div>
+					<div class="user-order-box">
+						<div class="item">訂單總額：{$order.total_fee}</div>
+						<div class="item">現金券：{$order.formated_bonus}</div>
+						<div class="item">支付方式：{$order.pay_name}</div>
+						<div class="item">手續費：{$order.formated_pay_fee}</div>
+						<div class="item">配送方式：{$order.shipping_name}</div>
+						<div class="item">配送費：{$order.formated_shipping_fee}</div>
+						<div class="item">應款金額：<!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}--></div>
+						<div class="item">付款金額：<!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}--></div>
+						<div class="item">付款時間：{$order.pay_time}</div>
+                        {if $order.pay_status_value eq 0}
+                        <div class="item">
+                        改用其他在線支付方式:
+                        <!--{if $payment_list}-->
+                      <form name="payment" method="post" action="reg.php">
+                   
+                      <select name="pay_id">
+                        <!--{foreach from=$payment_list item=payment}-->
+                        <option value="{$payment.pay_id}">
+                        {$payment.pay_name}({$lang.pay_fee}:{$payment.format_pay_fee})
+                        </option>
+                        <!--{/foreach}-->
+                      </select>
+                      <input type="hidden" name="act" value="act_edit_payment" />
+                      <input type="hidden" name="order_id" value="{$order.order_id}" />
+                      <input type="submit" name="Submit" class="btn" value="提交" />
+                      </form>
+                      <!--{/if}-->
+                        </div>
+                        {/if}
+                        
+                        {if $order.order_amount gt 0 && $order.pay_online}
+                        	<div class="item">{$order.pay_online}</div>
+                        {/if}
+					</div>
+				</div>
+				{include file='foot.html'}
+				
+			</div>
+		</div>
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+
+</html>

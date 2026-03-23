@@ -1,0 +1,176 @@
+/* AJAX 篩選器樣式 */
+#dynamic-filter-container {
+    display: block;
+}
+
+noscript #dynamic-filter-container {
+    display: none;
+}
+
+noscript .filter-wrapper-container > *:not(noscript) {
+    display: none;
+}
+
+/* 加載指示器 */
+.loading-indicator {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+.loading-indicator .icon-loading {
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+/* 錯誤狀態 */
+.filter-error {
+    padding: 15px;
+    text-align: center;
+    color: #dc3545;
+    background: #f8d7da;
+    border-radius: 4px;
+}
+.filter-error .icon-warning {
+    margin-right: 8px;
+}
+.btn-retry {
+    margin-left: 10px;
+    padding: 3px 10px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* 篩選按鈕組 */
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+.filter-submit, .filter-reset {
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+.filter-submit {
+    background: #28a745;
+    color: white;
+    border: none;
+}
+.filter-reset {
+    background: #6c757d;
+    color: white;
+    border: none;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+
+
+
+
+.category-filter-form {
+  background: #fdf4eb;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  color: #3e2f2c;
+}
+
+.filter-group {
+  margin-bottom: 20px;
+}
+
+.filter-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #8d5f4c;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid #d7c0b4;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-option input[type="checkbox"] {
+  accent-color: #c99d6c;
+}
+
+.filter-price-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-price-range input {
+  width: 90px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.price-separator {
+  font-weight: bold;
+  color: #a07a62;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-item {
+  font-size: 14px;
+  background-color: #fff;
+  color: #a07a62;
+  border: 1px solid #d7c0b4;
+  border-radius: 20px;
+  padding: 5px 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.tag-item:hover {
+  background-color: #f7e4d5;
+}
+
+.filter-actions {
+  margin-top: 20px;
+}
+
+.btn-submit {
+  background-color: #c99d6c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s;
+}
+.btn-submit:hover {
+  background-color: #a97e55;
+}

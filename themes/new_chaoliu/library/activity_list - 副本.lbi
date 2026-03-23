@@ -1,0 +1,695 @@
+<style>
+    :root{
+      --bg:#fbf6f4;
+      --bg2:#f7ece8;
+      --ink:#5a2e1f;
+      --muted:rgba(90,46,31,.65);
+      --line:rgba(90,46,31,.14);
+      --accent:#c88b6e;
+      --accentDark:#a86f52;
+      --card:#fff;
+      --radius:16px;
+    }
+    
+    .promo-page{ background:var(--bg); font-family:"DM Sans",system-ui; color:var(--ink); }
+    
+    /* HERO */
+    .promo-hero{
+      background:linear-gradient(180deg,var(--bg2),var(--bg));
+      padding:32px 0 10px;
+      text-align:center;
+    }
+    .hero-inner{
+      max-width:1280px; margin:auto; padding:0 16px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+    }
+    .hero-inner h1{
+      margin:0 0 6px;
+      font-size:28px;
+      font-weight:800;
+      letter-spacing:.08em;
+    }
+    .hero-inner .sub{
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+      margin-top:2px;
+    }
+    
+    /* CAROUSEL SECTION */
+    .section{ max-width:1280px; margin:auto; padding:16px 16px 18px; }
+    .carousel-wrap{ position:relative; overflow:hidden; padding-bottom:56px; }
+    
+    /* fade edges */
+    .carousel-wrap:before,.carousel-wrap:after{
+      content:""; position:absolute; top:0; bottom:0; width:56px;
+      z-index:2; pointer-events:none;
+    }
+    .carousel-wrap:before{ left:0; background:linear-gradient(90deg,var(--bg),transparent); }
+    .carousel-wrap:after{ right:0; background:linear-gradient(-90deg,var(--bg),transparent); }
+    
+    /* ✅ PC 左右箭頭：卡片左右預留 10px 空白放箭咀（參考設計稿） */
+    .carousel-arrow{
+      width:40px;
+      height:40px;
+      border-radius:999px;
+      border:none;
+      background:rgba(200,139,110,.18); /* 淡膚色圓底 */
+      color:var(--accentDark);          /* 深一級的箭頭色 */
+      font-weight:700;
+      font-size:18px;
+      display:none; /* 預設隱藏，僅活動 > 4 時由 .arrows-visible 顯示 */
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:6;
+      box-shadow:none;
+      transition:background .16s ease, transform .16s ease, opacity .16s ease;
+      pointer-events:auto;
+    }
+    .carousel-wrap.arrows-visible .carousel-arrow{ display:flex; }
+    .carousel-arrow:hover{
+      background:rgba(200,139,110,.26);
+      transform:scale(1.02);
+    }
+    .carousel-arrow:active{ transform:scale(.97); }
+    .carousel-arrow[disabled]{ opacity:.32; cursor:not-allowed; }
+    .carousel-arrows-bottom{
+      margin-top:10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 50px; /* 與卡片左右縮排一致 */
+    }
+    .carousel-wrap.arrows-visible .carousel-arrows-bottom{ display:flex; }
+    @media(max-width:1028px){ .carousel-wrap.arrows-visible .carousel-arrow{ display:none; } } /* iPad/手機手撥 */
+    
+    /* CAROUSEL */
+    .carousel{
+      display:flex;
+      gap:16px;
+      transition:transform .45s ease;
+      will-change:transform;
+      padding:0 50px; /* 左右各預留 50px 空白，給箭咀與卡片留距離 */
+    }
+    .carousel-item{ flex:0 0 320px; transition:.35s ease; opacity:.6; transform:scale(.94); }
+    .carousel-item.active{ opacity:1; transform:scale(1); }
+    
+    .promo-card{
+      background:#ffffff;
+      border-radius:var(--radius);
+      box-shadow:0 14px 30px rgba(90,46,31,.16);
+      overflow:hidden;
+      padding:16px;
+      position:relative;
+      border:1px solid rgba(200,139,110,.26);
+      cursor:pointer;
+      text-align:left;
+      background-position:center;
+      background-size:cover;
+      background-repeat:no-repeat;
+      transition:box-shadow .18s ease, transform .18s ease;
+    }
+    /* 覆蓋全站的 .promo-card:hover，避免把背景圖洗走 */
+    .promo-page .promo-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 18px 34px rgba(90,46,31,.22);
+      background-color:rgba(255,255,255,.02); /* 只調整色，不改 background-image */
+    }
+    .corner-badge{
+      position:absolute; top:12px; right:12px;
+      background:linear-gradient(135deg,#ff9b73,#f07853);
+      color:#fff;
+      font-size:10px; font-weight:900; padding:5px 10px;
+      border-radius:999px; letter-spacing:.3px;
+      box-shadow:0 10px 22px rgba(0,0,0,.16);
+    }
+    .promo-title{
+      font-size:16px;
+      font-weight:900;
+      margin-bottom:6px;
+      line-height:1.4;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      min-height:2.8em;
+    }
+    .promo-rule{
+      font-size:13px;
+      color:rgba(90,46,31,.8);
+      margin-bottom:12px;
+      line-height:1.4;
+    }
+    .cta{
+      display:inline-block;
+      padding:9px 18px;
+      border-radius:999px;
+      border:1px solid var(--accent);
+      background:var(--accent);
+      font-weight:900;
+      font-size:12px;
+      color:#fff;
+      box-shadow:0 8px 18px rgba(200,139,110,.55);
+      transition:background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+    }
+    .cta:hover{
+      background:var(--accentDark);
+      border-color:var(--accentDark);
+      color:#fff;
+      box-shadow:0 10px 22px rgba(90,46,31,.35);
+      transform:translateY(-1px);
+    }
+    .cta:active{
+      transform:translateY(0);
+      box-shadow:0 6px 14px rgba(90,46,31,.25);
+    }
+    /* 內嵌 banner 圖已改為卡片背景，這兩個 class 保留給舊樣式時使用，現階段不產生對應 DOM */
+    .promo-banner-inline{
+      display:none;
+    }
+    
+    /* DOTS */
+    .carousel-dots{ text-align:center; margin-top:14px; }
+    .carousel-dots span{
+      display:inline-block; width:7px; height:7px; margin:0 5px;
+      border-radius:50%; background:#ddd; cursor:pointer;
+    }
+    .carousel-dots span.active{ background:var(--accent); }
+    
+    /* PRODUCTS */
+    .products-wrap{
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 16px 46px;
+      display:none; /* 暫時隱藏下方優惠商品與「查看全部產品」區塊 */
+    }
+    .products-head{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+      padding:10px 0 12px; flex-wrap:wrap;
+    }
+    .products-head .title{ font-size:16px; font-weight:900; }
+    
+    .products-head .hint{
+      font-size:13px; font-weight:800; color:var(--muted);
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    
+    .view-all{
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:13px; font-weight:900; color:var(--accentDark);
+      text-decoration:none; padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(200,139,110,.30);
+      background:rgba(200,139,110,.10);
+      transition:.15s ease;
+    }
+    .view-all:hover{ background:rgba(200,139,110,.18); border-color:rgba(200,139,110,.45); }
+    .view-all:active{ transform:translateY(1px); }
+    .view-all .arr{ font-size:14px; line-height:1; }
+    
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr)); /* PC 4 */
+      gap:12px;
+    }
+    .view-all-products-wrap{
+      margin-top:20px; padding-top:20px; border-top:1px solid var(--line);
+    }
+    .view-all-products-wrap .section-title{
+      font-size:15px; font-weight:900; color:var(--ink); margin-bottom:14px;
+    }
+    .view-all-products-wrap .product-grid-all{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:12px;
+    }
+    .view-all-products-wrap .btn-close-list{
+      margin-top:16px; padding:8px 14px; border-radius:999px;
+      border:1px solid var(--line); background:var(--bg); font-size:13px; font-weight:700; color:var(--muted); cursor:pointer;
+    }
+    .view-all-products-wrap .btn-close-list:hover{ background:var(--line); }
+    @media(max-width:1028px){ .view-all-products-wrap .product-grid-all{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+    @media(max-width:640px){ .view-all-products-wrap .product-grid-all{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+    .product-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 10px 18px rgba(0,0,0,.05);
+      transition:.18s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .product-card:hover{ transform:translateY(-2px); box-shadow:0 14px 26px rgba(0,0,0,.08); }
+    .pimg{
+      aspect-ratio:1/1;
+      background:linear-gradient(135deg, rgba(200,139,110,.18), rgba(90,46,31,.06));
+      position:relative;
+      overflow: hidden;
+    }
+    .pimg img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .pimg .ph{
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; color:rgba(90,46,31,.35);
+      letter-spacing:.05em; font-size:12px;
+    }
+    .pbody{ padding:10px 10px 12px; }
+    .ptitle{ font-size:13.5px; font-weight:900; line-height:1.2; margin-bottom: 4px; min-height: 32px; }
+    .pmeta{
+      margin-top:6px;
+      display:flex; justify-content:space-between; align-items:center; gap:8px;
+    }
+    .pprice{ font-weight:900; font-size:13px; color: var(--accentDark); }
+    .pbadge{
+      font-size:11px; font-weight:900; color:var(--accentDark);
+      background:rgba(200,139,110,.12);
+      border:1px solid rgba(200,139,110,.28);
+      padding:6px 8px; border-radius:999px;
+    }
+    
+    /* ✅ 原本在優惠商品下方的 banner 區塊，改為不顯示 */
+    .promo-banner{
+      display:none !important;
+    }
+    .promo-banner img{ width:100%; height:auto; display:block; }
+    
+    /* RWD */
+    @media(max-width:1028px){
+      .carousel-item{ flex:0 0 280px; }
+      .hero-inner h1{ font-size:24px; }
+      /* iPad 仍維持 4 欄，讓 4 件優惠商品同一行顯示 */
+      .product-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+    }
+    @media(max-width:640px){
+      .carousel-item{ flex:0 0 240px; }
+      .hero-inner h1{ font-size:22px; }
+      .carousel-wrap:before,.carousel-wrap:after{ width:42px; }
+      .product-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } /* Mobile 2 */
+      .view-all{ padding:7px 9px; font-size:12.5px; }
+    }
+</style>
+
+<div class="promo-page">
+    <section class="promo-hero">
+        <div class="hero-inner">
+            <div>
+                <h1>{$xsyhzq}</h1>
+                <div class="sub">{$lang.dxsbyhk}</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="carousel-wrap" id="promoCarouselWrap">
+            <div class="carousel" id="carousel"></div>
+            <div class="carousel-arrows-bottom">
+                <button class="carousel-arrow left" id="promoPrev" aria-label="Prev">‹</button>
+                <button class="carousel-arrow right" id="promoNext" aria-label="Next">›</button>
+            </div>
+        </div>
+        <div class="carousel-dots" id="dots"></div>
+    </section>
+    
+    <section class="products-wrap">
+        <div class="products-head">
+            <div class="title">{$lang.yhsp}</div>
+            
+            <div class="hint">
+                <a class="view-all" href="/category.php" id="viewAllLink">
+                    {$lang.ckqbcp} <span class="arr">›</span>
+                </a>
+                <span id="productHint">{$lang.qxzygyh}</span>
+            </div>
+        </div>
+        
+        <div class="product-grid" id="productGrid"></div>
+        
+        <div class="view-all-products-wrap" id="viewAllProductsWrap" style="display:none;">
+            <div class="section-title" id="viewAllSectionTitle">{$lang.yhsp}</div>
+            <div class="product-grid-all" id="productGridAll"></div>
+            <button type="button" class="btn-close-list" id="btnCloseList">收起列表</button>
+        </div>
+        
+        <div class="promo-banner" id="promoBanner">
+            <a href="#" id="promoBannerLink" aria-label="Promo banner link">
+                <img id="promoBannerImg" alt="Promo Banner">
+            </a>
+        </div>
+    </section>
+</div>
+
+<!-- 在页面底部加载JavaScript -->
+<script>
+// 安全地传递数据
+var PROMOS_DATA_RAW = {$promos_data_json};
+</script>
+
+<script>
+(function(){
+    // 等待DOM加载完成
+    document.addEventListener('DOMContentLoaded', function() {
+        // 使用从PHP传递的活动数据
+        var PROMOS = window.PROMOS_DATA_RAW || [];
+        
+        console.log('PROMOS数据:', PROMOS);
+        
+        // 确保PROMOS是数组
+        if (!Array.isArray(PROMOS)) {
+            console.error('PROMOS_DATA不是数组');
+            PROMOS = [];
+        }
+        
+        // 获取DOM元素
+        var carousel = document.getElementById("carousel");
+        var dots = document.getElementById("dots");
+        var productGrid = document.getElementById("productGrid");
+        var productHint = document.getElementById("productHint");
+        var viewAllLink = document.getElementById("viewAllLink");
+        var btnPrev = document.getElementById("promoPrev");
+        var btnNext = document.getElementById("promoNext");
+        
+        var bannerBox = document.getElementById("promoBanner");
+        var bannerImg = document.getElementById("promoBannerImg");
+        var bannerLink = document.getElementById("promoBannerLink");
+        var viewAllProductsWrap = document.getElementById("viewAllProductsWrap");
+        var productGridAll = document.getElementById("productGridAll");
+        var btnCloseList = document.getElementById("btnCloseList");
+        var viewAllSectionTitle = document.getElementById("viewAllSectionTitle");
+        
+        var current = 0;
+        var timer = null;
+        
+        // 检查必需元素
+        if (!carousel) {
+            console.error('找不到轮播容器');
+            return;
+        }
+
+        // 补全路径的工具函数：给相对路径添加前置/（兼容图片和URL）
+        function completePath(path) {
+            if (!path || typeof path !== 'string' || path.trim() === '') return '';
+            // 如果路径不是以http开头（非绝对路径），且不是以/开头，就添加/
+            if (!path.startsWith('http') && !path.startsWith('/')) {
+                return '/' + path.trim();
+            }
+            return path.trim();
+        }
+        
+        function escapeHTML(s){
+            if (!s) return '';
+            return String(s).replace(/[&<>"']/g, function(m){
+                return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);
+            });
+        }
+        
+        function renderCarousel(){
+            if (!PROMOS.length) {
+                carousel.innerHTML = '<div class="carousel-item" data-i="0"><div class="promo-card"><div class="promo-title">暫無優惠活動</div><div class="promo-rule">敬請期待</div></div></div>';
+                if (dots) {
+                    dots.innerHTML = '<span data-i="0" class="active"></span>';
+                }
+                return;
+            }
+            
+            carousel.innerHTML = PROMOS.map(function(p, i){
+                var viewDealUrl = completePath(p.view_deal_url || "/category.php");
+                // 活动名称转义（用于title属性）
+                var promoTitle = escapeHTML(p.title || '');
+                // 每個活動對應的 banner 圖（若有），用作卡片背景
+                var bannerImg = p && p.banner_image ? completePath(String(p.banner_image)) : "";
+                var bannerStyle = bannerImg ? ' style="background-image:url('+escapeHTML(bannerImg)+');"' : '';
+                return ''
+                    +'<div class="carousel-item" data-i="'+i+'">'
+                        +'<div class="promo-card"'+bannerStyle+'>'
+                            +(p.tag?'<div class="corner-badge">'+escapeHTML(p.tag)+'</div>':'')
+                            +'<div class="promo-title">'+escapeHTML(p.title)+'</div>'
+                            +'<div class="promo-rule">'+escapeHTML(p.rule)+'</div>'
+                            // CTA 按鈕：立即選購
+                            +'<a class="cta" href="'+escapeHTML(viewDealUrl)+'" onclick="event.stopPropagation();" title="'+promoTitle+'">{$lang.ljxg}</a>'
+                        +'</div>'
+                    +'</div>';
+            }).join("");
+            
+            if (dots) {
+                dots.innerHTML = PROMOS.map(function(_, i){
+                    return '<span data-i="'+i+'"></span>';
+                }).join("");
+            }
+            var wrap = document.getElementById("promoCarouselWrap");
+            if (wrap) wrap.classList.toggle("arrows-visible", PROMOS.length > 4);
+        }
+        
+        function renderProductsForPromo(p){
+            if (!productGrid) return;
+            
+            if (!p || !p.products || p.products.length === 0) {
+                productGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">{$lang.zwsp}</div>';
+                return;
+            }
+            
+            var items = p.products.slice(0,4);
+            
+            // 如果商品数量不足4个，补上空位
+            while (items.length < 4) {
+                items.push({name: '', price: '', original_price: '', badge: '', discount_text: '', img: '', url: '#', empty: true});
+            }
+            
+            productGrid.innerHTML = items.map(function(x){
+                if (x.empty) {
+                    return ''
+                        +'<div class="product-card" style="visibility:hidden;">'
+                            +'<div class="pimg">'
+                                +'<div class="ph">N/A</div>'
+                            +'</div>'
+                            +'<div class="pbody">'
+                                +'<div class="ptitle">&nbsp;</div>'
+                                +'<div class="pmeta">'
+                                    +'<div class="pprice">&nbsp;</div>'
+                                    +'<div class="pbadge">&nbsp;</div>'
+                                +'</div>'
+                            +'</div>'
+                        +'</div>';
+                }
+                
+                // 补全商品图片路径和商品URL路径
+                var imgPath = completePath(x.img);
+                var urlPath = completePath(x.url);
+                var hasImg = imgPath && imgPath.trim().length>0;
+                var hasUrl = urlPath && urlPath.trim().length>0 && urlPath !== '#';
+                // 商品名转义（用于alt和title）
+                var productName = escapeHTML(x.name);
+                
+                // 构建价格显示
+                var priceHtml = '';
+                if (x.original_price && x.original_price.trim()) {
+                    priceHtml = '<div class="pprice">'
+                        + '<span style="text-decoration:line-through;color:var(--muted);font-size:11px;margin-right:6px;">'
+                        + escapeHTML(x.original_price)
+                        + '</span>'
+                        + '<span style="color:var(--accentDark);font-weight:900;">'
+                        + escapeHTML(x.price)
+                        + '</span>'
+                        + '</div>';
+                } else {
+                    priceHtml = '<div class="pprice">' + escapeHTML(x.price) + '</div>';
+                }
+                
+                // 构建徽章显示
+                var badgeHtml = '';
+                if (x.badge && x.badge.trim()) {
+                    badgeHtml = '<div class="pbadge">' + escapeHTML(x.badge) + '</div>';
+                }
+                
+                // 如果有折扣文本，可以添加到标题下方
+                var discountHtml = '';
+                if (x.discount_text && x.discount_text.trim()) {
+                    discountHtml = '<div style="font-size:11px;color:#e74c3c;margin-top:2px;font-weight:700;">'
+                        + escapeHTML(x.discount_text)
+                        + '</div>';
+                }
+                
+                return ''
+                    // 商品链接title属性
+                    +'<a class="product-card" ' + (hasUrl ? 'href="'+escapeHTML(urlPath)+'" title="'+productName+'"' : 'href="#" title="'+productName+'"') + '>'
+                        +'<div class="pimg">'
+                            +(hasImg
+                                // 商品图片alt和title属性
+                                ? '<img src="'+escapeHTML(imgPath)+'" alt="'+productName+'" title="'+productName+'" loading="lazy">'
+                                : '<div class="ph">{$lang.spt}</div>'
+                            )
+                        +'</div>'
+                        +'<div class="pbody">'
+                            +'<div class="ptitle">'+productName+'</div>'
+                            + discountHtml
+                            +'<div class="pmeta">'
+                                + priceHtml
+                                + badgeHtml
+                            +'</div>'
+                        +'</div>'
+                    +'</a>';
+            }).join("");
+        }
+        
+        function renderAllProductsForPromo(p){
+            if (!productGridAll || !p || !p.products_all || p.products_all.length === 0) {
+                if (productGridAll) productGridAll.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);">{$lang.zwsp}</div>';
+                return;
+            }
+            var items = p.products_all;
+            productGridAll.innerHTML = items.map(function(x){
+                var imgPath = completePath(x.img);
+                var urlPath = completePath(x.url);
+                var hasImg = imgPath && imgPath.trim().length>0;
+                var hasUrl = urlPath && urlPath.trim().length>0 && urlPath !== '#';
+                var productName = escapeHTML(x.name);
+                var priceHtml = (x.original_price && x.original_price.trim()) 
+                    ? '<span style="text-decoration:line-through;color:var(--muted);font-size:11px;margin-right:6px;">'+escapeHTML(x.original_price)+'</span><span style="color:var(--accentDark);font-weight:900;">'+escapeHTML(x.price)+'</span>'
+                    : escapeHTML(x.price);
+                return '<a class="product-card" ' + (hasUrl ? 'href="'+escapeHTML(urlPath)+'" title="'+productName+'"' : 'href="#" title="'+productName+'"') + '>'
+                    +'<div class="pimg">' + (hasImg ? '<img src="'+escapeHTML(imgPath)+'" alt="'+productName+'" loading="lazy">' : '<div class="ph">{$lang.spt}</div>') + '</div>'
+                    +'<div class="pbody"><div class="ptitle">'+productName+'</div><div class="pmeta"><div class="pprice">'+priceHtml+'</div></div></div>'
+                    +'</a>';
+            }).join("");
+        }
+        
+        function renderBannerForPromo(p){
+            if (!bannerBox || !bannerImg || !bannerLink) return;
+            
+            // 补全广告banner图片路径和链接路径
+            var img = p && p.banner_image ? completePath(String(p.banner_image)) : "";
+            var link = p && p.banner_link ? completePath(String(p.banner_link)) : "";
+            
+            if(img && img.trim()){
+                bannerImg.src = img;
+                bannerImg.alt = (p && p.title) ? (p.title + " {$lang.ggt}") : "Promo Banner";
+                bannerLink.href = link || "#";
+                bannerBox.style.display = "block";
+            } else {
+                bannerBox.style.display = "none";
+                bannerImg.removeAttribute("src");
+                bannerLink.href = "#";
+            }
+        }
+        
+        function update(){
+            var items = document.querySelectorAll(".carousel-item");
+            var dotItems = document.querySelectorAll(".carousel-dots span");
+            if(!items.length) return;
+            
+            for(var i=0; i<items.length; i++){
+                items[i].className = 'carousel-item' + (i===current ? ' active' : '');
+            }
+            for(var j=0; j<dotItems.length; j++){
+                dotItems[j].className = (j===current ? 'active' : '');
+            }
+            
+            var gap = 16;
+            var offset = current * (items[0].offsetWidth + gap);
+            carousel.style.transform = "translateX(-"+offset+"px)";
+            
+            var p = PROMOS[current];
+            if (viewAllProductsWrap) viewAllProductsWrap.style.display = "none";
+            var promoTitle = escapeHTML(p ? p.title : '');
+            
+            if (productHint) {
+                productHint.textContent = '{$lang.yxhy}：' + (p ? p.title : '');
+            }
+            
+            // 更新「查看全部產品」按鈕：跟著當前優惠，導向對應活動詳情頁
+            if (viewAllLink) {
+                var viewAllUrl = (p && p.view_all_url)
+                    ? completePath(String(p.view_all_url))
+                    : (p && p.view_deal_url)
+                        ? completePath(String(p.view_deal_url))
+                        : "/category.php";
+                viewAllLink.href = viewAllUrl;
+                viewAllLink.title = promoTitle;
+            }
+            
+            // ✅ 核心：對應優惠 → 對應產品（只顯示 4 件）
+            renderProductsForPromo(p);
+            
+            if(btnPrev && btnNext){
+                btnPrev.disabled = (current<=0);
+                btnNext.disabled = (current>=PROMOS.length-1);
+            }
+            var wrap = document.getElementById("promoCarouselWrap");
+            if (wrap) wrap.classList.toggle("arrows-visible", PROMOS.length > 4);
+        }
+        
+        function goTo(i){
+            if (PROMOS.length === 0) return;
+            current = Math.max(0, Math.min(PROMOS.length-1, i));
+            update();
+            auto();
+        }
+        
+        function next(){
+            if (PROMOS.length === 0) return;
+            current = (current + 1) % PROMOS.length; // 自動播循環
+            update();
+        }
+        
+        function auto(){
+            clearInterval(timer);
+            if (PROMOS.length > 1) {
+                timer = setInterval(next, 4000);
+            }
+        }
+        
+        function bindEvents(){
+            if (dots) {
+                dots.addEventListener("click", function(e){
+                    var i = e.target && e.target.getAttribute("data-i");
+                    if(i !== null){ 
+                        goTo(parseInt(i,10)); 
+                    }
+                });
+            }
+            
+            if (carousel) {
+                carousel.addEventListener("click", function(e){
+                    // 如果点击的是"查看優惠"链接，不要切换优惠
+                    if (e.target.closest('.cta')) {
+                        return;
+                    }
+                    var card = e.target.closest ? e.target.closest(".carousel-item") : null;
+                    if(!card) return;
+                    var idx = parseInt(card.getAttribute("data-i"),10);
+                    if(!isNaN(idx)) goTo(idx);
+                });
+                
+                // hover pause
+                carousel.addEventListener("mouseenter", function(){ 
+                    clearInterval(timer); 
+                });
+                carousel.addEventListener("mouseleave", auto);
+            }
+            
+            if(btnPrev) btnPrev.addEventListener("click", function(){ goTo(current-1); });
+            if(btnNext) btnNext.addEventListener("click", function(){ goTo(current+1); });
+            
+            if (btnCloseList && viewAllProductsWrap) {
+                btnCloseList.addEventListener("click", function(){ viewAllProductsWrap.style.display = "none"; });
+            }
+            
+            window.addEventListener("resize", function(){ update(); });
+        }
+        
+        // 初始化
+        renderCarousel();
+        bindEvents();
+        update();
+        auto();
+    });
+})();
+</script>
+

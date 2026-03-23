@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+   	<meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">
+    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {insert_scripts files='json2.js,common.js,transport.js'}
+  </head>
+
+  <body>
+  <!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+    <div class="container"> 
+        <br>
+        <div class="box">
+          <br>
+          <div class="box-w100 nogap">
+            <div class="box-w35">
+              <div class="product-cover">
+                <div class="cover big-cover" data-src="{$pictures.0.img_original}" style="background-image:url({$pictures.0.img_url})">
+                  <div class="hover-zoom">
+                    <div class="zoom-box"></div>
+                  </div>
+                </div>
+               
+                <br>
+                <div class="product-thumbnail">
+                  <div class="swiper-container">
+                  <div class="swiper-wrapper">
+                  <!-- {foreach from=$pictures item=picture name=p_foreach}--><!--缩图开始-->
+                  	{if $smarty.foreach.p_foreach.first}
+                     	<div class="swiper-slide">
+                    {else}
+                    	{if $smarty.foreach.p_foreach.iteration %8 eq 1}
+                        	<div class="swiper-slide">
+                        {/if}
+                    {/if}
+                      <div class="cover {if $smarty.foreach.p_foreach.iteration eq 1}active{/if}" data-src="{$picture.img_original}" style="background-image:url({$picture.img_url})"></div>
+                    {if $smarty.foreach.p_foreach.last}
+                      	</div>
+                    {else}
+                      	{if $smarty.foreach.p_foreach.iteration %8 eq 0}
+                        	</div>
+                        {/if}
+                    {/if}
+                  <!--{/foreach}-->
+                   
+                    </div>
+                    <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+                   <div class="next-btn"><i class="iconfont icon-right"></i></div>
+                  </div>
+                </div>
+              </div>
+              
+              <br>
+              <!-- {if $promotion || $volume_price_list} -->
+              <div class="product-activity-info">
+                <div class="title">本商品適用活動: </div>
+                <div class="list">
+                <!-- {foreach from=$promotion item=item key=key name=names} 优惠活动-->
+                          <!-- {if $item.type eq "snatch"} -->
+                          <div class="item" {if $smarty.foreach.names.iteration eq 1}active{/if}><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$lang.snatch}</a></div>
+                          <!-- {elseif $item.type eq "group_buy"} -->
+                          <div class="item" {if $smarty.foreach.names.iteration eq 1}active{/if}><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$lang.group_buy}</a></div>
+                          <!-- {elseif $item.type eq "auction"} -->
+                          <div class="item" {if $smarty.foreach.names.iteration eq 1}active{/if}><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$lang.auction}</a></div>
+                          <!-- {elseif $item.type eq "favourable"} -->
+                          <div class="item" {if $smarty.foreach.names.iteration eq 1}active{/if}><i class="iconfont icon-gift"></i> <a href="{$item.url}" title="{$lang.$item.type} {$item.act_name}{$item.time}">{$item.act_name}</a></div>
+                          <!-- {/if} -->
+                <!-- {/foreach} -->
+                <!-- {foreach from=$volume_price_list item=price_list key=price_key name=name} --> 
+              		<div class="item" {if $smarty.foreach.names.iteration eq 1}active{/if}><i class="iconfont icon-gift"></i> <a href="#" >滿{$price_list.number}件，立刻優惠<span class="main-color">{$price_list.format_price}</span>/件</a></div>
+              	<!-- {/foreach} -->
+                </div>
+              </div>
+              <!-- {/if} -->
+              <br>
+              <!-- {if $bonus_img} -->
+              <!--{foreach from=$bonus_img item=bonus_img name=bonus_img}-->
+              <div class="discount-box">
+                <div class="content">
+                  <a href="#" class="title">{$bonus_img.type_name}</a>
+                  <div class="num">$<span>{$bonus_img.type_money}</span></div>
+                  <div class="time">{$bonus_img.send_start_date}~{$bonus_img.send_end_date}限量發送</div>
+                </div>
+                
+
+                <div class="cover" style="background-image:url({$ecs_html_path}/img/product/top.jpg)">
+                   {if $bonus_img.is_receive == 1}
+                  <div class="btn" style="background:#888;" >已領取</div>
+                  {else}
+                  <a {if $bonus_img.send_by == 3}href="./user.php?act=user_bonus&id={$bonus_img.type_id}"{else}href="./user.php?act=receive_bonus&id={$bonus_img.type_id}"{/if}><div class="btn" >領取</div></a>
+                  {/if}
+                  <div class="info">僅限門市</div>
+                </div>
+                
+              </div>
+              <br>
+              <!-- {/foreach} -->
+              <!-- {/if} -->
+              
+               <!--{foreach from=$activity_show_all item=activity_show name=activity_showactivity_show}-->
+                  <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="activity-box ">
+                    <div class="content">
+                        <div class="title">{$activity_show.act_name}</div>
+                        <!--{if $activity_show.time_online eq 1}--><div class="time">活動時間：{$activity_show.start_time}~{$activity_show.end_time}</div><!--{/if}-->
+                        <!--{if $activity_show.favourable_logo}-->
+                        <div class="cover" style="background-image:url('./data/actlogo/{$activity_show.favourable_logo}')"></div>
+                        <!--{else}-->
+                        <div class="no-cover">
+                         <!--{foreach from=$activity_show.goods_list item=goods_list_img name=goods_list_imgs}-->
+                          <div class="item cover" style="background-image:url({$goods_list_img.goods_thumb})"></div>
+                          <!--{/foreach}-->
+                        </div>
+                        <!--{/if}-->
+                        <!-- no-cover -->
+                      </div>
+                  </a>
+                  <br>
+              <!-- {/foreach} -->
+               <!--{if $promote_goods_list}-->
+                <!-- activity-box -->
+                <a href="./promote.php" class="activity-box">
+                  <div class="content">
+                    <div class="title">{$cx_title}</div>
+                    <div class="time">活動時間：{$promote_goods_listone.gmt_start_time}~{$promote_goods_listone.gmt_end_time}</div>
+                    <div class="no-cover">
+                     <!--{foreach from=$promote_goods_list item=promote_goods_list}-->
+                      <div class="item cover" style="background-image:url({$promote_goods_list.thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!-- cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/if}-->
+               <!--{if $volume_goods_list}-->
+                <!-- activity-box -->
+                <a href="./volume.php" class="activity-box">
+                  <div class="content">
+                    <div class="title">{$jsyh_title}</div>
+                    <div class="time">活動時間：{$volume_goods_listone.volume_start_date}~{$volume_goods_listone.volume_end_date}</div>
+                   <div class="no-cover">
+                     <!--{foreach from=$volume_goods_list item=volume_goods_list}-->
+                      <div class="item cover" style="background-image:url({$volume_goods_list.goods_thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!-- cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/if}-->
+               <!--{if $package_goods_list}-->
+                <!-- activity-box -->
+                <a href="./package.php" class="activity-box">
+                  <div class="content">
+                    <div class="title">{$package_goods_list.act_name}</div>
+                    <div class="time">活動時間：{$package_goods_list.start_time}~{$package_goods_list.end_time}</div>
+                   <div class="no-cover">
+                      <!--{foreach from=$package_goods_list.goods_list item=package_goods_list}-->
+                      <div class="item cover" style="background-image:url({$package_goods_list.goods_thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!-- cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/if}-->
+            
+            
+            </div>                                    
+            <div class="box-w65">
+            <form action="javascript:" method="post" name="ECS_FORMBUY" id="ECS_FORMBUY" >
+              <div class="product-info-box">
+                <div class="title">{$goods.goods_name|escape:html} </div>
+                <div class="description">{$goods.goods_brief}</div>
+                <div class="price">
+                <!-- {if $goods.min_price} -->
+                <span class="num" id="price_zj">{$goods.min_price}起</span>
+                <input type="hidden" id="price_zkpd" value="1"/>
+                <!--{else}-->
+                <span class="num" id="price_zj">{$goods.shop_price_formated}</span>
+                <input type="hidden" id="price_zkpd" value="0"/>
+                <!-- {/if} -->
+                <input type="hidden" id='rank_xss' value="{$rank_xs}" />
+                <span id="rank_user">
+                <!--{if $rank_xs ==0 }-->
+                <!-- {foreach from=$rank_prices item=rank_price key=key} 会员等级对应的价格-->
+                {if $key == 1}
+				&nbsp;&nbsp;{$rank_price.rank_name}折後: <!--{if $goods.is_promote and $goods.gmt_end_time and $goods.promote_price_org<=$rank_price.price1 } 促销-->{$goods.shop_price_formated} <!-- {else} -->{$rank_price.price} <!-- {/if} -->  |
+                {/if}
+                <!--{/foreach}--> 
+                <!--{/if}-->
+                &nbsp;&nbsp;原價：{$goods.shop_price_formated}
+                </span>
+                </div>
+                <div class="box nogap">
+                  <div class="box-w35 nogap">
+                    <div class="product-info-type" id="suxing">
+                    <!-- {foreach from=$specification item=spec key=spec_key} -->
+                     <div class="item">
+                        <div class="name">{$spec.name}</div>
+                        <!-- {if $spec.attr_type eq 1} --> 
+                        	<!-- {foreach from=$spec.values item=value key=key} -->
+                            <div class="type {if $value.css == 1}active{/if} {if $value.xianshi neq 1}disable{/if}" {if $value.xianshi eq 1} onclick="changeP('spec_{$spec_key}','{$value.id}','{$value.label}',this,{$value.id},{$spec_key},{if $value.price} '{$value.format_price}'{else}0{/if})"{/if}>{$value.label}</div>
+                            <input style="display:none" id="spec_value_{$value.id}" type="radio" name="spec_{$spec_key}" value="{$value.id}" {if $value.css == 1}checked{/if} />
+                            <!-- {/foreach} -->
+                        <!-- {/if} --> 
+                      </div>
+                    <!-- {/foreach} -->
+                  	</div>
+                  </div>
+                  
+                  <div class="box-w65 nogap">
+                    <div class="product-info-text {if $goods.online_sale_z eq 1}online {/if}">
+                      <p>商品編號：<span id="bianhao">{$goods.goods_sn}</span></p>
+                      <p> 商品條碼：<span id="tiaoma">{$goods.goods_sn}</span></p> 
+                      <input type="hidden" id="area_rate_code_t" value="{$area_rate_code_t}"/>
+                      <!-- {foreach from=$specification item=spec key=spec_key} -->
+                      <input type="hidden" name="jiushuxing_{$spec_key}"  id="jiushuxing_{$spec_key}" value="">
+                      <p>{$spec.name}: 
+                      <span id="value_{$spec_key}"><!-- {foreach from=$spec.values item=value key=key} -->{if $value.css==1} {$value.label}{/if} <!-- {/foreach} --></span>
+                       </p>
+					  <!-- {/foreach} -->
+                      <!--{if $volume_price_list}-->
+                    	 <div class="stock-info">
+                     <div class="title">優惠規則</div>
+                     <!-- {foreach from=$volume_price_list item=price_list key=price_key} --> 
+             <p> 滿{$price_list.number}件，立刻優惠<span class="main-color">{$price_list.format_price}</span>/件</p>
+              
+              <!-- {/foreach} --></div>
+              		  <!--{/if}-->
+                     
+                       <!--{if $huodong_list}-->
+                      <div class="stock-info">
+                     <div class="title">可參與活動</div>
+                       <!-- {foreach from=$huodong_list item=huodong_list key=now_buy_key} --> 
+             <p class=""><i class="iconfont icon-gift main-color"></i> <a href="{$huodong_list.url}">{$huodong_list.act_name}</a></p>
+ <!-- {/foreach} -->
+                             </div>
+                        <!--{/if}-->
+                      
+                      <div class="stock-info" {if $goods.online_sale_z eq 1}style="display:none" {/if}>
+                        <div class="title">庫存情況</div>
+                        <div class="content" id="kc_xs">
+                        </div>
+                      </div>
+                      <p id="pd_kc" class="main-color">
+                                 </p>
+                      <br>
+                      <div class="text-left">數量選擇：
+                        <div class="num-box">
+                          <span class="minus" onClick="onjian()"><i class="iconfont icon-minus" ></i></span>
+                          <input type="num" name="number" value="1" min="1" id="g_num">
+                          <span class="plus" onClick="onjia()"><i class="iconfont icon-plus"></i></span>
+                        </div> 件
+                      </div>
+                      <br>
+                      <div class="text-left">
+                        <button class="btn btn-md" onclick="addToCart({$goods.goods_id})" id="ljgm">立即購買</button>
+                        <button class="btn btn-md" onclick="addToCart({$goods.goods_id})" id="jrgc">加入購物車</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+              <br>
+               <!-- #BeginLibraryItem "/library/goods_fittings.lbi" --><!-- #EndLibraryItem -->		
+              <div class="product-info-detail">
+                <div class="detail-nav">
+                  <div class="item active" data-id="#detail-container1">Product details  圖文詳情 </div>
+                  <div class="item" data-id="#detail-container2">屬性詳情</div>
+                  <div class="item" data-id="#detail-container3">尺碼詳情图</div>
+                  <div class="item" data-id="#detail-container4">商品評價({$comment_count})</div>
+                </div>
+                <div class="detail-container-list">
+                  <div class="detail-container active" id="detail-container1"><div class="gap">{$goods.goods_desc}</div></div>
+                  <div class="detail-container" id="detail-container2">
+                  <div class="gap">
+                  	<table class="attr-table"> 
+                        		<tbody> 
+                        			<!-- {foreach from=$properties1 item=property_group} -->
+                        			<tr>
+                        				<th colspan="3">{$property_group.group_name}</th>
+                        			</tr>
+                        			
+                        			<!-- {foreach from=$property_group.spe item=spes} -->
+                        			<tr>
+                        				<td class="name"> <div class="name-inner"> <span>{$spes.name}</span> </div> </td> 
+                        				<td class="val"><!-- {foreach from=$spes.values item=val} -->[{$val.label|escape:html}] <!-- {/foreach}--></td> 
+                        			</tr>
+                        			<!-- {/foreach}-->
+                        			
+                        			<!-- {/foreach}-->
+                        		</tbody> 
+                  	</table> 
+                    </div>
+                  </div>
+                  <div class="detail-container" id="detail-container3">
+                   <div class="gap">
+                  <!--{if $goods.cm_img}-->
+                    <img src="{$goods.cm_img}" style="width: 100%;" />
+                    <!--{else}-->
+                    <img src="images/23232.png" style="width: 100%;"/>
+                    <!--{/if}-->
+                    </div>
+                  </div>
+                  <div class="detail-container" id="detail-container4">
+                   <div class="gap">
+                    {insert name='comments' type=$type id=$id}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--最近浏览商品-->
+            {insert name='history2'}
+          
+          </div>
+        </div>
+      </div>
+    <br>
+  <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script src="{$ecs_html_path}/js/zoom/jquery.zoom.js"></script>
+    <script src="{$ecs_html_path}/js/layer/layer.js"></script>
+<script type="text/javascript">
+	var goods_id = {$goods_id};
+	var goodsattr_style = {$cfg.goodsattr_style|default:1};
+	var gmt_end_time = {$promote_end_time|default:0};
+	{foreach from=$lang.goods_js item=item key=key}
+	var {$key} = "{$item}";
+	{/foreach}
+	var goodsId = {$goods_id};
+
+onload = function()
+  {
+	  //chea_attr_value();
+      changePrice();
+  }
+/**
+ * 点选可选属性或改变数量时修改商品价格的函数
+ */
+function changePrice(d)
+{
+	
+	 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+  
+  var spec_arr = new Array();
+  var j = 0;
+  var t = 1;
+  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+
+    var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+
+    if (prefix == 'jiushuxing_')
+    {
+      spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+	
+      
+	  if(spec_arr[j] == "")
+		{
+			t = 0;
+		}
+		j++ ;
+    }
+	
+  }
+  if(t == 1)
+  {
+	 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+   
+  }
+}
+  
+ document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+  var rank_xss = document.getElementById('rank_xss').value;
+
+  
+	Ajax.call('goods.php', 'act=price&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr+'&rank_xss='+rank_xss, changePriceResponse, 'GET', 'JSON');
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	  
+	 
+	 
+	document.getElementById('tiaoma').innerHTML = res.message_code;
+	 document.getElementById('bianhao').innerHTML = res.message_sn;
+	 document.forms['ECS_FORMBUY'].elements['number'].value = res.qty;
+	if(res.goods_number!=0){
+		var num=res.goods_number;
+	}else{
+		var num="<font color='red'>{$lang.stock_up}</font>";
+	}
+	if(res.qty == 1){
+		if (document.getElementById('goods_price'))
+		document.getElementById("goods_price").innerHTML=res.result;
+		if (document.getElementById('price'))
+		document.getElementById("price").value=res.result_price;
+		//if (document.getElementById('pprice'))
+		
+		//document.getElementById("pprice").innerHTML=res.result_price;
+		//if (document.getElementById('psaving'))
+		//document.getElementById("psaving").innerHTML=res.result_price;
+	}
+	
+	document.getElementById('kc_xs').innerHTML = res.kc_xs;
+	if(res.kc_xs=='</div></div>')
+	{
+		
+		document.getElementById("ljgm").disabled = "disabled";
+		document.getElementById("ljgm").style.background = "#ddd9d8";
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}
+	
+	
+	if(res.p_kc==0 && (res.warn_number>0||res.kc_number>0))
+	{
+		document.getElementById('pd_kc').innerHTML = '這產品尺碼/規格門市補貨中可接受下單';
+	}
+	else if(res.js_yd >0){
+		document.getElementById('pd_kc').innerHTML = '這產品尺碼/規格門市補貨中可接受下單';
+	}
+	else
+	{
+		document.getElementById('pd_kc').innerHTML = '';
+		
+	}
+	
+	document.getElementById('rank_user').innerHTML = res.result_rank_mes;
+	document.getElementById('kc_xs').innerHTML = res.kc_xs;
+	if (document.getElementById('g_num'))
+	  document.getElementById('g_num').innerHTML = num;
+	  var price_zkpd = document.getElementById('price_zkpd').value;
+    if (document.getElementById('price_zj'))
+	{
+		if(price_zkpd==1)
+		{
+			 document.getElementById("price_zj").innerHTML = res.resultzk_price+'起';
+			}else
+			{ document.getElementById("price_zj").innerHTML = res.resultzk_price;}
+	 
+	 }
+	 if(res.result_rank_p == 1)
+	 {	
+	 	//document.getElementById("rank_list_price").innerHTML = res.result_rank_mes;
+	 }
+	  if(res.message_pan==1)
+	{
+	document.getElementById('suxing').innerHTML = res.message_t;
+	}
+	
+	
+  }
+   
+   $("#ljgm").val("立即購買");
+	  $("#jrgc").val("加入購物車");
+}
+
+function changeP(b, c, v,t,d,lx,jiage) {
+	document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+	var frm=document.forms['ECS_FORMBUY'];
+	var cur_id="";
+	var spec_id="";
+    document.getElementById('spec_value_' + c).checked=true;
+	
+	
+	
+	for (var i = 0; i < frm.elements[b].length; i++) {
+		cur_id=frm.elements[b][i].id.substr(11);
+       
+		if (frm.elements[b][i].checked)
+		{
+		   
+		}
+    }
+	
+var area_rate_code_t = document.getElementById('area_rate_code_t').value;
+	spec_id=b.substr(5);
+	if(jiage.length>3)
+	jiage1 = jiage.substr(3,jiage.length);
+	
+	if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+	{
+		if(jiage1=='$0.00')
+		{
+		v = v;
+		}else
+		{
+			
+		}
+	}else{
+		v = v;
+		}
+	document.getElementById('value_' + spec_id).innerHTML=v;
+	chea_attr_value();
+	changePrice(d);
+
+}
+function chea_attr_value(){
+	var i=0;
+	{foreach from=$specification item=spec key=spec_key}
+		var val = document.getElementById("value_{$spec_key}").innerHTML;
+		val   =   val.replace(/\s+/g,"");  
+		if(val.length == 0){
+			i=1;
+		}
+	{/foreach}
+
+	if(i){
+		document.getElementById("ljgm").disabled = "disabled";
+		document.getElementById("ljgm").style.background = "#ddd9d8";
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}else{
+		document.getElementById("ljgm").disabled = "";
+		document.getElementById("ljgm").style.background = "#ef441b;";
+		document.getElementById("jrgc").style.background = "#ef441b;";
+		document.getElementById("jrgc").disabled = "";
+	}
+}
+function onjian()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	  if(value>=2)
+	  {
+	  	value = value-1;
+	  }
+	  document.getElementById('g_num').value = value;
+  }
+  function onjia()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	 
+	  	value = value+1;
+	  
+	  document.getElementById('g_num').value = value;
+  }
+</script>
+  <script>
+    $(document).ready(function() {
+      //产品图片放大
+      $('.product-cover .big-cover').zoom({
+        url:$('.product-cover .big-cover').attr('data-src'),
+        target:$('.hover-zoom .zoom-box'),
+        magnify:2
+      });
+      
+      //缩略图滚动
+      var banner = new Swiper('.product-thumbnail .swiper-container', {
+        speed: 400,
+        autoHeight: true,
+        slidesPerView: 'auto',
+        slideClass: 'swiper-slide',
+        navigation: {
+          nextEl: '.next-btn',
+          prevEl: '.prev-btn',
+          disabledClass: 'hidden',
+        }
+        
+      });
+      $('.product-thumbnail .cover').click(function(){
+        $(this).closest('.product-thumbnail').find('.cover').removeClass('active');
+        $('.product-cover .big-cover').attr('style',$(this).attr('style'));
+        $('.product-cover .big-cover').attr('data-src',$(this).attr('data-src'));
+        $(this).addClass('active');
+        $('.product-cover .big-cover').zoom({
+          url:$('.product-cover .big-cover').attr('data-src'),
+          target:$('.hover-zoom .zoom-box'),
+          magnify:2
+        });
+      })
+      
+      //適用活動 字体滚动
+      function loopActivity(){
+        
+        if($('.product-activity-info .item').length>0){
+          var item_index = $('.product-activity-info .item.active').index()+1
+          if($('.product-activity-info .item').length == item_index){
+            item_index = 0;
+          }
+          $('.product-activity-info .item').removeClass('active');
+          $('.product-activity-info .item').eq(item_index).addClass('active');
+          setTimeout(function(){
+            loopActivity()
+          },1500)
+        }
+      }
+      loopActivity()
+      
+      //商品属性切换
+      $('.product-info-type .type').on('click',function(){
+        if(!$(this).hasClass('active') && !$(this).hasClass('disable')){
+          $(this).closest('.item').find('.type').removeClass('active');
+          $(this).addClass('active');
+        }
+      })
+      
+      
+      
+      //商品详情切换
+      $('.detail-nav > .item').on('click',function(e){
+		  e.stopPropagation();
+        if(!$(this).hasClass('active')){
+          $('.detail-nav .item').removeClass('active');
+          $('.detail-container').removeClass('active');
+          $(this).addClass('active');
+          var target_container = $(this).attr('data-id');
+          $(target_container).addClass('active');
+          
+        }
+      })
+    })
+  </script>
+
+</html>

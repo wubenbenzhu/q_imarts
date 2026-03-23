@@ -1,0 +1,40 @@
+$boxColumns : 20 !default; //20格
+$boxColumsWidth : 5% !default; //每个占5%
+$boxGutter : .5rem !default; //左右间隙1rem
+%box-base {
+    float: left;
+    padding: 0 $boxGutter;
+    box-sizing: border-box;
+}
+
+@for $i from 1 through $boxColumns {
+    .box-w#{$i*5} {
+        @extend %box-base;
+        width: $boxColumsWidth * $i;
+    }
+}
+.box-w33{
+    @extend %box-base;
+    width: 33.33%;
+}
+.box-w66{
+    @extend %box-base;
+    width: 66.66%;
+}
+.box-w100,
+.box {
+    float: none;
+    padding: 0 $boxGutter;
+    &:after,
+    &:before {
+        clear: both;
+        content: ".";
+        display: block;
+        overflow: hidden;
+        visibility: hidden;
+        font-size: 0;
+        line-height: 0;
+        width: 0;
+        height: 0
+    }
+}

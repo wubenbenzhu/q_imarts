@@ -1,0 +1,165 @@
+<!-- 📄 library/articles_detail.lbi 模組化後完整版 -->
+{include file="library/articles_jsonld.lbi"}
+<meta name="description" content="{$article.brief|truncate:150|escape}" />
+<!-- Facebook 影片嵌入用 SDK（fb-video 需此才能顯示） -->
+<div id="fb-root"></div>
+<script>
+window.fbAsyncInit = function() {
+  FB.init({ xfbml: true, version: 'v3.2' });
+  if (window.__articleFbContainer) {
+    FB.XFBML.parse(window.__articleFbContainer);
+    if (window.__articleMoveToShadow) setTimeout(window.__articleMoveToShadow, 800);
+  }
+};
+</script>
+<script async defer src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&amp;version=v3.2"></script>
+
+<div class="article-wrapper" id="editorsArticlesWaterfall">
+  <!-- 文章標題 -->
+  {include file="library/articles_title.lbi"}
+
+  <!-- 拼貼圖片模式 -->
+  {if $article.is_square_collage && $article.images}
+    {include file="library/articles_collage.lbi" collageData=$collageData plain_text=$article.content }
+  
+{else}
+  <!-- 文章內容：保留在主文件讓 Facebook SDK 解析 fb-video（不搬入 Shadow 以免影片位空白） -->
+  <div class="article-content-wrapper">
+    <div class="article-content">
+      {$article.content|raw}
+    </div>
+  </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var el = document.querySelector('.article-content');
+  if (!el) return;
+  window.__articleFbContainer = el;
+  if (typeof FB !== 'undefined' && FB.XFBML) FB.XFBML.parse(el);
+  // 把編輯器留低的 Facebook 影片 placeholder（img）換成「在 Facebook 觀看影片」連結卡
+  [].forEach.call(el.querySelectorAll('img[_url], img[data-url]'), function(img) {
+    var url = img.getAttribute('_url') || img.getAttribute('data-url');
+    if (url && /facebook\.com|fb\.com|fb\.watch/i.test(url)) {
+      var wrap = document.createElement('div');
+      wrap.className = 'fb-video-link';
+      wrap.style.cssText = 'max-width:500px;margin:12px auto;padding:20px;background:linear-gradient(135deg,#1877f2 0%,#0d5bbf 100%);border-radius:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.15)';
+      wrap.innerHTML = '<a href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:block;color:#fff;text-decoration:none;font-size:16px;font-weight:bold;">▶ 在 Facebook 觀看影片</a><p style="margin:8px 0 0;font-size:13px;opacity:0.9;">點擊開啟</p>';
+      img.parentNode.replaceChild(wrap, img);
+    }
+  });
+  setTimeout(function() {
+    [].forEach.call(el.querySelectorAll('.fb-video'), function(div) {
+      if (!div.querySelector('iframe')) {
+        var href = div.getAttribute('data-href');
+        if (href) {
+          var w = div.getAttribute('data-width') || '500';
+          var iframeSrc = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(href) + '&width=' + w + '&show_text=false';
+          div.innerHTML = '<iframe src="' + iframeSrc + '" width="' + w + '" height="280" style="max-width:100%;border:none;overflow:hidden;" scrolling="no" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe><p style="margin-top:8px;font-size:14px;"><a href="' + href + '" target="_blank" rel="noopener" style="color:#1877f2;">在 Facebook 開啟影片</a></p>';
+        }
+      }
+    });
+  }, 3500);
+});
+</script>
+{/if}
+  <!-- 上一篇 / 下一篇 -->
+  {include file="library/articles_nav.lbi" prev=$prev_article next=$next_article}
+
+  <!-- 關鍵字標籤 -->
+  {include file="library/articles_keywords.lbi" keywords=$article.keywords}
+
+  <!-- 分享按鈕 / 按讚 -->
+  {include file="library/articles_share_like.lbi" article_id=$article.article_id total_uses=$article.total_uses}
+
+  <!-- 留言區塊 -->
+  {include file="library/articles_comments.lbi" comments=$comment_listall article_id=$article.article_id }
+
+  <!-- 相關推薦產品 -->
+  {if $article.related_goods}
+  <div class="related-products">
+    <h2>相關推薦產品</h2>
+    <div class="product-list grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3">
+      {foreach from=$article.related_goods item=goods}
+	  
+        {include file="library/goods_card.lbi" goods=$goods}
+      {/foreach}
+    </div>
+  </div>
+  {/if}
+</div>
+
+<style>
+.article-wrapper {
+  max-width: 1080px;
+  margin: auto;
+  padding: 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.article-content-wrapper {
+  max-width: 960px;
+  margin: 0 auto 2rem auto;
+}
+
+.article-content {
+  line-height: 1.8;
+  word-wrap: break-word;
+}
+
+.article-content img {
+  max-width: 90%;
+  margin: 1.5rem auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+}
+
+@media (max-width: 1024px) {
+  .article-content img {
+    max-width: 100%;
+  }
+}
+</style>
+
+<script>
+function shareToFacebook(e) {
+  e.preventDefault();
+  const url = encodeURIComponent(window.location.href);
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, 'fbShare', 'height=600,width=800');
+}
+
+function sendZan(article_id) {
+  fetch(`/article.php?act=zan&id=${article_id}`).then(res => res.json()).then(data => {
+    document.getElementById('zan-count').innerText = data.total;
+  });
+}
+
+function postComment(article_id, parent_id, three_id) {
+  const content = document.getElementById('comment-content').value.trim();
+  if (!content) return alert("請輸入留言內容");
+  fetch(`/article.php?act=huifu&id=${article_id}&nei=${encodeURIComponent(content)}&parent=${parent_id}&three_id=${three_id}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.err_msg == 1) alert('請先登入再留言');
+      else 
+	  {
+	  alert('留言成功');
+	  location.reload();
+	  }
+	  
+    });
+}
+
+const lazyImages = document.querySelectorAll('img.lazy-img');
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;
+      img.classList.remove('blur-sm');
+      obs.unobserve(img);
+    }
+  });
+});
+lazyImages.forEach(img => observer.observe(img));
+</script>

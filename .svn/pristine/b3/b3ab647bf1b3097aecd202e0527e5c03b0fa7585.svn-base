@@ -1,0 +1,357 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=1360">
+  <meta name="Keywords" content="{$keywords}" />
+  <meta name="Description" content="{$description}" />
+  <title>潮流生活百貨領券</title>
+  <script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+  <style>
+	html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+.text-center{
+    text-align: center;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+#bg{
+    background: url(images/img/banner1.jpg) no-repeat #fbdeb8 center 0 ;
+    height: 710px;
+}
+body{
+    font-family: '微软雅黑';
+    background: #fbdeb8;
+    padding-bottom: 200px;
+}
+.wrap{
+    width: 880px;
+    margin: 0 auto;
+}
+.content{
+    background: rgb(192,2,30);
+    margin-top: 20px;
+    border-radius: 14px;
+    padding: 25px 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+.form-box{
+    background: rgba(255, 250, 240,1);
+}
+section{
+	background: rgba(0, 0, 0, 0.1);
+	color:#fff;
+	padding:15px 20px;
+	border-radius:8px;
+	border-bottom:3px solid #82041d;
+}
+section.inst li{
+	font-size:15px;
+	margin:5px 0;
+}
+.content h3{
+	font-size:22px;
+	font-weight:bold;
+	color:#fff;
+	margin:0 0 10px;
+	text-shadow:0 1px 5px #190005;
+}
+section.goods{
+	background:rgba(255, 250, 240,1);
+  color:#333;
+  padding: 20px 20px;
+}
+section.goods .select{
+  padding:10px 8px;
+  width:200px
+}
+section.goods .phone{
+  box-sizing: border-box;
+  padding:10px 8px;
+  width:200px
+}
+section.goods tbody tr:not(:last-child){
+	border-bottom:1px solid #a72137;
+}
+.form-item{
+  margin-bottom: 10px;
+}
+button.btn{
+  font-family: "Microsoft YaHei", "寰蒋闆呴粦";
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  color: #fafafa;
+  text-align: center;
+  background: -webkit-gradient(linear, left top, left bottom, from(#faa51a), to(#f47a20));
+  border: solid 1px #da7c0c;
+  transition: background 0.2s ease-in-out 0s;
+  -moz-transition: background 0.2s ease-in-out 0s;
+  -webkit-transition: background 0.2s ease-in-out 0s;
+}
+section.goods tbody td button:hover{
+	background: #42A8FF;
+}
+section.goods p{
+	font-size:12px;
+	color:#999;
+	margin:10px 0 0;
+}
+
+section.detail li{
+	font-size:15px;
+	margin:5px 0;
+}
+section.ordered li{
+	font-size:14px;
+	margin:7px 0 7px 20px;
+}
+.process img{
+	display:block;
+	margin:0 auto;
+}
+.process{
+  background-color: #F1DDAB;
+  margin-top: 30px;
+  padding: 20px 0;
+}
+
+.detail-list{
+    margin: 0;
+    line-height: 1.5;
+    padding-left:30px; 
+}
+.coupons-img{
+    display: none;
+      position:fixed;
+      top:100px;
+      left:50%;
+      margin-left:-300px;
+      max-width:600px;
+      display:none;
+      z-index:999;
+      border:4px solid #fff;
+      border-radius:4px;
+      box-shadow: 0px 0px 10px 8px rgba(0, 0, 0, 0.15);
+  }
+  .coupons-img i{
+      position: absolute;
+      display:block;
+      cursor:pointer;
+      font-size: 22px;
+      color: #666;
+      font-weight: bold;
+      border-radius: 50%;
+      text-align: center;
+      width: 28px;
+      line-height: 26px;
+      height: 28px;
+      right: -17px;
+      top: -15px;
+      background: #FFF;
+      box-shadow: 0px 0px 3px 0px #8C8C8C;
+  }
+  .coupons-img img{
+    width:100%;
+    display: block;
+    font-size: 0;
+  }
+  .coupons-bg{
+    display: none;
+      position:fixed;
+      top:0;
+      left:0;
+      background:rgba(0,0,0,0.30);
+      width:100%;
+      z-index: 2;	
+  }
+  .tips{
+    display: none;
+    font-weight: bold;
+      position: absolute;
+      text-align: center;
+      top: 36%;
+      left: 50%;
+      width: 200px;
+      -webkit-transform: translateX(-50%) translateY(-50%);
+      -moz-transform: translateX(-50%) translateY(-50%);
+      -ms-transform: translateX(-50%) translateY(-50%);
+      transform: translateX(-50%) translateY(-50%);
+      height: 50px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      line-height: 50px;
+      border-radius: 5px;
+  }
+@media screen and (max-width: 768px) {
+    #bg{
+        background-size: 175%;
+        height: 250px;
+    }
+    .wrap{
+        width: 100%;
+        padding: 0px;
+    }
+    .coupons-img{
+        max-width: 350px;
+        margin-left: -185px;
+    }
+    .detail-list{
+        font-size: 14px;
+    }
+    body{
+        padding-bottom: 50px;
+    }
+}
+	</style>
+  {insert_scripts files='json2.js,common.js,transport.js'}
+</head>
+
+<body>
+	
+  <div class="coupons-img">
+  	<div class="tips">請保存優惠券!</div>
+    <img alt="" src="" id="vip_image">
+    <i id="closeImg">×</i>
+  </div>
+  <div class="coupons-bg" style="height: 954px;"></div>
+  <div class="wrap">
+    <div class="content">
+      <h3>輸入電話號碼 領取${$bonus.type_money}利是{if $bonus.is_show eq 1}（活動時間未到，請期待！）{/if}{if $bonus.is_show eq 2}（活動已結束！）{/if}</h3>
+             <section class="goods text-center">
+        <div class="form-item">
+		  <select name="rate" id="rate" class="select" >
+          <option value="853">澳門區號</option>
+          <option value="852">香港區號</option>
+          </select>
+        </div>
+        <div class="form-item">
+		   <input type="text" class="phone" name="tel" id="tel" placeholder="輸入電話號碼" >
+        </div>
+        <div class="form-item">
+		<input type="text" class="phone" name="repeat_tel" id="repeat_tel" placeholder="再次輸入電話號碼" >
+        </div>
+        <div class="form-item">
+		   <input type="hidden" id="bonus_id" name="bonus_id" value="{$bonus.type_id}">
+           {if $bonus.is_show}
+           <button class="btn blue" id="submit" style="width:200px;">立即兌換</button>
+           {else}
+          <button class="btn blue" id="submit" onClick="get_bonus()" style="width:200px;">立即兌換</button>
+          {/if}
+        </div>
+        <P>*參與本活動表明您已經完全同意此活動的條款及細則</P>
+		 <P id="alt" style="display:none;"><a id="dow_img" href="#" download="Coupon"><button class="btn blue">保存圖片</button></a> </P>
+      </section>
+    </div>
+    <div class="content">
+      <h3>活動條款</h3>
+      <section class="ordered">
+        <ol>
+          <li>本次活動以電話號碼作登記，每個電話號碼只可領取一次。</li>
+          <li>購買任何產品折滿${$bonus.min_goods_amount}元即可使用一張。不能兌換現金。</li>
+          <li>活動期間，如發現作弊或違反我司相關條款及規則的行為，我司有權取消違規客戶的活動參與資格，不作另行通知。</li>
+          <li>本公司保留最終決定權。</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</body>
+<script>
+
+function get_bonus()
+{
+  var rate = document.getElementById('rate').value;
+  var tel = document.getElementById('tel').value;
+  var repeat_tel = document.getElementById('repeat_tel').value;
+  var id = document.getElementById('bonus_id').value;
+  var i = 0;
+  
+  if(tel.length>0)
+  {
+	  if(tel == repeat_tel)
+	  {
+		   i=1;
+	  }else{
+		  alert('兩次輸入電話號碼不相同');
+	  }
+  }else{
+	  alert('請輸入電話號碼');
+  }
+  if(i>0){
+ 	 Ajax.call('./api/bonus.php', 'id=' + id + '&tel=' + tel+ '&rate=' + rate+ '&repeat_tel=' + repeat_tel + '&where=2', bonusResponse, 'POST', 'JSON');
+	}
+}
+
+/**
+ * 接收返回的信息
+ */
+function bonusResponse(res)
+{
+  if (res.error > 0)
+  {
+	  alert('已领取');
+    //document.getElementById('vip_image').src="http://localhost/webpost/data/bonus/"+res.mes;
+  }
+  else
+  {
+    document.getElementById('vip_image').src=res.mes;
+	document.getElementById('dow_img').href=res.mes;
+	document.getElementById('alt').style.display="";
+	$(".coupons-img,.coupons-bg").fadeIn();
+	$(".tips").fadeIn(1000).delay(1500).fadeOut();
+  }
+  
+}
+
+$(document).ready(function(){
+  $("#closeImg").click(function () {
+    $(".coupons-img,.coupons-bg").fadeOut();
+  })
+})
+</script>
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+</html>

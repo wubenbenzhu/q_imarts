@@ -1,0 +1,297 @@
+{include file="pageheader.htm"}
+
+<div style="margin:8px 0;">
+  <a href="nested_size_goods_type.php?act=list">&laquo; {$lang.nested_size_goods_type_list}</a>
+</div>
+
+<div class="main-div">
+{if !$nested_size_measure_def_column_ok}
+<p style="color:#a00;margin:0 0 10px 0;padding:8px;background:#fff5f5;border:1px solid #fcc;">{$lang.nested_size_need_measure_def_json_column}</p>
+{/if}
+<form method="post" action="{$form_action}" name="theForm">
+<input type="hidden" name="goods_type_id" value="{$gt.cat_id}" />
+
+<table cellspacing="1" cellpadding="4" width="100%">
+  <tr>
+    <td class="label" width="18%">{$lang.garment_size_guide_col_type_name}</td>
+    <td><strong>{$gt.cat_name|escape}</strong> (ID: {$gt.cat_id})</td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.nested_size_col_enabled}</td>
+    <td>
+      <label><input type="checkbox" name="enabled" value="1" {if $cfg.enabled}checked="checked"{/if} /> {$lang.nested_size_enabled_hint}</label>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="background:#f5f5f5;padding:8px;"><strong>{$lang.nested_size_attr_axes_section}</strong></td>
+  </tr>
+  <tr>
+    <td class="label"></td>
+    <td style="color:#666;font-size:12px;">{$lang.nested_size_attr_axes_hint}</td>
+  </tr>
+  {foreach from=$attr_axis_slots item=ax_val name=axl}
+  <tr>
+    <td class="label">{$lang.nested_size_axis_slot} {$smarty.foreach.axl.iteration}</td>
+    <td>
+      <select name="attr_axis_{$smarty.foreach.axl.iteration}">
+        <option value="0">{$lang.nested_size_attr_unused}</option>
+        {foreach from=$attr_options item=a}
+        <option value="{$a.attr_id}" {if $ax_val eq $a.attr_id}selected="selected"{/if}>{$a.attr_id} — {$a.attr_name|escape}</option>
+        {/foreach}
+      </select>
+    </td>
+  </tr>
+  {/foreach}
+  <tr>
+    <td colspan="2" style="background:#f5f5f5;padding:8px;"><strong>{$lang.nested_size_measure_keys_section}</strong></td>
+  </tr>
+  <tr>
+    <td class="label"></td>
+    <td style="color:#666;font-size:12px;">{$lang.nested_size_measure_keys_hint}</td>
+  </tr>
+  <tr>
+    <td class="label" valign="top">{$lang.nested_size_measure_keys_pick}</td>
+    <td>
+      {foreach from=$measure_key_options key=mk_id item=mk_label}
+      {assign var=mk_on value=0}
+      {foreach from=$measure_keys_selected item=sel}{if $sel eq $mk_id}{assign var=mk_on value=1}{/if}{/foreach}
+      <label style="display:inline-block;margin:4px 12px 4px 0;white-space:nowrap;">
+        <input type="checkbox" class="measure-key-cb" name="measure_keys[]" value="{$mk_id}" {if $mk_on}checked="checked"{/if} />
+        {$mk_label|escape} <span style="color:#888;font-size:11px;">[{$mk_id}]</span>
+      </label>
+      {/foreach}
+    </td>
+  </tr>
+  <tr id="nested-size-measure-def-anchor">
+    <td colspan="2" style="background:#f5f5f5;padding:8px;"><strong>{$lang.nested_size_gen_defaults}</strong></td>
+  </tr>
+  <tr>
+    <td class="label"></td>
+    <td style="color:#666;font-size:12px;">{$lang.nested_size_measure_def_hint}</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:0;">
+      <table width="100%" cellspacing="1" cellpadding="4" style="margin:0;">
+        <tbody id="measure-def-tbody"></tbody>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <input type="submit" value="{$lang.button_submit}" class="button" />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+
+<div style="margin:12px 0;color:#666;font-size:12px;">
+  {$lang.nested_size_edit_footnote}
+</div>
+
+<script type="text/javascript">var NESTED_SIZE_EDIT = {$nested_size_edit_js};</script>
+{literal}
+<script type="text/javascript">
+(function () {
+  var NS = typeof NESTED_SIZE_EDIT !== 'undefined' ? NESTED_SIZE_EDIT : {};
+  function getSelected() {
+    var order = NS.keyOrder || [];
+    var map = {};
+    var boxes = document.querySelectorAll('input.measure-key-cb');
+    var i;
+    for (i = 0; i < boxes.length; i++) {
+      if (boxes[i].checked) {
+        map[boxes[i].value] = true;
+      }
+    }
+    var out = [];
+    for (i = 0; i < order.length; i++) {
+      if (map[order[i]]) {
+        out.push(order[i]);
+      }
+    }
+    return out;
+  }
+  function collectValues() {
+    var o = {};
+    var tbody = document.getElementById('measure-def-tbody');
+    if (!tbody) {
+      return o;
+    }
+    var inputs = tbody.getElementsByTagName('input');
+    var i, m;
+    for (i = 0; i < inputs.length; i++) {
+      m = inputs[i].name.match(/^measure_def\[([^\]]+)\]\[(start|step|offset)\]$/);
+      if (m) {
+        if (!o[m[1]]) {
+          o[m[1]] = {};
+        }
+        o[m[1]][m[2]] = inputs[i].value;
+      }
+    }
+    return o;
+  }
+  function textNode(s) {
+    return document.createTextNode(String(s));
+  }
+  function render(scroll) {
+    var tbody = document.getElementById('measure-def-tbody');
+    if (!tbody) {
+      return;
+    }
+    var labels = NS.labels || {};
+    var defs = NS.defaults || {};
+    var initial = NS.initial || {};
+    var lang = NS.lang || {};
+    var preserve = collectValues();
+    var selected = getSelected();
+    while (tbody.firstChild) {
+      tbody.removeChild(tbody.firstChild);
+    }
+    if (selected.length === 0) {
+      var tr0 = document.createElement('tr');
+      var td00 = document.createElement('td');
+      td00.className = 'label';
+      var td01 = document.createElement('td');
+      td01.style.color = '#888';
+      td01.style.fontSize = '12px';
+      td01.appendChild(textNode(lang.empty || ''));
+      tr0.appendChild(td00);
+      tr0.appendChild(td01);
+      tbody.appendChild(tr0);
+      return;
+    }
+    var j, id, tr, td1, td2, lab, br, sp, st, spv, prev, ini, d;
+    for (j = 0; j < selected.length; j++) {
+      id = selected[j];
+      lab = labels[id] || id;
+      prev = preserve[id] || {};
+      ini = initial[id] || {};
+      st = '';
+      spv = '';
+      var offv = '';
+      if (prev.start !== undefined && String(prev.start).length) {
+        st = String(prev.start);
+      } else if (ini.start !== undefined && String(ini.start).length) {
+        st = String(ini.start);
+      } else if (defs[id] && defs[id].start !== undefined) {
+        st = String(defs[id].start);
+      }
+      if (prev.step !== undefined && String(prev.step).length) {
+        spv = String(prev.step);
+      } else if (ini.step !== undefined && String(ini.step).length) {
+        spv = String(ini.step);
+      } else if (defs[id] && defs[id].step !== undefined) {
+        spv = String(defs[id].step);
+      }
+      if (prev.offset !== undefined && String(prev.offset).length) {
+        offv = String(prev.offset);
+      } else if (ini.offset !== undefined && String(ini.offset).length) {
+        offv = String(ini.offset);
+      } else if (defs[id] && defs[id].offset !== undefined) {
+        offv = String(defs[id].offset);
+      }
+      tr = document.createElement('tr');
+      td1 = document.createElement('td');
+      td1.className = 'label';
+      td1.setAttribute('valign', 'top');
+      td1.appendChild(textNode(lab));
+      br = document.createElement('br');
+      td1.appendChild(br);
+      sp = document.createElement('span');
+      sp.style.color = '#888';
+      sp.style.fontSize = '11px';
+      sp.appendChild(textNode('[' + id + ']'));
+      td1.appendChild(sp);
+      td2 = document.createElement('td');
+      td2.appendChild(textNode(lang.start || ''));
+      td2.appendChild(document.createTextNode(' '));
+      var inpS = document.createElement('input');
+      inpS.type = 'text';
+      inpS.name = 'measure_def[' + id + '][start]';
+      inpS.size = 10;
+      inpS.setAttribute('inputmode', 'decimal');
+      inpS.value = st;
+      td2.appendChild(inpS);
+      td2.appendChild(document.createTextNode(' \u00a0\u00a0 '));
+      td2.appendChild(textNode(lang.step || ''));
+      td2.appendChild(document.createTextNode(' '));
+      var inpP = document.createElement('input');
+      inpP.type = 'text';
+      inpP.name = 'measure_def[' + id + '][step]';
+      inpP.size = 10;
+      inpP.setAttribute('inputmode', 'decimal');
+      inpP.value = spv;
+      td2.appendChild(inpP);
+      td2.appendChild(document.createTextNode(' \u00a0\u00a0 '));
+      td2.appendChild(textNode(lang.offset || 'offset'));
+      td2.appendChild(document.createTextNode(' '));
+      var inpO = document.createElement('input');
+      inpO.type = 'text';
+      inpO.name = 'measure_def[' + id + '][offset]';
+      inpO.size = 10;
+      inpO.setAttribute('inputmode', 'decimal');
+      inpO.value = offv;
+      td2.appendChild(inpO);
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tbody.appendChild(tr);
+    }
+    if (scroll) {
+      var anchor = document.getElementById('nested-size-measure-def-anchor');
+      if (anchor) {
+        if (anchor.scrollIntoView) {
+          try {
+            anchor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (e1) {
+            anchor.scrollIntoView(false);
+          }
+        }
+      }
+    }
+  }
+  function bind() {
+    var boxes = document.querySelectorAll('input.measure-key-cb');
+    var i;
+    for (i = 0; i < boxes.length; i++) {
+      boxes[i].onchange = function () {
+        render(true);
+      };
+    }
+  }
+  function boot() {
+    bind();
+    render(false);
+  }
+  if (document.addEventListener) {
+    document.addEventListener('DOMContentLoaded', boot, false);
+  } else if (document.attachEvent) {
+    document.attachEvent('onreadystatechange', function () {
+      if (document.readyState === 'complete') {
+        boot();
+      }
+    });
+  }
+})();
+</script>
+{/literal}
+
+{* 自單品巢狀尺碼頁 window.open 開啟時：關閉本頁後刷新父視窗 *}
+<script type="text/javascript">
+(function () {
+  window.addEventListener('pagehide', function (ev) {
+    if (ev.persisted) {
+      return;
+    }
+    try {
+      if (window.opener && !window.opener.closed) {
+        window.opener.location.reload();
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+
+{include file="pagefooter.htm"}

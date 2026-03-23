@@ -1,0 +1,80 @@
+<!-- $Id: goods_type.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<form method="post" action="" name="listForm">
+<!-- start goods type list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+<table width="100%" cellpadding="3" cellspacing="1" id="listTable">
+  <tr>
+    <th>{$lang.goods_type_name}</th>
+    <th>組件英文名稱</th>
+    <th>默認值</th>
+	<th>默認值英文</th>
+    <th>描述</th>
+	<th>描述英文</th>
+	<th>是否有圖片</th>
+    <th>是否有英文圖片</th>
+	<th>排序</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$goods_type_arr item=goods_type}
+  <tr>
+    <td class="first-cell">{$goods_type.bj_name}</td>
+	<td>{$goods_type.bj_name_en}</td>
+	<td>{$goods_type.bj_mrz}</td>
+    <td>{$goods_type.bj_mrz_en}</td>
+    <td >{$goods_type.bj_desc}</td>
+	<td>{$goods_type.bj_desc_en}</td>
+	
+	<td align="center"><img src="images/{if $goods_type.bj_image}yes{else}no{/if}.gif" ></td>
+	
+    <td align="center"><img src="images/{if $goods_type.bj_image_en}yes{else}no{/if}.gif" ></td>
+    <td>{$goods_type.bj_order_by}</td>
+	<td align="center">
+       <a href="goods_type_bj.php?act=edit&b_id={$goods_type.bid}" title="{$lang.edit}">{$lang.edit}</a> |
+      <a href="javascript:;" onclick="listTable.remove({$goods_type.bid}, '{$lang.remove_confirm}')" title="{$lang.remove}">{$lang.remove}</a>
+    </td>
+  </tr>
+  {foreachelse}
+    <tr><td class="no-records" colspan="10">{$lang.no_records}</td></tr>
+    {/foreach}
+    <tr>
+      <td align="right" nowrap="true" colspan="6">
+      {include file="page.htm"}
+      </td>
+    </tr>
+  </table>
+
+{if $full_page}
+</div>
+<!-- end goods type list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+<!--
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+ 
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+
+//-->
+</script>
+{/literal}
+
+{include file="pagefooter.htm"}
+{/if}

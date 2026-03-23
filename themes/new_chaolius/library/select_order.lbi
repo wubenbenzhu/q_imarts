@@ -1,0 +1,336 @@
+ <div class="mask-modal search-modal">
+    <div id="order_search_frame" class="frame_class">
+	    <form onSubmit="return  check_in()" action="reg.php"  method="post" name="formUser" >
+	    <div class="content">
+	        <i class="iconfont icon-close"></i>
+	        <div class="title">訂單查詢</div>
+	        <p id="mobile_name">{if $smarty.session.area_rate_id ==1}澳門{else}香港{/if}</p>
+	        <div class="text">
+	            <span id="pull_code">
+	              <input class="pull-left" type="text" name="code" id="code" {if $smarty.session.area_rate_id ==1}value="853"{else}value="852"{/if} onChange="change_code()" size="3" >
+	            </span>
+	            <span id="pull_tel">
+	              <input class="input" type="text" id="mobile" name="mobile"  placeholder="手機號碼" onChange="check_user()" >
+	            </span>
+	            <span id="pull_paw" style="display:none;">
+	              <input class="input" type="password" id="password" name="password" placeholder="輸入密碼" style="width:100%;">
+	            </span>
+
+	        </div>
+	        
+	        <br />
+
+	        <div class="text">
+	            <span id="pull_ty" style="display:none">
+	              <input id="zphone" type="button" class="pull-right btn"  value=" 按此獲取手機驗證碼 " onClick="get_mobile_code({$send_code});" >
+	            </span>
+
+	            <span id="pull_mc" style="display:none;">
+	              <input size="13" type="text" id="mobile_code" name="mobile_code" placeholder="輸入驗證碼">
+	            </span>
+	        </div>
+	        
+	        <br />
+	        <div id="btn_tel"><button class="btn  btn-block">查詢</button></div>
+	    </div>
+	    </form>
+	</div>
+
+	<div id="vip_search_frame" class="frame_class">
+	    <div class="content">
+	        <i class="iconfont icon-close"></i>
+	        <div class="title">vip推广下载</div>
+	        <p>下載VIP推廣卡</p>
+	        <div class="text">
+	            <span>
+	              <input class="pull-left" type="text" id="code1" size="3" name="code1" {if $smarty.session.area_rate_id ==1}value="853" placeholder="853"{else}value="852" placeholder="852"{/if}>
+	            </span>
+
+	            <span id="pull_mc">
+	              <input type="text" id="mobile_vip" name="mobile_vip" placeholder="手機號碼">
+	            </span>
+	        </div>
+	        
+	        <br />
+	        <div id="down"><button class="btn btn-block" onClick="check_uservip()">查詢</button></div>
+	    </div>
+	</div>
+
+
+	<div id="payment_search_frame" class="frame_class">
+	    <form action="reg.php"  method="post">
+	    <div class="content">
+	        <i class="iconfont icon-close"></i>
+	        <div class="title">繼續付款</div>
+	        <p id="mobile_name2">{if $smarty.session.area_rate_id ==1}澳門{else}香港{/if}</p>
+	        <div class="text">
+	            <span id="pull_code2">
+	              <input class="pull-left" type="text" name="code2" id="code2" {if $smarty.session.area_rate_id ==1}value="853"{else}value="852"{/if} onChange="change_code2()" size="3">
+	            </span>
+	            <span>
+	              <input class="input" type="text" id="mobile2" name="mobile" placeholder="手機號碼" onChange="check_payment()">
+                  <input type="hidden" name="unpay" value="1">
+	            </span>
+	        </div>
+	        <br />
+	        <div id="btn_tel2"><button class="btn btn-block">查詢</button></div>
+	    </div>
+	    </form>
+	</div>
+
+	
+</div>
+
+<script language="javascript">
+function change_code()
+{
+		var code = document.getElementById("code").value;
+		if(code=='852')
+		{
+			document.getElementById("mobile_name").innerHTML = "香港";
+		}else if(code=='853')
+		{
+			document.getElementById("mobile_name").innerHTML = '澳門';
+		}else
+		{
+			document.getElementById("mobile_name").innerHTML = '手機';
+		}
+		document.getElementById("mobile_name").className = "title";
+}	
+
+function check_user()
+	{
+		var code = document.getElementById("code").value;
+		var mobile = document.getElementById("mobile").value;
+		
+		if(code == ''||code.length==0)
+		{
+			alert('請輸入區號');
+			
+		}else if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile&mobile=' + mobile + '&code='+ code, changeUserResponse, 'GET', 'JSON');
+		}
+		
+	}
+function changeUserResponse(res)
+{
+	if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	if (res.qty2 > 0)
+	{
+		document.getElementById('pull_code').style.display = '';
+		document.getElementById('pull_tel').style.display = '';
+		document.getElementById('pull_paw').style.display = 'none';
+		document.getElementById('pull_mc').style.display = 'none';
+		document.getElementById('pull_ty').style.display = 'none';
+		document.getElementById('btn_tel').innerHTML = '<a href="user.php?act=fboath&type=facebook"><img src="{$ecs_html_path}/img/facebook.png"/></a>';
+		
+	}
+	else if(res.qty>0)//手機號有註冊用戶
+	{
+		document.getElementById('pull_code').style.display = 'none';
+		document.getElementById('pull_tel').style.display = 'none';
+		document.getElementById('pull_paw').style.display = '';
+		document.getElementById('pull_mc').style.display = 'none';
+		document.getElementById('pull_ty').style.display = 'none';
+		document.getElementById('btn_tel').innerHTML = '<button type="submit" class="btn btn-block">訂單查詢</button>';
+		
+	}else if(res.qty1>0)
+	{
+		document.getElementById('pull_code').style.display = 'none';
+		document.getElementById('pull_tel').style.display = 'none';
+		document.getElementById('pull_paw').style.display = 'none';
+		document.getElementById('pull_mc').style.display = '';
+		document.getElementById('pull_ty').style.display = '';
+		document.getElementById('btn_tel').innerHTML = '<button type="submit" class="btn btn-block">訂單查詢</button>';
+		document.getElementById("mobile_name").innerHTML = '請輸入驗證碼';
+		document.getElementById("mobile_name").className = "title flash-test";
+	}
+	else
+	{
+		document.getElementById('pull_code').style.display = '';
+		document.getElementById('pull_tel').style.display = '';
+		document.getElementById('pull_paw').style.display = 'none';
+		document.getElementById('pull_mc').style.display = 'none';
+		document.getElementById('pull_ty').style.display = 'none';
+		document.getElementById('btn_tel').innerHTML = '該手機沒有訂單信息';
+		
+	}
+	
+  }      
+}
+function check_in()
+  {
+	  
+	  var mobile = document.getElementById("mobile").value;
+	  var mobile_code = document.getElementById("mobile_code").value;
+	  var password = document.getElementById("password").value;
+	  var code = document.getElementById("code").value;
+
+	  if(code == "區號"|| code.length==0)
+	  {
+		  alert('請填寫區號');
+		  return false;
+	  }
+	  if(mobile == "手機號碼"||mobile.length==0)
+	  {
+		   alert('填寫手機號碼');
+		   return false;
+	  }
+	  var password_style = document.getElementById("pull_paw").style.display;
+	  var mobile_code_style = document.getElementById("pull_mc").style.display;
+	 
+	  if((mobile_code == ""||mobile_code.length==0)&&(password_style=="none"))
+	  {
+		  alert('填寫驗證碼');
+		  return false;
+	  }
+	  if((password == ""||password.length==0)&&(mobile_code_style=="none"))
+	  {
+		  alert('填寫登錄密碼');
+		  return false;
+	  }
+	  return true;
+}
+
+function get_mobile_code(send_code1){
+	
+		var mobile = document.getElementById("mobile").value;
+		if(mobile == '手機號碼')
+		{
+			alert('請填寫手機號碼');
+			return false;
+		}
+		
+        $.post('./sms.php', {mobile:jQuery.trim($('#mobile').val()),code:jQuery.trim($('#code').val()),send_code:send_code1}, function(msg) {
+            alert(jQuery.trim(unescape(msg)));
+			if(msg=='提交成功'){
+				RemainTime();
+			}
+        });
+	}
+	
+var iTime = 59;
+	var Account;
+	function RemainTime(){
+		document.getElementById('zphone').disabled = true;
+		var iSecond,sSecond="",sTime="";
+		if (iTime >= 0){
+			iSecond = parseInt(iTime%60);
+			iMinute = parseInt(iTime/60)
+			if (iSecond >= 0){
+				if(iMinute>0){
+					sSecond = iMinute + "分" + iSecond + "秒";
+				}else{
+					sSecond = iSecond + "秒";
+				}
+			}
+			sTime=sSecond;
+			if(iTime==0){
+				clearTimeout(Account);
+				sTime='獲取手機驗證碼';
+				iTime = 59;
+				document.getElementById('zphone').disabled = false;
+			}else{
+				Account = setTimeout("RemainTime()",1000);
+				iTime=iTime-1;
+			}
+		}else{
+			sTime='沒有倒計時';
+		}
+		document.getElementById('zphone').value = sTime;
+	}
+function check_uservip()
+	{
+		var mobile = document.getElementById("mobile_vip").value;
+		
+		if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=vip_mobile&mobile=' + mobile, changePricevipResponse, 'GET', 'JSON');
+		}
+	}
+	function changePricevipResponse(res)
+	{
+		if (res.err_msg.length > 0)
+		  {
+			alert(res.err_msg);
+		  }
+		  else
+		  {
+				document.getElementById("down").innerHTML='<a href="'+res.qty2+'" download="Coupon"><button class="btn btn-block">下載推廣卡</button></a>';
+		  }
+	}
+
+    //payment部分start
+	function change_code2()
+	{
+		var code = document.getElementById("code2").value;
+		if(code=='852')
+		{
+			document.getElementById("mobile_name2").innerHTML = "香港";
+		}else if(code=='853')
+		{
+			document.getElementById("mobile_name2").innerHTML = '澳門';
+		}else
+		{
+			document.getElementById("mobile_name2").innerHTML = '手機';
+		}
+		document.getElementById("mobile_name2").className = "title";
+	}
+
+    function check_payment()
+	{
+		var code = document.getElementById("code2").value;
+		var mobile = document.getElementById("mobile2").value;
+		
+		if(code == ''||code.length==0)
+		{
+			alert('請輸入區號');
+			
+		}else if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile2&mobile=' + mobile + '&code='+ code, changeUserResponse2, 'GET', 'JSON');
+		}
+		
+	}
+
+	function changeUserResponse2(res)
+	{
+        if (res.err_msg.length > 0)
+		{
+		    alert(res.err_msg);
+	    }
+		else
+		{
+			if (res.qty > 0)
+			{   
+			    document.getElementById('btn_tel2').innerHTML = '<button type="submit" class="btn btn-block">訂單查詢</button>';
+			}	
+			else
+			{
+			    document.getElementById('btn_tel2').innerHTML = '該手機沒有待付款訂單信息';
+			}
+		}
+	}
+	//payment部分end
+</script>

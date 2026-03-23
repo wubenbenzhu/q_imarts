@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content="width=1024">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>{$page_title}</title>
+
+<link rel="icon" type="image/gif" href="{$ecs_mobile_path}/images/icon.png">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/{$css_type}">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/headermune.css">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/syalert.css">
+
+
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+	
+		
+		{insert_scripts files='../js/common.js,../js/user.js,../js/transport.js'}
+	</head>
+
+	<body>
+	<div class="container">
+		{include file='head.html'}
+		
+		  <div class="product_page">
+           <!--產品標題 s-->
+                    <div class=" p_flex mt1"><h2>{$wdzh}</h2></div>
+           <!--產品標題e-->
+          <div class="container1400"> 
+   
+                <!--產品內容 s-->
+                <div class="p_box">
+                       
+                       <div> 
+                         <!--左側欄目s-->
+                        <div class="login_pf witdth_100 mt2">
+                          <h3 class="mb1"><span class="span_size">{$dlssss}</span></h3>
+          <form name="formLogin" action="user.php" method="post" onSubmit="return userLogin()">
+             
+           <div class="input_container mb1"><!--姓名-->
+             <p class="login_h3"><span>{$yhmdy}</span></p>
+             <div class="input_container50  mb1_5">
+				<input type="text" name="username" class="login_input" />
+                <div class="wrong_index" id="Name1"><!--驗證信息提示-->
+                  <div class="wrong" id="VEmail" style="visibility: visible;">
+                    <span class="tooltip"{$qsryxdyhxx}</span>
+                  </div>
+                </div>
+                
+           <div class="wrong_index" id="Name3"></div><!--驗證信息成功-->  
+                
+           </div>
+             
+             
+             
+             
+             <div class="input_container50 mb2">
+                 <h3 class="login_h3"><span>{$lang.password}</span></h3>
+                
+				<input class="login_input" type="password" name="password"  />
+                <div class="wrong_index" id="p1"><!--驗證信息-->
+                  <div class="wrong" id="VEmail" style="visibility: visible;">
+                    <span class="tooltip">{$qsrgs}</span>
+                  </div>
+                </div>
+                
+                <div class="wrong_index" id="p2"><!--驗證信息-->
+                  <div class="wrong" id="VEmail" style="visibility: visible;">
+                    <span class="tooltip">{$wxmm}</span>
+                  </div>
+                </div>
+                
+                <div class="wrong_index" id="p3"></div><!--驗證信息成功--> 
+                
+                
+                 
+             </div>
+           </div>
+           
+           
+           
+           <div class="input_container50">
+                <div class="mb1">
+                     <input type="checkbox" value="1" name="remember" id="remember">&nbsp;<span class="forgot_password">{$jzw}</span>
+                </div>
+                
+                <div class="mb1">
+                    <span class="forgot_password" onClick="syalert.syopen('alert5')">{$wjlmm}&nbsp;:&nbsp;</span>&nbsp;&nbsp;
+                    <span class="forgot_password" onClick="syalert.syopen('alert5')">{$dhdxzhmm}</span>&nbsp;&nbsp;
+                    <span class="forgot_password" onClick="syalert.syopen('alert6')">{$yjzhmm}</span>
+            </div>
+           </div>
+
+          
+         
+            
+           <div class="personal_denglu mb1">
+		   <input type="hidden" name="act" value="act_login" />
+		<input type="hidden" name="back_act" value="{$back_act}" />
+		   <button class="section_btn cart_button_sty" type="submit">{$dlssss}</button></div>
+           
+            
+            
+           </form>
+            
+             </div>
+  
+          <!--左側欄目e-->
+                          
+                          
+                          
+
+                               
+                               <!--右側欄目s-->
+                             </div>
+                         <div class="login_pf witdth_100 mt2" id="zhuce">
+                <h3 class=" mb1" ><span class="span_size">{$zcc}！</span></h3>
+                            
+            <form action="user.php" method="post" name="formUser" enctype="multipart/form-data" onSubmit="return registers();">
+            
+            
+             <p class="login_h3"><span>{$yhm}</span></h3>
+           <div class="input_container mb1"><!--姓名-->
+             <div class="input_container50  mb1_5">
+				<input type="text" class="login_input" name="username"  id="username"  value="{$smarty.session.info.name}"/>
+              </div>  
+           </div>
+           
+           
+           
+             
+             
+             
+           
+           
+           <p class="login_h3"><span>郵箱/email</span></p>
+             <div class="input_container50 mb1_5">
+				 <input type="text" class="login_input" name="email" id="email"  value="{$smarty.session.info.email}"/>
+                        <input name="is_validated" type="hidden"  id="is_validated" value='1' />
+             </div>
+             
+             
+             <p class="login_h3"><span>{$lang.password}</span></p>
+             <div class="input_container50 mb1_5">
+				 <input type="password" class="login_input"  name="password" id="password" />
+             </div>
+             
+             <p class="login_h3"><span>{$lang.confirm_password}</span></p>
+             <div class="input_container50 mb1_5">
+				 <input type="password" class="login_input" name="confirm_password" id="confirm_password" />
+             </div>
+             
+             
+             <p class="login_h3"><span>{$fjdp}</span></p>
+             <div class="input_container50 mb1_5" id="careaid">
+			  <select class="select_address1" name='areaid'>
+									<!-- {foreach from=$area_list item=area} -->
+									  <option value="{$area.areaid}">{$area.areaname}</option>
+									  <!-- {/foreach} -->
+								</select>
+			  <div class="input-content" style="display:none">
+							<div class="name">{$zclx}<span class="main-color">*</span></div>
+							<div class="select input">
+								<select class="select_address1" name="user_type" >
+								<option value="0">客戶</option>
+                        		<option value="1">代理</option>
+							</select>
+
+							</div>
+						</div>
+                <div class="" id="conform_password_notice1">
+                  <div class="wrong" style="visibility: visible;">
+                    <span class="tooltip" id="conform_password_notice"></span>
+                  </div>
+                </div>
+             </div>
+            
+			<!-- {foreach from=$extend_info_list item=field} -->
+                        <!-- {if $field.id eq 6} -->
+			<p class="login_h3"><span>密碼提示問題</span></p>
+             <div class="input_container50 mb1_5">
+				 <select class="select_address1" name='sel_question'>
+									<option value='0'>{$lang.sel_question}</option>
+									{html_options options=$passwd_questions}
+								</select>
+								<div class="name">密碼答案</div>
+							<div class="input"><input type="text" placeholder="請輸入密碼答案" name="passwd_answer"/></div>
+             </div>
+             <!-- {elseif $field.id eq 8} -->
+			 <p class="login_h3"><span>{$field.reg_field_name}</span></p>
+             <div class="input_container50 mb1_5">
+				 <select class="select_address1" name="extend_field{$field.id}" id="code_r" onChange="changeareaid(this)">
+									<option value="853" {if $user_rate==1}selected{/if}>853(澳門)</option>
+									<option value="852" {if $user_rate==4}selected{/if}>852(香港)</option>
+									<option value="86" {if $user_rate==8}selected{/if}>86(中國)</option>
+								</select>
+             </div>
+			 <!-- {elseif  $field.id eq 5} -->
+			 <p class="login_h3"><span>{$field.reg_field_name}</span></p>
+             <div class="input_container50 mb1_5">
+				 <div class="input">
+							<input name="is_call" type="hidden" id="is_call" value="0" />
+							{if $smarty.session.facebook_user}
+							<input name="extend_field{$field.id}" type="text" id="check_telt" onBlur="check_password1(this.value,1);" class="login_input" placeholder="{$sjbytqh}">
+							{else}
+							<input name="extend_field{$field.id}" type="text" id="check_telt" onBlur="check_password1(this.value,0);" class="login_input" placeholder="{$sjbytqh}">
+							{/if}
+							</div>
+							<div id="is_show" style="display:none;">
+								<div class="name">驗證碼<span class="main-color">*</span></div>
+								<div class="input">
+								<input type="text" name="tel_code" style="width:67%;">
+								<input type="button" value="獲取驗證碼" id="zphoness" onClick="get_mobile_code_r({$smarty.session.send_code});" style="width:30%;">
+								</div>
+							</div>
+             </div>
+			 <!-- {else} -->
+			 <p class="login_h3"><span>{$field.reg_field_name}</span></p>
+             <div class="input_container50 mb1_5">
+				 <input type="text" id="extend_field{$field.id}" class="login_input" name="extend_field{$field.id}" />
+             </div>
+			 <!-- {/if} -->
+             <!-- {/foreach} -->
+             
+            
+            <div class="input_container50 mb1_5">
+                 <input name="agreement" type="checkbox" value="1" checked="checked"> &nbsp;<span class="">{$ljdyqx}。</span>&nbsp;<span class="forgot_password">{$ystl}</span>
+           </div>
+           
+           
+
+           
+           <div class="personal_denglu mt-2">
+		   
+		   {if $smarty.session.facebook_user}
+                          <input name="act" type="hidden" value="face_user" >
+                          <input name="aite_id" type="hidden" value="{$smarty.session.info.aite_id}" >
+                          {else}
+                          <input name="act" type="hidden" value="act_register" >
+                          {/if}
+                          <input type="hidden" name="back_act" value="{$back_act}" />
+						  
+		   <button class="section_btn cart_button_sty" type="submit">{$tybjx}</button></div>
+            
+           </form>
+                             
+            
+                       </div>
+                       <!--右側欄目e-->
+                     
+                     
+                     
+                                 
+                     
+                     
+                     
+          <!--電話短信找回密碼彈窗  S-->
+           <div class="sy-alert sy-alert-model animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="confirm" sy-mask="true" id="alert5">
+                                
+                              <div class="model_size">
+                                  <div class="model_box">
+                                       <p align="left" class="span_size mb_5">通過電話短信找回密碼</p>
+           <form method="post" name="form2" action="javascript:void(0);" onSubmit="return checkAll4()">
+           <p class="login_h3"><span>手機國家號	</span></p>
+           <div class="input_container mb1">
+             <div class="input_container50  mb1_5">
+                <select class="select_zhengjian" id="certificates_id" onChange="certificates()">
+                     <option value="853(澳門)">853(澳門)</option>
+	                 <option value="852(香港)">852(香港)</option>
+	                 <option value="86(中國)">86(中國)</option>
+                </select>
+               <div>
+                 <!--驗證信息成功-->  
+                 
+               </div>
+             </div>
+             
+             
+             
+             
+            <div class="input_container50 mb1_5">
+             <p class="login_h3"><span class="">電話</span></p>
+            <div class="input_container mb1"><!--姓名-->
+             <div class="input_container50  mb1_5">
+                <input class="login_input" type="text" onBlur="forgetTel()" id="forgetTel_id" placeholder="">
+                <div class="wrong_index" id="forgetTel1"><!--驗證信息提示-->
+                  <div class="wrong" style="visibility: visible;">
+                    <span class="tooltip">請輸入電話信息</span>
+                  </div>
+                </div>
+                
+           <div class="wrong_index" id="forgetTel3"></div><!--驗證信息成功-->    
+           </div>
+
+                  
+                </div>
+             </div>
+           </div>
+
+ 
+           <div class="personal_denglu mt2">
+             <div>
+               <button class="section_btn cart_button_sty" onClick="javascript:void();">提交</button>
+             </div>
+           </div>
+
+           </form>
+                                  </div>
+                              </div>
+                                     
+                              <div class="model_close">
+                                        <div>
+                                          <button class="model_close_bt" onClick="syalert.syhide('alert5')">X</button>
+                                        </div>
+                              </div>
+                          </div>
+                          
+            <!--電話短信找回密碼彈窗  E-->   
+            
+            
+            
+            
+            
+            
+            
+            <!--電話短信找回密碼彈窗  S-->
+              <div class="sy-alert sy-alert-model animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="confirm" sy-mask="true" id="alert6">
+                                
+                <div class="model_size">
+                 <div class="model_box">
+                  <p align="left" class="span_size mb_5">請輸入您註冊的用戶名和註冊時填寫的電子郵件地址。</p	>
+           <form method="post" name="form2" action="javascript:void(0);" onSubmit="return checkAll3()">
+             <p class="login_h3"><span>用戶名</span></p>
+           <div class="input_container mb1">
+             <div>
+               <!--姓名-->
+             </div>
+             <div class="input_container50  mb1_5">
+               <div>
+                 <input class="login_input" type="text" onBlur="forgetName()" id="forgetName_id" placeholder="">
+               </div>
+               <div class="wrong_index" id="forgetName1">
+                 <div>
+                   <!--驗證信息提示-->
+                 </div>
+                 <div class="wrong" id="forgetName" style="visibility: visible;">
+                   <div><span class="tooltip">請輸入用戶名</span>
+                   </div>
+                 </div>
+               </div>
+               
+               <div class="wrong_index" id="forgetName3"></div>
+               <div>
+                 <!--驗證信息成功-->  
+                 
+               </div>
+             </div>
+             
+             
+             
+             
+             <div class="input_container50 mb1_5">
+             
+             
+                <p class="login_h3"><span>郵箱</span></p>
+           <div class="input_container mb1"><!--姓名-->
+             <div class="input_container50  mb1_5">
+                <input class="login_input" type="text" onBlur="forgetEmail()" id="forgetEmail_id" placeholder="">
+                 <div class="wrong_index" id="fm1"><!--驗證信息-->
+                  <div class="wrong" id="forgetEmail" style="visibility: visible;">
+                    <span class="tooltip">請輸入有效郵箱</span>
+                  </div>
+                </div>
+                
+                <div class="wrong_index" id="fm2"><!--驗證信息-->
+                  <div class="wrong" id="VEmail" style="visibility: visible;">
+                    <span class="tooltip">無效郵箱</span>
+                  </div>
+                </div>
+                
+                <div class="wrong_index" id="fm3"></div><!--驗證信息成功-->  
+           </div>
+              </div>
+                
+             </div>
+           </div>
+
+ 
+           <div class="personal_denglu mt2">
+             <div>
+               <button class="section_btn cart_button_sty" onClick="javascript:void();">提交</button>
+             </div>
+           </div>
+
+           </form>
+                                  </div>
+                              </div>
+                                     
+                              <div class="model_close">
+                                        <div>
+                                          <button class="model_close_bt" onClick="syalert.syhide('alert6')">X</button>
+                                        </div>
+                              </div>
+                          </div>
+                          
+            <!--電話短信找回密碼彈窗  E-->   
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                       
+                      </div> 
+                 
+               </div>
+               <!--產品內容 s-->
+               
+               
+           </div>
+           
+           
+ </div>  
+				{include file='foot.html'}
+				
+			</div>
+		
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+<script  src="{$ecs_mobile_path}/js/common.js"></script>
+<script src="{$ecs_mobile_path}/js/scrolltopcontrol.js"></script>
+<script src="{$ecs_mobile_path}/js/headermune.js"></script>
+<script src="{$ecs_mobile_path}/js/register.js"></script>
+<script src="{$ecs_mobile_path}/js/syalert.min.js"></script>
+<script src="{$ecs_mobile_path}/js/develop.js"></script>
+</html>

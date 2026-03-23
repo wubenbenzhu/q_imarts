@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content="width=480">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title></title>
+
+<link rel="icon" type="image/gif" href="{$ecs_mobile_path}/images/icon.png">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/{$css_type}">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/headermune.css">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/syalert.css">
+<script src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+
+		{insert_scripts files='./../js/common.js,../js/user.js,../js/transport.js'}
+	</head>
+
+	<body>
+	<div class="container">
+		{include file='head.html'}
+		
+		
+				
+				
+				 <div class="product_page">
+          <div class="container1 mt1"> 
+              <!--欄目s-->
+  
+                     <!--搜索錯誤-->
+                                   <div class="search_erro">
+                                      <h2>{$message.content}</h2>
+                                      <p>{$message.content}</p>
+						<!-- {if $message.url_info} -->
+              <!--{foreach from=$message.url_info key=info item=url}-->
+              <p><a href="{$url}">{$info}</a></p>
+              <!--{/foreach}-->
+            <!--{/if}-->
+                                   </div>
+                     <!---搜索錯誤-->
+         
+                        
+               <!--欄目e-->
+      
+               
+           </div>
+     </div>      
+           
+ </div>          
+</div>  
+				
+				
+				{include file='foot.html'}
+				
+			</div>
+
+
+
+<script  src="{$ecs_mobile_path}/js/common.js"></script>
+<script src="{$ecs_mobile_path}/js/scrolltopcontrol.js"></script>
+<script src="{$ecs_mobile_path}/js/headermune.js"></script>
+<script src="{$ecs_mobile_path}/js/syalert.min.js"></script>
+<script src="{$ecs_mobile_path}/js/develop.js"></script>
+
+</body>
+</html>

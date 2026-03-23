@@ -1,0 +1,53 @@
+	<div class="need_box">
+                     <span class=""><span class="need_help_bold1"><a>{$lang_list_name}</a></span><i class="iconfont icon-down"></i></span>
+					 {if $is_user }
+					 <div class="need_helpbox">
+				
+                            <p><span class=""><a href="{$lang_list_name_tw}">{$lang_list_name_tws}</a></span></p>
+							<p><span class=""><a href="{$lang_list_name_en}">english</a></span></p>
+                     </div>
+                {else}
+				<div class="need_helpbox">
+				
+                            <p><span class=""><a href="{$lang_list_name_tw}">{$lang_list_name_tws}</a></span></p>
+							<p><span class=""><a href="{$lang_list_name_en}">english</a></span></p>
+                     </div>
+                 
+                {/if}
+                     
+                </div>
+
+<div class="need_box">
+                     <span class="" style="display:none"><span class="need_help_bold1"><a>{$head_address.areaname}</a></span><i class="iconfont icon-down"></i></span>
+                     <div class="need_helpbox" style="display:none">
+					 <!-- {foreach from=$head_address_list item=head_list} -->
+                            <p><span class="" ><a>{$head_list.areaname}</a></span></p>
+                            <input type="hidden" id="address_{$head_list.areaid}" value="{$head_list.addressTra}"/>
+                  <input type="hidden" id="phone_{$head_list.areaid}" value="{$head_list.phone}" />
+                  <input type="hidden" id="areaname_{$head_list.areaid}" value="{$head_list.areaname}"/>
+                 <!-- {/foreach} -->
+                     </div>
+                  </div>
+                
+                 <div class="need_box">
+                     <span class=""><span class="need_help_bold1"><a>{$rate_list_name}</a></span><i class="iconfont icon-down"></i></span>
+					 {if $is_user }
+                {else}
+				<div class="need_helpbox" >
+				<!-- {foreach from=$rate_list item=rate} -->
+                            <p><span class=""><a href="{$rate.url}">{$rate.area_name}</a></span></p>
+							 <!-- {/foreach} -->
+                     </div>
+                 
+                {/if}
+                     
+                </div>
+				
+			
+				
+                
+                <div class=""><span class="iconfont icon-address"></span> {$xzqy}</div>
+                <div class=""><a class="sousuo_button2"><span class="iconfont icon-search"></span> {$sstj}</a></div>
+               
+                <div class=""><a href="{$whatsapp}"class="login"><span class="iconfont icon-whatsapp"></span> {$zxkf}</a></div>
+                <div class=""><a href="flow.php"class="login"><span class="iconfont icon-shopcart"></span> {$gwc}</a></div>

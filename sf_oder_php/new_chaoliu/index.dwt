@@ -1,0 +1,578 @@
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    <meta name="facebook-domain-verification" content="ypkowv66dgq0gccmsq42u0xsolsrm6" />
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    <script src="{$ecs_html_path}/js/layer/layer.js"></script>
+    <script async defer src="//www.instagram.com/embed.js"></script>
+    {insert_scripts files='json2.js,common.js,transport.js'}
+  </head>
+
+  <body>
+
+    <!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+
+    <div class="facebook-page"></div>
+    <div class="banner-box">
+      <div class="swiper-container">
+        <div class="swiper-wrapper">
+         <!--{foreach from=$ad_hds item=index} 首頁四粉絲頁引領到站-->
+          <div class="swiper-slide"><a href="{$index.ad_link}"><img src="{$index.ad_code}"></a></div>
+          <!--{/foreach}--> 
+        </div>
+        <div class="swiper-pagination">
+        <!--{foreach from=$ad_hds item=index name=ad}-->
+          <span {if $smarty.foreach.ad.iteration == 1} class="active"{/if}><img src="{$index.ad_code}"></span>
+        <!--{/foreach}--> 
+        </div>
+
+      </div>
+    </div>
+<!--{if $zb_hd}-->
+   <div class="container">
+        <div class="box">
+           <div class="box-w100">
+            <a href="./category.php?id=6666&zb_goods=1">
+              <img src="{$zb_hd.ad_code}">
+            </a>
+            </div>
+             <br><br>
+        </div>
+</div>
+<!--{/if}-->
+    <br />
+	<!--{if $ad_hdnew}-->
+    <div class="container">
+      <div class="box">
+      
+            <!--{foreach from=$ad_hdnew item=ad_hdnews   } 產品分類上方-->
+        <div class="box-w16">
+          <a href="{$ad_hdnews.ad_link}" class="sm-cover" style="background-image: url('{$ad_hdnews.ad_code}');"></a><br/>
+        </div>
+      <!--{/foreach}-->   
+      </div>
+    </div>
+    <!--{/if}-->
+    
+    <!--{if $bonus_img}-->
+    <div class="discount-list">
+      <br>
+      <div class="container">
+        <div class="box">
+          <div class="box-w100">
+            <div class="index-title">
+              <a href="#" class="pull-right"><small style="display:none">查看更多</small></a>
+              <i class="iconfont icon-discount"></i> 折價券
+            </div>
+          </div>
+          
+      <!--{foreach from=$bonus_img item=bonus_img name=bonus_img}-->
+              <div class="box-w33">
+                <div class="discount-box">
+                  <div class="content">
+                    <a href="./discount_list.php" class="title">{$bonus_img.type_name}</a>
+                    <div class="num">$<span>{$bonus_img.type_money}</span></div>
+                    <div class="time">{$bonus_img.send_start_date}~{$bonus_img.send_end_date}限量發送</div>
+                  </div>
+                  <div class="cover" style="background-image:url(./{$bonus_img.bonus_img})">
+                  {if $bonus_img.is_receive == 1}
+                  <div class="btn" style="background:#888;" >已領取</div>
+                  {else}
+                  <a {if $bonus_img.send_by == 3}href="user.php?act=user_bonus&id={$bonus_img.type_id}"{else}href="user.php?act=receive_bonus&id={$bonus_img.type_id}"{/if}><div class="btn" >領取</div></a>
+                  {/if}
+                    <div class="info">買滿{$bonus_img.min_goods_amount}</div>
+                  </div>
+                </div>
+              </div>
+    <!--{/foreach}-->            
+          
+        </div>
+        
+      </div>
+      
+    </div>
+    <!--{/if}-->
+    
+    <div class="activity-list">
+      <div class="container">
+        <div class="box">
+        <div class="box-w15">&nbsp;</div>
+				<div class="box-w70">
+					<br>
+					<div class="subscribe-box">
+						<button class="btn pull-right" onClick="bc_email()" >
+							<i class="iconfont icon-like"></i> 郵件訂閱 / 接收推廣電郵 <i class="iconfont icon-like"></i>
+						</button>
+						<div class="content">
+							<input type="text" placeholder="請輸入郵箱" class="block" name="user_email" id="user_email">
+						</div>
+
+					</div>
+					<br>
+				</div>
+				<div class="box-w15">&nbsp;</div>
+          <div class="box-w100">
+     <img src="https://www.qunmara.com/images/homepageimg/Activities.png"><div class="index-title">
+    <div class="activity_index_titleleft">
+    <a href="/category.php?id=1&amp;online_sale_z=1"><div class="activity_index_titleleft_context"><span>限時活動</span></div></a>
+    </div>
+    </div>
+
+</div>
+          <!--{if $package_goods_list}-->
+          <div class="box-w100">
+						<div class="activity-box">
+							<div class="content activity-group-box">
+								<div class="swiper-container">
+									<div class="swiper-wrapper">
+                                    <!--{foreach from=$package_goods_list item=package_g}-->
+                                    {if $package_g.price_thumb}
+                                    	<div class="swiper-slide">
+											<a href="./package.php" class="cover" style="background-image:url('data/actlogo/{$package_g.price_thumb}') ;"></a>
+										</div>
+                                    {else}
+                                    	<div class="swiper-slide">
+											<a href="./package.php" class="no-cover">
+                                            <!--{foreach from=$package_g.goods_list item=package_goods_l name=name}-->
+                                            	<!-- {if $smarty.foreach.name.iteration <= 3}-->
+												<div class="item" style="background-image:url('{$package_goods_l.goods_thumb}') ;"></div>	
+                                                <!--{/if}-->
+                                            <!--{/foreach}-->																			
+											</a><!-- no-cover -->
+										</div>
+                                    {/if}
+									<!--{/foreach}-->
+									</div><!-- swiper-wrapper -->
+									<div class="prev-btn"><i class="iconfont icon-left"></i></div>
+									<div class="next-btn"><i class="iconfont icon-right"></i></div>
+								</div>
+							</div><!-- content -->
+						</div><!-- activity-box -->
+						<br />
+					</div>
+           <!--{/if}-->         
+
+
+
+
+ {if $smarty.session.area_rate_id == 1}
+            {include file='./static_html/activity_1.html'}
+            {/if}
+            {if $smarty.session.area_rate_id == 4}
+            {include file='./static_html/activity_4.html'}
+            {/if}
+                         
+ 
+
+
+    	</div>
+        
+      </div>
+      
+    </div>
+     <br />
+	 <!-- {if $online_sale_z} -->
+	 <div class="activity-list">
+      <div class="container">
+        <div class="box">
+        
+				
+				
+          <div class="box-w100">
+     <img src="https://www.qunmara.com/images/homepageimg/Monopoly.png"><div class="index-title">
+    <div class="activity_index_titleleft">
+    <a href="/category.php?id=1&amp;online_sale_z=1"><div class="activity_index_titleleft_context"><span>網上專賣品</span></div></a>
+    </div>
+     
+     <div class="activity_index_titleright"><a href="/category.php?id=1&amp;online_sale_z=1">更多</a></div>
+    </div>
+
+</div>
+                                              <div class="activty-container">
+<!--{foreach from=$online_sale_z item=goods name=name}-->
+<div class="box-w25">
+                <div class="activity-box">
+                  <div class="content">
+    <div class="monopoly_fudong">
+<img src="./themes/new_chaoliu/img/hotimg.png" alt="">
+</div>
+                   {if $goods.z >4}
+                                        <div class="monopoly_contentbox">
+										<!--{foreach from=$goods.pictures1 item=pictures1 }-->
+                                          <a href="{$goods.url}" class="monopoly_contentbox_in"><img src="https://www.qunmara.com/{$pictures1.img_url}" alt=""></a>
+                                         <!--{/foreach}-->
+                                          
+                                        </div>
+<div class="monopoly_contentbox">
+<!--{foreach from=$goods.pictures2 item=pictures2 }-->
+                                          <a href="{$goods.url}" class="monopoly_contentbox_in"><img src="https://www.qunmara.com/{$pictures2.img_url}" alt=""></a>
+                                          <!--{/foreach}-->
+                                          
+                                        </div>
+										{else}
+										<div class="monopoly_contentboxbigpic">
+										                                          <a href="{$goods.url}" class="monopoly_contentbox_inbigpic"><img src="https://www.qunmara.com/{$goods.thumb}" alt=""></a>
+                                                                                   
+                                        </div>
+										{/if}
+    
+    <div>
+    <div style="margin-top:25px;"></div>
+     <a href="{$goods.url}" class="title">{$goods.short_style_name}</a>
+	 
+                    
+<!-- {if $goods.promotion_type} -->
+<div style="margin-top:10px;"></div><p class="monopoly_name">{$goods.promotion_type.act_name}</p><hr style="
+    border: solid 0.5px #dadada;
+"><div style="margin-top:10px;"></div>
+<div class="price" style="
+    text-align: center;
+">
+                                <del class="priceoff">{$goods.shop_price}</del>
+                <input type="hidden" id="beigoodsprice_3607" value="148.00">
+                <b id="onebeigoodsprice_3607" class="priceon">{$goods.promotion_type.act_price} 起</b>
+                              </div>
+<!--{/if}-->	
+<!-- {if $goods.shop_price_mes} -->
+<div style="margin-top:10px;"></div><p class="monopoly_name">{$goods.shop_price_mes}</p><hr style="
+    border: solid 0.5px #dadada;
+"><div style="margin-top:10px;"></div>
+<div class="price" style="
+    text-align: center;
+">
+<del  class="priceon">{$goods.shop_price_mes}</del>
+                                
+                <input type="hidden" id="beigoodsprice_3607" value="148.00">
+                <b id="onebeigoodsprice_3607" class="priceon">{$goods.shop_price_mes_price} 起</b>
+                              </div>
+<!--{/if}-->				
+<!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+					 <div style="margin-top:10px;"></div><p class="monopoly_name"></p><hr style="
+    border: solid 0.5px #dadada;
+"><div style="margin-top:10px;"></div>
+<div class="price" style="
+    text-align: center;
+">
+                                <del class="priceoff">{$goods.market_price}</del>
+                <input type="hidden" id="beigoodsprice_3607" value="148.00">
+                <b id="onebeigoodsprice_3607" class="priceon"><!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}--></b>
+                              </div>
+	<!--{/if}-->				 		  
+<div style="margin-top:10px;"></div>
+    </div>
+    
+                                      </div>
+                </div>
+              </div>
+                      
+					  
+					  
+					  <!--{/foreach}-->                                    
+                         </div>                	</div>
+        
+      </div>
+      
+    </div>
+	<!--{/if}-->
+<!-- #BeginLibraryItem "/library/top10.lbi" --><!-- #EndLibraryItem -->
+    <br />
+    <div class="container">
+      <div class="box">
+        <!--{if $ad_hd}     首頁banner-->
+        <div class="box-w25">
+          <a href="{$ad_hd.ad_link}" class="index-sort-cover" style="background-image: url({$ad_hd.ad_code});"></a>
+        </div>
+        <!--{/if}-->
+      </div>
+    </div>
+    <br />
+    <div class="ad-list">
+      <div class="container">
+        <div class="box">
+          
+<!--{if $index_js}-->
+          <!-- 其他廣告圖輪播 -->
+          <div class="order-ad-banner box-w100">
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+                <!--{foreach from=$index_js item=index}-->
+                <div class="swiper-slide">
+                  <a href="{$index.LINK}"><img src="{$index.ITEM_URL}"/></a>
+                </div>
+                <!--{/foreach}-->
+              </div>
+              <!-- swiper-wrapper -->
+              <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+              <div class="next-btn"><i class="iconfont icon-right"></i></div>
+            </div>
+            <!-- swiper-container -->
+          </div>
+<!--{/if}-->
+          <br />
+          <!-- {if $ad_hd2} -->
+          <div class="normal-ad">
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+              <!--{foreach from=$ad_hd2 item=hd name=name}-->
+                <div class="box-w33">
+                  <a href="{$hd.ad_link}" style="background-image:url({$hd.ad_code})"></a>
+                </div>
+              <!--{/foreach}-->
+              </div>
+              
+              <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+              <div class="next-btn"><i class="iconfont icon-right"></i></div>
+            </div>
+            
+          </div>
+          <!--{/if}-->
+          
+
+          <br />
+          <div class="facebook-ad">
+            <!-- FACEBOOK广告位 -->
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+              <!--{foreach from=$act_list item=act name=name}-->
+                <div class="box-w50">
+                  <a href="{$act.price_thumb_link}" style="background-image:url(data/actlogo/{$act.price_thumb})"></a>
+                </div>
+              <!--{/foreach}-->
+              </div>
+              <!-- swiper-wrapper -->
+              <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+              <div class="next-btn"><i class="iconfont icon-right"></i></div>
+            </div>
+            <!-- swiper-container-->
+          </div>
+          <!-- facebook-ad -->
+          
+           <!--{if $ad_hdf}-->
+          <div class="box-w100">
+          <!--{foreach from=$ad_hdf item=act name=name}-->
+            <br />
+             
+            <a href="{$act.ad_link}">
+              <img src="{$act.ad_code}">
+            </a>
+            <!--{/foreach}-->
+          </div>
+           <!--{/if}-->
+          <br />
+        </div><!-- box-->
+      </div><!-- container-->
+      <br />
+    </div><!-- ad-list -->
+    <br />
+    
+    <div class="container">
+      <!--{if $wlad1}--> 
+      <div class="video-list">
+        <div class="box">
+          <div class="box-w100">
+            <div class="index-title">
+              <a href="./video.php" class="pull-right"><small>查看更多</small></a>
+              <i class="iconfont icon-video"></i> 最新視頻
+            </div>
+          </div>
+          <div class="swiper-container">
+            <div class="swiper-wrapper">
+            <!--{foreach from=$wlad.length item=wlad_value }--> 
+              <div class="box-w50 video-item">
+                <div class="video-box">
+                  <div class="video">
+                    {$wlad_value.ad_code}
+                  </div>
+                  <div class="title">{$wlad_value.ad_name}</div>
+                </div>
+              </div>
+            <!--{/foreach}--> 
+            <!--{foreach from=$wlad.sort item=wlad1_value }--> 
+              <div class="box-w33 video-item">
+                <div class="video-box">
+                  <div class="video">
+                    {$wlad1_value.ad_code}
+                  </div>
+                  <div class="title">{$wlad1_value.ad_name}</div>
+                </div>
+              </div>
+            <!--{/foreach}--> 
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--{/if}--> 
+      
+      <br />
+      
+     {if $smarty.session.area_rate_id == 1}
+            {include file='./static_html/new_1.html'}
+            {/if}
+            {if $smarty.session.area_rate_id == 4}
+            {include file='./static_html/new_4.html'}
+            {/if}
+      <br />
+      <!-- 修改部分  添加 -->
+   
+      <!-- 修改部分  添加 -->
+{if $smarty.session.area_rate_id == 1}
+            {include file='./static_html/best_1.html'}
+            {/if}
+            {if $smarty.session.area_rate_id == 4}
+            {include file='./static_html/best_4.html'}
+            {/if}
+      <br/>
+      <br/>
+      <div class="box">
+        <div class="box-w100">
+          <div class="index-title text-center">
+            <p class="h2"><i class="iconfont icon-instagram"></i> ICMARTS</p>
+            <div>分享您對潮流生活百貨的喜愛</div>
+          </div>
+          <br />
+          <div class="like-share-list">
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+                <!--{foreach from=$icart_list item=art}-->
+                <div class="box-w25 nogap" onClick="article_modal({$art.id})">
+                  <div class="square-box" style="background-image:url('{$art.img}')"></div>
+                </div>
+              <!--{/foreach}-->
+              </div>
+              <!-- swiper-wrapper -->
+              <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+              <div class="next-btn"><i class="iconfont icon-right"></i></div>
+            </div>
+            <!-- swiper-container -->
+          </div>
+        </div>
+      </div>
+      <br />  
+      
+      <!--{if $artciles_list}--> 
+      <div class="box">
+        <br />
+        <div class="box-w100">
+          <div class="facebook-article-title">
+            <div class="line pull-left"></div>
+            <div class="line pull-right"></div>
+            <div class="name"><i class="iconfont icon-facebook"></i> FACEBOOK 精選文章</div>
+          </div>
+        </div>
+        <!-- box-w100-->
+        <div class="facebook-article-list">
+          <div class="swiper-container">
+            <div class="swiper-wrapper">
+              <!--{foreach from=$artciles_list item=art_list}-->
+              <div class="box-w25" onClick="article_modal({$art_list.id})">
+                <div class="square-box" style="background-image:url('{$art_list.img}')"></div>
+              </div>
+             <!--{/foreach}-->
+            </div>
+            <!-- swiper-wrapper-->
+            <div class="swiper-pagination"></div>
+            <!-- swiper-pagination -->
+            <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+            <div class="next-btn"><i class="iconfont icon-right"></i></div>
+          </div>
+          <!-- swiper-container-->
+        </div>
+        <!-- facebook-article-list -->
+      </div>
+      <!--{/if}-->
+    </div>
+    <!-- container -->
+    <br />
+    <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+
+    <!-- 加入购物车弹出框 -->
+    <div class="mask-modal addcart-modal" id="product-preview">
+    <input type="hidden" name="goods_id" id="goods_id" />
+      <div class="content" id="show_good">
+            
+      </div>
+      <!-- content -->
+    </div>
+    <!-- 加入购物车弹出框结束 -->
+
+    
+     <!-- facebook文章弹出框 -->
+    <div class="mask-modal article-modal" id="article_show">
+     <div class="content">
+          <div class="article-content">
+            <div class="title">文章名称</div>
+            <div class="text">文章内容</div>
+          </div>
+      </div>
+    </div>
+    
+    <!-- facebook文章弹出框结束 -->
+    
+    
+   
+   
+  </body>
+<script language="javascript">
+  //展开弹出框
+  function article_modal(obj)
+  {
+    Ajax.call('article.php', 'act=art_show&id=' + obj , artModalResponse, 'GET', 'JSON'); 
+     openModal($('.article-modal')); 
+  }
+  function artModalResponse(res)
+  {   
+   document.getElementById("article_show").innerHTML = res.result;
+  
+   window.instgrm.Embeds.process();
+  }
+var email = document.getElementById('user_email');
+function bc_email()
+{
+	
+  if (check_email())
+  {
+    Ajax.call('user.php?act=email_list&job=add&email=' + email.value, '', rep_add_email_list, 'GET', 'TEXT');
+  }
+}
+function rep_add_email_list(text)
+{
+  alert(text);
+}
+function check_email()
+{
+ var reg = new RegExp("^[a-z0-9]+([._\\-]*[a-z0-9])*@([a-z0-9]+[-a-z0-9]*[a-z0-9]+.){1,63}[a-z0-9]+$"); //正则表达式
+ 　　var obj =email; //要验证的对象
+ 　　if(obj.value === ""){ //输入不能为空
+  　　　　alert("輸入不能為空!");
+　　　　return false;
+ 　　}else if(!reg.test(obj.value)){ //正则验证不通过，格式不对
+ 　　　　alert("郵箱格式不對!");
+ 　　　　return false;
+  　　}else{
+  　　
+ 　　　　return true;
+ 　　}
+}
+
+</script>
+ 
+
+</html>

@@ -1,0 +1,66 @@
+<!-- $Id: area_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js"}
+
+{if $act eq 'add'}
+<div class="main-div">
+<form name="theForm" method="post" enctype="multipart/form-data" action="app_version.php" >
+<table width="100%">
+    <tr>
+    <td class="label">版本號：</td>
+    <td><input type="text" name="version" /></td>
+    </tr>
+  <tr>
+        <td class="narrow-label">上傳APK：</td>
+        <td><input type="file" name="file" ></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" value="{$lang.button_submit}" class="button" />&nbsp;&nbsp;&nbsp;
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="act" value="insert" /></td>
+  </tr>
+</table>
+</form>
+</div>
+{else}
+<div class="list-div" id="listDiv">
+<table cellspacing='1' cellpadding='3' id='listTable'>
+  <tr>
+  <th>編 號</th>
+  <th>版本號</th>
+  <th>添加時間</th>
+  <th>地址</th>
+  <th>操作</th>
+  </tr>
+  {foreach from=$list item=list}
+  <tr>
+  <td>{$list.id}</td>
+  <td>{$list.version}</td>
+  <td>{$list.add_data}</td>
+  <td>{$list.path_url}</td>
+  <td><a href="javascript:;" onclick="listTable.remove({$list.id}, '您確認要刪除這條記錄嗎?')" title="移除">
+        <img src="images/icon_drop.gif" border="0" height="16" width="16">
+      </a></td>
+  </tr>
+  {/foreach}
+</table>
+</div>
+{/if}
+
+{literal}
+<script language="JavaScript">
+<!--
+
+onload = function() {
+ // document.forms['theForm'].elements['region_name'].focus();
+  // 开始检查订单
+  //startCheckOrder();
+}
+
+
+//-->
+</script>
+{/literal}
+
+{include file="pagefooter.htm"}

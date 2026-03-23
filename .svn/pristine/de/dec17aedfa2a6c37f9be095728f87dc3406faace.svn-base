@@ -1,0 +1,90 @@
+<!-- $Id: privilege_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{if $full_page}
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js"}
+
+<div class="form-div">
+
+</div>
+
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellspacing='1' cellpadding='3' id='list-table'>
+  <tr>
+    <th>id</th>
+  
+    <th>地區</th>
+  
+    <th>貨幣</th>
+    <th>匯率</th>
+   
+    <th>是否按匯率計算</th>
+     <th>操作</th>
+  </tr>
+  {foreach from=$admin_list item=list}
+  <tr>
+    <td class="first-cell" >{$list.area_exchange_rate_id}</td>
+   
+    <td align="center"><span onclick="listTable.edit(this, 'edit_rate_name', {$list.AreaExchangeRateId})">{$list.area_name}</span></td>
+    
+    <td align="center">{$list.symbol_left}</td>
+    <td align="center">{$list.rate}</td>
+    <td align="center"><img src="images/{if $list.shop_huili}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'shop_huili', {$list.area_exchange_rate_id})" /></td>    
+    <td align="center">
+      <input type="button" value="商品價格按匯率計算" class="button" onclick="insert_pro({$list.area_exchange_rate_id});" />
+      默認是港幣：修改時請確認匯率。
+    </td> 
+     
+ </tr>
+  {/foreach}
+</table>
+
+{if $full_page}
+</div>
+<script type="text/javascript" language="JavaScript">
+  {literal}
+  onload = function()
+  {
+    // 开始检查订单
+    startCheckOrder();
+  }
+  {/literal}
+   /* 搜索文章 */
+ function searchArticle()
+ {
+    listTable.filter.rate_id = parseInt(document.forms['searchForm'].elements['rate_id'].value);
+    listTable.filter.page = 1;
+    listTable.loadList();
+ }
+ 
+ function insert_pro(areaid)
+ {
+  if (confirm('防误操作二次确认'))
+  {
+	//window.alert(area_id);
+	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+				   
+				   //alert(res.content.goods_id);
+				   var text = document.getElementById("listDiv").innerHTML
+			      if(res.content.goods_id>0)
+			    	  {
+						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+' 执行补全成功<br>'+text;
+			    	  	Ajax.call('area.php?act=insert_pro_test', "goods_id=" + res.content.goods_id+"&areaid="+areaid, callback, "GET", "JSON");
+			    	  }
+		       }
+		   }
+           Ajax.call('area_rate.php?act=insert_pro_test', "goods_id=0&areaid="+areaid, callback, "GET", "JSON");
+  }
+ }
+</script>
+{include file="pagefooter.htm"}
+{/if}

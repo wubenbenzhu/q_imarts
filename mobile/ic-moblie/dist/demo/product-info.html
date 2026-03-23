@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="../css/main.css" />
+		<link rel="stylesheet" href="../css/font/iconfont.css" />
+		<script type="text/javascript" src="../js/jquery.min.js"></script>
+	</head>
+
+	<body>
+		<div class="mobile-menu">
+			
+			<div class="user-bar">
+				<a href="#" class="pull-right"><i class="iconfont icon-out"></i></a>
+				<a href="user-center.html"><i class="iconfont icon-user"></i> 個人中心</a>
+			</div>
+			<div class="mobile-sort">
+				<a class="item" href="index.html">
+					<div class="title">首頁</div>
+				</a>
+				<div class="item">
+					<i class="iconfont icon-down"></i>
+					<div class="title">所有產品 </div>
+					<div class="sort-list">
+						<a class="item" href="all-sort.html">
+							<div class="title">全部</div>
+						</a>
+
+						<div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">分類名稱</div>
+							<div class="sort-list">
+								<a class="item" href="all-sort.html">
+									<div class="title">全部</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類1</div>
+								</a>
+							</div>
+						</div>
+
+						<div class="item">
+							<i class="iconfont icon-down"></i>
+							<div class="title">分類名稱2</div>
+							<div class="sort-list">
+								<a class="item" href="all-sort.html">
+									<div class="title">全部</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+								<a class="item" href="product-list.html">
+									<div class="title">小分類2</div>
+								</a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<a class="item" href="all-sort.html">
+					<div class="title">網上必買</div>
+				</a>
+				<a class="item" href="all-sort.html">
+					<div class="title">門市必買</div>
+				</a>
+			</div>
+		
+		</div>
+		<div class="mobile-header">
+
+			<i class="iconfont icon-menu pull-left"></i>
+			<a href="index.html" class="pull-left"><img src="../img/logo.png" /></a>
+			<div class="content">
+				<a href="search.html" class="menu"><i class="iconfont icon-search"></i></a>
+				
+				<a href="shopcart.html" class="menu">
+					<i class="iconfont icon-shopcart"></i>
+					<span class="shopcart-num">2</span>
+				</a>
+				<div class="menu address">
+					<i class="iconfont icon-local"></i>
+					<div class="mobile-dropmenu">
+						<a href="#" class="active">香港 / HK</a>
+						<a href="#">澳門 / Mo</a>
+						<a href="#">店鋪列表</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="main-wrapper">
+			<div class="slideout-mask">
+				<div class="btn add-product-btn" data-type="add">加入購物車</div>
+				<div class="btn submit-btn" data-type="submit">立即結算</div>
+				<div class="page-cover">
+					<div onclick="javascript:window.history.back();return false;" class="iconfont icon-left"></div>
+					<div class="swiper-container">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide">
+								<img src="../img/banner/banner.jpg" />
+							</div>
+							<div class="swiper-slide">
+								<img src="../img/banner/banner.jpg" />
+							</div>
+							<div class="swiper-slide">
+								<img src="../img/banner/banner.jpg" />
+							</div>
+						</div>
+						<div class="swiper-pagination"></div>
+					</div>
+				</div>
+				<div class="page-product-info">
+					<div class="title">產品名稱</div>
+					<div class="description">產品描述</div>
+					<div class="price">
+						<span class="main-color">MOP $458</span>
+						<span class="original-price">MOP $600</span>
+					</div>
+					
+				</div>
+				
+				<div class="activity-info">
+					<div class="title">本商品適用活動: </div>
+					<div class="item"><i class="iconfont icon-gift"></i>  滿1件，立刻優惠<span class="main-color">HKD  $280</span>/件</div>
+					<div class="item"><i class="iconfont icon-gift"></i>  滿2件，立刻優惠<span class="main-color">HKD  $250</span>/件</div>
+					<div class="item"><i class="iconfont icon-gift"></i>  滿3件，立刻優惠<span class="main-color">HKD  $200</span>/件</div>
+				</div>
+				
+				<br />
+				<div class="match-discount">
+					<div class="title">
+						選配優惠  
+					</div>
+					<div class="match-discount-container">
+						<div class="match-info">
+							<p>已選擇：<span class="match-num">0</span> 件</p>
+							<p>搭配價：$<span>700</span></p>
+							<p>參考價：$<span>1200</span></p>
+							<div class="btn btn-block">加入購物車</div>
+						</div>
+						<div class="match-box">
+							<div class="item">
+								<div class="cover" style="background-image:url(../img/product/top.jpg) ;">
+									<div class="label">本商品</div>
+								</div>
+								<div class="option">
+									<select>
+										<option>尺寸</option>
+									</select>
+								</div>
+								<div class="option">
+									<select>
+										<option>顏色</option>
+									</select>
+								</div>
+							</div>
+							<div class="item">
+								<div class="radio-box">
+									<input type="checkbox" name="address-default">
+									<span class="choose">√</span>
+								</div>
+								<div class="cover" style="background-image:url(../img/product/top.jpg) ;">
+									
+								</div>
+								
+								<div class="option">
+									<select>
+										<option>尺寸</option>
+									</select>
+								</div>
+								<div class="option">
+									<select>
+										<option>顏色</option>
+									</select>
+								</div>
+							</div>
+							<div class="item">
+								<div class="radio-box">
+									<input type="checkbox" name="address-default">
+									<span class="choose">√</span>
+								</div>
+								<div class="cover" style="background-image:url(../img/product/top.jpg) ;">
+									
+								</div>
+								
+								<div class="option">
+									<select>
+										<option>尺寸</option>
+									</select>
+								</div>
+								<div class="option">
+									<select>
+										<option>顏色</option>
+									</select>
+								</div>
+							</div>
+							
+							
+						</div>
+					</div>
+				</div>
+				<br />
+				
+				<div class="tab-nav">
+					<div class="item active" data-id="#tab-box1">圖文詳情</div>
+					<div class="item" data-id="#tab-box2">屬性</div>
+					<div class="item" data-id="#tab-box3">尺碼</div>
+					<div class="item" data-id="#tab-box4">評價</div>
+				</div>
+				<div class="tab-container page-info-tab-container">
+					<div class="tab-box active" id="tab-box1">
+						<div class="gap">
+							圖片
+						</div>
+					</div>
+					<div class="tab-box" id="tab-box2">
+						<div class="attr-box">
+							主體
+						</div>
+						<div class="attr-box">
+							<div class="name">罩杯（上胸圍減下胸圍</div>
+							<div class="val">[B（大概12.5cm)] [C（大概15cm)] [D（大概17.5cm)] </div>
+						</div>
+						<div class="attr-box">
+							<div class="name">罩杯（上胸圍減下胸圍</div>
+							<div class="val">[B（大概12.5cm)] [C（大概15cm)] [D（大概17.5cm)] </div>
+						</div>
+						<div class="attr-box">
+							<div class="name">罩杯（上胸圍減下胸圍</div>
+							<div class="val">[B（大概12.5cm)] [C（大概15cm)] [D（大概17.5cm)] </div>
+						</div>
+						<div class="attr-box">
+							<div class="name">罩杯（上胸圍減下胸圍</div>
+							<div class="val">[B（大概12.5cm)] [C（大概15cm)] [D（大概17.5cm)] </div>
+						</div>
+						<div class="attr-box">
+							<div class="name">罩杯（上胸圍減下胸圍</div>
+							<div class="val">[B（大概12.5cm)] [C（大概15cm)] [D（大概17.5cm)] </div>
+						</div>
+						<div class="attr-box">
+							<div class="name">罩杯（上胸圍減下胸圍</div>
+							<div class="val">[B（大概12.5cm)] [C（大概15cm)] [D（大概17.5cm)] </div>
+						</div>
+					</div>
+					<div class="tab-box" id="tab-box3">
+						<div class="gap">
+							尺碼
+						</div>
+					</div>
+					<div class="tab-box" id="tab-box4">
+						<div class="comment-box">
+							<div class="user">
+								<div class="cover"></div>
+								用戶名
+							</div>
+							<div class="content">
+								評論內容
+							</div>
+						</div>
+						<!-- 無評論
+							<div class="gap">
+								<h3 class="text-center">暫無評論</h3>
+							</div>
+						-->
+					</div>
+				</div>
+				<br />
+				
+				<!-- 修改部分 添加历史浏览-->
+				<div class="his-product-list box">
+					<div class="box-w100">
+						<div class="index-title text-center">歷史瀏覽</div>
+					</div>
+					<div class="box-w50">
+						<a class="product-box" href="#">
+							<div class="cover" style="background-image:url(../img/banner/banner.jpg) ;"></div>
+							<div class="info">
+								<div class="title">產品名稱</div>
+							</div>
+						</a>
+					</div>
+					<div class="box-w50">
+						<a class="product-box" href="#">
+							<div class="cover" style="background-image:url(../img/banner/banner.jpg) ;"></div>
+							<div class="info">
+								<div class="title">產品名稱</div>
+							</div>
+						</a>
+					</div>
+					<div class="box-w50">
+						<a class="product-box" href="#">
+							<div class="cover" style="background-image:url(../img/banner/banner.jpg) ;"></div>
+							<div class="info">
+								<div class="title">產品名稱</div>
+							</div>
+						</a>
+					</div>
+					<div class="box-w50">
+						<a class="product-box" href="#">
+							<div class="cover" style="background-image:url(../img/banner/banner.jpg) ;"></div>
+							<div class="info">
+								<div class="title">產品名稱</div>
+							</div>
+						</a>
+					</div>
+					
+					
+				</div>
+				<br />
+				<br />
+				<!-- end 修改部分 -->
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		<div class="mask-modal addcart-modal">
+			<i class="iconfont icon-close"></i>
+			<div class="content">
+				<div class="add-product">
+					<div class="img-list">
+						<a href="#" class="cover" style="background-image: url('../img/product/top.jpg');"></a>
+						<div class="thumbnail-list">
+							<div class="thumbnail-box active" style="background-image: url('../img/product/top.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/banner/banner.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/product/top.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/product/top.jpg');"></div>
+							<div class="thumbnail-box" style="background-image: url('../img/banner/banner.jpg');"></div>
+						</div>
+					</div>
+					<div class="add-product-info">
+						<div class="title">動能十字背心簡約無痕內衣</div>
+						<div class="price">$ <span class="num">280</span> <span class="original-price">$400</span></div>
+						<br />
+						<div class="product-type">
+							
+							<div class="type-list">
+								属性:
+								<span class="type-content">
+									<span class="active">规格1</span> 
+									<span class="disable">规格1</span> 
+									<span>规格1</span> 
+									<span>规格1</span> 
+									<span>规格1</span>
+								</span>
+							</div>
+							<div class="type-list">
+								属性:
+								<span class="type-content">
+									<span class="active">规格2</span> 
+									<span class="disable">规格2</span> 
+									<span>规格2</span> 
+									<span>规格2</span> 
+									<span>规格2</span>
+								</span>
+							</div>
+							<div class="type-list">
+								属性:
+								<span class="type-content">
+									<span class="active">规格3</span> 
+									<span class="disable">规格3</span> 
+									<span>规格3</span> 
+									<span>规格3</span> 
+									<span>规格3</span>
+								</span>
+							</div>
+							
+						</div>
+						<div class="text-right">
+							<div class="pull-left num-box">
+								<span class="minus"><i class="iconfont icon-minus"></i></span>
+								<span><input type="number" value="1"/></span>
+								<span class="plus"><i class="iconfont icon-plus"></i></span>
+							</div>
+							<button class="btn btn-md">確定</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- content -->
+		</div>
+		<!-- 弹出框 -->
+	</body>
+
+	<script type="text/javascript" src="../js/main.js"></script>
+	<link rel="stylesheet" href="../js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="../js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="../js/slideout.min.js"></script>
+	<script type="text/javascript" src="../js/select-box.js"></script>
+	
+	<script type="text/javascript" src="../js/layer/layer.js"></script>
+	
+	<script>
+		var data_type = '';
+		$(document).ready(function() {
+			var page_cover = new Swiper('.page-cover .swiper-container', {
+			    speed: 400,
+			    autoHeight: true,
+			    slidesPerView: 'auto',
+			    centeredSlides: true,
+			    pagination: {
+			        el: '.swiper-pagination',
+			        type: 'fraction',
+			    },
+			    autoplay: {
+			      delay: 5000
+			    }
+			   
+			});
+			
+			
+			$(document).on('click','.add-product-btn,.submit-btn',function(){
+				data_type = $(this).attr('data-type');
+				openModal($('.addcart-modal'));
+			})
+			$(document).on('click','.addcart-modal .btn-md',function(){
+				closeModal($('.addcart-modal'))
+				if(data_type == 'submit'){
+					location.href = 'shopcart.html';
+				}else{
+					var now_num = $('.mobile-header .shopcart-num').html() - 0;
+					var input_num = $('.addcart-modal input[type="number"]').val()-0;
+					$('.mobile-header .shopcart-num').html(now_num+input_num);
+					layer.msg('已加入購物車')
+				}
+			})
+			
+			$(document).on('touchend','.tab-nav .item',function(){
+				var tid =$(this).attr('data-id');
+				if(!$(this).hasClass('active')){
+					$('.tab-nav .item').removeClass('active');
+					$(this).addClass('active');
+					$('.tab-box').removeClass('active');
+					$(tid).addClass('active');
+				}
+				
+			})
+			
+			/*
+			var tab_offset_top = $('.tab-nav')[0].offsetTop;
+			$('.main-wrapper').scroll(function(){
+				var scroll_content_height = $('.slideout-mask').height();
+				console.log(tab_offset_top,$(this).scrollTop())
+				if(tab_offset_top-$('.tab-nav').height() <= $(this).scrollTop()){
+					$('.tab-nav').addClass('fixed-top');
+				}else{
+					$('.tab-nav').removeClass('fixed-top');
+				}
+				
+				
+			})
+			*/
+			
+		})
+	</script>
+
+</html>

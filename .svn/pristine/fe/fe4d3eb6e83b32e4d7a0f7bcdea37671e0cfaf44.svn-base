@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content=" width=device-width, initial-scale=1.0">
+<meta name="Keywords" content="{$keywords}" />
+<meta name="Description" content="{$description}" />
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/images/icon.png" rel="icon" type="image/gif">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+<script src="{$ecs_html_path}/js/jquery.min.js"></script>
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>{$page_title}</title>
+<!-- TemplateEndEditable -->
+<!-- TemplateBeginEditable name="head" -->
+<!-- TemplateEndEditable -->
+<style>
+/* 修复：订单详情弹窗固定高度，内部滚动，彻底消除外部滚动条 */
+.order-drawer-frame {
+  max-height: 90vh !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.order-drawer-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 1rem !important;
+  box-sizing: border-box !important;
+}
+/* 隐藏滚动条（可选，保留滚动功能但不显示滚动条） */
+.order-drawer-content::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+</style>
+</head>
+
+<body>
+{* drawer 模式不顯示 header/footer；日後若改為全頁或其它展示方式，可改為永遠顯示或移除此條件 *}
+{if !$drawer_mode}
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+{/if}
+<div class="container1400"> 
+  
+  <!--新會員中心界面頭部 PC-APP公用-->
+  <div class="user-header mt2">
+    <div class="user-profile">
+      <div class="user-avatar"  style="display:none;"></div>
+      <div>
+        <h3>{$user_p_name}</h3>
+        <p>{$hydjj}：{$user_p_rank}</p>
+      </div>
+    </div>
+    <button class="logout-btn"><a href="user.php?act=logout">{$dczhh}</a></button>
+  </div>
+  
+  <!-- 主内容区 -->
+  <div class="main-content"> 
+  
+    <!--APP和PC共用左側欄目 starts-->
+    <aside class="sidebar">
+      <ul class="meun_APP meun_PC">
+        <li class="nav-item"><a href="user.php"{if $action neq 'address_list'&&$action neq 'message_list'&&$action neq 'account_log'&&$action neq 'collection_list'&&$action neq 'order_list'&&$action neq 'refund_list'&&$action neq 'bonus'&&$action neq 'profile' } class="nav-link active"{else}class="nav-link "{/if} target="_blank">{$yhxxx}</a></li>
+        <li class="nav-item"><a href="user.php?act=address_list" {if $action eq 'address_list'} class="nav-link active"{else}class="nav-link "{/if}>{$shdz}</a></li>
+        <li class="nav-item"><a href="user.php?act=message_list" {if $action eq 'message_list'} class="nav-link active"{else}class="nav-link "{/if}>{$wdly}</a></li>
+        <li class="nav-item"><a href="user.php?act=account_log" {if $action eq 'account_log'} class="nav-link active"{else}class="nav-link "{/if}>{$zjgl}</a></li>
+        <li class="nav-item"><a href="user.php?act=collection_list" {if $action eq 'collection_list'} class="nav-link active"{else}class="nav-link "{/if}>{$wdscj}</a></li>
+        <li class="nav-item"><a href="user.php?act=order_list&type=order_list" {if $action eq 'order_list'} class="nav-link active"{else}class="nav-link "{/if}>{$ddjlll}</a></li>
+        <li class="nav-item"><a href="user.php?act=refund_list" {if $action eq 'refund_list'} class="nav-link active"{else}class="nav-link "{/if}>{$syfwww}</a></li>
+        <li class="nav-item"><a href="user.php?act=bonus" {if $action eq 'bonus'} class="nav-link active"{else}class="nav-link "{/if}>{$yhj}</a></li>
+        <li class="nav-item"><a href="user.php?act=profile" {if $action eq 'profile'} class="nav-link active"{else}class="nav-link "{/if}>{$zhsddd}</a></li>
+      </ul>
+    </aside>
+    <!--APP和PC共用左側欄目 end--> 
+    
+    <!-- 主要内容区域 -->
+    
+    <main class="dashboard">
+    <!--{if $action eq 'profile'}--><!--帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定帳戶設定--> 
+     <!-- #BeginLibraryItem "/library/user_profile.lbi" --><!-- #EndLibraryItem -->
+    <!--{/if}--> 
+    
+    <!-- 积分中心模块 -->
+    <section id="points" style="display:none">
+      <div class="points-card" >
+        <h3>當前積分：<span class="points-value">1,250</span> 分</h3>
+        <p>積分有效期至：2024年12月31日</p>
+        <div class=" user-title" style="margin: 15px 0 10px;">積分明細</div>
+        <ul>
+          <li>2023-10-01 訂單消費獲得 500 分</li>
+          <li>2023-09-15 會員生日獎勵 200 分</li>
+          <li>2023-08-20 評價商品獲得 50 分</li>
+        </ul>
+      </div>
+    </section>
+    
+    <!--帳戶設定帳戶定--><!--帳戶設定--> 
+    
+    <!--{if $action eq 'address_list'} --><!--收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址收貨地址--> 
+    <!-- #BeginLibraryItem "/library/user_address_list.lbi" --><!-- #EndLibraryItem -->
+<!--{/if}--><!--收貨地址--> 
+
+<!--#訂單列表界面 start--> 
+<!-- {if $action eq 'order_list'} --><!--訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄訂單記錄-->
+<script>
+function tt() {
+    const selectElement = document.getElementById("ddtz");
+    window.location.href = selectElement.value;
+}
+</script>
+<div class="setting-block"> 
+  <!-- 订单记录模块 电脑版-->
+  <section id="orders" class="orders_PC"> 
+    <!--訂單目錄-->
+    <div class="dashboard-header">
+      <div class="user-profile">
+        <div class="hot_product_title">
+          <h2 class="user-title" style="text-align:left;"><span class="">{$ddjlll}</span></h2>
+        </div>
+      </div>
+      <select  class="select_zijin" id="ddtz" onChange="tt()" >
+        <option value="user.php?act=order_list&type=order_list" {if $action_type eq 'order_list'}selected="selected"{/if}>{$sydddd}<b>{$record_count}</b></option>
+        <option value="user.php?act=order_list&type=await_pay_long" {if $action_type eq 'await_pay_long'}selected="selected"{/if}>{$dfkkk}<b>{$record_count_pay}</b></option>
+        <option value="user.php?act=order_list&type=await_ship" {if $action_type eq 'await_ship'}selected="selected"{/if}>{$dfkkkf}<b>{$record_count_ship}</b></option>
+        <option value="user.php?act=order_list&type=await_shipped" {if $action_type eq 'await_shipped'}selected="selected"{/if}>{$dfkshf}<b>{$record_count_shipped}</b></option>
+        <option value="user.php?act=order_list&type=await_shipped_x" {if $action_type eq 'await_shipped_x'}selected="selected"{/if}>{$xxdgmjl}<b>{$record_count_shipped_x}</b></option>
+        <option value="user.php?act=order_list&type=to_comment" {if $action_type eq 'to_comment'}selected="selected"{/if}>{$dpjj}<b class="to-comment-count-num">{$record_count_to_comment}</b></option>
+        <option value="user.php?act=order_list&type=fuwu_order" {if $action_type eq 'fuwu_order'}selected="selected"{/if}>{$fwdd}<b>{$record_count_fuwu_order}</b></option>
+      </select>
+    </div>
+    <!--訂單目錄--> 
+    
+    <!-- 订单记录模块 電腦版  s-->
+    <div class="hot_product_title">
+      <h2 class="user-title"><span class="">{if $action_type eq 'order_list'}{$sydddd}({$record_count}){/if}
+	  {if $action_type eq 'await_pay_long'}{$dfkkk}({$record_count_pay}){/if}{if $action_type eq 'await_ship'}{$dfkkkf}({$record_count_ship}){/if}
+	  {if $action_type eq 'await_shipped'}{$dfkshf}({$record_count_shipped}){/if}{if $action_type eq 'await_shipped_x'}{$xxdgmjl}({$record_count_shipped_x}){/if}
+	  {if $action_type eq 'to_comment'}{$dpjj}(<span class="js-to-comment-title-num">{$record_count_to_comment}</span>){/if}{if $action_type eq 'fuwu_order'}{$fwdd}({$record_count_fuwu_order}){/if}
+	  </span></h2>
+    </div>
+    <!-- 待評價：參考圖版型（標題+說明+尚有待評N、三張摘要卡、商品卡片含收貨日期/立即評價） -->
+    {if $action_type eq 'to_comment'}
+    <div class="to-comment-wrap orders_PC to-comment-v2">
+      <div class="to-comment-header">
+        <div class="to-comment-header-left">
+          <h3 class="to-comment-title">{$dpjj}</h3>
+          <p class="to-comment-desc">{$lang.to_comment_hint}</p>
+        </div>
+        <div class="to-comment-header-right">
+          <span class="to-comment-badge">{$lang.to_comment_badge} <em class="to-comment-badge-num">{$record_count_to_comment}</em></span>
+        </div>
+      </div>
+      <div class="to-comment-summary-cards" style="display:flex;flex-direction:row;flex-wrap:nowrap;gap:0.5rem;margin-bottom:1rem;">
+        <div class="to-comment-summary-card" style="flex:1 1 0;min-width:0;padding:0.5rem 0.65rem;background:#fff9f7;border:1px solid #f8eae6;border-radius:8px;">
+          <span class="to-comment-summary-label js-to-comment-summary-count" style="font-size:12px;color:#5c4333;">{$to_comment_summary_count_text}</span>
+        </div>
+        <div class="to-comment-summary-card" style="flex:1 1 0;min-width:0;padding:0.5rem 0.65rem;background:#fff9f7;border:1px solid #f8eae6;border-radius:8px;">
+          <span class="to-comment-summary-label" style="font-size:12px;color:#5c4333;">{$to_comment_summary_points_text}</span>
+        </div>
+      </div>
+      <div class="to-comment-toolbar">
+        <a href="user.php?act=comment_list" class="link-my-commented">{$lang.my_commented_list}</a>
+        <a href="user.php?act=order_list&type=to_comment" class="to-comment-reload-list" id="to-comment-reload-list-pc" style="margin-left:1rem;font-size:12px;color:#a9745a;">若列表未顯示，請點此重新載入</a>
+        <a href="user.php?act=to_comment_more&page=1&standalone=1" target="_blank" style="margin-left:1rem;font-size:12px;color:#a9745a;">在新分頁開啟待評價列表</a>
+      </div>
+      <div class="to-comment-list">
+        <div class="to-comment-empty to-comment-empty-ajax" id="to-comment-empty-pc" style="display:none">
+          <p class="to-comment-empty-msg">{$lang.to_comment_empty}</p>
+          <a href="user.php?act=order_list&type=order_list" class="btn-to-order-list">{$sydddd}</a>
+        </div>
+        <ul class="to-comment-cards to-comment-cards-v2" id="to-comment-cards-pc">
+          {foreach from=$to_comment_list item=item}
+          {include file="library/to_comment_card.lbi" item=$item}
+          {/foreach}
+        </ul>
+        <div class="to-comment-lazyload-wrap" id="to-comment-lazyload-pc" data-ajax-base="user.php" data-next-page="{$to_comment_next_page}" data-has-more="{if $to_comment_has_more}1{else}0{/if}">
+          <div class="to-comment-loader" aria-hidden="true">
+            <span class="to-comment-loader-spinner"></span>
+            <span class="to-comment-loader-text">{$lang.loading|default:"載入中…"}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {else}
+    <table class="order-table">
+      <tr>
+		<th>{$ddhhh}</th>
+        <th>{$sll}</th>
+        <th>{$ddjel}</th>
+        <th>{$xdshj}</th>
+        <th>{$zttt}</th>
+        {if $action_type eq 'fuwu_order'}
+        <th>{$syyew}</th>
+         {/if}
+        <th>{if $action_type eq 'await_shipped_x'}{$ngdxdd}{else}{$czzzz}{/if}</th>
+        <!-- 新增：评论列标题 -->
+        <th>{$lang.goods_comment}</th>
+      </tr>
+	  <!--{foreach from=$orders item=item}-->
+      <tr>
+         <td><a href="user.php?act=order_detail&order_id={$item.order_id}" class="order-drawer-trigger" data-order-url="user.php?act=order_detail&order_id={$item.order_id}" data-order-title="訂單詳情（{$item.order_sn}）">{$item.order_sn}</a></td>
+         <td>{$item.order_num}</td>
+         <td><!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--></td>
+         <td>{$item.order_time}</td>
+         <td><div class="">{$item.order_status}</div></td>
+         {if $action_type eq 'fuwu_order'}
+         <td>{if $item.is_fuwu }{$wyys}{else}{$ywyys}{/if}</td>
+          {/if}
+        <td>{if $action_type eq 'await_shipped_x'}{$item.referer}{else}{$item.handler}{/if}</td>
+        <!-- 新增：评论列内容 -->
+        <td>
+            {if $item.shipping_status eq 2} <!-- 仅已收货订单显示 -->
+                {if $item.has_uncomment_goods eq 1}
+                    <!-- 核心修改：移除 text-decoration:underline，改为 none -->
+                    <a href="{$item.uncomment_goods_url}"  style="color:#eb1414;text-decoration:none;">{$lang.qpl}</a>
+                {else}
+                    <span style="color:#999;">{$lang.ypl}</span>
+                {/if}
+            {/if}
+        </td>
+      </tr>
+	  <!--{/foreach}-->
+    </table>
+    {/if}
+  </section>
+  <!-- 订单记录模块 電腦版  e--> 
+  
+  <!-- 订单记录模块 手机版 s-->
+  <section id="orders" class="orders_APP">
+    <div class="user-order-list">
+      <div class="title"> {if $action_type eq 'order_list'}{$sydddd}({$record_count}){/if}
+	  {if $action_type eq 'await_pay_long'}{$dfkkk}({$record_count_pay}){/if}{if $action_type eq 'await_ship'}{$dfkkkf}({$record_count_ship}){/if}
+	  {if $action_type eq 'await_shipped'}{$dfkshf}({$record_count_shipped}){/if}{if $action_type eq 'await_shipped_x'}{$xxdgmjl}({$record_count_shipped_x}){/if}
+	  {if $action_type eq 'to_comment'}{$dpjj}(<span class="js-to-comment-title-num">{$record_count_to_comment}</span>){/if}{if $action_type eq 'fuwu_order'}{$fwdd}({$record_count_fuwu_order}){/if} </div>
+	  {if $action_type eq 'to_comment'}
+	  <!-- 待評價 手機版 v2 -->
+	  <div class="to-comment-wrap to-comment-v2 to-comment-wrap-app">
+	    <div class="to-comment-header to-comment-header-app">
+	      <h3 class="to-comment-title">{$dpjj}</h3>
+	      <p class="to-comment-desc">{$lang.to_comment_hint}</p>
+	      <span class="to-comment-badge">{$lang.to_comment_badge} <em class="to-comment-badge-num">{$record_count_to_comment}</em></span>
+	    </div>
+	    <div class="to-comment-summary-cards to-comment-summary-cards-app" style="display:flex;flex-direction:row;flex-wrap:nowrap;gap:0.4rem;">
+	      <div class="to-comment-summary-card" style="flex:1 1 0;min-width:0;padding:0.4rem 0.5rem;background:#fff9f7;border:1px solid #f8eae6;border-radius:8px;"><span class="to-comment-summary-label js-to-comment-summary-count" style="font-size:11px;color:#5c4333;">{$to_comment_summary_count_text}</span></div>
+	      <div class="to-comment-summary-card" style="flex:1 1 0;min-width:0;padding:0.4rem 0.5rem;background:#fff9f7;border:1px solid #f8eae6;border-radius:8px;"><span class="to-comment-summary-label" style="font-size:11px;color:#5c4333;">{$to_comment_summary_points_text}</span></div>
+	    </div>
+	    <a href="user.php?act=comment_list" class="link-my-commented">{$lang.my_commented_list}</a>
+	    <a href="user.php?act=order_list&type=to_comment" class="to-comment-reload-list" style="margin-left:0.5rem;font-size:12px;color:#a9745a;">若列表未顯示，請點此重新載入</a>
+
+	    <a href="user.php?act=to_comment_more&page=1&standalone=1" target="_blank" style="margin-left:0.5rem;font-size:12px;color:#a9745a;">在新分頁開啟待評價列表</a>
+	    <div class="to-comment-empty to-comment-empty-ajax to-comment-empty-app" id="to-comment-empty-app" style="display:none">
+	      <p class="to-comment-empty-msg">{$lang.to_comment_empty}</p>
+	      <a href="user.php?act=order_list&type=order_list" class="btn-to-order-list">{$sydddd}</a>
+	    </div>
+	    <div class="to-comment-list-app" id="to-comment-cards-app">
+	    {foreach from=$to_comment_list item=item}
+	    <div class="user-order-box to-comment-box to-comment-card-v2-app">
+	      <a href="goods.php?id={$item.goods_id}#comment" target="_blank" class="to-comment-thumb-app">{if $item.goods_thumb}<img src="{$item.goods_thumb}" alt="" />{/if}</a>
+	      <div class="to-comment-info-app">
+	        <a href="goods.php?id={$item.goods_id}#comment" target="_blank" class="to-comment-name-app">{$item.goods_name|escape}</a>
+	        {if $item.goods_attr}<div class="to-comment-attr-app">{$item.goods_attr}</div>{/if}
+	        <div class="to-comment-meta-app">{$lang.order_no_label}：{$item.order_sn}</div>
+	        <div class="to-comment-meta-app">{$lang.receive_date}：{$item.receive_date|default:$item.order_time}</div>
+	        <a href="goods.php?id={$item.goods_id}#comment" class="btn-to-comment btn-review-now" target="_blank">{$lang.review_now}</a>
+	      </div>
+	    </div>
+	    {/foreach}
+	    </div>
+	    <div class="to-comment-lazyload-wrap to-comment-lazyload-wrap-app" id="to-comment-lazyload-app" data-ajax-base="user.php" data-next-page="{$to_comment_next_page}" data-has-more="{if $to_comment_has_more}1{else}0{/if}">
+	      <div class="to-comment-loader" aria-hidden="true">
+	        <span class="to-comment-loader-spinner"></span>
+	        <span class="to-comment-loader-text">{$lang.loading|default:"載入中…"}</span>
+	      </div>
+	    </div>
+	  </div>
+	  {else}
+	  <!-- 淘寶風格訂單卡片 -->
+	  <!--{foreach from=$orders item=item}-->
+      <div class="user-order-box tb-order-card">
+        <!-- 頂部：訂單號（左） + 狀態（右，橙色單行） -->
+        <div class="tb-order-header">
+          <div class="tb-order-shop">
+            <span class="tb-order-label">訂單號：</span>
+            <a href="user.php?act=order_detail&order_id={$item.order_id}" class="order-drawer-trigger tb-order-sn" data-order-url="user.php?act=order_detail&order_id={$item.order_id}" data-order-title="訂單詳情（{$item.order_sn}）">{$item.order_sn}</a>
+          </div>
+          <div class="tb-order-status-main">
+            <span class="tb-order-status-inline">
+              {if $item.flow_tag}
+                {$item.flow_tag}
+              {else}
+                {$item.order_status_inline}
+              {/if}
+            </span>
+          </div>
+        </div>
+        <!-- 中間：商品 + 金額 + 數量（抽成 LBI） -->
+        <div class="tb-order-body">
+          <!-- #BeginLibraryItem "/library/order_item_summary.lbi" --><!-- #EndLibraryItem -->
+          <div class="tb-order-line tb-order-time">
+            <span>{$xdshj}：{$item.order_time}</span>
+            <div class="tb-order-line-right">
+              <span class="tb-order-amount-strong">訂單金額：{$item.total_fee}</span>
+              <div class="tb-order-line-actions">
+                <a href="user.php?act=order_detail&order_id={$item.order_id}" class="tb-btn tb-btn-ghost tb-btn-detail order-drawer-trigger" data-order-url="user.php?act=order_detail&order_id={$item.order_id}" data-order-title="訂單詳情（{$item.order_sn}）">查看詳情</a>
+                {if $action_type eq 'await_shipped'}
+                <a href="user.php?act=affirm_received&order_id={$item.order_id}" class="tb-btn tb-btn-primary" onclick="return confirm('{$lang.confirm_received}');">確認收貨</a>
+                {/if}
+              </div>
+            </div>
+          </div>
+          <!-- 新增：手机版评论模块 -->
+          {if $item.shipping_status eq 2}
+          <div class="tb-order-line">
+              <span>{$lang.goods_comment}：</span>
+              <div class="tb-order-line-right">
+                  {if $item.has_uncomment_goods eq 1}
+                      <a href="{$item.uncomment_goods_url}"  style="color:#eb1414;text-decoration:none;">{$lang.qpl}</a>
+                  {else}
+                      <span style="color:#999;">{$lang.ypl}</span>
+                  {/if}
+              </div>
+          </div>
+          {/if}
+        </div>
+      </div>
+	  <!--{/foreach}-->
+	  {/if}
+      {* 訂單列表分頁：非「待評價」且多於一頁時顯示上一頁/下一頁 *}
+      {if $action eq 'order_list' && $action_type neq 'to_comment' && $pager.page_count > 1}
+      <nav class="order-list-pager" aria-label="訂單列表分頁">
+        <div class="order-list-pager-inner">
+          {if $pager.page gt 1}
+          <a href="{$pager.page_prev}" class="order-list-pager-link order-list-pager-prev">{$lang.page_prev}</a>
+          {else}
+          <span class="order-list-pager-link order-list-pager-disabled">{$lang.page_prev}</span>
+          {/if}
+          <span class="order-list-pager-info">第 {$pager.page} / {$pager.page_count} 頁（共 {$pager.record_count} 筆）</span>
+          {if $pager.page lt $pager.page_count}
+          <a href="{$pager.page_next}" class="order-list-pager-link order-list-pager-next">{$lang.page_next}</a>
+          {else}
+          <span class="order-list-pager-link order-list-pager-disabled">{$lang.page_next}</span>
+          {/if}
+          <form class="order-list-pager-jump" method="get" action="user.php">
+            <input type="hidden" name="act" value="order_list">
+            <input type="hidden" name="type" value="{$action_type}">
+            {if $drawer_mode}<input type="hidden" name="drawer" value="1">{/if}
+            <label class="order-list-pager-jump-label">跳至第</label>
+            <input type="number" name="page" class="order-list-pager-jump-input" min="1" max="{$pager.page_count}" value="{$pager.page}" aria-label="頁碼">
+            <label class="order-list-pager-jump-label">頁</label>
+            <button type="submit" class="order-list-pager-link order-list-pager-jump-btn">前往</button>
+          </form>
+        </div>
+      </nav>
+      {/if}
+    </div>
+  </section>
+  <!-- 订单记录模块 手机版 e--> 
+  
+  
+</div>
+</div>
+</div>
+</div>
+<!--購物車結算E-->
+
+</div>
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+<!--{/if}--><!--訂單記錄訂單記錄訂記錄訂單記錄訂單記錄訂單記錄訂--> 
+
+<!--{if $action eq "order_detail"  }--><!--订单详情订单详情订单详情订单详情情订单详情订单详情订单详情-->
+
+<div class="setting-block">
+  <div class="mod-main">
+    <div class="order-detail-header-row">
+      <b>{$lang.order_detail}</b>
+      <button type="button" class="save-btn order-detail-back-btn" onclick="window.location.href='user.php?act=order_list&type=order_list';">返回全部訂單</button>
+    </div>
+  </div>
+  <div class="mod-main">
+    <div class="title title-add"> {$ddgk}</div>
+    <div class="boxs">
+      <div class="oreder-detail">
+        <div class="detail-info-list">
+          <div class="list-row">
+            <div>{$lang.detail_order_sn}：</div>
+            <div>{$order.order_sn} <a href="user.php?act=message_list&order_id={$order.order_id}" class="a-link">[{$lang.business_message}]</a></div>
+          </div>
+          <p class="ui-tips-nor"> <span>{$lang.au_bid_status}：{$order.order_status}{$order.pay_status}{$order.shipping_status}</span> </p>
+          <div class="list-row">
+            <div>{$lang.order_addtime}：</div>
+            <div>{$order.add_time}</div>
+          </div>
+          <div class="list-row">
+            <div>{$fksjj}：</div>
+            <div>{$order.pay_time}</div>
+          </div>
+          <div class="list-row">
+            <div>{$lang.shipping_date}：</div>
+            <div>{$order.shipping_time}</div>
+          </div>
+          <div class="list-row">
+            <div>{$lang.label_address}：</div>
+            <div>{$order.shipping_name}   {$order.code}   {$order.address}</div>
+          </div>
+          <div class="list-row">
+            <div>{$kddh}：</div>
+            <div>
+              {$order.invoice_no}
+              <span id="shippingSfMes" style="margin-left:6px;"></span>
+            </div>
+          </div>
+          <div class="list-row">
+            <div>{$lybz}：</div>
+            <div>{$order.postscript}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-main">
+    <div class="title title-add"> {$spqd}</div>
+    <div class="boxs">
+      <div class="oreder-detail">
+        <div class="detail-goods-list"> 
+          <!--商品清單電腦版 s-->
+          <table class="MerchBill_PC">
+            <thead>
+              <tr>
+                <th>{$spps}</th>
+                <th>{$xqqs}</th>
+                <th>{$lang.goods_attr}</th>
+                <th>{$djjj}</th>
+                <th>{$lang.gb_ladder_amount}</th>
+                <th>{$yhhs}</th>
+                <th>{$lang.amount}</th>
+                <th>{$lang.comments_rank}</th> <!-- 新增評價列 -->
+              </tr>
+            </thead>
+            <tbody>
+              <!-- {foreach from=$goods_list item=goods} -->
+              <tr>
+                <td><img src="{$goods.img}" alt=""></td>
+                <td style="width:12rem"><!-- {if $goods.goods_id gt 0 && $goods.extension_code neq 'package_buy'} 商品 --> 
+                  <a href="goods.php?id={$goods.goods_id}" target="_blank" class="f6">{$goods.goods_name}</a> 
+                  <!-- {if $goods.parent_id > 0} --> 
+                  <span style="color:#FF0000">（{$lang.accessories}）</span> 
+                  <!-- {elseif $goods.is_gift} --> 
+                  <span style="color:#FF0000">（{$lang.largess}）</span> 
+                  <!-- {/if} --> 
+                  <!-- {elseif $goods.goods_id gt 0 && $goods.extension_code eq 'package_buy'} --> 
+                  <a href="javascript:void(0)" onclick="setSuitShow({$goods.goods_id})" class="f6">{$goods.goods_name}<span style="color:#FF0000;">{$lang.package_promotion}</span></a>
+                  <div id="suit_{$goods.goods_id}" style="display:none"> 
+                    <!-- {foreach from=$goods.package_goods_list item=package_goods_list} --> 
+                    <a href="goods.php?id={$package_goods_list.goods_id}" target="_blank" class="f6">{$package_goods_list.goods_name}</a><br />
+                    <!-- {/foreach} --> 
+                  </div>
+                  
+                  <!-- {/if} --></td>
+                <td>{$goods.goods_attr|nl2br}
+                  {$goods.goods_attr_shuru} </td>
+                <td>{$goods.goods_price}</td>
+                <td>{$goods.goods_number}</td>
+                <td>{$goods.frwu_num}</td>
+                <td>{$goods.subtotal}</td>
+                <!-- 电脑版评价列 -->
+                <td>
+                  {* 評價按鈕：僅已收货+未評價商品顯示 *}
+                  {if $goods.comment_status == 0}
+                  <a href="javascript:void(0)" onclick="showCommentModal({$goods.goods_id}, '{$goods.goods_name}', {$order.order_id})" style="color:red; font-weight:bold; cursor:pointer;">{$lang.comments_rank}</a>
+                  {elseif $goods.comment_status == 1}
+                  <span style="color:green;">{$lang.ypl}</span>
+                  {elseif $goods.comment_status == 4}
+                  <span style="color:#999;">{$lang.wsdh}</span> {* 未收货状态显示 *}
+                  {/if}
+                </td>
+              </tr>
+              <!-- {/foreach} -->
+            </tbody>
+          </table>
+          <!--商品清單電腦版 e--> 
+          
+          <!--商品清單手機版版 s-->
+          <div class="submit-shopcart MerchBill_APP">
+		   <!-- {foreach from=$goods_list item=goods} -->
+            <!-- 使用與全部訂單一致的摘要樣式 -->
+            <!-- #BeginLibraryItem "/library/order_item_summary.lbi" --><!-- #EndLibraryItem -->
+            
+            <!-- 手机版评价按钮 -->
+            {if $goods.comment_status == 0}
+            <div style="margin-top:5px;">
+              <a href="javascript:void(0)" onclick="showCommentModal({$goods.goods_id}, '{$goods.goods_name}', {$order.order_id})" style="color:red;">{$lang.djpj}</a>
+            </div>
+            {elseif $goods.comment_status == 1}
+            <div style="margin-top:5px; color:green;">{$lang.ypl}</div>
+            {elseif $goods.comment_status == 4}
+            <div style="margin-top:5px; color:#999;">{$lang.wsdh}</div> {* 未收货状态显示 *}
+            {/if}
+            
+			 <!-- {/foreach} -->
+			
+            
+          </div>
+          
+          <!--商品清單手機版版 e-->
+          
+          <ul class="m-total-pay">
+            <li> <span class="category">{$lang.amount}：</span> <span class="txt"> 
+              <!--{if $order.dl_pd eq 1}-->{$order.dl_goods_total}+{$order.fdl_goods_total}<!--{else}-->{$order.formated_goods_amount}<!--{/if}--> 
+              <!-- {if $order.discount gt 0} 折扣 --> 
+              - {$lang.discount}: {$order.formated_discount} 
+              <!-- {/if} --> 
+              <!-- {if $order.tax gt 0} --> 
+              + {$lang.tax}: {$order.formated_tax} 
+              <!-- {/if} --> 
+              <!-- {if $order.shipping_fee > 0} --> 
+              + {$lang.shipping_fee}: {$order.formated_shipping_fee} 
+              <!-- {/if} --> 
+              <!-- {if $order.insure_fee > 0} --> 
+              + {$lang.insure_fee}: {$order.formated_insure_fee} 
+              <!-- {/if} --> 
+              <!-- {if $order.pay_fee > 0} --> 
+              + {$lang.pay_fee}: {$order.formated_pay_fee} 
+              <!-- {/if} --> 
+              <!-- {if $order.pack_fee > 0} --> 
+              + {$lang.pack_fee}: {$order.formated_pack_fee} 
+              <!-- {/if} --> 
+              <!-- {if $order.card_fee > 0} --> 
+              + {$lang.card_fee}: {$order.formated_card_fee} 
+              <!-- {/if} --> 
+              <!-- {if $order.money_paid > 0} --> 
+              - {$lang.order_money_paid}: {$order.formated_money_paid} 
+              <!-- {/if} --> 
+              <!-- {if $order.surplus > 0} --> 
+              - {$lang.use_surplus}: {$order.formated_surplus} 
+              <!-- {/if} --> 
+              <!-- {if $order.dl_surplus > 0} --> 
+              - {$syjmj}: {$order.formated_dl_surplus} 
+              <!-- {/if} --> 
+              <!-- {if $order.dlfc_surplus > 0} --> 
+              - {$syjjs}: {$order.dlfc_surplus_format} 
+              <!-- {/if} --> 
+              <!-- {if $order.integral_money > 0} --> 
+              - {$lang.use_integral}: {$order.formated_integral_money} 
+              <!-- {/if} --> 
+              <!-- {if $order.bonus > 0} --> 
+              - {$lang.use_bonus}: {$order.formated_bonus} 
+              <!-- {/if} --> 
+              </span> </li>
+            <li> <span class="category">{$lang.total_fee}：</span> <span class="txt"><!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}--> 
+              <!-- {if $order.extension_code eq "group_buy"} --><br />
+              {$lang.notice_gb_order_amount}<!-- {/if} --></span> </li>
+            <li> <span class="category">{$lang.select_payment}: <em class="keynote">{$order.pay_name}</em>。{$lang.total_fee}:</span> <span class="txt"><b> <!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}-->{$order.pay_desc}</b></span> </li>
+            <li class="m-pay-box"> 
+              <!-- {if $allow_edit_surplus} 如果可以編輯使用余額數 -->
+              <form action="user.php" method="post" name="formFee" id="formFee">
+                {$lang.use_more_surplus}:
+                <input name="surplus" type="text" size="8" value="0" style="border:1px solid #ccc;"/>
+                {$max_surplus}
+                <input type="submit" name="Submit" class="btn" value="提交" />
+                <input type="hidden" name="act" value="act_edit_surplus" />
+                <input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+              </form>
+              <br/>
+              <!--{/if}--> 
+              <!-- {if $allow_edit_surplus_dl} 如果可以編輯使用余額數 -->
+              <form action="user.php" method="post" name="formFee" id="formFee">
+                {$zjsyjmj}:
+                <input name="surplus_dl" type="text" size="8" value="0" style="border:1px solid #ccc;"/>
+                （{$ndjmjym}：{$max_surplus_dl}）
+                <input type="submit" name="Submit"  class="btn" value="提交" />
+                <input type="hidden" name="act" value="act_edit_surplus_dl" />
+                <input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+              </form>
+              <br/>
+              <!--{/if}--> 
+              <!-- {if $allow_edit_surplus_dlfc} 如果可以編輯使用余額數 -->
+              <form action="user.php" method="post" name="formFee" id="formFee">
+                {$zjsyje}:
+                <input name="surplus_dlfc" type="text" size="8" value="0" style="border:1px solid #ccc;"/>
+                （{$ndjjye}：{$max_surplus_dlfc}）
+                <input type="submit" name="Submit" class="btn" value="提交" />
+                <input type="hidden" name="act" value="act_edit_surplus_dlfc" />
+                <input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+              </form>
+              <br/>
+              <!--{/if}--> 
+              <span class="category">{$lang.change_payment}:</span> 
+              
+              <!--{if $payment_list}-->
+              <form name="payment" method="post" action="user.php">
+                <select name="pay_id">
+                  <!--{foreach from=$payment_list item=payment}-->
+                  <option value="{$payment.pay_id}"> {$payment.pay_name}({$lang.pay_fee}:{$payment.format_pay_fee}) </option>
+                  <!--{/foreach}-->
+                </select>
+                <input type="hidden" name="act" value="act_edit_payment" />
+                <input type="hidden" name="order_id" value="{$order.order_id}" />
+                <input type="submit" name="Submit" class="user-btn" value="{$tjse}" />
+              </form>
+              <!--{/if}--> 
+              {if $order.order_amount gt 0}{$order.pay_online}{/if} </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 評價彈窗（AJAX版） -->
+  <div id="commentModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:400px; border:2px solid #ccc; background:#fff; padding:20px; z-index:9999;">
+    <div style="font-weight:bold; font-size:16px; margin-bottom:15px;" id="modalGoodsName"></div>
+    <!-- 移除form的action，新增id，阻止默认提交 -->
+    <form id="commentForm" onsubmit="submitCommentByAjax(); return false;">
+      <!-- 星級選擇（點擊選中前N顆） -->
+      <div style="margin-bottom:15px;">
+        <span style="display:inline-block; width:80px;">{$lang.comment_rank}：</span>
+        <div id="starContainer" style="display:inline-block; cursor:pointer;">
+          <span class="star" data-rank="1" style="color:#FFD700; font-size:20px; margin:0 2px;">★</span>
+          <span class="star" data-rank="2" style="color:#FFD700; font-size:20px; margin:0 2px;">★</span>
+          <span class="star" data-rank="3" style="color:#FFD700; font-size:20px; margin:0 2px;">★</span>
+          <span class="star" data-rank="4" style="color:#FFD700; font-size:20px; margin:0 2px;">★</span>
+          <span class="star" data-rank="5" style="color:#FFD700; font-size:20px; margin:0 2px;">★</span>
+        </div>
+        <span style="color:#999; font-size:12px; margin-left:5px;">{$lang.kxxxs}</span>
+        <!-- 隱藏的星級值 -->
+        <input type="hidden" name="comment_rank" id="commentRank" value="5">
+      </div>
+      <!-- 評論輸入框 -->
+      <div style="margin-bottom:15px;">
+        <textarea name="comment_content" id="commentContent" style="width:100%; height:100px; border:1px solid #ccc; padding:5px;" placeholder="{$lang.qrspjn}"></textarea>
+      </div>
+      <!-- 隱藏字段（关联订单ID+商品ID） -->
+      <input type="hidden" name="act" value="submit_goods_comment">
+      <input type="hidden" name="order_id" id="modalOrderId" value="">
+      <input type="hidden" name="goods_id" id="modalGoodsId" value="">
+      <!-- 按鈕 -->
+      <div style="text-align:left;">
+        <input type="submit" value="{$lang.submit_comment}" style="background:#0088cc; color:#fff; border:none; padding:6px 20px; cursor:pointer;">
+        <input type="button" value="{$lang.gbsss}" onclick="hideCommentModal()" style="margin-left:10px; border:1px solid #ccc; padding:6px 20px; cursor:pointer;">
+      </div>
+      <!-- AJAX提示信息 -->
+      <div id="ajaxMsg" style="margin-top:10px; color:red; display:none;"></div>
+    </form>
+  </div>
+
+  <!-- 遮罩層 -->
+  <div id="modalMask" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000; opacity:0.5; z-index:9998;"></div>
+
+  <!-- 完整JS（星星交互+AJAX提交） -->
+  <script language="javascript">
+  // 全局變量存當前選中的星級
+  var currentRank = 5;
+
+  // 頁面加載完成後綁定星星點擊事件
+  window.onload = function() {
+    var stars = document.getElementsByClassName('star');
+    for (var i=0; i<stars.length; i++) {
+      stars[i].onclick = function() {
+        // 獲取點擊的星級
+        currentRank = parseInt(this.getAttribute('data-rank'));
+        // 更新星星樣式
+        updateStarStyle(currentRank);
+        // 更新隱藏輸入框值
+        document.getElementById('commentRank').value = currentRank;
+      }
+    }
+  }
+
+  // 更新星星樣式（前N顆實心★，後面空心☆）
+  function updateStarStyle(rank) {
+    var stars = document.getElementsByClassName('star');
+    for (var i=0; i<stars.length; i++) {
+      var starRank = parseInt(stars[i].getAttribute('data-rank'));
+      if (starRank <= rank) {
+        stars[i].style.color = '#FFD700';
+        stars[i].innerHTML = '★'; // 實心星星
+      } else {
+        stars[i].style.color = '#ccc';
+        stars[i].innerHTML = '☆'; // 空心星星
+      }
+    }
+  }
+
+  // 顯示評價彈窗（新增order_id參數）
+  function showCommentModal(goodsId, goodsName, orderId) {
+    document.getElementById('modalGoodsId').value = goodsId;
+    document.getElementById('modalOrderId').value = orderId;
+    document.getElementById('modalGoodsName').innerHTML = goodsName;
+    // 默認選中5星，重置樣式
+    currentRank = 5;
+    updateStarStyle(5);
+    document.getElementById('commentRank').value = 5;
+    // 清空輸入框和提示
+    document.getElementById('commentContent').value = '';
+    document.getElementById('ajaxMsg').style.display = 'none';
+    document.getElementById('ajaxMsg').innerHTML = '';
+    // 顯示彈窗和遮罩
+    document.getElementById('commentModal').style.display = 'block';
+    document.getElementById('modalMask').style.display = 'block';
+  }
+
+  // 隱藏評價彈窗
+  function hideCommentModal() {
+    document.getElementById('commentModal').style.display = 'none';
+    document.getElementById('modalMask').style.display = 'none';
+  }
+
+  // AJAX提交評價（原生JS版，兼容低版本浏览器）
+  function submitCommentByAjax() {
+    // 1. 驗證星級
+    if (currentRank < 1 || currentRank > 5) {
+      document.getElementById('ajaxMsg').style.display = 'block';
+      document.getElementById('ajaxMsg').innerHTML = '{$lang.qxzyxxx}';
+      return false;
+    }
+
+    // 2. 獲取表單數據
+    var order_id = document.getElementById('modalOrderId').value;
+    var goods_id = document.getElementById('modalGoodsId').value;
+    var comment_rank = document.getElementById('commentRank').value;
+    var comment_content = document.getElementById('commentContent').value;
+
+    // 3. 創建AJAX對象（兼容IE6/7）
+    var xhr;
+    if (window.XMLHttpRequest) {
+      xhr = new XMLHttpRequest(); // 现代浏览器
+    } else {
+      xhr = new ActiveXObject("Microsoft.XMLHTTP"); // 低版本IE
+    }
+
+    // 4. 拼接表單數據（form-data格式，防止中文乱码）
+    var data = 'act=submit_goods_comment' + 
+               '&order_id=' + encodeURIComponent(order_id) + 
+               '&goods_id=' + encodeURIComponent(goods_id) + 
+               '&comment_rank=' + encodeURIComponent(comment_rank) + 
+               '&comment_content=' + encodeURIComponent(comment_content);
+
+    // 5. 發送請求
+    xhr.open('POST', 'user.php', true);
+    // 设置请求头（模拟表单提交）
+    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    
+    // 6. 處理返回結果
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        var result = xhr.responseText;
+        // 清空空格和换行（避免后台输出多余字符）
+        result = result.replace(/\s+/g, '');
+        
+        if (result == '評價提交成功') {
+          // 提交成功：绿色提示，2秒后关闭弹窗+刷新页面
+          document.getElementById('ajaxMsg').style.display = 'block';
+          document.getElementById('ajaxMsg').style.color = 'green';
+          document.getElementById('ajaxMsg').innerHTML = '{$lang.pjtjcg}！';
+          
+          setTimeout(function() {
+            hideCommentModal();
+            window.location.reload(); // 刷新页面更新「已評」状态
+          }, 2000);
+        } else {
+          // 提交失败：红色提示错误信息
+          document.getElementById('ajaxMsg').style.display = 'block';
+          document.getElementById('ajaxMsg').style.color = 'red';
+          document.getElementById('ajaxMsg').innerHTML = result;
+        }
+      }
+    }
+    
+    // 7. 發送數據
+    xhr.send(data);
+    return false; // 阻止表单默认提交
+  }
+
+  // 點擊遮罩層關閉彈窗
+  document.getElementById('modalMask').onclick = function() {
+    hideCommentModal();
+  }
+  </script>
+
+  <script type="text/javascript">
+    (function() {
+      var el = document.getElementById('shippingSfMes');
+      if (!el) return;
+      el.innerHTML = '（載入配送資訊中...）';
+      var url = 'user.php?act=order_detail&order_id={$order.order_id}&ajax=shipping_sf';
+      try {
+        fetch(url, { credentials: 'same-origin' })
+          .then(function(r){ return r.text(); })
+          .then(function(html){
+            el.innerHTML = html ? html : '';
+          })
+          .catch(function(){
+            el.innerHTML = '（配送資訊暫時無法取得）';
+          });
+      } catch (e) {
+        el.innerHTML = '';
+      }
+    })();
+  </script>
+</div>
+<!--{/if}--><!--订单详单详情订单详情订单详情--> 
+
+<!--#會員余額 start--> 
+<!--{if $action eq "account_raply" || $action eq "account_log" || $action eq "account_deposit" || $action eq "account_detail" || $action eq "act_account"|| $action eq "dlfc_log"} --> 
+ <!-- #BeginLibraryItem "/library/user_account.lbi" --><!-- #EndLibraryItem -->
+<!-- {/if} --> 
+
+<!-- {if $action eq 'bonus'} 用戶的紅包列表 start--><!--優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券--> 
+
+<!-- 优惠券模块 -->
+<section id="coupons">
+  <!-- 产品标题 -->
+  <div class="hot_product_title">
+    <h2 class="user-title"><span>My Coupons</span></h2>
+  </div>
+  
+  <div class="coupon-list">
+    <!-- {if $bonus} -->
+    <!--{foreach from=$bonus item=item}-->
+    <div class="coupon-item">
+      <div class="coupon-code">{$xjjmc} : {$item.type_name}</div>
+      <div class="coupon-info">{$xjjsh} : {$item.bonus_sn|default:N/A}</div>
+      <div class="coupon-info">{$xjjje} : {$item.type_money}</div>
+      <div class="coupon-info">{$zxddje} : {$item.min_goods_amount}</div>
+      <div class="coupon-info">{$yxqqq} ：{$item.use_enddate}</div>
+      <div class="coupon-info">{$zttt} ： <strong>{$item.status}</strong></div>
+      
+      <!-- 倒计时显示 -->
+      {if $item.left_time.total_seconds > 0 && empty($item.order_id)}
+      <div class="countdown-timer" 
+           data-initial="{$item.left_time.total_seconds}"
+           data-start="{time()}">
+        <span class="countdown-label">現金劵過期時間：</span>
+        <span class="days">{$item.left_time.days}</span>天
+        <span class="hours">{$item.left_time.hours}</span>时
+        <span class="minutes">{$item.left_time.minutes}</span>分
+        <span class="seconds">{$item.left_time.seconds}</span>秒
+      </div>
+      {/if}
+    </div>
+    <!--{/foreach}-->
+    <!-- {else} -->
+    <div class="coupon-item">
+      {$lang.user_bonus_empty}
+    </div>
+    <!-- {/if} -->
+  </div>
+</section>
+
+<!-- 正确的倒计时脚本 -->
+<script>
+$(document).ready(function() {
+  // 存储页面加载时间
+
+  var pageLoadTime = Math.floor(Date.now() / 1000);
+  
+  function updateCountdowns() {
+    var currentTime = Math.floor(Date.now() / 1000);
+    var elapsed = currentTime - pageLoadTime;
+    
+    $('.countdown-timer').each(function() {
+      var $timer = $(this);
+      var initial = parseInt($timer.data('initial'));
+      var remaining = initial - elapsed;
+      
+      if (remaining <= 0) {
+        $timer.html('已过期');
+        return;
+      }
+      
+      // 计算时间单位
+      var days = Math.floor(remaining / 86400);
+      var hours = Math.floor((remaining % 86400) / 3600);
+      var minutes = Math.floor((remaining % 3600) / 60);
+      var seconds = remaining % 60;
+      
+      // 更新显示
+      $timer.find('.days').text(days);
+      $timer.find('.hours').text(hours);
+      $timer.find('.minutes').text(minutes);
+      $timer.find('.seconds').text(seconds);
+    });
+    
+    // 设置下一次更新时间（精确到下一秒开始）
+    var delay = 1000 - (Date.now() % 1000);
+    setTimeout(updateCountdowns, delay);
+  }
+  
+  // 初始化倒计时
+  if ($('.countdown-timer').length > 0) {
+    updateCountdowns();
+  }
+});
+</script>
+
+<!--右側產品s-->
+
+<!--右側產品e-->
+
+</div>
+</div>
+</div>
+</div>
+<!--購物車結算E-->
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+<!-- {/if} --><!--優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券優惠券--> 
+
+<!--#售後界面 start--><!--售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務售後服務--> 
+<!--{if $action eq 'refund_list' || $action eq "refund_goods" || $action eq "refund"}--> 
+<!--右側產品s-->
+<div class="dashboard"> 
+  
+  <!--產品標題 s-->
+  <div class="hot_product_title">
+    <h2 class="user-title"><span class="">{$syfwww}</span></h2>
+  </div>
+  <!--產品標題e-->
+  
+  <div class="mb1_5">
+    <form action="user.php?act=refund_goods" method="post">
+      <span class="category">{$ddhhh}：</span>
+      <input type="text" class="order_input" name="order_sn" value="">
+      <input type="submit" value="{$sstj}" class="sousuo_btn">
+      <span class="category">（{$qrsh}）</span>
+    </form>
+  </div>
+  
+  <!-- {if $action eq "refund_list"} -->
+  {if $list}
+  <table width="100%">
+    <tr class="shouhuo_title">
+      <th>{$ddhhh}</th>
+      <th>{$spmc}</th>
+      <th>{$yys}</th>
+      <th>{$hy}</th>
+      <th>{$zttt}</th>
+    </tr>
+    
+    <!--{foreach from=$list item=ref key=key} -->
+    <tr class="settlement_title2">
+      <td>{$ref.order_sn}</td>
+      <td>{$ref.goods_name}</td>
+      <td>{$ref.refund_reason}</td>
+      <td>{$ref.refund_pic1}</td>
+      <td> {if $ref.refund_status eq 2}<span style="color:red">{$sqhh}</span>{/if}
+        {if $ref.refund_status eq 3}<span style="color:red">{$jje}</span>{/if}
+        {if $ref.refund_status eq 20}<span style="color:red">{$tyhh}</span>{/if}
+        {if $ref.refund_status eq 22}<span style="color:red">{$ycsx}</span>{/if} </td>
+    </tr>
+    <!--{/foreach} -->
+    
+  </table>
+  {/if}
+  <!--{/if}--> 
+  
+  <!-- {if $action eq "refund_goods"} -->
+  {if $order.order_sn>0}
+  <!--電腦版 售後服務 s-->
+  <table width="100%" class="shouhuo_PC">
+
+    <span >{$ddhhh}：{$order.order_sn} {$zttt}：{$order.order_status_v}</span>
+
+    <tr class="shouhuo_title">
+      <th>{$spmc}</th>
+      <th>{$sll}</th>
+      <th>{$jggggg}</th>
+      <th>{$xx}</th>
+      <th>{$czzzz}</th>
+      <th> 
+    </tr>
+    
+    <!--{foreach from=$goods_list item=goods key=key} -->
+    <tr class="settlement_title2">
+      <td>{$goods.goods_name}</td>
+      <td>{$goods.goods_number}</td>
+      <td>{$goods.goods_price}</td>
+      <td>{$goods.goods_attr}</td>
+      <td> {if $goods.refund_status eq 0}<a href="user.php?act=refund&rec_id={$goods.rec_id}">{$sqthh}</a>{/if}
+        {if $goods.refund_status eq 2}<span>{$sqhh}</span>{/if}
+        {if $goods.refund_status eq 3}<span>{$jje}</span>{/if}
+        {if $goods.refund_status eq 20}<span>{$tyhh}</span>{/if}
+        {if $goods.refund_status eq 22}<span>{$ycsx}</span>{/if} </td>
+    </tr>
+    <!--{/foreach}-->
+    
+  </table>
+  {/if}
+  <!--電腦版 售後服務 e-->
+  
+  <!--手機版 售後服務 s-->
+  <div class="user-order-list shouhuo_APP">
+  <!--{foreach from=$goods_list item=ref key=key} -->
+       <div class="user-order-box">
+						<div class="item">{$spmc}：{$ref.goods_name}</div>
+						<div class="item">{$sll}：{$ref.goods_number}</div>
+						<div class="item">{$jggggg}：{$ref.goods_price} </div>
+						<div class="item">{$xx}： 
+							{$goods.goods_attr}                                                                     
+                        </div>
+						<div class="item">{$czzzz}：{if $goods.refund_status eq 0}<a href="user.php?act=refund&rec_id={$goods.rec_id}">{$sqthh}</a>{/if}
+        {if $goods.refund_status eq 2}<span>{$sqhh}</span>{/if}
+        {if $goods.refund_status eq 3}<span>{$jje}</span>{/if}
+        {if $goods.refund_status eq 20}<span>{$tyhh}</span>{/if}
+        {if $goods.refund_status eq 22}<span>{$ycsx}</span>{/if}</div>
+      </div>
+	  <!--{/foreach} -->
+  </div>
+  <!--手機版 售後服務 e-->
+  
+  <!--{/if}--> 
+  <!-- {if $action eq "refund"} --> 
+   <!-- #BeginLibraryItem "/library/user_transaction_refund.lbi" -->
+                    <!-- #EndLibraryItem -->
+  <!--{/if}--> 
+</div>
+<!--右側產品e-->
+
+</div>
+</div>
+</div>
+<!--購物車結算E-->
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+<!-- {/if} --><!--售後服務售務-->
+
+</div>
+</div>
+</div>
+<br>
+</main>
+</div>
+</div>
+{* drawer 模式不顯示 header/footer；日後若改為全頁或其它展示方式，可改為永遠顯示或移除此條件 *}
+{if !$drawer_mode}
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+{/if}
+<script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script> 
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script> 
+
+
+<script>
+    $(function(){
+        $('ul.nav li.nav-item').hover(function(){
+            $(this).children('div.subMenu').stop().slideToggle(0);
+        })
+    })
+	
+	$(function() {
+	$('.course_item,.course_item1').mouseenter(function() {
+		$(this).find('.course_item_name').hide();
+		$(this).find('.course_item_modal').addClass('active')
+	}).mouseleave(function() {
+		$(this).find('.course_item_name').show();
+		$(this).find('.course_item_modal').removeClass('active')
+	})
+})
+</script>
+{if $action_type eq 'to_comment'}
+<script>
+(function(){
+  var TO_COMMENT_PAGE_SIZE = 8;
+  function initToCommentLazy(wrapId, cardsId, isApp) {
+    var wrap = document.getElementById(wrapId);
+    var cards = document.getElementById(cardsId);
+    if (!wrap || !cards) return;
+    var hasMore = wrap.getAttribute('data-has-more') === '1';
+    var nextPage = parseInt(wrap.getAttribute('data-next-page'), 10) || 2;
+    var loading = false;
+    var fragmentClass = isApp ? 'to-comment-fragment-app' : 'to-comment-fragment-pc';
+    function setLoaderVisible(visible) {
+      var loader = wrap.querySelector('.to-comment-loader');
+      if (loader) loader.style.display = visible ? 'flex' : 'none';
+    }
+    function setHasMore(v, page) {
+      wrap.setAttribute('data-has-more', v ? '1' : '0');
+      wrap.setAttribute('data-next-page', String(page || nextPage));
+      hasMore = v;
+      nextPage = page || nextPage;
+      if (!v) wrap.classList.add('to-comment-lazyload-done');
+    }
+    if (!hasMore) {
+      setLoaderVisible(false);
+      wrap.classList.add('to-comment-lazyload-done');
+      return;
+    }
+    function showEmptyIfNeeded() {
+      var emptyPc = document.getElementById('to-comment-empty-pc');
+      var emptyApp = document.getElementById('to-comment-empty-app');
+      if (emptyPc) emptyPc.style.display = '';
+      if (emptyApp) emptyApp.style.display = '';
+      wrap.style.display = 'none';
+    }
+    function loadPage() {
+      if (loading || !hasMore) return;
+      loading = true;
+      setLoaderVisible(true);
+      var ajaxBase = wrap.getAttribute('data-ajax-base') || 'user.php';
+      var url = ajaxBase + (ajaxBase.indexOf('?') >= 0 ? '&' : '?') + 'act=to_comment_more&page=' + nextPage;
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url);
+      xhr.withCredentials = true;
+      xhr.onload = function() {
+        loading = false;
+        setLoaderVisible(false);
+        if (xhr.status !== 200) {
+          if (nextPage === 1 && cards.children.length === 0) showLoadError();
+          return;
+        }
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(xhr.responseText, 'text/html');
+        var wrapEl = doc.getElementById('to-comment-ajax-wrap');
+        if (!wrapEl) {
+          if (nextPage === 1 && cards.children.length === 0) showLoadError();
+          return;
+        }
+        var fragment = wrapEl.querySelector('.' + fragmentClass);
+        var meta = wrapEl.querySelector('.to-comment-fragment-meta');
+        var countBefore = cards.children.length;
+        if (fragment && fragment.children) {
+          for (var i = 0; i < fragment.children.length; i++) cards.appendChild(document.importNode(fragment.children[i], true));
+        }
+        var added = cards.children.length - countBefore;
+        var more = false;
+        if (meta) {
+          more = meta.getAttribute('data-has-more') === '1';
+          var np = parseInt(meta.getAttribute('data-next-page'), 10) || (nextPage + 1);
+          setHasMore(more, np);
+        }
+        if (added === 0 && !more) showEmptyIfNeeded();
+      };
+      xhr.onerror = function() {
+        loading = false;
+        setLoaderVisible(false);
+        if (nextPage === 1 && cards.children.length === 0) showLoadError();
+      };
+      xhr.send();
+    }
+    function showLoadError() {
+      var msg = document.createElement('p');
+      msg.className = 'to-comment-load-err';
+      msg.style.cssText = 'padding:1rem;color:#999;';
+      msg.innerHTML = '列表載入失敗，請 <a href="' + (wrap.getAttribute('data-ajax-base') || 'user.php') + '?act=order_list&type=to_comment">重新整理</a> 再試。';
+      cards.appendChild(msg);
+    }
+    if (nextPage === 1 && cards.children.length === 0) loadPage();
+    var io = new IntersectionObserver(function(entries) {
+      var e = entries[0];
+      if (!e || !e.isIntersecting || loading || !hasMore) return;
+      loadPage();
+    }, { rootMargin: '100px', threshold: 0 });
+    io.observe(wrap);
+  }
+  if (document.getElementById('to-comment-lazyload-pc')) initToCommentLazy('to-comment-lazyload-pc', 'to-comment-cards-pc', false);
+  if (document.getElementById('to-comment-lazyload-app')) initToCommentLazy('to-comment-lazyload-app', 'to-comment-cards-app', true);
+  var badgeNums = document.querySelectorAll('.to-comment-badge-num');
+  var countNumEls = document.querySelectorAll('.to-comment-count-num');
+  var titleNums = document.querySelectorAll('.js-to-comment-title-num');
+  var summaryCounts = document.querySelectorAll('.js-to-comment-summary-count');
+  var needCount = badgeNums.length > 0 || titleNums.length > 0 || countNumEls.length > 0;
+  if (needCount) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'user.php?act=to_comment_count');
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try {
+          var o = JSON.parse(xhr.responseText);
+          if (typeof o.count === 'number') {
+            for (var j = 0; j < countNumEls.length; j++) countNumEls[j].textContent = o.count;
+          }
+        } catch (e) {}
+      }
+    };
+    xhr.send();
+  }
+})();
+</script>
+{/if}
+</body>
+</html>

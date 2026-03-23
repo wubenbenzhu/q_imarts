@@ -1,0 +1,51 @@
+{if $full_page}
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js"}
+
+<form method="post" action="" name="listForm">
+<!-- start currencies_list list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellspacing='1'>
+  <tr>
+    <th>{$lang.currency_name}</th>
+    <th>{$lang.currency_code}</th>
+    <th>{$lang.currency_symbol_left}</th>
+    <th>{$lang.currency_symbol_right}</th>
+	<th>{$lang.currency_rate}</th>
+	<th>{$lang.currency_last_updated}</th>
+    <th>{$lang.handler}</th>
+  </tr>
+  {foreach from=$currencies_list item=currency}
+  <tr>
+    <td valign="middle" class="first-cell">
+	<span style="float:right">{if $currency.code_img}<img src="../data/codeimg/{$currency.code_img}"  width="25"/>{/if}</span>
+	<span onclick="javascript:listTable.edit(this,'edit_name', {$currency.currencies_id})">{$currency.title}</span>{if $currency.default_currency Eq 1} ( 默认 ) {/if}</td>
+    <td align="center"><span onclick="javascript:listTable.edit(this,'edit_code', {$currency.currencies_id})">{$currency.code}</span></td>
+    <td align="center">{$currency.symbol_left}</td>
+    <td align="center">{$currency.symbol_right}</td>
+	<td align="center"><span onclick="javascript:listTable.edit(this,'edit_rate', {$currency.currencies_id})">{$currency.rate}</span></td>
+	<td align="center">{$currency.last_updated}</td>
+    <td align="center"><a href="?act=edit&currencies_id={$currency.currencies_id}">{$lang.edit}</a> | <a href="javascript:;" onclick="listTable.remove({$currency.currencies_id}, '{$lang.drop_confirm}')" title="{$lang.remove}">{$lang.remove}</a></td>
+  </tr>
+  {/foreach}
+  </table>
+
+{if $full_page}
+</div>
+<!-- end currencies_list list -->
+</form>
+<script type="Text/Javascript" language="JavaScript">
+<!--
+{literal}
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+}
+{/literal}
+//-->
+</script>
+{include file="pagefooter.htm"}
+{/if}

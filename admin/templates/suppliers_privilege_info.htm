@@ -1,0 +1,152 @@
+<!-- $Id: privilege_info.htm 16616 2009-08-27 01:56:35Z liuhui $ -->
+{include file="pageheader.htm"}
+<div class="main-div">
+<form name="theForm" method="post" enctype="multipart/form-data" onsubmit="return validate();">
+<table width="100%">
+  <tr>
+    <td class="label">用戶名</td>
+    <td>
+      <input type="text" name="user_name" maxlength="20" value="{$suppliers_manager.user_name|escape}" size="34"/>{$lang.require_field}</td>
+  </tr>
+  <tr>
+    <td class="label">Email地址</td>
+    <td>
+      <input type="text" name="email" value="{$suppliers_manager.email|escape}" size="34" />{$lang.require_field}</td>
+  </tr>
+  <tr>
+    <td class="label">電話</td>
+    <td>
+      <input type="text" name="tel" value="{$suppliers_manager.tel|escape}" size="34" />{$lang.require_field}</td>
+  </tr>
+ {if $action eq "add"}
+  <tr>
+    <td class="label">
+    <a href="javascript:showNotice('passwordNotic');" title="點擊此處查看提示信息">
+        <img src="images/notice.gif" width="16" height="16" border="0" alt="點擊此處查看提示信息"></a>密 碼</td>
+    <td>
+      <input type="password" name="password" maxlength="32" size="34" />{$lang.require_field} <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="passwordNotic">密碼由數字與字母組成且不能少於6位</span></td>
+  </tr>
+  <tr>
+    <td class="label">確認密碼</td>
+    <td>
+      <input type="password" name="pwd_confirm" maxlength="32" size="34" />{$lang.require_field}</td>
+  </tr>
+  {/if}
+
+  {if $action eq "edit"}
+  <tr>
+    <td class="label">
+      <a href="javascript:showNotice('passwordNotic');" title="點擊此處查看提示信息">
+        <img src="images/notice.gif" width="16" height="16" border="0" alt="點擊此處查看提示信息"></a>舊密碼</td>
+    <td>
+      <input type="password" name="old_password" size="34" />{$lang.require_field}
+      <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="passwordNotic">如果要修改密碼,請先填寫舊密碼,如留空,密碼保持不變</span></td>
+  </tr>
+  <tr>
+    <td class="label">新密碼</td>
+    <td>
+      <input type="password" name="new_password" maxlength="32" size="34" />{$lang.require_field}</td>
+  </tr>
+  <tr>
+    <td class="label">確認密碼</td>
+    <td>
+      <input type="password" name="pwd_confirm" value="" size="34" />{$lang.require_field}</td>
+  </tr>
+  {/if}
+
+  {if $rate_list_html}
+  <tr>
+    <td class="label"> 供应商地区列表：</td>
+    <td>
+    {$rate_list_html}
+   全選<input id="qxareaid_online" name="qxareaid_online" type="checkbox" onclick="handlePromote(this.checked);">
+   </td>
+  </tr>
+  {/if}
+
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" value="{$lang.button_submit}" class="button" />&nbsp;&nbsp;&nbsp;
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="suppliers_id" value="{$suppliers_id}" />
+      <input type="hidden" name="act" value="{$form_act}" />
+      <input type="hidden" name="action" value="{$form_action}" />
+  </tr>
+</table>
+</form>
+</div>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script language="JavaScript">
+var action = "{$action}";
+<!--
+{literal}
+
+/**
+* 检查表单输入的数据
+*/
+function validate()
+{
+  validator = new Validator("theForm");
+
+  validator.password = function (controlId, msg)
+  {
+    var obj = document.forms[this.formName].elements[controlId];
+    obj.value = Utils.trim(obj.value);
+    if (!(obj.value.length >= 6 && /\d+/.test(obj.value) && /[a-zA-Z]+/.test(obj.value)))
+    {
+      this.addErrorMsg(msg);
+    }
+
+  }
+
+  validator.required("user_name", "-管理員用戶名不能為空！");
+  validator.required("email", "-Email地址不能為空！", 1);
+  validator.isEmail("email", "-Email地址錯誤！");
+  validator.required("tel","-電話不能為空！");
+
+  if (action == "add")
+  {
+    if (document.forms['theForm'].elements['password'])
+    {
+      validator.password("password", "-密碼錯誤！");
+      validator.eqaul("password", "pwd_confirm", "-兩次輸入密碼不壹致！");
+    }
+  }
+  if (action == "edit")
+  {
+    if (document.forms['theForm'].elements['old_password'].value.length > 0)
+    {
+      validator.password("new_password", "-密碼錯誤！");
+      validator.eqaul("new_password", "pwd_confirm", "-兩次輸入密碼不壹致！");
+    }
+  }
+
+  return validator.passed();
+}
+
+function handlePromote(checked)
+{
+ 
+
+    if(checked)
+      {
+      var ids = document.getElementsByName('rate_list[]');      
+        for (var i = 0; i < ids.length; i++)       
+        {             
+                ids[i].checked = true;      
+        }  
+      }else
+      {
+        var ids = document.getElementsByName('rate_list[]');      
+          for (var i = 0; i < ids.length; i++)       
+          {             
+                  ids[i].checked = false;      
+          } 
+      }
+   
+}
+//-->
+{/literal}
+</script>
+{include file="pagefooter.htm"}

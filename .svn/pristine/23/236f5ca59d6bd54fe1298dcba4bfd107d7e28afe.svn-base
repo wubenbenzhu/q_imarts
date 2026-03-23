@@ -1,0 +1,95 @@
+<!-- $Id: goods_type_info.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<div class="main-div">
+  <form action="" method="post" name="theForm" enctype="multipart/form-data" onsubmit="return validate();">
+    <table cellspacing="1" cellpadding="3" width="100%">
+      <tr>
+        <td class="label">{$lang.goods_type_name}:</td>
+        <td><input type="text" name="bj_name" value="{$goods_type.bj_name|escape}" size="40" />
+        {$lang.require_field}</td>
+      </tr>
+      <tr>
+      	<td class="label">組件英文名稱:</td>
+      	<td><input type="text" name="bj_name_en" value="{$goods_type.bj_name_en|escape}" size="40" />
+        {$lang.require_field}</td>
+      </tr>
+      <tr>
+      	<td class="label">組件默認值:</td>
+      	<td><input type="text" name="bj_mrz" value="{$goods_type.bj_mrz|escape}" size="40" />
+        </td>
+      </tr>
+	  <tr>
+      	<td class="label">組件默認值英文:</td>
+      	<td><input type="text" name="bj_mrz_en" value="{$goods_type.bj_mrz_en|escape}" size="40" />
+        </td>
+      </tr>
+      <tr>
+      	<td class="label">組件描述:</td>
+      	<td><input type="text" name="bj_desc" value="{$goods_type.bj_desc|escape}" size="40" />
+        </td>
+      </tr>
+	  <tr>
+      	<td class="label">組件描述英文:</td>
+      	<td><input type="text" name="bj_desc_en" value="{$goods_type.bj_desc_en|escape}" size="40" />
+        </td>
+      </tr>
+	  <tr>
+      	<td class="label">組件排序:</td>
+      	<td><input type="text" name="bj_order_by" value="{$goods_type.bj_order_by|escape}" size="40" />
+        </td>
+      </tr>
+	  
+	  
+	  <tr>
+      <td class="label">圖片</td>
+      <td><input type="file" name="bj_image" id="banner" size="45">
+    <br />
+    {if $goods_type.bj_image}
+    <img src="../data/catlogo/banner/{$goods_type.bj_image}" />  <input type="radio" name="b_img" value="{$goods_type.bj_image}"/> 刪除
+    {/if}</td>
+      </tr>
+	  <tr>
+      <td class="label">英文圖片</td>
+      <td><input type="file" name="bj_image_en" id="banner" size="45">
+    <br />
+    {if $goods_type.bj_image_en}
+    <img src="../data/catlogo/banner/{$goods_type.bj_image_en}" />  <input type="radio" name="b_img_en" value="{$goods_type.bj_image_en}"/> 刪除
+    {/if}</td>
+      </tr>
+	  
+      <tr align="center">
+        <td colspan="2">
+          <input type="hidden" name="bid" value="{$goods_type.bid}" />
+          <input type="submit" value="{$lang.button_submit}" class="button" />
+          <input type="reset" value="{$lang.button_reset}" class="button" />
+          <input type="hidden" name="act" value="{$form_act}" />
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+<script type="text/javascript">
+<!--
+{literal}
+onload = function() {
+  document.forms['theForm'].elements['bj_name'].focus();
+  startCheckOrder();
+}
+
+function validate()
+{
+  var validator = new Validator('theForm');
+  validator.required('bj_name', type_name_empty);
+
+  return validator.passed();
+}
+{/literal}  
+//-->
+</script>
+
+{include file="pagefooter.htm"}

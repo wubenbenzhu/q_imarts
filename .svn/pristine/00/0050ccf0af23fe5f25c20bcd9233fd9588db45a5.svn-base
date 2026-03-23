@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>{$page_title}</title>
+
+
+<link rel="icon" type="image/gif" href="{$ecs_mobile_path}/images/icon.png">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/{$css_type}">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/headermune.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/swiper.css">
+
+
+</head>
+<body>
+
+<div class="container">
+   
+	{include file='head.html'}  
+
+<div class="wrapper">
+  <div class="swiper-container swiper-container">
+    <div class="swiper-wrapper">
+	<!--{foreach from=$ad_hds item=index} 首頁四粉絲頁引領到站-->
+      <div class="swiper-slide"><a href="{$index.ad_link}"><img src="{$index.ad_code}" alt=""></a></div>
+	  <!--{/foreach}--> 
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</div>
+
+
+
+{if $smarty.session.area_rate_id == 1}
+ {if $smarty.session.lang_s != 'zh-en'}
+            {include file='./static_html/activity_1.html'}
+			{else}
+			{include file='./static_html/activity_en_1.html'}
+            {/if}
+			{/if}
+			
+            {if $smarty.session.area_rate_id == 4}
+			 {if $smarty.session.lang_s != 'zh-en'}
+            {include file='./static_html/activity_4.html'}
+			{else}
+			 {include file='./static_html/activity_en_4.html'}
+			{/if}
+            {/if}
+
+
+
+
+
+
+
+
+
+
+
+<div class="product_list"><!--产品分类-->
+<!---产品分类1-->
+<!--{foreach from=$four_catelist item=goods name=name}-->
+<div class="activity1 mt3">
+ <div class="">
+        <div >
+          <h1 class="mt1">{$goods.cat_name}</h1>
+          <p class="mt1">{$goods.cat_desc}</p>
+        </div>
+        
+        <div class="activity_products">  
+		<!--{foreach from=$goods.goodsls item=goodslsvalue name=goodslsnames}-->                        
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goodslsvalue.url}"><img src="https://www.qunmara.com/{$goodslsvalue.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goodslsvalue.url}">{$goodslsvalue.short_style_name}</a></h3></div>
+                                            <!-- {if $goodslsvalue.promotion_type} -->
+                                <div class="mb_5">
+                                     <p class="goods-activity-title">{$goodslsvalue.promotion_type.act_name}</p>
+                                     <p  class="goods-activity-price">{$goodslsvalue.shop_price}</p>
+                                     <p class="goods-price"  >{$goodslsvalue.promotion_type.act_price} {$rise}</p>
+                                </div>
+								<!--{/if}-->
+								<!-- {if $goodslsvalue.shop_price_mes} -->
+                  			  <div class="mb_5">
+                                     <p class="goods-activity-title">{$goodslsvalue.shop_price_mes}</p>
+                                     <p  class="goods-activity-price">{$goodslsvalue.shop_price}</p>
+                                     <p class="goods-price"  >{$goodslsvalue.shop_price_mes_price} {$rise}</p>
+                                </div>
+                   				 <!--{/if}-->
+								 <!-- {if $goodslsvalue.promotion_type ||$goodslsvalue.shop_price_mes} -->
+                     <!-- {else}-->
+                     <div class="mb_5">
+                                     <p class="goods-activity-title"></p>
+                                     <p  class="goods-activity-price">{$goodslsvalue.market_price}</p>
+                                     <p class="goods-price"  > <!-- {if $goodslsvalue.promote_price neq ""} -->
+                          {$goodslsvalue.promote_price}
+                          <!-- {else}-->
+                          {$goodslsvalue.shop_price}
+                          <!--{/if}--></p>
+                                </div>
+                     <!--{/if}-->
+                                           <div><span><a class="goods-btn" href="{$goodslsvalue.url}">{$ljgm}</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+                             <!--{/foreach}-->     
+                                 
+                               </div> 
+                               
+                              <div class="guang mt_5"> <a href="/category.php?id={$goods.cat_id}">{$qgg}</a></div>
+ </div>
+</div>
+<!--{/foreach}--> 
+<!---产品分类1-->
+</div>
+
+
+<!---女士装备-->
+<div class="zhuangbei1_list mt3" style="display:none">
+  <div class="">
+       
+       <div class="zhuangbei1_list">
+            <a href="./category.php?id={$three_mes.cat_id}"><img  src="./../data/catlogo/{$three_mes.cat_logo}"/></a>
+            <div class="zhuangbei1_title"><a >{$three_mes.cat_name}</a></div>
+       </div>
+       
+       
+        <div class="activity_products">
+		<!--{foreach from=$three_goods_list item=goods name=name}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods.url}"><img src="https://www.qunmara.com/{$goods.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods.url}">{$goods.short_style_name}</a></h3></div>
+                                            <!-- {if $goods.promotion_type} -->
+                                <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.promotion_type.act_name}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.promotion_type.act_price} {$rise}</p>
+                                </div>
+								<!--{/if}-->
+								<!-- {if $goods.shop_price_mes} -->
+                  			  <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.shop_price_mes}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.shop_price_mes_price} {$rise}</p>
+                                </div>
+                   				 <!--{/if}-->
+								 <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+                     <div class="mb_5">
+                                     <p class="goods-activity-title"></p>
+                                     <p  class="goods-activity-price">{$goods.market_price}</p>
+                                     <p class="goods-price"  > <!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}--></p>
+                                </div>
+                     <!--{/if}-->
+                                           <div><span><a class="goods-btn" href="{$goods.url}">{$ljgm}</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+             <!--{/foreach}-->                                 
+                                 
+                              
+                                 
+                                 
+           </div> 
+           
+       
+       <div class="guang mt_5"><a href="product.html"></a></div>
+ </div>
+</div>
+<!---女士装备-->
+
+
+
+<!---男士装备-->
+<div class="zhuangbei1_list mt3" style="display:none">
+  <div class="">
+       
+       <div class="zhuangbei1_list">
+            <a href="./category.php?id={$four_mes.cat_id}"><img  src="./../data/catlogo/{$four_mes.cat_logo}"/></a>
+            <div class="zhuangbei1_title"><a>{$four_mes.cat_name}</a></div>
+       </div>
+       
+       
+        <div class="activity_products">
+		<!--{foreach from=$four_goods_list item=goods name=name}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods.url}"><img src="https://www.qunmara.com/{$goods.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods.url}">{$goods.short_style_name}</a></h3></div>
+                                            <!-- {if $goods.promotion_type} -->
+                                <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.promotion_type.act_name}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.promotion_type.act_price} {$rise}</p>
+                                </div>
+								<!--{/if}-->
+								<!-- {if $goods.shop_price_mes} -->
+                  			  <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.shop_price_mes}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.shop_price_mes_price} {$rise}</p>
+                                </div>
+                   				 <!--{/if}-->
+								 <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+                     <div class="mb_5">
+                                     <p class="goods-activity-title"></p>
+                                     <p  class="goods-activity-price">{$goods.market_price}</p>
+                                     <p class="goods-price"  > <!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}--></p>
+                                </div>
+                     <!--{/if}-->
+                                           <div><span><a class="goods-btn" href="{$goods.url}">{$ljgm}</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+        <!--{/foreach}-->                  
+                                 
+                                 
+                                 
+                                 
+           </div> 
+           
+       
+       <div class="guang mt_5"><a href="./category.php?id={$four_mes.cat_id}">{$gdlss}</a></div>
+ </div>
+</div>
+<!---男士装备-->
+
+
+
+<!---顺滑流畅的-->
+<div class="zhuangbei1_list mt3" style="display:none">
+  <div class="">
+       
+       <div class="zhuangbei1_list">
+            <a href="./category.php?id={$five_mes.cat_id}"><img src="./../data/catlogo/{$five_mes.cat_logo}"/></a>
+            <div class="zhuangbei1_title"><a>{$five_mes.cat_name}</a><br/></div>
+            {$five_mes.cat_desc}
+       </div>
+       
+       
+        <div class="activity_products">
+		<!--{foreach from=$new_goods item=goods name=name}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods.url}"><img src="https://www.qunmara.com/{$goods.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods.url}">{$goods.short_style_name}</a></h3></div>
+                                            <!-- {if $goods.promotion_type} -->
+                                <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.promotion_type.act_name}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.promotion_type.act_price} {$rise}</p>
+                                </div>
+								<!--{/if}-->
+								<!-- {if $goods.shop_price_mes} -->
+                  			  <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.shop_price_mes}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.shop_price_mes_price} {$rise}</p>
+                                </div>
+                   				 <!--{/if}-->
+								 <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+                     <div class="mb_5">
+                                     <p class="goods-activity-title"></p>
+                                     <p  class="goods-activity-price">{$goods.market_price}</p>
+                                     <p class="goods-price"  > <!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}--></p>
+                                </div>
+                     <!--{/if}-->
+                                           <div><span><a class="goods-btn" href="{$goods.url}">{$ljgm}</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+                           <!--{/foreach}-->                  
+                                 
+                                 
+                                 
+                                 
+           </div> 
+           
+       
+       <div  class="guang mt_5"><a href="./category.php?id={$five_mes.cat_id}">{$gdlss}</a></div>
+ </div>
+</div>
+<!---顺滑流畅的-->
+
+
+
+
+
+
+
+
+
+
+<!---春季熱賣商品-->
+<div class="activity2 mt3">
+  <div class="">
+       <div>
+          <h1 class="mt1">{$cjrmsp}</h1>
+          <p class="mt1">{$djrm}</p>
+        </div>
+        <div class="activity_products">
+		<!--{foreach from=$hot_goods item=goods name=name}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods.url}"><img src="https://www.qunmara.com/{$goods.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods.url}">{$goods.short_style_name}</a></h3></div>
+                                           
+								 <!-- {if $goods.promotion_type} -->
+                                <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.promotion_type.act_name}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.promotion_type.act_price} {$rise}</p>
+                                </div>
+								<!--{/if}-->
+								<!-- {if $goods.shop_price_mes} -->
+                  			  <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.shop_price_mes}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.shop_price_mes_price} {$rise}</p>
+                                </div>
+                   				 <!--{/if}-->
+								 <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+                     <div class="mb_5">
+                                     <p class="goods-activity-title"></p>
+                                     <p  class="goods-activity-price">{$goods.market_price}</p>
+                                     <p class="goods-price"  > <!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}--></p>
+                                </div>
+                     <!--{/if}-->
+                                           <div><span><a class="goods-btn" href="{$goods.url}">{$ljgm}</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+								 
+							<!--{/foreach}--> 	 
+                                 
+                                 
+           </div> 
+       
+     
+ </div>
+</div>
+<!---春季熱賣商品-->
+
+
+</div>
+
+
+
+<!--宣传海报-->
+<div class="xuanchuan mt3">
+ <!--{foreach from=$ad_hdss item=index} 首頁四粉絲頁引領到站-->
+     <div class="mt_5"><a href="{$index.ad_link}"><img src="{$index.ad_code}"/></a></div>
+	 <!--{/foreach}--> 
+</div>
+<!--宣传海报-->
+
+
+
+<div class="container">
+<!---春季熱賣商品-->
+<div class="activity2 mt3">
+  <div class="">
+       <div>
+          <h1 class="mt1">{$cjrmsp}</h1>
+          <p class="mt1">{$zxdh}</p>
+        </div>
+        <div class="activity_products">
+		<!--{foreach from=$new_goods item=goods name=name}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods.url}"><img src="https://www.qunmara.com/{$goods.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods.url}">{$goods.short_style_name}</a></h3></div>
+                                            <!-- {if $goods.promotion_type} -->
+                                <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.promotion_type.act_name}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.promotion_type.act_price} {$rise}</p>
+                                </div>
+								<!--{/if}-->
+								<!-- {if $goods.shop_price_mes} -->
+                  			  <div class="mb_5">
+                                     <p class="goods-activity-title">{$goods.shop_price_mes}</p>
+                                     <p  class="goods-activity-price">{$goods.shop_price}</p>
+                                     <p class="goods-price"  >{$goods.shop_price_mes_price} {$rise}</p>
+                                </div>
+                   				 <!--{/if}-->
+								 <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+                     <div class="mb_5">
+                                     <p class="goods-activity-title"></p>
+                                     <p  class="goods-activity-price">{$goods.market_price}</p>
+                                     <p class="goods-price"  > <!-- {if $goods.promote_price neq ""} -->
+                          {$goods.promote_price}
+                          <!-- {else}-->
+                          {$goods.shop_price}
+                          <!--{/if}--></p>
+                                </div>
+                     <!--{/if}-->
+                                           <div><span><a class="goods-btn" href="{$goods.url}">{$ljgm}</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+         <!--{/foreach}-->   
+                                 
+                                
+                                 
+                                 
+           </div> 
+       
+     
+ </div>
+</div>
+<!---春季熱賣商品-->
+</div>	
+
+
+
+
+<!--宣传海报-->
+<div class="xuanchuan mt2">
+<!--{foreach from=$ad_wbct item=index} 首頁四粉絲頁引領到站-->
+     <div class="mt1"><a href="{$index.ad_link}"><img src="{$index.ad_code}"/></a></div>
+	 <!--{/foreach}--> 
+</div>
+<!--宣传海报-->
+
+
+<!--其他-->
+<div class="qita">
+<!--{foreach from=$ad_wbzfo item=index} 首頁四粉絲頁引領到站-->
+     <div class=" witdth_50 mt_5"><a href="{$index.ad_link}"><img src="{$index.ad_code}"/></a></div>
+	 <!--{/foreach}--> 	
+	 <!--{foreach from=$ad_wbzft item=index} 首頁四粉絲頁引領到站-->
+     <div class=" witdth_50 mt_5"><a href="{$index.ad_link}"><img src="{$index.ad_code}"/></a></div>
+	 <!--{/foreach}--> 	
+</div>
+<!--其他-->
+
+
+
+
+
+
+{include file='foot.html'}
+<div id="topcontrol"  class="topcontrol"><div id="scrollBar"><a href="#top">return top</a></div></div>
+	
+
+</div>
+
+<script src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+<script  src="{$ecs_mobile_path}/js/common.js"></script>
+<script src="{$ecs_mobile_path}/js/scrolltopcontrol.js"></script>
+<script src="{$ecs_mobile_path}/js/headermune.js"></script>
+<script src="{$ecs_mobile_path}/js/swiper.js"></script>
+<script src="{$ecs_mobile_path}/js/develop.js"></script>
+
+
+</body>
+</html>

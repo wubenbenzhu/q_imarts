@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <system.webServer>
+    <rewrite>
+      <rules>
+	  
+	  <rule name="Sales Root Rewrite" stopProcessing="true">
+          <match url="^sales$" ignoreCase="true" />
+          <conditions>
+            <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+          </conditions>
+          <action type="Rewrite" url="router.php" appendQueryString="true" />
+        </rule>
+		
+        <!-- 20260207新增 -->
+       <rule name="Block Fake Facebook Crawler" stopProcessing="true">
+    <match url=".*" />
+    <conditions>
+        <add input="{HTTP_USER_AGENT}" pattern="meta-externalagent" />
+    </conditions>
+    <action type="AbortRequest" />
+</rule>
+        <!-- 新增：固定PHP文件重定向规则（必须加！） -->
+  <rule name="Redirect Fixed PHP Files" stopProcessing="true">
+    <match url="^(package|promote|volume|group_buy)\.php$" ignoreCase="true" />
+    <action type="Rewrite" url="http_redirect.php" appendQueryString="false" />
+  </rule>
+        <!-- 1. 处理包含sx参数的复杂分类规则 -->
+        <rule name="ecshop-category-complex-with-sx" stopProcessing="true">
+          <match url="^category-([0-9]+)-b([0-9]+)-min([0-9]+)-max([0-9]+)-attr([0-9\.]+)-sx([0-9]+)\.html$" />
+          <action type="Rewrite" url="category.php?id={R:1}&amp;brand={R:2}&amp;price_min={R:3}&amp;price_max={R:4}&amp;filter_attr={R:5}&amp;sx={R:6}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+
+        <!-- 2. 处理不包含sx参数的复杂分类规则 -->
+        <rule name="ecshop-category-complex-no-sx" stopProcessing="true">
+          <match url="^category-([0-9]+)-b([0-9]+)-min([0-9]+)-max([0-9]+)-attr([0-9\.]+)\.html$" />
+          <action type="Rewrite" url="category.php?id={R:1}&amp;brand={R:2}&amp;price_min={R:3}&amp;price_max={R:4}&amp;filter_attr={R:5}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+
+        <!-- 再处理简单分类规则 -->
+        <rule name="ecshop-category-simple" stopProcessing="true">
+          <match url="^category-([0-9]+)\.html$" />
+          <action type="Rewrite" url="category.php?id={R:1}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+        <!-- 活动商品展示规则 -->
+        <rule name="ecshop-activity_son" stopProcessing="true">
+          <match url="^activity_son-([0-9]+)\.html$" />
+          <action type="Rewrite" url="activity_son.php?step=show_goods&amp;id={R:1}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+
+        <!-- 最后处理商品规则 -->
+        <rule name="test-goods" stopProcessing="true">
+          <match url="^goods-([0-9]+)\.html$" />
+          <action type="Rewrite" url="goods.php?id={R:1}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+
+        <!-- 文章内容页规则 -->
+        <rule name="ecshop-article" stopProcessing="true">
+          <match url="^article-([0-9]+)\.html$" />
+          <action type="Rewrite" url="article.php?id={R:1}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+        <!-- 文章规则 -->
+        <rule name="ecshop-article_cat" stopProcessing="true">
+          <match url="^article_cat-([0-9]+)\.html$" />
+          <action type="Rewrite" url="article_cat.php?id={R:1}&amp;rate_id=1&amp;l=zh-tw" />
+        </rule>
+        <!-- 新URL路由规则 -->
+        <rule name="Route New URLs" stopProcessing="true">
+          <match url="^(product|guide|category|sales|topics)/([a-zA-Z0-9_-]+)$" />
+          <conditions>
+            <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+          </conditions>
+          <action type="Rewrite" url="router.php" appendQueryString="true" />
+        </rule>
+
+
+
+
+        <!-- 规则1：重写 article.php 到重定向处理器 (仅当有id参数时) -->
+        <rule name="Redirect Old Article URL Only ID" stopProcessing="true">
+          <match url="^article\.php$" ignoreCase="true" />
+          <!-- 增加条件：查询字符串必须精确匹配"id=数字"的模式 -->
+          <conditions>
+            <add input="{QUERY_STRING}" pattern="^id=(\d+)$" />
+          </conditions>
+          <action type="Rewrite" url="http_redirect.php?type=article&amp;id={C:1}" appendQueryString="false" />
+        </rule>
+
+        <!-- 规则2：重写 goods.php 到重定向处理器 (仅当有id参数时) -->
+        <rule name="Redirect Old Goods URL Only ID" stopProcessing="true">
+          <match url="^goods\.php$" ignoreCase="true" />
+          <conditions>
+            <add input="{QUERY_STRING}" pattern="^id=(\d+)$" />
+          </conditions>
+          <action type="Rewrite" url="http_redirect.php?type=goods&amp;id={C:1}" appendQueryString="false" />
+        </rule>
+
+        <!-- 规则3：重写 category.php 到重定向处理器 (仅当有id参数时) -->
+        <rule name="Redirect Old Category URL Only ID" stopProcessing="true">
+          <match url="^category\.php$" ignoreCase="true" />
+          <conditions>
+            <add input="{QUERY_STRING}" pattern="^id=(\d+)$" />
+          </conditions>
+          <action type="Rewrite" url="http_redirect.php?type=category&amp;id={C:1}" appendQueryString="false" />
+        </rule>
+
+
+        <!-- 规则4：重写 activity_son.php 到重定向处理器 (必须同时有step=show_goods和id参数) -->
+        <rule name="Redirect Old Activity URL Strict" stopProcessing="true">
+          <match url="^activity_son\.php$" ignoreCase="true" />
+          <conditions logicalGrouping="MatchAll" trackAllCaptures="false">
+            <!-- 此条件确保两个参数必须同时匹配 -->
+            <add input="{QUERY_STRING}" pattern="^step=show_goods&amp;id=(\d+)$" />
+          </conditions>
+          <action type="Rewrite" url="http_redirect.php?type=activity&amp;id={C:1}" appendQueryString="false" />
+        </rule>
+
+        <!-- 规则5：处理 article_cat.php (仅当有id参数时) -->
+        <rule name="Redirect Old Article Category URL Only ID" stopProcessing="true">
+          <match url="^article_cat\.php$" ignoreCase="true" />
+          <conditions>
+            <add input="{QUERY_STRING}" pattern="^id=(\d+)$" />
+          </conditions>
+          <action type="Rewrite" url="http_redirect.php?type=article_cat&amp;id={C:1}" appendQueryString="false" />
+        </rule>
+
+
+
+        <!-- 1. 添加后台路径排除规则 -->
+        <rule name="Exclude Admin Path" stopProcessing="false">
+          <match url="^admin/" />
+          <conditions logicalGrouping="MatchAll" trackAllCaptures="false">
+            <add input="{PATH_INFO}" pattern="admin" />
+          </conditions>
+          <action type="None" />
+        </rule>
+
+        <!-- 2. 优化后的恶意UA拦截 -->
+        <rule name="Block Malicious UA" stopProcessing="true">
+          <match url=".*" />
+          <conditions>
+            <add input="{HTTP_USER_AGENT}" pattern="(sqlmap|nmap|havij|wvs)" />
+          </conditions>
+          <action type="AbortRequest" />
+        </rule>
+
+        <!-- 3. 优化后的SQL注入防护 -->
+        <rule name="Block SQL Injection" stopProcessing="true">
+          <match url=".*" />
+          <conditions logicalGrouping="MatchAny">
+            <add input="{QUERY_STRING}" pattern="(union\s+select|drop\s+table|truncate\s+table|load_file|outfile|waitfor\s+delay|benchmark\()" />
+            <add input="{QUERY_STRING}" pattern="(\/\*!\d+.*\*\/|%2F%2A.*%2A%2F)" />
+            <add input="{QUERY_STRING}" pattern="(cast\(|concat\()\s*@@version" />
+          </conditions>
+          <action type="AbortRequest" />
+        </rule>
+
+
+      </rules>
+    </rewrite>
+
+    <httpErrors errorMode="DetailedLocalOnly">
+      <remove statusCode="404" />
+      <error statusCode="404" path="/404.htm" responseMode="ExecuteURL" />
+    </httpErrors>
+
+    <security>
+      <requestFiltering>
+        <!-- 添加LBI文件白名单 -->
+        <fileExtensions>
+          <add fileExtension=".lbi" allowed="true" />
+        </fileExtensions>
+
+        <!-- 增大请求限制 -->
+        <requestLimits maxAllowedContentLength="10485760" />
+
+        <!-- 保留原始安全规则 -->
+        <denyQueryStringSequences>
+          <add sequence="233+" />
+        </denyQueryStringSequences>
+
+        <filteringRules>
+          <filteringRule name="拦截爬虫" scanUrl="false" scanQueryString="true">
+            <scanHeaders>
+              <clear />
+              <add requestHeader="User-Agent" />
+            </scanHeaders>
+            <denyStrings>
+              <clear />
+              <add string="+Amazonbot/" />
+            </denyStrings>
+          </filteringRule>
+        </filteringRules>
+      </requestFiltering>
+    </security>
+
+    <staticContent>
+      <clientCache cacheControlMode="UseMaxAge" cacheControlMaxAge="01:00:00" />
+    </staticContent>
+  </system.webServer>
+</configuration>

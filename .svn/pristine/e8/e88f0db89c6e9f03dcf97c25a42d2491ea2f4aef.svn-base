@@ -1,0 +1,28 @@
+<!-- 📍 Tailwind 版本 breadcrumb.lbi（字體改為 14px = text-sm）-->
+<div class="w-full bg-[#fdf6f4] py-2">
+
+  <div class="max-w-[1280px] mx-auto px-3 sm:px-4 text-[#854f3f] text-sm flex flex-wrap items-center justify-center text-center gap-1">
+
+    <!-- 首頁 -->
+    <a href="{$ecs_site_root}/index.php" class="inline-flex items-center gap-1 hover:underline">
+      <span>{$lang.shouye}</span>
+    </a>
+
+    <!-- 其他 breadcrumb -->
+    <!--{foreach from=$ur_here item=crumb name=bc}-->
+      <!--{if $crumb.url}-->
+        <a href="/{$crumb.url}" title="{$crumb.name|escape}" class="inline-flex items-center gap-1 hover:underline cursor-pointer">
+
+          <span class="text-[#b68e84]">›</span>
+          <span>{$crumb.name|escape}</span>
+        </a>
+      <!--{else}-->
+        <span class="inline-flex items-center gap-1 font-semibold">
+          <span class="text-[#b68e84]">›</span>
+          <span>{$crumb.name|escape}</span>
+        </span>
+      <!--{/if}-->
+    <!--{/foreach}-->
+
+  </div>
+</div>

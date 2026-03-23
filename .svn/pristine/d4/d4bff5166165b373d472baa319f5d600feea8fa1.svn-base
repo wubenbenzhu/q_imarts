@@ -1,0 +1,82 @@
+<div class="container1400 active_flex">
+<!--{foreach from=$activity_show_all item=activity_show name=activity_showactivity_show}-->
+      <div class="active_index_box">
+      
+           <div class="activity_titlebgimg">
+             <div class="activity_titleleft" title="{$activity_show.act_name}">{$activity_show.act_name} </div>
+             <div class="activity_titleright"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><button class="activity_morebutton">{$gdlss}&gt;&gt;</button></a></div>
+           </div>
+           
+           <div class="active_list">	
+       <!--{if $activity_show.favourable_logo}-->
+	   <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" ><img src="https://www.qunmara.com/data/actlogo/{$activity_show.favourable_logo}"></a>
+	   <!--{/if}-->
+	   <!--{foreach from=$activity_show.goods_list item=goods_list_img name=goods_list_imgs}--> 		 
+                                 <div class="witdth_33 p_dis1">
+                                    <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><img src="https://www.qunmara.com/{$goods_list_img.goods_thumb}"></a>
+                                    <div class="activity_titles">{$zhssss}{$goods_list_img.min}{$rise}</div>    
+                                 </div>
+                                 <!--{/foreach}--> 
+                                 
+                               
+           </div>
+    </div>
+    <!--{/foreach}-->
+    
+    <!--{if $promote_goods_list}-->
+    
+     <div class="active_index_box">
+    
+           <div class="activity_titlebgimg">
+             <div class="activity_titleleft" title="{$cx_title}">{$cx_image} </div>
+             <div class="activity_titleright"><a href="./promote.php"><button class="activity_morebutton">{$gdlss}&gt;&gt;</button></a></div>
+           </div>
+           
+           <div class="active_list">	
+        <!--{if $cx_image}-->
+<a href="./promote.php" ><img src="https://www.qunmara.com/{$cx_image}"></a>
+<!--{/if}-->
+								 <!--{foreach from=$promote_goods_list item=promote_goods_list}-->
+                                   <div class="witdth_33 p_dis1">
+                                    <a href="./promote.php"><img src="https://www.qunmara.com/{$promote_goods_list.thumb}"></a>
+                                    <div class="activity_titles">{$zhssss}{$promote_goods_list.promote_price}{$rise}</div>    
+                                 </div>
+                                 <!--{/foreach}-->	
+								 
+           </div>
+    </div>
+
+<!--{/if}-->  
+  
+  <!--{if $volume_goods_list}-->
+       <div class="active_index_box">
+    
+           <div class="activity_titlebgimg">
+             <div class="activity_titleleft" title="{$jsyh_title}">{$jsyh_image}</div>
+             <div class="activity_titleright"><a href="./volume.php"><button class="activity_morebutton">{$gdlss}&gt;&gt;</button></a></div>
+           </div>
+           
+           <div class="active_list">	
+        <!--{if $jsyh_image}-->
+<a href="./volume.php" ><img src="https://www.qunmara.com/{$jsyh_image}"></a>
+<!--{/if}--> <!--{foreach from=$volume_goods_list item=volume_goods_list}--> 
+                                  <div class="witdth_33 p_dis1">
+                                    <a href="./volume.php"><img src="https://www.qunmara.com/{$volume_goods_list.goods_thumb}"></a>
+                                    <div class="activity_titles">{$zhssss}{$volume_goods_list.min}{$rise}</div>    
+                                 </div>
+                                 
+                                 <!--{/foreach}-->	
+                                 
+								 
+           </div>
+    </div>
+<!--{/if}-->   
+
+
+     
+    
+    
+    
+ 
+
+</div>

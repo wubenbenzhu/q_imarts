@@ -1,0 +1,174 @@
+<style>
+/* ✅ Base：先保證任何頁都一定顯示 */
+.category-section{
+  background:#fff;
+  padding:20px 16px;
+  margin-top:20px;
+  width:100%;
+  overflow:visible; /* 🔥 避免被剪走 */
+}
+
+.category-grid{
+  display:flex;          /* 🔥 先用 flex 保底 */
+  flex-wrap:wrap;
+  gap:16px;
+  justify-content:center;
+}
+
+/* ✅ 通用卡 */
+.category-card{
+  text-align:center;
+  position:relative;
+  transition:all .3s ease;
+  text-decoration:none;
+}
+.category-card:hover{transform:translateY(-4px);}
+.category-card:hover img{transform:scale(1.05);}
+
+.category-card img{
+  object-fit:cover;
+  border-radius:14px;
+  transition:transform .35s ease;
+  margin:0 auto;
+  display:block;
+}
+
+.category-name{
+  margin-top:10px;
+  font-size:14px;
+  color:#3a3a3a;
+  font-weight:500;
+}
+
+.category-count{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:linear-gradient(135deg,#e2a18b,#c88b6e);
+  color:#fff;
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:999px;
+  line-height:1;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+/* =========================
+   ✅ PC：95% 寬度 + 自動尺寸
+   ========================= */
+@media (min-width: 1029px){
+  .category-grid{
+    width:95%;
+    max-width:1680px;
+    margin:0 auto;
+    justify-content:center;
+  }
+
+  /* 🔥 自動格仔寬：跟容器縮放，但有上下限 */
+  .category-card{
+    width:clamp(160px, 12vw, 200px);
+  }
+
+  .category-card img{
+    width:100%;
+    aspect-ratio:1/1;
+  }
+}
+
+/* =========================
+   ✅ iPad：不變（橫向滑動 + 168）
+   ========================= */
+@media (max-width: 1028px) and (min-width: 769px){
+  .category-grid{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:8px;
+  }
+  .category-grid::-webkit-scrollbar{display:none;}
+
+  .category-card{flex:0 0 auto; scroll-snap-align:start;}
+  .category-card img{width:168px; height:168px;}
+}
+
+/* =========================
+   ✅ Mobile：不變（橫向滑動 + 120）
+   ========================= */
+@media (max-width: 768px){
+  .category-grid{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:8px;
+  }
+  .category-grid::-webkit-scrollbar{display:none;}
+
+  .category-card{flex:0 0 auto; scroll-snap-align:start;}
+  .category-card img{width:120px; height:120px;}
+}
+</style>
+
+
+
+
+<section class="category-section">
+  <div class="category-grid">
+
+    <!--{foreach from=$categories item=cat}-->
+
+      <!-- ✅ 主分類：只顯示有商品 -->
+      <!--{if $cat.goods_num > 0}-->
+        <a href="/{$cat.url}"
+           class="category-card"
+           title="{$cat.name}{if $cat.keywords} - {$cat.keywords}{/if}">
+          
+          <img class="category-image"
+               src="./{$cat.cat_image}"
+               alt="{$cat.name}{if $cat.keywords} - {$cat.keywords}{/if}"
+               loading="lazy"
+               decoding="async" />
+
+          <div class="category-count">
+            {$lang.total} {$cat.goods_num} {$lang.k}
+          </div>
+
+          <div class="category-name">{$cat.name}</div>
+        </a>
+
+        <!-- ✅ 次級分類：格式一樣 + lazyload + 只顯示有商品 -->
+        <!--{if $cat.cat_id}-->
+          <!--{foreach from=$cat.cat_id item=subcat}-->
+            <!--{if $subcat.goods_count > 0}-->
+              <a href="/{$subcat.url}"
+                 class="category-card"
+                 title="{$subcat.name}">
+                
+                <img class="category-image"
+                     src="./data/catlogo/{$subcat.cat_thumb}"
+                     alt="{$subcat.name}"
+                     loading="lazy"
+                     decoding="async" />
+
+                <div class="category-count">
+                  {$lang.total} {$subcat.goods_count} {$lang.k}
+                </div>
+
+                <div class="category-name">{$subcat.name}</div>
+              </a>
+            <!--{/if}-->
+          <!--{/foreach}-->
+        <!--{/if}-->
+
+      <!--{/if}-->
+
+    <!--{/foreach}-->
+
+  </div>
+</section>
+
+
+

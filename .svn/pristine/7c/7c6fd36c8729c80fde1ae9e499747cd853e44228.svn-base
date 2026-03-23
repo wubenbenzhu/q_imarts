@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=1360">
+<meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+	  <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+<link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/iconfont.css">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+
+
+<link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/goods/goodTad.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/goods/goodSwitch.css">
+<script>
+// 封装倒计时初始化函数
+function initGoodsCountdowns() {
+    const countdownElements = document.querySelectorAll('.product-countdown');
+    
+    countdownElements.forEach(el => {
+        // 确保元素有结束日期数据
+        if (!el.dataset.enddate) return;
+        
+        const endDate = new Date(el.dataset.enddate);
+        if (isNaN(endDate.getTime())) return; // 验证日期有效性
+        
+        // 标记已初始化避免重复
+        if (el.dataset.initialized) return;
+        el.dataset.initialized = "true";
+        
+        // 启动倒计时
+        startCountdown(el, endDate);
+    });
+}
+
+// 单个倒计时逻辑
+function startCountdown(container, targetDate) {
+    function update() {
+        const now = new Date();
+        const diff = targetDate - now;
+        
+        if (diff <= 0) {
+            container.textContent = '时间已到!';
+            clearInterval(timerId);
+            return;
+        }
+        
+        // 计算时间单位
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % 86400000) / 3600000).toString().padStart(2, '0');
+        const mins = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
+        const secs = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+        
+        // 更新显示
+        container.textContent = `{$jssjds}${days}{$t} ${hours}:${mins}:${secs}`;
+    }
+    
+    // 初始更新
+    update();
+    
+    // 设置定时器并存储ID
+    const timerId = setInterval(update, 1000);
+    container.dataset.timerId = timerId;
+}
+
+// 页面加载时初始化
+document.addEventListener('DOMContentLoaded', initGoodsCountdowns);
+
+// AJAX加载新商品后调用
+function show_goodsResponse(res) {
+    if(res.err_msg == 0) {
+        $("#product-grid").append(res.result);
+        initGoodsCountdowns(); // 关键：新内容加载后重新初始化
+    }
+}
+</script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<div class="activity_lis">
+  <div class="container">
+      
+                      
+    
+    <div class="promo-header">
+          <h2>{$xsyhzq}</h2>
+		   <!--{if $val.favourable_banner}--> 
+          <img src="/data/actlogo/{$val.favourable_banner}" alt="{$val.act_name}" /> 
+          <!--{/if}-->
+          <p>{$val.favourable_note}</p>
+    </div>
+  
+    <div class="tabs">
+	 <!--{foreach from=$activity_show item=activity_show name=activity_showactivity_show}--> 
+         <div class="tab {if $activity_show.is_active}active{/if}" ><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}">{$activity_show.act_name}</a></div>
+		<!--{/foreach}--> 
+		<!--{if $promote_goods_list}-->        
+         <div class="tab active" ><a href="./promote.php" >{$cx_title}</a></div>
+		  <!--{/if}-->
+		  <!--{if $volume_goods_list}-->
+         <div class="tab" ><a href="./volume.php">{$jsyh_title}</a></div>
+		 <!--{/if}-->
+		 <!--{if $package_goods_list}-->
+         <div class="tab" ><a href="./package.php">{$package_goods_list.act_name}</a></div>
+		 <!--{/if}-->
+    </div>
+   
+                           
+							
+							
+							<div class="product_list">
+      <div class="activitysetting-block">
+        <div class="title"> 
+          <div class="active_box_title">{$cx_title}</div>
+        </div>
+        
+        <!--新加的活動列表 starts-->
+          <div class="products-grid activity-mt2" id="product-grid">
+		  
+		  <!-- {if $goods_list } --> 
+          <!-- {foreach from=$goods_list item=goods} -->
+            <div class="product-card"> <a href="goods.php?id={$goods.id}" class="cover" style="background-image:url(/{$goods.goods_img});" title="{$goods.name}" ></a>
+              <h3><a href="goods.php?id={$goods.id}" >{$goods.name}</a></h3>
+			  <div class="product-countdown" id="djs{$goods.id}" data-enddate="{$goods.promote_end_date|date_format:'Y-m-d\TH:i:s'}"></div>
+              <p><a href="goods.php?id={$goods.id}" >{$goods.goods_brief}</a></p>
+              <div class="price-wrapper">
+                  <del class="original-price">{$goods.shop_price}</del>
+              </div>
+                <p class="keynote">{$goods.promote_price}</p>
+              <a href="goods.php?id={$goods.id}" class="hero-btn" style="margin-top:10px;">
+             {$ljgm}
+              </a> </div>
+			   <!--{/foreach}--> 
+          <!-- {/if} --> 
+            
+          </div>
+        
+        
+        <div class="load-more-container" id="jzzz">
+           <button id="load-more" onclick="jzym()">{$jzgd}</button>
+           <div id="loading">加載中...</div>
+        </div>
+  
+        <!--新加的活動列表 end-->
+        
+        
+      </div>
+      
+      <!--产品e--> 
+      
+      
+      <!--右侧产品e--> 
+    </div>
+                       
+                      </div> 
+                 
+               </div>
+               <!--产品内容 s-->
+               
+               
+           </div>               
+</div>
+<!--产品列表E-->
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+<div class="code">尽享9折优惠<span class="code_close">x</span></div>
+
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  <script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script>
+      
+<script src="{$ecs_html_path}/js/goods/goodSwitch.js" type="text/javascript"></script>
+<script src="{$ecs_html_path}/js/goods/goodSwitchID.js" type="text/javascript"></script>
+
+
+
+<script>
+    $(function(){
+        $('ul.nav li.nav-item').hover(function(){
+            $(this).children('div.subMenu').stop().slideToggle(0);
+        })
+    })
+	
+	$(function() {
+	$('.course_item,.course_item1').mouseenter(function() {
+		$(this).find('.course_item_name').hide();
+		$(this).find('.course_item_modal').addClass('active')
+	}).mouseleave(function() {
+		$(this).find('.course_item_name').show();
+		$(this).find('.course_item_modal').removeClass('active')
+	})
+})
+</script>
+
+
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script> 
+
+
+</body>
+</html>

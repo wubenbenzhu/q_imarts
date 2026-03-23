@@ -1,0 +1,42 @@
+<?php
+// http_redirect.php
+define('IN_ECS', true);
+require(dirname(__FILE__) . '/includes/init.php');
+require_once(dirname(__FILE__) . '/includes/lib_slug.php');
+
+$type = isset($_GET['type']) ? $_GET['type'] : '';
+$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+// 修正表名：去掉 ecs_ 前缀
+$type_map = array(
+    'article'    => array('article', 'article_id', '/guide'),        // 原 'ecs_article'
+    'goods'      => array('goods', 'goods_id', '/product'),         // 原 'ecs_goods'
+    'category'   => array('category', 'cat_id', '/category'),       // 原 'ecs_category'
+    'activity'   => array('favourable_activity', 'act_id', '/activity'), // 原 'ecs_favourable_activity'
+    'article_cat'=> array('article_cat', 'cat_id', '/topics'),      // 原 'ecs_article_cat'
+);
+
+if (array_key_exists($type, $type_map) && $id > 0) {
+    $config = $type_map[$type];
+    $table = $config[0];
+    $field = $config[1];
+    $base_path = $config[2];
+
+    // 查询 slug - 现在会正确生成表名
+    $sql = "SELECT slug FROM " . $GLOBALS['ecs']->table($table) . " WHERE " . $field . " = '" . $id . "' LIMIT 1";
+    $slug = $GLOBALS['db']->getOne($sql);
+
+    if ($slug) {
+        // 构建新的完整URL
+        $new_url = 'https://www.qunmara.com' . $base_path . '/' . $slug;
+        // 发送301永久重定向头
+        header('HTTP/1.1 301 Moved Permanently');
+        header('Location: ' . $new_url);
+        exit();
+    }
+}
+
+// 如果未匹配到任何规则或查询失败，跳转到首页（或显示404）
+header('Location: https://www.qunmara.com/');
+exit();
+?>

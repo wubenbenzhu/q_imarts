@@ -1,0 +1,15 @@
+<!-- banner 輪播區 -->
+<div class="banner-box">
+  <div id="sliderA" class="slider">
+    <!--{foreach from=$ad_hds item=index}-->
+    <a href="{$index.ad_link}" title="{$index.ad_name}"><img src="{$index.ad_code}" alt="{$index.ad_name}"></a>
+    <!--{/foreach}-->
+  </div>
+</div>
+<script src="{$ecs_html_path}/js/jquery-1.9.1.js"></script>
+<script src="{$ecs_html_path}/js/carousel.js"></script>
+<script>
+  $(function () {
+    $("#sliderA").excoloSlider();
+  });
+</script>

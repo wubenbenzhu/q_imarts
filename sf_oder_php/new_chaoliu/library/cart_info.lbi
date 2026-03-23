@@ -1,0 +1,42 @@
+<li class="pull-right shopcart" >
+              <a href="flow.php"><i class="iconfont icon-shopcart"></i></a>
+              <div class="num" id="cartGoodNum">{$number}</div>
+              <div class="dropmenu">
+                <div class="shopcart-title">我的購物車</div>
+                <div id="appendCart">
+				<!-- {if $goods_list} -->
+                <!--{foreach from=$goods_list item=goods name=name}-->
+                {if $smarty.foreach.name.iteration <=3}
+                <a href="{$goods.url}" class="shopcart-box">
+                  <div class="cover" style="background-image:url({$goods.thumb})"></div>
+                  <div class="content">
+                    <div class="title">{$goods.goods_name}</div>
+                    <div class="info">
+                      <span>數量：{$goods.goods_number}</span>
+                      <span>價格：{$goods.price}</span>
+                    </div>
+                  </div>
+                </a>
+                {/if}
+                <!--{/foreach}-->
+                <!-- {else} -->
+                <a href="" class="shopcart-box">
+                  <div class="content">
+                    <div class="title">購物車還沒有添加商品</div>
+                  </div>
+                </a>
+                <!-- {/if} -->
+                </div>
+
+                
+                <a href="flow.php" class="text-center"><i class="iconfont icon-down"></i></a>
+
+                <div class="total text-center" id="cartGoodTotal">總價：　{$amount}</div>
+                <br>
+                <div class="text-center">
+                  <a href="flow.php" class="btn">確定購物車</a>
+                </div>
+                <br>
+              </div>
+            </li>
+            

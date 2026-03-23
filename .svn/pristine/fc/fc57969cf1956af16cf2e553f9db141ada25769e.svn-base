@@ -1,0 +1,278 @@
+{if !empty($top_goods)}
+<style>
+  /* 銷售排行：高級版（與最新上架／補貨統一） */
+  .rank-section{
+    width:100%;
+    background:#fffaf8;
+    padding:20px 0 25px;
+  }
+  .rank-inner{
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:0 16px;
+    box-sizing:border-box;
+  }
+  @media (min-width:768px){ .rank-inner{ padding:0 24px; } }
+  @media (min-width:1024px){ .rank-inner{ padding:0 32px; } }
+  .rank-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:clamp(16px, 1.2vw, 26px);
+    padding-bottom:clamp(10px, 0.8vw, 16px);
+    border-bottom:1px solid rgba(141,107,90,0.12);
+  }
+  .rank-title{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:clamp(20px, 0.7vw + 14px, 28px);
+    font-weight:600;
+    letter-spacing:0.03em;
+    color:#8d6b5a;
+    line-height:1.3;
+  }
+  .rank-subtitle{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:clamp(12px, 0.4vw + 10px, 16px);
+    font-weight:500;
+    letter-spacing:0.02em;
+    color:#7a6b63;
+  }
+  .rank-grid{
+    display:grid;
+    gap:16px;
+  }
+  @media (max-width:768px){
+    .rank-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .rank-section{ padding:28px 0 36px; }
+  }
+  /* iPad（包括較大尺寸 iPad Pro）：排行卡一行橫向滑動 */ 
+  @media (min-width:769px) and (max-width:1199px){
+    .rank-grid{
+      display:flex;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      gap:16px;
+    }
+    .rank-card{
+      flex:0 0 calc((100% - 2*16px) / 3);
+      max-width:calc((100% - 2*16px) / 3);
+      scroll-snap-align:start;
+    }
+  }
+  @media (min-width:1200px){
+    .rank-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
+  .rank-card{
+    background:#fdf7f4;
+    border-radius:18px;
+    border:1px solid rgba(141,107,90,0.06);
+    box-shadow:0 4px 16px rgba(141,107,90,0.06);
+    padding:0;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    position:relative;
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .rank-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 28px rgba(141,107,90,0.12);
+    border-color:rgba(141,107,90,0.12);
+  }
+  .rank-image-wrap{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:18px 18px 0 0;
+    overflow:hidden;
+    position:relative;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    transition:box-shadow .28s ease;
+    flex-shrink:0;
+  }
+  .rank-card:hover .rank-image-wrap{
+    box-shadow:0 6px 18px rgba(141,107,90,0.12);
+  }
+  .rank-image-wrap .product-img-placeholder{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f0ebe8;
+    border-radius:12px;
+  }
+  .rank-image{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top center;
+    transition:transform .3s ease-out;
+  }
+  .rank-card:hover .rank-image{
+    transform:scale(1.03);
+  }
+  .rank-medal{
+    position:absolute;
+    top:10px;
+    left:10px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    color:#fff;
+    z-index:1;
+  }
+  .rank-medal-top{
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    line-height:1;
+    margin-bottom:-2px;
+  }
+  .rank-medal-num{
+    font-size:15px;
+    font-weight:700;
+    line-height:1;
+  }
+  .rank-medal-1{
+    background:linear-gradient(145deg,#e8c547,#c9a227);
+  }
+  .rank-medal-2{
+    background:linear-gradient(145deg,#b8bdc6,#8e94a0);
+  }
+  .rank-medal-3{
+    background:linear-gradient(145deg,#c4895c,#9e6b3d);
+  }
+  .rank-medal-4{
+    background:linear-gradient(145deg,#b8ab9e,#948a7f);
+  }
+  .rank-card > a:first-of-type{ display:block; padding:0; }
+  .rank-card .rank-name,
+  .rank-card .rank-price{ margin-left:16px; margin-right:16px; }
+  .rank-card .rank-button{ margin:14px 16px 16px; }
+  .rank-name{
+    margin-top:clamp(8px, 0.6vw, 12px);
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:clamp(13px, 0.5vw + 11px, 18px);
+    font-weight:600;
+    color:#3a2d28;
+    line-height:1.4;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    min-height:2.8em;
+    transition:color .2s ease;
+  }
+  .rank-card:hover .rank-name{
+    color:#8d6b5a;
+  }
+  .rank-price{
+    margin-top:clamp(6px, 0.5vw, 10px);
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:clamp(13px, 0.5vw + 11px, 18px);
+    font-weight:600;
+    color:#8d6b5a;
+  }
+  .rank-price-original{
+    margin-left:6px;
+    font-size:12px;
+    font-weight:400;
+    color:#9a8f88;
+    text-decoration:line-through;
+  }
+  /* 按鈕：線框 → hover 填滿 */
+  .rank-button{
+    margin-top:14px;
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:999px;
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-decoration:none !important;
+    border:2px solid #8d6b5a;
+    background:transparent;
+    color:#8d6b5a !important;
+    transition:color .22s ease, background .22s ease, box-shadow .22s ease, transform .2s ease;
+  }
+  .rank-button:hover{
+    background:#8d6b5a;
+    color:#fff !important;
+    box-shadow:0 6px 20px rgba(141,107,90,0.35);
+    transform:translateY(-1px);
+  }
+  .rank-button:active{
+    transform:translateY(0);
+  }
+  @media (max-width:768px){
+    .rank-button{ padding:10px 18px; font-size:13px; margin-top:10px; }
+  }
+</style>
+
+<section class="rank-section">
+  <div class="rank-inner">
+    <div class="rank-header">
+      <h2 class="rank-title" id="best-sellers">{$xsph}</h2>
+      <div class="rank-subtitle">{$lang.bzrm} </div>
+    </div>
+
+    <div class="rank-grid">
+      <!--{foreach from=$top_goods item=goods name=top_goods}-->
+      <!--{if $smarty.foreach.top_goods.iteration <= 4}-->
+      <article class="rank-card">
+        <a href="{if $ecs_site_root}/{$ecs_site_root}/{/if}{$goods.url}" class="block" title="{$goods.short_name}{if $goods.keywords} - {$goods.keywords}{/if}">
+          <div class="rank-image-wrap">
+            {if $goods.thumb}<img src="/{$goods.thumb}" alt="{$goods.short_name|escape}{if $goods.keywords} - {$goods.keywords}{/if}" class="rank-image" loading="lazy" />{else}<div class="product-img-placeholder" aria-hidden="true"></div>{/if}
+            <div class="rank-medal rank-medal-{$smarty.foreach.top_goods.iteration}">
+              <span class="rank-medal-top">TOP</span>
+              <span class="rank-medal-num">{$smarty.foreach.top_goods.iteration}</span>
+            </div>
+          </div>
+          <h3 class="rank-name">{$goods.short_name}</h3>
+          <div class="rank-price">
+            {* 優先：顯示活動/階梯中「最低價」 *}
+            {if isset($goods.min_price) && $goods.min_price > 0}
+              <span class="rank-price-main">
+                {if $goods.rate_price_format}{$goods.rate_price_format}{/if}{$goods.min_price}
+              </span>
+              {if $goods.price_format && $goods.price_format ne '$  $0'}
+                <span class="rank-price-original">{$goods.price_format}</span>
+              {elseif $goods.shop_price && $goods.shop_price ne '0.00'}
+                <span class="rank-price-original">{$goods.shop_price}</span>
+              {/if}
+            {elseif $goods.promote_price && $goods.promote_price ne '0.00'}
+              <span class="rank-price-main">{$goods.promote_price}</span>
+              {if $goods.shop_price}
+                <span class="rank-price-original">{$goods.shop_price}</span>
+              {/if}
+            {else}
+              {* 退而求其次：一般銷售價（取已格式化的 price_format，否則用 shop_price） *}
+              <span class="rank-price-main">
+                {if $goods.price_format && $goods.price_format ne '$  $0'}
+                  {$goods.price_format}
+                {else}
+                  {$goods.shop_price}
+                {/if}
+              </span>
+            {/if}
+          </div>
+        </a>
+        <a href="{if $ecs_site_root}/{$ecs_site_root}/{/if}{$goods.url}" class="rank-button" title="{$goods.short_name}{if $goods.keywords} - {$goods.keywords}{/if}">{$lang.ljck}</a>
+      </article>
+      <!--{/if}-->
+      <!--{/foreach}-->
+    </div>
+  </div>
+</section>
+{/if}

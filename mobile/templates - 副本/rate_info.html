@@ -1,0 +1,73 @@
+				{if $show_type eq 'floor'}
+                 <script language="javascript">
+ function fchange_address(id)
+ {
+	 document.getElementById('f_addressTra_mes').innerHTML = '<a href="#" target="_blank" >'+ document.getElementById('f_address_'+id).value + '</a>';
+	 document.getElementById('f_areaname_mes').innerHTML = document.getElementById('f_areaname_'+id).value;
+	 document.getElementById('f_phone_mes').innerHTML = document.getElementById('f_phone_'+id).value;
+	 document.getElementById('f_email_mes').innerHTML = 'Email：'+document.getElementById('f_email_'+id).value;
+ }
+ function change_dianpu(id,oid,rate_name)
+ {
+	
+	 oid = document.getElementById('dqxz').value;
+	 document.getElementById('rate_name_mes').innerHTML = rate_name;
+	  var x=document.getElementsByName("area_mes_"+id);
+  for(i = 0; i < x.length; i ++)
+  {
+	  document.getElementsByName("area_mes_"+id)[i].style.display = "";
+	  if(i==0)
+	  {
+		  var areaid =  document.getElementsByName("area_mes_"+id+'_value')[i].value;
+		  fchange_address(areaid);
+	  }
+  }
+    var y=document.getElementsByName("area_mes_"+oid);
+	for(i = 0; i < y.length; i ++)
+	{
+		document.getElementsByName("area_mes_"+oid)[i].style.display = "none";
+	}
+	document.getElementById('dqxz').value = id;
+ }
+ </script> 
+                <div class="box-w100">
+							<div class="city select-box" data-value="0">
+                  <span class="name" id="rate_name_mes">{$rate_list_name}</span> <i class="iconfont icon-down"></i>
+                  <div class="select-tab">
+                   <!-- {foreach from=$rate_list item=rate} -->
+                 <div class="item" data-value="{$rate.area_exchange_rate_id}" onClick="change_dianpu({$rate.area_exchange_rate_id},{$pa_area},'{$rate.area_name}')">{$rate.area_name}</div>
+                  <!-- {/foreach} -->
+                  </div>
+                  <input type="hidden" id="dqxz" value="{$pa_area}" />
+                </div>
+                 <!-- {foreach from=$floor_address item=address name=name} -->
+                   <!-- {if $smarty.foreach.name.iteration eq 1}-->
+                <div class="area select-box" >
+                  <span class="name" id="f_areaname_mes">{$address.areaname}</span> <i class="iconfont icon-down"></i>
+                  <div class="select-tab">
+                   <!--{/if}-->
+                    <div class="item" onClick="fchange_address({$address.areaid})" name="area_mes_{$address.AreaExchangeRateId}" data-value="{$address.areaid}" {if $pa_area neq $address.AreaExchangeRateId} style="display:none" {/if}  >{$address.areaname}</div>
+                    <input type="hidden" name="area_mes_{$address.AreaExchangeRateId}_value"  value="{$address.areaid}"/>
+             		 <input type="hidden" id="f_address_{$address.areaid}" value="{$address.addressTra}"/>
+                  <input type="hidden" id="f_phone_{$address.areaid}" value="{$address.phone}" />
+                  <input type="hidden" id="f_areaname_{$address.areaid}" value="{$address.areaname}"/>
+       			 <input type="hidden" id="f_email_{$address.areaid}" value="{$address.email}"/>
+               <!-- {/foreach} -->
+                </div>
+                </div>
+						</div>
+                    <div class="box-w100">
+							<div style="margin-top: 10px;" id="f_addressTra_mes">{$head_address.addressTra}</div>
+						</div>
+						<br />
+                {else}
+                <div class="mobile-dropmenu">
+					{if $is_user }
+					<a href="#" class="active">{if $smarty.session.area_rate_id==1}澳門{else}香港{/if}</a>
+                {else}{$user_info}
+                    <!-- {foreach from=$rate_list item=rate} -->
+						<a href="?<?php echo $_SERVER["QUERY_STRING"];?>&rate_id={$rate.area_exchange_rate_id}" {if $smarty.session.area_rate_id == $rate.area_exchange_rate_id}class="active"{/if}>{$rate.area_name}</a>
+                    <!-- {/foreach} -->
+					{/if}
+					</div>
+                    {/if}

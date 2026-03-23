@@ -1,0 +1,148 @@
+
+<header>
+        
+		<div class="wrapper1 cf" >
+            <a href="index.php"><img src="{$ecs_mobile_path}/images/logo1.png" height="60" width="auto"></a>
+			<nav id="main-nav">
+                <ul class="openmenu_top" style="display:none"><li><a class="mune_close">x</a><img class="img1" src="{$ecs_mobile_path}/images/logo1.png" style="margin-left:15px;"/></li></ul>
+
+
+                
+				<ul class="second-nav">
+                
+                  <li>
+						<a href="index.php" title="{$shouye}" >{$shouye}</a>
+						</li>
+						 <!--{if $yh_name_show}--> <li>
+						 <a href="#" title="{$jjhd}">{$yh_name}</a>
+						</li><!--{/if}-->
+                    <!-- {foreach name=nav_middle_list from=$navigator_list.middle item=nav name=nav} -->
+                    
+					<li>
+						<a href="./category.php?id={$nav.cid}">{$nav.name}</a>
+						<ul>
+						 <?php $this->assign('catchild', get_child_tree_nav($GLOBALS['smarty']->_var['nav']['cid'],$GLOBALS['smarty']->_var['lang_s']));?>
+                  <!--{if $catchild}-->
+				  <!--{foreach from=$catchild item=cat name=cat}-->
+							<li>
+								<a href="./category.php?id={$cat.id}">{$cat.name}</a>
+								 <!--{if $cat.cat_id}-->
+								<ul>
+								<!--{foreach from=$cat.cat_id item=cat_id name=cat_id}-->
+									<li><a href="{$cat_id.url}">{$cat_id.name}</a></li>
+									<!--{/foreach}-->  
+								</ul>
+								<!--{/if}-->
+							</li>
+							 <!--{/foreach}-->  
+							 <!--{/if}-->
+						</ul>
+					</li>
+					<!--{/foreach}-->  
+                    
+					
+					
+					
+                    
+					
+
+
+<li>
+<div class="credits">
+                    
+<div class="tc-accordion-style8 uk-accordion" data-uk-accordion="" style="color:#333;">
+
+<div class="acdn-item" style="display:none;">
+<h3 class="acdn-title uk-accordion-title "></h3>
+<div class="acdn-body uk-accordion-content">
+<p></p>
+</div>
+</div>
+
+<!-- {foreach from=$helps item=help_cat name=name} -->
+<div class="acdn-item">
+<h3 class="acdn-title uk-accordion-title">{$help_cat.cat_name}</h3>
+<div class="acdn-body uk-accordion-content">
+<!-- {foreach from=$help_cat.article item=item} -->
+<p><a href="{$item.url}" style="color:#000000">{$item.short_title}</a></p>
+<!-- {/foreach} -->
+</div>
+</div>
+<!-- {/foreach} -->
+
+
+                
+<div class="acdn-item">
+{insert name='member_info_mobile' }
+</div>
+
+                                
+</div>
+
+                    
+                    </div>
+</li>                    
+				</ul>
+			</nav>
+			<a class="toggle"><span></span></a>
+		</div>
+        
+        
+        <div class="mune_right">
+        
+          <div class="search">
+                <!--<input placeholder="搜索" class="site-search__textbox">-->
+                <button class="sousuo_button"><span class="iconfont icon-search"></span></button>
+          </div>
+          
+          
+           <div class="quyu_box">
+               <span class="span_size"><i class="iconfont icon-address"></i></span>
+            {insert name='rate_info_mobile' id = 'select'}
+           </div>
+           
+		   <div class="quyu_box">
+               <span class="span_size">{$lang_list_name_tw}</span>
+            				
+                <div class="mobile-dropmenu">
+									<div class="quyu">
+                    						<p><a href="{$lang_list_name_tw1}" style="color:#000000">中文</a></p>
+                    						<p><a href="{$lang_list_name_en1}" style="color:#000000">english</a></p>
+                    					</div>
+										</div>
+					
+                               </div>
+           
+           
+            
+           <div class="my_carts">
+               <a  href="flow.php">
+                 <span class="icon icon--shopping-bag icon--sm"></span>
+                 <span class="span_size"><span class="iconfont icon-shopcart"></span></span>
+                 <span class="span-color-pink-dark" data-count="0" id="cartGoodNum">{insert name='cart_info_mobile'}</span>
+                </a></div>
+               </div>
+ 
+          <!--search S-->  
+
+<div class="search1">
+<form id="searchForm" name="searchForm" method="get" action="search.php" > 
+            <div>
+                <input placeholder="{$qsrssnr}..." name="keywords" id="keyword" class="site-search__textbox">
+                <div class="sousuo_button1"><button type="submit"><span class="iconfont icon-search"></span></button></div>
+            </div>
+			 </form>
+            <div>
+                <button class="close_button"><span class="iconfont icon-close"></span></button>
+            </div>
+ </div>
+
+ <!--search E-->   
+	</header>
+   
+    
+
+    
+    
+    
+   

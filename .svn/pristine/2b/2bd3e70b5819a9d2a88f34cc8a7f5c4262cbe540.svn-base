@@ -1,0 +1,101 @@
+<!-- 📦 category.lbi（最終穩定版：100%寬 + 左右8px + 固定4列） -->
+
+<style>
+/* ============================= */
+/* 外層容器 */
+/* ============================= */
+
+/* 全屏 100% + 左右 8px */
+.category-wrapper {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+</style>
+
+
+<div class="category-wrapper">
+
+  <!-- 🔍 快速篩選條 -->
+  {include file="library/category_filter.lbi"}
+
+  <!-- 子分類 -->
+  <!--{if $subcategories && count($subcategories) > 0}-->
+    {include file="library/category_subcard.lbi" subcategories=$subcategories }
+  <!--{/if}-->
+
+  <!-- 商品格 -->
+  <div
+    class="w-full grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+    id="product-grid"
+  >
+    <!-- 初始載入 -->
+    <!--{if !$smarty.get.ajax}-->
+      <!--{foreach from=$goods_list item=goods}-->
+        {include file="library/goods_card.lbi"}
+      <!--{/foreach}-->
+    <!--{/if}-->
+  </div>
+
+  <!-- Lazy Load 觸發區 -->
+  <div id="load-more-trigger" style="height: 40px;"></div>
+
+</div>
+<script>
+let currentPage = 1;
+let isLoading = false;
+let maxPageReached = false;
+
+const observer = new IntersectionObserver(async (entries) => {
+  const entry = entries[0];
+  
+  var cid = document.getElementById('cat_id_now').value;
+  var page = document.getElementById('page').value;
+  var size = document.getElementById('size').value;
+  var brand = document.getElementById('brand').value;
+  var price_min = document.getElementById('price_min').value;
+  var price_max = document.getElementById('price_max').value;
+  var sort = document.getElementById('sort').value;
+  var order = document.getElementById('order').value;
+  var online_sale_z = document.getElementById('online_sale_z').value;
+  var zb_goods = document.getElementById('zb_goods').value;
+  var keyword = document.getElementById('keyword_old').value;
+  var filter_attr = document.getElementById('filter_attr').value;
+  var kw_param = document.getElementById('kw_param').value;
+  var tag_param = document.getElementById('tag_param').value;
+  var sort = document.getElementById('sort_param').value;
+  if (entry.isIntersecting && !isLoading && !maxPageReached) {
+    isLoading = true;
+    currentPage++;
+
+    const url = `/category.php?act=page_list&page=${page}&id=${cid}&size=${size}&online_sale_z=${online_sale_z}&zb_goods=${zb_goods}&brand=${brand}&price_min=${price_min}&price_max=${price_max}&sort=${sort}&order=${order}&filter_attr=${filter_attr}&keyword=${keyword}&tag=${tag_param}`;
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (data.err_msg === 0 && data.result.trim() !== '') {
+		document.getElementById("page").value =  parseInt(document.getElementById("page").value) + 1;
+        document.getElementById('product-grid').insertAdjacentHTML('beforeend', data.result);
+		initAllCards();
+      } else {
+        maxPageReached = true; // 已無更多商品
+      }
+    } catch (e) {
+      console.error('載入錯誤', e);
+    } finally {
+      isLoading = false;
+    }
+  }
+}, {
+  root: null,
+  rootMargin: '0px',
+  threshold: 1.0
+});
+
+// 監聽底部觸發區
+observer.observe(document.getElementById('load-more-trigger'));
+</script>
+
+

@@ -1,0 +1,189 @@
+/* CSS Document */
+
+.clothing_size {
+    width: 1045px;
+    margin: 0 auto;
+    background-image: url(imaegs/size1.jpg);
+    height: 769px;
+    position: relative;
+}
+.clothing_size img { width:100%; height:auto;}
+.beichang{
+    position: absolute;
+    top: 240px;
+    padding-left: 47px;
+    z-index: 1;
+}
+.jiankuan{
+    position: absolute;
+    top: 200px;
+    padding-left: 354px;
+    z-index: 1;
+}
+.xiongwei{
+    position: absolute;
+    top: 264px;
+    padding-left: 354px;
+    z-index: 1;
+}
+.yaowei{
+    position: absolute;
+    top: 333px;
+    padding-left: 360px;
+    z-index: 1;
+}
+.yaowei input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	width: 98px;
+	border-radius: 3px;
+	font-size: 13px;
+	text-align: center;
+}
+
+.shenwei{
+    position: absolute;
+    top: 404px;
+    padding-left: 364px;
+    z-index: 2;
+}
+.shenwei input,.gushang input,.xichang input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 90px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+
+.lingshen {
+    position: absolute;
+    top: 180px;
+    padding-left: 701px;
+}
+.lingshen input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 90px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.shengao {
+    position: absolute;
+    top: 120px;
+    padding-left: 620px;
+    z-index: 1;
+}
+.shoubi {
+    position: absolute;
+    top: 238px;
+    padding-left: 636px;
+}
+.yaochang {
+    position: absolute;
+    top: 289px;
+    padding-left: 636px;
+    z-index: 2;
+}
+.yaochang input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 110px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.gushang {position: absolute;top: 404px;padding-left: 648px;z-index: 1;}
+.xichang {position: absolute;top: 460px;padding-left: 613px;z-index: 2;}
+.kuchang {position: absolute;top: 555px;padding-left: 623px;z-index: 2;}
+.zhouchang{
+    position: absolute;
+    top: 215px;
+    padding-left: 882px;
+}
+.xiuchang{
+    position: absolute;
+    top: 282px;
+    padding-left: 914px;
+}
+.shengao input,.zhouchang input,.xiuchang input,.shoubi input,.xiongwei input,.jiankuan input,.beichang input,.kuchang input{
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	width: 110px;
+	border-radius: 3px;
+	font-size: 13px;
+	text-align: center;
+}
+.telphone{
+    position: absolute;
+    top: 120px;
+    padding-left: 165px;
+    font-size: 15px;
+    z-index: 2;
+}
+.telphone input{
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 132px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.telphone select{
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #949494;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 90px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.tijiao_btn{
+    position: absolute;
+    top: 118px;
+    padding-left: 760px;
+    font-size: 15px;
+}
+.tijiao_btn button{
+	display: inline-block;
+	background: #f26746;
+	border: solid 1px #f26746;
+	color: #fff;
+	border-radius: 0.2rem;
+	cursor: pointer;
+	text-align: center;
+	padding: 3px;
+	min-width: 6rem;
+	}

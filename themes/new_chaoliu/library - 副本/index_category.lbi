@@ -1,0 +1,20 @@
+<!-- QUNMARA 分類卡片區塊 -->
+{if $four_catelist}
+<section class="category_list">
+  <div class="container">
+    <h2 class="section-title" id="categories">{$cplb}</h2>
+    <div class="promo-grid">
+      <!--{foreach from=$four_catelist item=goods}-->
+      <div class="promo-card">
+        <a class="cover" style="background-image:url(/data/catlogo/{$goods.cat_logo});" href="{$goods.url}" title="{$goods.cat_name}{if $goods.keywords} - {$goods.keywords}{/if}"></a>
+        <h3>{$goods.cat_name}</h3>
+        <p>{$goods.cat_desc}</p>
+        <a href="{$goods.url}" title="{$goods.cat_name}{if $goods.keywords} - {$goods.keywords}{/if}">
+          <button class="hero-btn" style="margin-top:10px;">{$ckgdlss}</button>
+        </a>
+      </div>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</section>
+{/if}

@@ -1,0 +1,153 @@
+
+<!-- 📄 library/search_header.lbi｜頂部搜尋列（改為配合「下拉收合」版本） -->
+<div class="search-header">
+  <div class="search-bar-container">
+    <form action="search.php" method="get" class="search-bar" role="search" aria-label="{$lang.znss}">
+      <!-- 關鍵字輸入 -->
+      <input type="text" name="keywords" value="{$search_query|escape}" placeholder="{$lang.sscpw}…" aria-label="{$lang.ssgjz}" />
+
+      <!-- 類型選擇（同步右側 Tabs） -->
+      <select name="tab" id="searchType" aria-label="{$lang.sslx}">
+        <option value="all" {if $tab=='all'}selected{/if}>{$lang.qb}</option>
+        <option value="goods" {if $tab=='goods'}selected{/if}>{$lang.cp}</option>
+        <option value="articles" {if $tab=='articles'}selected{/if}>{$lang.wz}</option>
+      </select>
+
+      <!-- 保留排序參數，避免送出時丟失 -->
+      <input type="hidden" name="sort" value="{$sort}" />
+
+      <!-- 清除與送出 -->
+      <button type="button" id="btnClearKeywords" class="btn" title="{$lang.qcgjz}">{$lang.qc}</button>
+      <button type="submit" class="btn-primary" aria-label="{$lang.ssss}">🔍{$lang.ss}</button>
+    </form>
+
+    <!-- 統計數 -->
+    <div class="search-count" aria-live="polite">{$lang.total} <span>{$total_count}</span> {$lang.bjg}</div>
+  </div>
+
+  <!-- 熱門搜尋建議（可選） -->
+  <!--{if $popular_keywords|@count > 0}-->
+  <div class="search-suggestions" aria-label="{$lang.rmss}">
+    <!--{foreach from=$popular_keywords_s item=kw}-->
+      <a href="search.php?keywords={$kw.keyword}" class="chip">{$kw.keyword}</a>
+      <!--{/foreach}-->
+  </div>
+  <!--{/if}-->
+
+  <!-- 手機：切換「下拉收合」篩選盒（不是抽屜） -->
+  <div class="filter-toggle-mobile">
+    <button type="button" class="btn"
+            onclick="toggleFiltersCollapse()"
+            aria-controls="filtersCollapse" aria-expanded="false">
+      {$lang.xssx} ▾
+    </button>
+  </div>
+</div>
+
+<style>
+/* ====== 頂部搜尋列專用樣式（與 search.css 一致風格） ====== */
+.search-header{ background:#fff; border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.05); padding:12px; margin-bottom:12px; }
+.search-bar-container{ display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; }
+.search-count{ font-size:13px; color:#7b5b4b; }
+.filter-toggle-mobile{ display:none; margin-top:6px; }
+
+/* 搜尋表單 */
+.search-bar{ display:flex; align-items:center; border:1px solid #efd9cf; border-radius:14px; overflow:hidden; flex:1; min-width:260px; background:#fff; }
+.search-bar input[type="text"]{ flex:1; padding:8px 12px; border:0; outline:none; font-size:14px; min-width:120px; }
+.search-bar select{ height:100%; padding:0 10px; border:0; outline:none; font-size:14px; background:#fff; border-left:1px solid #efd9cf; }
+
+/* 按鈕 */
+.btn{ border:1px solid #e5e7eb; background:#fff; color:#5a2e1f; border-radius:10px; padding:8px 10px; cursor:pointer; font-size:14px; }
+.btn:hover{ background:#fff6f0;color: #5a2e1f; }
+.btn-primary{ background:#c88b6e; color:#fff; border:0; border-radius:10px; padding:8px 14px; font-size:14px; cursor:pointer; }
+.btn-primary:hover{ background:#a86f52; }
+
+/* 清除鍵：與輸入框並列時的分隔線 */
+#btnClearKeywords{ border:0; border-left:1px solid #efd9cf; border-radius:0; height:100%; background:#fff; }
+#btnClearKeywords:hover{ background:#fff6f0; }
+
+/* 熱門搜尋建議：水平滑動 chips */
+.search-suggestions{ margin-top:8px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+.search-suggestions::-webkit-scrollbar{ display:none; }
+.chip{ display:inline-block; padding:4px 10px; border:1px solid #e5e7eb; border-radius:999px; font-size:12px; color:#5a2e1f; text-decoration:none; background:#fff; white-space:nowrap; }
+.chip:focus {
+    outline: 2px solid #c88b6e;
+    outline-offset:-2px !important;
+}
+.chip:hover{ background:#fff3ec; border-color:#efd9cf; }
+
+/* RWD：手機顯示切換鍵 */
+@media (max-width: 767px){ 
+.filter-toggle-mobile{ display:block; }
+
+.search-bar-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap:0px;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+}
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #efd9cf;
+    border-radius: 14px;
+    overflow: hidden;
+    flex: 1;
+    min-width: 260px;
+    background: #fff;
+} 
+.btn-primary {
+    background: #c88b6e;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.search-bar input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+    min-width: 120px;
+}
+.search-bar {
+    padding: 8px 0px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    justify-content: center;
+}
+}
+</style>
+
+<script>
+// 清除關鍵字
+(function(){
+  var clearBtn = document.getElementById('btnClearKeywords');
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      var input = document.querySelector('.search-bar input[name="keywords"]');
+      if(input){ input.value=''; input.focus(); }
+    });
+  }
+})();
+
+// 類型選擇：同步右側分頁（若存在）與隱藏欄位
+(function(){
+  var typeSel = document.getElementById('searchType');
+  if(!typeSel) return;
+  typeSel.addEventListener('change', function(){
+    // 更新 filters 的隱藏欄位（若存在）
+    var tabField = document.getElementById('activeTabField');
+    if(tabField) tabField.value = this.value;
+    // 有 switchTab() 就同步切換，否則交由表單提交處理
+    if(typeof window.switchTab === 'function'){
+      window.switchTab(this.value);
+    }
+  });
+})();
+</script>

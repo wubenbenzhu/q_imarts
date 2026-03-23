@@ -1,0 +1,153 @@
+ <!-- 右側產品s--> 
+    
+    <!-- 个人信息 + 安全設定 -->
+    <div class="setting-block profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="profile-tagline">{$wbtxm}</div>
+          <h2 class="user-title profile-title"><span class="profile-title-text">{$lang.profile}</span></h2>
+        </div>
+      </div>
+
+      <div class="profile-card-body">
+        <!-- 左：個人資料表單 -->
+        <div class="profile-column">
+          <form name="formEdit" action="user.php" method="post" enctype="multipart/form-data" onSubmit="return userEdit()">
+            <div class="profile-section-title">個人資料</div>
+
+            <div class="form-group">
+              <label class="form-label">{$csrq}</label>
+              <div class="profile-inline-dates">
+                {html_select_dates field_order=YMD prefix=birthday start_year=-60 end_year=+1 display_days=true month_format=%m day_value_format=%02d time=$profile.birthday}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{$xmzw}</label>
+              <input class="form-input" type="text" name="ChineseName" value="{$profile.ChineseName}">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{$xbbb}</label>
+              <div class="profile-radio-group">
+                <label><input type="radio" name="sex" value="0" {if $profile.sex==0}checked="checked"{/if} /> {$lang.secrecy}</label>
+                <label><input type="radio" name="sex" value="1" {if $profile.sex==1}checked="checked"{/if} /> {$lang.male}</label>
+                <label><input type="radio" name="sex" value="2" {if $profile.sex==2}checked="checked"{/if} /> {$lang.female}</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{$lang.email}</label>
+              <input class="form-input" name="email" type="text" value="{$profile.email}" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">手機號碼（如要改號碼請跟客服聯絡）</label>
+              <div class="form-static">
+                {if $profile_mobile_phone}
+                  {if $profile_areaid}{$profile_areaid|escape} {/if}{$profile_mobile_phone|escape}
+                {else}
+                  未設定（請到「我的尺碼」填寫）
+                {/if}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{$tjrrr}（如有）</label>
+              <!--{if $parent}--><div class="form-static">{$parent}</div><!--{else}-->
+              <input class="form-input" type="text" name="parent_name">
+              <div class="form-hint">{$tyhmb}</div><!--{/if}-->
+            </div>
+
+            {foreach from=$extend_info_list item=field}
+            <div class="form-group">
+              <label class="form-label"><!--{if $field.id eq 8}-->{$lang.sjgjh}<!--{else}-->{$lang.sjhmm}<!--{/if}--></label>
+              <input name="extend_field{$field.id}" type="text" class="form-input" value="{$field.content}"/>
+              <!-- {if $field.is_need} --><span class="form-required">*</span><!-- {/if} -->
+            </div>
+            {/foreach}
+
+            <div class="profile-actions">
+              <input name="act" type="hidden" value="act_edit_profile" />
+              <button type="submit" class="save-btn primary-btn">{$qrxg}</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 右：修改密碼 -->
+        <div class="profile-column profile-column-right">
+          <form name="formPassword" action="user.php" method="post" onSubmit="return editPassword()" >
+            <div class="profile-section-title">{$xgmm}</div>
+
+            <div class="form-group">
+              <label class="form-label">{$lang.old_password}</label>
+              <input name="old_password" type="password" class="form-input" autocomplete="current-password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">{$lang.new_password}</label>
+              <input name="new_password" type="password" class="form-input" autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">{$lang.confirm_password}</label>
+              <input name="comfirm_password" type="password" class="form-input" autocomplete="new-password" />
+            </div>
+
+            <div class="profile-actions align-right">
+              <input name="act" type="hidden" value="act_edit_password" />
+              <button type="submit" class="save-btn secondary-btn">{$lang.confirm_edit}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 通知偏好 -->
+    <div class="setting-block"> 
+      <!--產品標題 s-->
+      <div class="hot_product_title">
+        <h2 class="user-title" style="text-align:left;"><span class="">{$tzphh}</span></h2>
+      </div>
+      <!--產品標題e-->
+      
+      <form id="notificationForm" action="user.php" method="post">
+        <div class="form-group" style="display:none">
+          <label class="form-label">電子郵件通知</label>
+          <div class="form-checkbox">
+            <input type="checkbox" id="emailNotification" checked="">
+            <label for="emailNotification">接收訂單更新通知</label>
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="promotionEmail" checked="">
+            <label for="promotionEmail">接收促銷資訊</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">{$jxtzz}</label>
+          <div class="form-checkbox">
+            <input type="checkbox" id="smsNotification" name="js_message" {if $jsmessage}checked="checked"{/if}>
+			<input name="act" type="hidden" value="act_edit_message" />
+            <label for="smsNotification">{$jszytx}</label>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button type="submit" class="save-btn">{$zcbg}</button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- 第三方帳號綁定 -->
+    <div class="setting-block" style="display:none">
+      <h2>第三方帳號綁定</h2>
+      <div class="third-party-bindings">
+        <div class="binding-item"> <img src="https://via.placeholder.com/32" alt="微信" class="binding-icon">
+          <div>微信帳號：<strong>wechat_123</strong></div>
+          <a href="#" class="binding-action" onclick="unbindAccount('wechat')">解除綁定</a> </div>
+        <div class="binding-item"> <img src="https://via.placeholder.com/32" alt="Facebook" class="binding-icon">
+          <div>Facebook帳號：<strong>fb_user</strong></div>
+          <a href="#" class="binding-action" onclick="unbindAccount('facebook')">解除綁定</a> </div>
+      </div>
+      <div class="action-buttons">
+        <button type="button" class="save-btn" onclick="openBindingModal()">綁定新帳號</button>
+      </div>
+    </div>
+    <!--右側產品e--> 

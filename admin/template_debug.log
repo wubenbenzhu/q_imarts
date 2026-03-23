@@ -1,0 +1,1006 @@
+// Debug: 2025-07-30 11:58:03
+<?php echo $this->fetch('pageheader.htm'); ?>
+<div class="list-div">
+  <div style="background:#FFF; padding: 20px 50px; margin: 2px;">
+    <table align="center" width="400">
+      <tr>
+        <td width="50" valign="top">
+          <?php if ($this->_var['msg_type'] == 0): ?>
+          <img src="images/information.gif" width="32" height="32" border="0" alt="information" />
+          <?php elseif ($this->_var['msg_type'] == 1): ?>
+          <img src="images/warning.gif" width="32" height="32" border="0" alt="warning" />
+          <?php else: ?>
+          <img src="images/confirm.gif" width="32" height="32" border="0" alt="confirm" />
+          <?php endif; ?>
+        </td>
+        <td style="font-size: 14px; font-weight: bold"><?php echo $this->_var['msg_detail']; ?></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td id="redirectionMsg">
+          <?php if ($this->_var['auto_redirect']): ?><?php echo $this->_var['lang']['auto_redirection']; ?><?php endif; ?>
+        </td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>
+          <ul style="margin:0; padding:0 10px" class="msg-link">
+            <?php $_from = $this->_var['links']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('', 'link');if (count($_from)):
+    foreach ($_from AS $this->_var['link']):
+?>
+            <li><a href="<?php echo $this->_var['link']['href']; ?>" <?php if ($this->_var['link']['target']): ?>target="<?php echo $this->_var['link']['target']; ?>"<?php endif; ?>><?php echo $this->_var['link']['text']; ?></a></li>
+            <?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+          </ul>
+
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+<?php if ($this->_var['auto_redirect']): ?>
+<script language="JavaScript">
+<!--
+var seconds = 3;
+var defaultUrl = "<?php echo $this->_var['default_url']; ?>";
+
+
+onload = function()
+{
+  if (defaultUrl == 'javascript:history.go(-1)' && window.history.length == 0)
+  {
+    document.getElementById('redirectionMsg').innerHTML = '';
+    return;
+  }
+
+  window.setInterval(redirection, 1000);
+}
+function redirection()
+{
+  if (seconds <= 0)
+  {
+    window.clearInterval();
+    return;
+  }
+
+  seconds --;
+  document.getElementById('spanSeconds').innerHTML = seconds;
+
+  if (seconds == 0)
+  {
+    window.clearInterval();
+    location.href = defaultUrl;
+  }
+}
+//-->
+</script>
+
+<?php endif; ?>
+<?php echo $this->fetch('pagefooter.htm'); ?>
+
+// Debug: 2025-07-30 11:58:03
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title><?php echo $this->_var['lang']['cp_home']; ?><?php if ($this->_var['ur_here']): ?> - <?php echo $this->_var['ur_here']; ?> <?php endif; ?></title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="styles/general.css" rel="stylesheet" type="text/css" />
+<link href="styles/main.css" rel="stylesheet" type="text/css" />
+<?php echo $this->smarty_insert_scripts(array('files'=>'transport.js,common.js')); ?>
+<script language="JavaScript">
+<!--
+// 这里把JS用到的所有语言都赋值到这里
+<?php $_from = $this->_var['lang']['js_languages']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('key', 'item');if (count($_from)):
+    foreach ($_from AS $this->_var['key'] => $this->_var['item']):
+?>
+var <?php echo $this->_var['key']; ?> = "<?php echo $this->_var['item']; ?>";
+<?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+//-->
+</script>
+</head>
+<body>
+
+<h1>
+ <?php if ($this->_var['user']['areaid'] == 0): ?>
+<?php if ($this->_var['action_link']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link']['href']; ?>"><?php echo $this->_var['action_link']['text']; ?></a></span>
+<?php endif; ?>
+<?php if ($this->_var['action_link2']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link2']['href']; ?>"><?php echo $this->_var['action_link2']['text']; ?></a>&nbsp;&nbsp;</span>
+
+<?php endif; ?>
+<?php if ($this->_var['action_link3']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link3']['href']; ?>"><?php echo $this->_var['action_link3']['text']; ?></a>&nbsp;&nbsp;</span>
+
+<?php endif; ?>
+<?php if ($this->_var['action_link4']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link4']['href']; ?>"><?php echo $this->_var['action_link4']['text']; ?></a>&nbsp;&nbsp;</span>
+
+<?php endif; ?>
+<span class="action-span1"><a href="index.php?act=main"><?php echo $this->_var['lang']['cp_home']; ?></a> </span><?php endif; ?><span id="search_id" class="action-span1"><?php if ($this->_var['ur_here']): ?>  <?php if ($this->_var['user']['areaid'] == 0): ?>-<?php endif; ?>
+<?php if ($this->_var['user1']['areaid'] > 0): ?><?php echo $this->_var['user1']['areaname']; ?>-<?php endif; ?> <?php echo $this->_var['ur_here']; ?> <?php endif; ?></span>
+<div style="clear:both"></div>
+
+
+</h1>
+
+
+// Debug: 2025-07-30 11:58:03
+<div id="footer">
+<?php echo $this->_var['query_info']; ?><?php echo $this->_var['gzip_enabled']; ?><?php echo $this->_var['memory_info']; ?><br />
+<?php echo $this->_var['lang']['copyright']; ?>
+</div>
+<?php echo $this->smarty_insert_scripts(array('files'=>'../js/utils.js')); ?>
+<!-- 新订单提示信息 -->
+<div id="popMsg">
+  <table cellspacing="0" cellpadding="0" width="100%" bgcolor="#cfdef4" border="0">
+  <tr>
+    <td style="color: #0f2c8c" width="30" height="24"></td>
+    <td style="font-weight: normal; color: #1f336b; padding-top: 4px;padding-left: 4px" valign="center" width="100%"> <?php echo $this->_var['lang']['order_notify']; ?></td>
+    <td style="padding-top: 2px;padding-right:2px" valign="center" align="right" width="19"><span title="关闭" style="cursor: hand;cursor:pointer;color:red;font-size:12px;font-weight:bold;margin-right:4px;" onclick="Message.close()" >×</span><!-- <img title=关闭 style="cursor: hand" onclick=closediv() hspace=3 src="msgclose.jpg"> --></td>
+  </tr>
+  <tr>
+    <td style="padding-right: 1px; padding-bottom: 1px" colspan="3" height="70">
+    <div id="popMsgContent">
+      <p><?php echo $this->_var['lang']['new_order_1']; ?><strong style="color:#ff0000" id="spanNewOrder">1</strong><?php echo $this->_var['lang']['new_order_2']; ?>
+      <strong style="color:#ff0000" id="spanNewPaid">0</strong><?php echo $this->_var['lang']['new_order_3']; ?></p>
+      <p align="center" style="word-break:break-all"><a href="order.php?act=list"><span style="color:#ff0000"><?php echo $this->_var['lang']['new_order_link']; ?></span></a></p>
+    </div>
+    </td>
+  </tr>
+  </table>
+</div>
+
+<!--
+<embed src="images/online.wav" width="0" height="0" autostart="false" name="msgBeep" id="msgBeep" enablejavascript="true"/>
+-->
+<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://active.macromedia.com/flash2/cabs/swflash.cab#version=4,0,0,0" id="msgBeep" width="1" height="1">
+  <param name="movie" value="images/online.swf">
+  <param name="quality" value="high">
+  <embed src="images/online.swf" name="msgBeep" id="msgBeep" quality="high" width="0" height="0" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?p1_prod_version=shockwaveflash">
+  </embed>
+</object>
+
+<script language="JavaScript">
+document.onmousemove=function(e)
+{
+  var obj = Utils.srcElement(e);
+  if (typeof(obj.onclick) == 'function' && obj.onclick.toString().indexOf('listTable.edit') != -1)
+  {
+    obj.title = '<?php echo $this->_var['lang']['span_edit_help']; ?>';
+    obj.style.cssText = 'background: #278296;';
+    obj.onmouseout = function(e)
+    {
+      this.style.cssText = '';
+    }
+  }
+  else if (typeof(obj.href) != 'undefined' && obj.href.indexOf('listTable.sort') != -1)
+  {
+    obj.title = '<?php echo $this->_var['lang']['href_sort_help']; ?>';
+  }
+}
+<!--
+
+
+
+var MyTodolist;
+function showTodoList(adminid)
+{
+  if(!MyTodolist)
+  {
+    var global = $import("../js/global.js","js");
+    global.onload = global.onreadystatechange= function()
+    {
+      if(this.readyState && this.readyState=="loading")return;
+      var md5 = $import("js/md5.js","js");
+      md5.onload = md5.onreadystatechange= function()
+      {
+        if(this.readyState && this.readyState=="loading")return;
+        var todolist = $import("js/todolist.js","js");
+        todolist.onload = todolist.onreadystatechange = function()
+        {
+          if(this.readyState && this.readyState=="loading")return;
+          MyTodolist = new Todolist();
+          MyTodolist.show();
+        }
+      }
+    }
+  }
+  else
+  {
+    if(MyTodolist.visibility)
+    {
+      MyTodolist.hide();
+    }
+    else
+    {
+      MyTodolist.show();
+    }
+  }
+}
+
+if (Browser.isIE)
+{
+  onscroll = function()
+  {
+    //document.getElementById('calculator').style.top = document.body.scrollTop;
+    document.getElementById('popMsg').style.top = (document.body.scrollTop + document.body.clientHeight - document.getElementById('popMsg').offsetHeight) + "px";
+  }
+}
+
+if (document.getElementById("listDiv"))
+{
+  document.getElementById("listDiv").onmouseover = function(e)
+  {
+    obj = Utils.srcElement(e);
+
+    if (obj)
+    {
+      if (obj.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode;
+      else if (obj.parentNode.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode.parentNode;
+      else return;
+
+      for (i = 0; i < row.cells.length; i++)
+      {
+        if (row.cells[i].tagName != "TH") row.cells[i].style.backgroundColor = '#F4FAFB';
+      }
+    }
+
+  }
+
+  document.getElementById("listDiv").onmouseout = function(e)
+  {
+    obj = Utils.srcElement(e);
+
+    if (obj)
+    {
+      if (obj.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode;
+      else if (obj.parentNode.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode.parentNode;
+      else return;
+
+      for (i = 0; i < row.cells.length; i++)
+      {
+          if (row.cells[i].tagName != "TH") row.cells[i].style.backgroundColor = '#FFF';
+      }
+    }
+  }
+
+  document.getElementById("listDiv").onclick = function(e)
+  {
+	  
+    var obj = Utils.srcElement(e);
+
+    if (obj.tagName == "INPUT" && obj.type == "checkbox")
+    {
+      if (!document.forms['listForm'])
+      {
+        return;
+      }
+      var nodes = document.forms['listForm'].elements;
+      var checked = false;
+
+      for (i = 0; i < nodes.length; i++)
+      {
+        if (nodes[i].checked)
+        {
+           checked = true;
+           break;
+         }
+      }
+
+      if(document.getElementById("btnSubmit"))
+      {
+        document.getElementById("btnSubmit").disabled = !checked;
+      }
+      for (i = 1; i <= 10; i++)
+      {
+        if (document.getElementById("btnSubmit" + i))
+        {
+          document.getElementById("btnSubmit" + i).disabled = !checked;
+        }
+      }
+    }
+  }
+
+}
+
+//-->
+</script>
+</body>
+</html>
+
+// Debug: 2025-07-30 11:58:07
+<?php if ($this->_var['full_page']): ?>
+<?php echo $this->fetch('pageheader.htm'); ?>
+<?php echo $this->smarty_insert_scripts(array('files'=>'../js/utils.js,listtable.js')); ?>
+<!-- 订单搜索 -->
+<?php if ($this->_var['user1']['areaid'] == 0): ?>
+<div class="form-div">
+  <form action="javascript:searchOrder()" name="searchForm">
+    <img src="images/icon_search.gif" width="26" height="22" border="0" alt="SEARCH" />
+    <?php echo $this->_var['lang']['order_sn']; ?><input name="order_sn" type="text" id="order_sn" size="15">
+    <?php echo htmlspecialchars($this->_var['lang']['consignee']); ?><input name="consignee" type="text" id="consignee" size="15">
+    電話：<input name="o_tel" type="text" id="o_tel" size="15">
+    <?php echo $this->_var['lang']['all_status']; ?>
+    <select name="status" id="status">
+      <option value="-1"><?php echo $this->_var['lang']['select_please']; ?></option>
+      <?php echo $this->html_options(array('options'=>$this->_var['status_list'])); ?>
+    </select>
+ 來源
+    <select name="referer" id="referer">
+    	<option value="-1">所有</option>
+        <option value="4">icmarts</option>
+        <option value="9">BraCodes</option>
+		<option value="7">MyBraCode</option>
+    	
+    </select> 
+        所在店铺
+    <select name="alist" id="alist">
+    <option value="-1">所有</option>
+    <option value="0">總庫存</option>
+    <?php $_from = $this->_var['alists']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('', 'areass');if (count($_from)):
+    foreach ($_from AS $this->_var['areass']):
+?>
+    		
+        	<?php if ($this->_var['areass']['areaid']): ?>
+        	<option value="<?php echo $this->_var['areass']['areaid']; ?>"><?php echo $this->_var['areass']['areaname']; ?></option>
+            <?php endif; ?>
+        <?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+    </select>
+    
+    <input type="submit" value="<?php echo $this->_var['lang']['button_search']; ?>" class="button" />
+    <a href="order.php?act=list&composite_status=<?php echo $this->_var['os_unconfirmed']; ?>"><?php echo $this->_var['lang']['cs'][$this->_var['os_unconfirmed']]; ?></a>
+    <a href="order.php?act=list&composite_status=<?php echo $this->_var['cs_await_pay']; ?>"><?php echo $this->_var['lang']['cs'][$this->_var['cs_await_pay']]; ?></a>
+    <a href="order.php?act=list&composite_status=<?php echo $this->_var['cs_await_ship']; ?>"><?php echo $this->_var['lang']['cs'][$this->_var['cs_await_ship']]; ?></a>
+
+  </form>
+</div>
+<?php endif; ?>
+<!-- 订单列表 -->
+<form method="post" action="order.php?act=operate" name="listForm" onsubmit="return check()">
+  <div class="list-div" id="listDiv">
+<?php endif; ?>
+
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>
+      <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" /><a href="javascript:listTable.sort('order_sn', 'DESC'); "><?php echo $this->_var['lang']['order_sn']; ?></a><?php echo $this->_var['sort_order_sn']; ?>
+    </th>
+    <th><a href="javascript:listTable.sort('add_time', 'DESC'); "><?php echo $this->_var['lang']['order_time']; ?></a><?php echo $this->_var['sort_order_time']; ?></th>
+    <th><a href="javascript:listTable.sort('consignee', 'DESC'); "><?php echo $this->_var['lang']['consignee']; ?></a><?php echo $this->_var['sort_consignee']; ?></th>
+    <th>備註</th>
+    <th><a href="javascript:listTable.sort('total_fee', 'DESC'); "><?php echo $this->_var['lang']['total_fee']; ?></a><?php echo $this->_var['sort_total_fee']; ?></th>
+    <th><a href="javascript:listTable.sort('order_amount', 'DESC'); "><?php echo $this->_var['lang']['order_amount']; ?></a><?php echo $this->_var['sort_order_amount']; ?></th>
+    <th>來源</th>
+    <th>所在店铺</th>
+    <th><?php echo $this->_var['lang']['all_status']; ?></th>
+    <th><?php echo $this->_var['lang']['handler']; ?></th>
+  <tr>
+  <?php $_from = $this->_var['order_list']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('okey', 'order');if (count($_from)):
+    foreach ($_from AS $this->_var['okey'] => $this->_var['order']):
+?>
+  <tr>
+    <td valign="top" nowrap="nowrap">
+    <input type="checkbox" name="checkboxes" value="<?php echo $this->_var['order']['order_sn']; ?>" />
+    <a href="order.php?act=info&order_id=<?php echo $this->_var['order']['order_id']; ?>" id="order_<?php echo $this->_var['okey']; ?>">
+    <?php if ($this->_var['order']['order_status'] < 2 && $this->_var['order']['areaid'] == 0): ?><span style="color:red"><?php echo $this->_var['order']['order_sn']; ?></span><?php else: ?><?php echo $this->_var['order']['order_sn']; ?><?php endif; ?><?php if ($this->_var['order']['extension_code'] == "group_buy"): ?><br />
+    <div align="center"><?php echo $this->_var['lang']['group_buy']; ?></div><?php elseif ($this->_var['order']['extension_code'] == "exchange_goods"): ?><br /><div align="center"><?php echo $this->_var['lang']['exchange_goods']; ?></div><?php endif; ?></a>
+    <br/><?php echo $this->_var['order']['shipping_name']; ?>
+    <br/><?php echo $this->_var['order']['pay_name']; ?>
+    </td>
+    <td><?php echo htmlspecialchars($this->_var['order']['buyer']); ?><br /><?php echo $this->_var['order']['short_order_time']; ?></td>
+    <td align="left" valign="top"><a href="mailto:<?php echo $this->_var['order']['email']; ?>"> <?php echo htmlspecialchars($this->_var['order']['consignee']); ?></a><?php if ($this->_var['order']['tel']): ?> [TEL: <?php echo htmlspecialchars($this->_var['order']['tel']); ?>]<?php endif; ?> <br /><?php if ($this->_var['order']['address']): ?><?php echo htmlspecialchars($this->_var['order']['address']); ?><br/><?php endif; ?><?php if ($this->_var['order']['sf_code']): ?>取貨站點：<?php echo $this->_var['order']['sf_code']; ?> <?php echo $this->_var['order']['sf_address']; ?><?php endif; ?>
+    <?php if ($this->_var['order']['madian_one']): ?><?php if ($this->_var['order']['sf_ebuy'] == 666): ?>EBUY<?php else: ?>樂淘<?php endif; ?>澳門站點：<?php echo $this->_var['order']['madian_one']; ?><?php if ($this->_var['order']['madian_tow']): ?><br/>內地站點：<?php echo $this->_var['order']['madian_tow']; ?>,電話：<?php echo $this->_var['order']['madian_tel']; ?><?php endif; ?><?php endif; ?>
+    </td>
+   	<td><span id="action_content_<?php echo $this->_var['order']['order_id']; ?>"><?php echo $this->_var['order']['action']; ?></span>
+   	<textarea name="action_note_<?php echo $this->_var['order']['order_id']; ?>" id="action_note_<?php echo $this->_var['order']['order_id']; ?>" cols="30" rows="2" style="display:none" ></textarea>
+   	<button id="bz_<?php echo $this->_var['order']['order_id']; ?>" onClick="tjbz(<?php echo $this->_var['order']['order_id']; ?>)">添加備註</button>
+   	<button id="tj_<?php echo $this->_var['order']['order_id']; ?>" onClick="tj(<?php echo $this->_var['order']['order_id']; ?>)" style="display:none">確定</button>
+   	</td>
+    <td align="right" valign="top" nowrap="nowrap"><?php if ($this->_var['order']['dl_pd'] == 1): ?><?php echo $this->_var['order']['total_dl']; ?>+<?php echo $this->_var['order']['total_fdl']; ?><?php else: ?><?php echo $this->_var['order']['formated_total_fee']; ?><?php endif; ?></td>
+    <td align="right" valign="top" nowrap="nowrap"><?php if ($this->_var['order']['dl_pd'] == 1): ?><?php echo $this->_var['order']['dl_surplus_no']; ?>+<?php echo $this->_var['order']['fdl_surplus_no']; ?><?php else: ?><?php echo $this->_var['order']['formated_order_amount']; ?><?php endif; ?></td>
+    <td align="right" valign="top" nowrap="nowrap"><?php echo $this->_var['order']['referer']; ?></td>
+    <td align="right" valign="top" nowrap="nowrap"><?php echo $this->_var['order']['areaname']; ?><?php if ($this->_var['order']['shipping_id'] == 2): ?>(上門取貨)<?php endif; ?></td>
+    <td align="center" valign="top" nowrap="nowrap"><?php echo $this->_var['lang']['os'][$this->_var['order']['order_status']]; ?>,<?php echo $this->_var['lang']['ps'][$this->_var['order']['pay_status']]; ?>,<?php echo $this->_var['lang']['ss'][$this->_var['order']['shipping_status']]; ?></td>
+    <td align="center" valign="top"  nowrap="nowrap">
+     <a href="order.php?act=info&order_id=<?php echo $this->_var['order']['order_id']; ?>"><?php echo $this->_var['lang']['detail']; ?></a>
+     <?php if ($this->_var['order']['can_remove']): ?>
+     <?php if ($this->_var['user1']['areaid'] == 0): ?><br /><a href="javascript:;" onclick="listTable.remove(<?php echo $this->_var['order']['order_id']; ?>, remove_confirm, 'remove_order')" style="display:none"><?php echo $this->_var['lang']['remove']; ?></a>
+     <?php endif; ?><?php endif; ?>
+    </td>
+  </tr>
+  <?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+</table>
+
+<!-- 分页 -->
+<table id="page-table" cellspacing="0">
+  <tr>
+    <td align="right" nowrap="true">
+    <?php echo $this->fetch('page.htm'); ?>
+    </td>
+  </tr>
+</table>
+
+<?php if ($this->_var['full_page']): ?>
+  </div>
+ <?php if ($this->_var['user1']['areaid'] == 0): ?>
+  <div>
+    <input name="confirm" type="submit" id="btnSubmit" value="<?php echo $this->_var['lang']['op_confirm']; ?>" class="button" disabled="true" onclick="this.form.target = '_self'" />
+    <input name="invalid" type="submit" id="btnSubmit1" value="<?php echo $this->_var['lang']['op_invalid']; ?>" class="button" disabled="true" onclick="this.form.target = '_self'" />
+    <input name="cancel" type="submit" id="btnSubmit2" value="<?php echo $this->_var['lang']['op_cancel']; ?>" class="button" disabled="true" onclick="this.form.target = '_self'" />
+    <input name="remove" type="submit" id="btnSubmit3" value="<?php echo $this->_var['lang']['remove']; ?>" class="button" disabled="true" onclick="this.form.target = '_self'" />
+    <input name="print" type="submit" id="btnSubmit4" value="<?php echo $this->_var['lang']['print_order']; ?>" class="button" disabled="true" onclick="this.form.target = '_blank'" />
+    
+    <select name="rate_id" id="rate_id" onchange="chang_rate()">
+    	<option value="0"><?php echo $this->_var['lang']['select_please']; ?></option>
+        <?php $_from = $this->_var['rlists']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('', 'rate');if (count($_from)):
+    foreach ($_from AS $this->_var['rate']):
+?>
+        	<option value="<?php echo $this->_var['rate']['area_exchange_rate_id']; ?>"><?php echo $this->_var['rate']['area_name']; ?></option>
+        <?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+        </select>
+    <span id="arealist"><select name="area_id" id="alist_c">
+   <option value="0"><?php echo $this->_var['lang']['select_please']; ?></option>
+    </select>
+    </span>
+    <input name="change_area" type="submit" id="btnSubmit5" value="訂單指派店鋪" class="button" disabled="true"> 
+    <input name="batch" type="hidden" value="1" />
+    <input name="order_id" type="hidden" value="" />
+  </div>
+  <?php endif; ?>
+</form>
+<script language="JavaScript">
+listTable.recordCount = <?php echo $this->_var['record_count']; ?>;
+listTable.pageCount = <?php echo $this->_var['page_count']; ?>;
+
+<?php $_from = $this->_var['filter']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('key', 'item');if (count($_from)):
+    foreach ($_from AS $this->_var['key'] => $this->_var['item']):
+?>
+listTable.filter.<?php echo $this->_var['key']; ?> = '<?php echo $this->_var['item']; ?>';
+<?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+
+
+    onload = function()
+    {
+        // 开始检查订单
+        startCheckOrder();
+    }
+    
+    
+    function tjbz(order_id)
+    {
+    	
+    	document.getElementById('action_note_'+order_id).style.display = '';
+    	document.getElementById('tj_'+order_id).style.display = '';
+    	document.getElementById('bz_'+order_id).style.display = 'none';
+    	
+    }
+	
+    function tj(order_id)
+    {
+    	document.getElementById('action_note_'+order_id).style.display = 'none';
+    	document.getElementById('tj_'+order_id).style.display = 'none';
+    	document.getElementById('bz_'+order_id).style.display = '';
+    	var action_note = document.getElementById('action_note_'+order_id).value;
+    	if(action_note!='')
+    		{
+    			Ajax.call('order.php?is_ajax=1&act=get_bz&action_note='+action_note, "order_id=" + order_id, response_bz, "GET", "JSON");
+    			var c= document.getElementById('action_content_'+order_id).innerHTML ;
+    			c = c+action_note+'<br>';
+    			document.getElementById('action_content_'+order_id).innerHTML = c;
+    		}
+    	
+    }
+    function response_bz(result)
+    {
+    	
+    }
+    /**
+     * 搜索订单
+     */
+    function searchOrder()
+    {
+        listTable.filter['order_sn'] = Utils.trim(document.forms['searchForm'].elements['order_sn'].value);
+        listTable.filter['consignee'] = Utils.trim(document.forms['searchForm'].elements['consignee'].value);
+		listTable.filter['o_tel'] = Utils.trim(document.forms['searchForm'].elements['o_tel'].value);
+        listTable.filter['composite_status'] = document.forms['searchForm'].elements['status'].value;
+        listTable.filter['composite_alist'] = document.forms['searchForm'].elements['alist'].value;
+		listTable.filter['referer'] = document.forms['searchForm'].elements['referer'].value;
+        listTable.filter['page'] = 1;
+        listTable.loadList();
+    }
+
+    function check()
+    {
+      var snArray = new Array();
+	  var src=document.activeElement; 
+      var eles = document.forms['listForm'].elements;
+      for (var i=0; i<eles.length; i++)
+      {
+        if (eles[i].tagName == 'INPUT' && eles[i].type == 'checkbox' && eles[i].checked && eles[i].value != 'on')
+        {
+          snArray.push(eles[i].value);
+        }
+      } 
+	  if(src.name=='change_area')  
+	   {  
+		 if(eles['area_id'].value == 0)
+		 {
+			 alert('請選擇指派店鋪');
+			 return false;
+		 }
+		 else
+		 {
+			 var idlist = '';
+			  var ids = document.getElementsByName('checkboxes');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            if(ids[i].checked == true)
+						{
+							idlist += ','+ids[i].value;
+						}
+	    	    }  
+			 var callback = function(res)
+			 {
+			  if (res.error > 0)
+			  {
+				alert(res.message);
+			  }
+			  else
+			  {
+				  alert(res.content.order_sn+'的訂單中已配貨不能指派店鋪');
+				  return true;
+			  }
+			 }
+			 Ajax.call('order.php?is_ajax=1&act=chek_area', "area=" + idlist, callback, "GET", "JSON");
+		 }
+	   }  
+	  
+      if (snArray.length == 0)
+      {
+        return false;
+      }
+      else
+      {
+        eles['order_id'].value = snArray.toString();
+        return true;
+      }
+    }
+    /**
+     * 显示订单商品及缩图
+     */
+    var show_goods_layer = 'order_goods_layer';
+    var goods_hash_table = new Object;
+    var timer = new Object;
+
+    /**
+     * 绑定订单号事件
+     *
+     * @return void
+     */
+    function bind_order_event()
+    {
+        var order_seq = 0;
+        while(true)
+        {
+            var order_sn = Utils.$('order_'+order_seq);
+            if (order_sn)
+            {
+                order_sn.onmouseover = function(e)
+                {
+                    try
+                    {
+                        window.clearTimeout(timer);
+                    }
+                    catch(e)
+                    {
+                    }
+                    var order_id = Utils.request(this.href, 'order_id');
+                    show_order_goods(e, order_id, show_goods_layer);
+                }
+                order_sn.onmouseout = function(e)
+                {
+                    hide_order_goods(show_goods_layer)
+                }
+                order_seq++;
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
+    listTable.listCallback = function(result, txt) 
+    {
+        if (result.error > 0) 
+        {
+            alert(result.message);
+        }
+        else 
+        {
+            try 
+            {
+                document.getElementById('listDiv').innerHTML = result.content;
+                bind_order_event();
+                if (typeof result.filter == "object") 
+                {
+                    listTable.filter = result.filter;
+                }
+                listTable.pageCount = result.page_count;
+            }
+            catch(e)
+            {
+                alert(e.message);
+            }
+        }
+    }
+    /**
+     * 浏览器兼容式绑定Onload事件
+     *
+     */
+    if (Browser.isIE)
+    {
+        window.attachEvent("onload", bind_order_event);
+    }
+    else
+    {
+        window.addEventListener("load", bind_order_event, false);
+    }
+
+    /**
+     * 建立订单商品显示层
+     *
+     * @return void
+     */
+    function create_goods_layer(id)
+    {
+        if (!Utils.$(id))
+        {
+            var n_div = document.createElement('DIV');
+            n_div.id = id;
+            n_div.className = 'order-goods';
+            document.body.appendChild(n_div);
+            Utils.$(id).onmouseover = function()
+            {
+                window.clearTimeout(window.timer);
+            }
+            Utils.$(id).onmouseout = function()
+            {
+                hide_order_goods(id);
+            }
+        }
+        else
+        {
+            Utils.$(id).style.display = '';
+        }
+    }
+
+    /**
+     * 显示订单商品数据
+     *
+     * @return void
+     */
+    function show_order_goods(e, order_id, layer_id)
+    {
+        create_goods_layer(layer_id);
+        $layer_id = Utils.$(layer_id);
+        $layer_id.style.top = (Utils.y(e) + 12) + 'px';
+        $layer_id.style.left = (Utils.x(e) + 12) + 'px';
+        if (typeof(goods_hash_table[order_id]) == 'object')
+        {
+            response_goods_info(goods_hash_table[order_id]);
+        }
+        else
+        {
+            $layer_id.innerHTML = loading;
+            //Ajax.call('order.php?is_ajax=1&act=get_goods_info&order_id='+order_id, '', response_goods_info , 'POST', 'JSON');
+        }
+    }
+
+    /**
+     * 隐藏订单商品
+     *
+     * @return void
+     */
+    function hide_order_goods(layer_id)
+    {
+        $layer_id = Utils.$(layer_id);
+        window.timer = window.setTimeout('$layer_id.style.display = "none"', 500);
+    }
+
+    /**
+     * 处理订单商品的Callback
+     *
+     * @return void
+     */
+    function response_goods_info(result)
+    {
+        if (result.error > 0)
+        {
+            alert(result.message);
+            hide_order_goods(show_goods_layer);
+            return;
+        }
+        if (typeof(goods_hash_table[result.content[0].order_id]) == 'undefined')
+        {
+            goods_hash_table[result.content[0].order_id] = result;
+        }
+        Utils.$(show_goods_layer).innerHTML = result.content[0].str;
+    }
+	
+	
+	function chang_rate(){
+	  var rate = document.getElementById('rate_id').value;
+	  
+	  var callback = function(res)
+     {
+      if (res.error > 0)
+      {
+        alert(res.message);
+      }
+      else
+      {
+		  document.getElementById('arealist').innerHTML = res.content.selects;
+      }
+	 }
+	 Ajax.call('order.php?is_ajax=1&act=chang_area', "rate=" + rate, callback, "GET", "JSON");
+  }
+  
+</script>
+
+
+<?php echo $this->fetch('pagefooter.htm'); ?>
+<?php endif; ?>
+
+// Debug: 2025-07-30 11:58:07
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title><?php echo $this->_var['lang']['cp_home']; ?><?php if ($this->_var['ur_here']): ?> - <?php echo $this->_var['ur_here']; ?> <?php endif; ?></title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="styles/general.css" rel="stylesheet" type="text/css" />
+<link href="styles/main.css" rel="stylesheet" type="text/css" />
+<?php echo $this->smarty_insert_scripts(array('files'=>'transport.js,common.js')); ?>
+<script language="JavaScript">
+<!--
+// 这里把JS用到的所有语言都赋值到这里
+<?php $_from = $this->_var['lang']['js_languages']; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array'); }; $this->push_vars('key', 'item');if (count($_from)):
+    foreach ($_from AS $this->_var['key'] => $this->_var['item']):
+?>
+var <?php echo $this->_var['key']; ?> = "<?php echo $this->_var['item']; ?>";
+<?php endforeach; endif; unset($_from); ?><?php $this->pop_vars();; ?>
+//-->
+</script>
+</head>
+<body>
+
+<h1>
+ <?php if ($this->_var['user']['areaid'] == 0): ?>
+<?php if ($this->_var['action_link']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link']['href']; ?>"><?php echo $this->_var['action_link']['text']; ?></a></span>
+<?php endif; ?>
+<?php if ($this->_var['action_link2']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link2']['href']; ?>"><?php echo $this->_var['action_link2']['text']; ?></a>&nbsp;&nbsp;</span>
+
+<?php endif; ?>
+<?php if ($this->_var['action_link3']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link3']['href']; ?>"><?php echo $this->_var['action_link3']['text']; ?></a>&nbsp;&nbsp;</span>
+
+<?php endif; ?>
+<?php if ($this->_var['action_link4']): ?>
+<span class="action-span"><a href="<?php echo $this->_var['action_link4']['href']; ?>"><?php echo $this->_var['action_link4']['text']; ?></a>&nbsp;&nbsp;</span>
+
+<?php endif; ?>
+<span class="action-span1"><a href="index.php?act=main"><?php echo $this->_var['lang']['cp_home']; ?></a> </span><?php endif; ?><span id="search_id" class="action-span1"><?php if ($this->_var['ur_here']): ?>  <?php if ($this->_var['user']['areaid'] == 0): ?>-<?php endif; ?>
+<?php if ($this->_var['user1']['areaid'] > 0): ?><?php echo $this->_var['user1']['areaname']; ?>-<?php endif; ?> <?php echo $this->_var['ur_here']; ?> <?php endif; ?></span>
+<div style="clear:both"></div>
+
+
+</h1>
+
+
+// Debug: 2025-07-30 11:58:07
+      <!-- $Id: page.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+      <?php echo $this->smarty_insert_scripts(array('files'=>'../js/utils.js')); ?>
+      <div id="turn-page">
+        <?php echo $this->_var['lang']['total_records']; ?> <span id="totalRecords"><?php echo $this->_var['record_count']; ?></span>
+        <?php echo $this->_var['lang']['total_pages']; ?> <span id="totalPages"><?php echo $this->_var['page_count']; ?></span>
+        <?php echo $this->_var['lang']['page_current']; ?> <span id="pageCurrent"><?php echo $this->_var['filter']['page']; ?></span>
+        <?php echo $this->_var['lang']['page_size']; ?> <input type='text' size='3' id='pageSize' value="<?php echo $this->_var['filter']['page_size']; ?>" onkeypress="return listTable.changePageSize(event)" />
+        <span id="page-link">
+          <a href="javascript:listTable.gotoPageFirst()"><?php echo $this->_var['lang']['page_first']; ?></a>
+          <a href="javascript:listTable.gotoPagePrev()"><?php echo $this->_var['lang']['page_prev']; ?></a>
+          <a href="javascript:listTable.gotoPageNext()"><?php echo $this->_var['lang']['page_next']; ?></a>
+          <a href="javascript:listTable.gotoPageLast()"><?php echo $this->_var['lang']['page_last']; ?></a>
+          <select id="gotoPage" onchange="listTable.gotoPage(this.value)">
+            <?php echo $this->smarty_create_pages(array('count'=>$this->_var['page_count'],'page'=>$this->_var['filter']['page'])); ?>
+          </select>
+        </span>
+      </div>
+
+
+// Debug: 2025-07-30 11:58:07
+<div id="footer">
+<?php echo $this->_var['query_info']; ?><?php echo $this->_var['gzip_enabled']; ?><?php echo $this->_var['memory_info']; ?><br />
+<?php echo $this->_var['lang']['copyright']; ?>
+</div>
+<?php echo $this->smarty_insert_scripts(array('files'=>'../js/utils.js')); ?>
+<!-- 新订单提示信息 -->
+<div id="popMsg">
+  <table cellspacing="0" cellpadding="0" width="100%" bgcolor="#cfdef4" border="0">
+  <tr>
+    <td style="color: #0f2c8c" width="30" height="24"></td>
+    <td style="font-weight: normal; color: #1f336b; padding-top: 4px;padding-left: 4px" valign="center" width="100%"> <?php echo $this->_var['lang']['order_notify']; ?></td>
+    <td style="padding-top: 2px;padding-right:2px" valign="center" align="right" width="19"><span title="关闭" style="cursor: hand;cursor:pointer;color:red;font-size:12px;font-weight:bold;margin-right:4px;" onclick="Message.close()" >×</span><!-- <img title=关闭 style="cursor: hand" onclick=closediv() hspace=3 src="msgclose.jpg"> --></td>
+  </tr>
+  <tr>
+    <td style="padding-right: 1px; padding-bottom: 1px" colspan="3" height="70">
+    <div id="popMsgContent">
+      <p><?php echo $this->_var['lang']['new_order_1']; ?><strong style="color:#ff0000" id="spanNewOrder">1</strong><?php echo $this->_var['lang']['new_order_2']; ?>
+      <strong style="color:#ff0000" id="spanNewPaid">0</strong><?php echo $this->_var['lang']['new_order_3']; ?></p>
+      <p align="center" style="word-break:break-all"><a href="order.php?act=list"><span style="color:#ff0000"><?php echo $this->_var['lang']['new_order_link']; ?></span></a></p>
+    </div>
+    </td>
+  </tr>
+  </table>
+</div>
+
+<!--
+<embed src="images/online.wav" width="0" height="0" autostart="false" name="msgBeep" id="msgBeep" enablejavascript="true"/>
+-->
+<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://active.macromedia.com/flash2/cabs/swflash.cab#version=4,0,0,0" id="msgBeep" width="1" height="1">
+  <param name="movie" value="images/online.swf">
+  <param name="quality" value="high">
+  <embed src="images/online.swf" name="msgBeep" id="msgBeep" quality="high" width="0" height="0" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?p1_prod_version=shockwaveflash">
+  </embed>
+</object>
+
+<script language="JavaScript">
+document.onmousemove=function(e)
+{
+  var obj = Utils.srcElement(e);
+  if (typeof(obj.onclick) == 'function' && obj.onclick.toString().indexOf('listTable.edit') != -1)
+  {
+    obj.title = '<?php echo $this->_var['lang']['span_edit_help']; ?>';
+    obj.style.cssText = 'background: #278296;';
+    obj.onmouseout = function(e)
+    {
+      this.style.cssText = '';
+    }
+  }
+  else if (typeof(obj.href) != 'undefined' && obj.href.indexOf('listTable.sort') != -1)
+  {
+    obj.title = '<?php echo $this->_var['lang']['href_sort_help']; ?>';
+  }
+}
+<!--
+
+
+
+var MyTodolist;
+function showTodoList(adminid)
+{
+  if(!MyTodolist)
+  {
+    var global = $import("../js/global.js","js");
+    global.onload = global.onreadystatechange= function()
+    {
+      if(this.readyState && this.readyState=="loading")return;
+      var md5 = $import("js/md5.js","js");
+      md5.onload = md5.onreadystatechange= function()
+      {
+        if(this.readyState && this.readyState=="loading")return;
+        var todolist = $import("js/todolist.js","js");
+        todolist.onload = todolist.onreadystatechange = function()
+        {
+          if(this.readyState && this.readyState=="loading")return;
+          MyTodolist = new Todolist();
+          MyTodolist.show();
+        }
+      }
+    }
+  }
+  else
+  {
+    if(MyTodolist.visibility)
+    {
+      MyTodolist.hide();
+    }
+    else
+    {
+      MyTodolist.show();
+    }
+  }
+}
+
+if (Browser.isIE)
+{
+  onscroll = function()
+  {
+    //document.getElementById('calculator').style.top = document.body.scrollTop;
+    document.getElementById('popMsg').style.top = (document.body.scrollTop + document.body.clientHeight - document.getElementById('popMsg').offsetHeight) + "px";
+  }
+}
+
+if (document.getElementById("listDiv"))
+{
+  document.getElementById("listDiv").onmouseover = function(e)
+  {
+    obj = Utils.srcElement(e);
+
+    if (obj)
+    {
+      if (obj.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode;
+      else if (obj.parentNode.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode.parentNode;
+      else return;
+
+      for (i = 0; i < row.cells.length; i++)
+      {
+        if (row.cells[i].tagName != "TH") row.cells[i].style.backgroundColor = '#F4FAFB';
+      }
+    }
+
+  }
+
+  document.getElementById("listDiv").onmouseout = function(e)
+  {
+    obj = Utils.srcElement(e);
+
+    if (obj)
+    {
+      if (obj.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode;
+      else if (obj.parentNode.parentNode.tagName.toLowerCase() == "tr") row = obj.parentNode.parentNode;
+      else return;
+
+      for (i = 0; i < row.cells.length; i++)
+      {
+          if (row.cells[i].tagName != "TH") row.cells[i].style.backgroundColor = '#FFF';
+      }
+    }
+  }
+
+  document.getElementById("listDiv").onclick = function(e)
+  {
+	  
+    var obj = Utils.srcElement(e);
+
+    if (obj.tagName == "INPUT" && obj.type == "checkbox")
+    {
+      if (!document.forms['listForm'])
+      {
+        return;
+      }
+      var nodes = document.forms['listForm'].elements;
+      var checked = false;
+
+      for (i = 0; i < nodes.length; i++)
+      {
+        if (nodes[i].checked)
+        {
+           checked = true;
+           break;
+         }
+      }
+
+      if(document.getElementById("btnSubmit"))
+      {
+        document.getElementById("btnSubmit").disabled = !checked;
+      }
+      for (i = 1; i <= 10; i++)
+      {
+        if (document.getElementById("btnSubmit" + i))
+        {
+          document.getElementById("btnSubmit" + i).disabled = !checked;
+        }
+      }
+    }
+  }
+
+}
+
+//-->
+</script>
+</body>
+</html>
+

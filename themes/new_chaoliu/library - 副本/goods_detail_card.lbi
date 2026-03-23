@@ -1,0 +1,25 @@
+<div id="suxing"> 
+            <!-- {foreach from=$specification item=spec key=spec_key name=spec_name} -->
+            <div > <span class="product_name">{$spec.name}：</span>{if $smarty.foreach.spec_name.first}<span class="link"  onClick="syalert.syopen('alert4')" style="display:none">{$ccjy}</span>{/if}</div>
+            <ul class="size_chicun_box">
+                <!-- {if $spec.attr_type eq 1} --> 
+                <!-- {foreach from=$spec.values item=value key=key} -->
+                <li class="size_chicun">
+                <label ><span class="size_button {if $value.css == 1}size_active{/if} {if $value.xianshi neq 1}size_lack{/if}" {if $value.xianshi eq 1} onclick="changeP('spec_{$spec_key}','{$value.id}','{$value.label}',this,{$value.id},{$spec_key},{if $value.price} '{$value.format_price}'{else}0{/if})"{/if}>{$value.label}</span></label>
+              </li>
+                <input style="display:none" id="spec_value_{$value.id}" type="radio" name="spec_{$spec_key}" value="{$value.id}" {if $value.css == 1}checked{/if} />
+                <!-- {/foreach} --> 
+                <!-- {/if} -->
+                
+              </ul>
+            
+            <!-- {/foreach} --> 
+            
+          </div>
+            
+            <!-- {foreach from=$shuru_list item=shuru key=shuru_key} -->
+            <div id="shuru"> {$shuru.attr_value}:
+            <input type="text" name="shuru_{$goods_id}_{$shuru.goods_attr_id}" id="shuru_{$goods_id}_{$shuru.goods_attr_id}" style="border:groove"/>
+            {$shuru.attr_desc}<br/>
+          </div>
+            <!-- {/foreach} -->

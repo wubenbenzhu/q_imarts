@@ -1,0 +1,14 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<!--{foreach from=$wlad.length item=wlad_value }-->
+<div class="video-box">
+  <div class="video"> {$wlad_value.ad_code} </div>
+  <div class="title">{$wlad_value.ad_name}</div>
+</div>
+<!--{/foreach}--> 
+<!--{foreach from=$wlad.sort item=wlad1_value }-->
+<div class="video-box">
+  <div class="video square"> {$wlad1_value.ad_code} </div>
+  <div class="title">{$wlad1_value.ad_name}</div>
+</div>
+<!--{/foreach}--> 

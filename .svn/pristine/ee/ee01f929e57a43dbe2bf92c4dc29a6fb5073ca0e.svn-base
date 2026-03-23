@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<script src="https://cdn.tailwindcss.com"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="Keywords" content="{$keywords}" />
+  <meta name="Description" content="{$description}" />
+  <link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/iconfont.css">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/category_filter.css">
+  <link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+  <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+  <title>{$page_title}</title>
+</head>
+<body>
+
+<!-- #BeginLibraryItem "/library/page_header.lbi" -->
+{include file="library/page_header.lbi"}
+<!-- #EndLibraryItem -->
+
+<!-- #BeginLibraryItem "/library/breadcrumb.lbi" -->
+{include file="library/breadcrumb.lbi"}
+<!-- #EndLibraryItem -->
+
+<!-- 篩選區塊包裹區（置中用） -->
+<div class="filter-wrapper-container">
+  <!-- 默認顯示靜態篩選 -->
+  <noscript>
+    <!-- #BeginLibraryItem "/library/category_filter.lbi" -->
+    {include file="library/category_filter.lbi"}
+    <!-- #EndLibraryItem -->
+  </noscript>
+
+  
+
+<!-- 商品清單區 -->
+<div class="product-grid-wrapper">
+  <!-- #BeginLibraryItem "/library/category.lbi" -->
+  {include file="library/category.lbi"}
+  <!-- #EndLibraryItem -->
+</div>
+
+<!-- 頁尾 -->
+<!-- #BeginLibraryItem "/library/page_footer.lbi" -->
+{include file="library/page_footer.lbi"}
+
+<!-- #EndLibraryItem -->
+
+<script src="/js/category-page.js"></script>
+<script src="{$ecs_html_path}/js/item.js"></script>
+</body>
+</html>

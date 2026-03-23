@@ -1,0 +1,674 @@
+<!-- QUNMARA 商品詳論區：高級版 -->
+{insert_scripts files='transport.js,utils.js'}
+
+<div class="comment-list">
+  <style>
+    .comment-list{
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4px 8px 8px;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Noto Sans TC', sans-serif;
+      color: #3a2d28;
+    }
+
+    .comment-layout{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .comment-left,
+    .comment-right{
+      width: 100%;
+    }
+
+    @media (min-width: 960px){
+      .comment-layout{
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .comment-left{
+        flex: 3;
+        padding-right: 16px;
+        border-right: 1px solid rgba(141,107,90,0.16);
+      }
+      .comment-right{
+        flex: 2;
+        padding-left: 20px;
+      }
+    }
+
+    .comment-summary-bar{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(141,107,90,0.14);
+    }
+
+    .comment-summary-main{
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #8d6b5a;
+      margin-bottom: 2px;
+    }
+
+    .comment-summary-sub{
+      font-size: 13px;
+      color: #7a6b63;
+    }
+
+    .comment-count-chip{
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(141,107,90,0.08);
+      color: #8d6b5a;
+      border: 1px solid rgba(141,107,90,0.18);
+      white-space: nowrap;
+    }
+
+    /* 修复：纯CSS星级样式（无SVG依赖，兼容性100%） */
+    .star-rating {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: 4px;
+      font-size: 0; /* 消除inline-block间隙 */
+    }
+    .star {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      position: relative;
+      color: #d9c7bd; /* 空心颜色 */
+      font-family: "SimSun", "宋体"; /* 确保星星符号显示 */
+    }
+    /* 星星本体（空心） */
+    .star::before {
+      content: "★";
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+    /* 填充星星（实心） */
+    .star.filled {
+      color: #e6a86e; /* 实心颜色 */
+    }
+
+    /* 星级选择器样式（放大版） */
+    .star-selector {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 14px;
+      font-size: 0;
+    }
+    .star-selector .star {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .star-selector .star::before {
+      font-size: 20px;
+    }
+    .star-selector .star:hover {
+      transform: scale(1.1);
+    }
+
+    /* 订单ID显示样式 */
+    .order-id-tag {
+      font-size: 12px;
+      color: #6a574f;
+      background: #f8f5f2;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 768px){
+      .comment-summary-bar{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    .reviews{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card{
+      background: #fdf7f4;
+      border-radius: 16px;
+      border: 1px solid rgba(141,107,90,0.06);
+      padding: 14px 16px 14px;
+      box-shadow: 0 4px 14px rgba(141,107,90,0.06);
+      transition: box-shadow .25s ease, border-color .25s ease, transform .18s ease;
+    }
+
+    .review-card:hover{
+      box-shadow: 0 10px 26px rgba(141,107,90,0.14);
+      border-color: rgba(141,107,90,0.14);
+      transform: translateY(-1px);
+    }
+
+    .review-header{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .review-avatar{
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg,#f3d5c4,#f7e1d3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #5e2e12;
+    }
+
+    .review-meta{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .review-user{
+      font-weight: 600;
+      font-size: 14px;
+      color: #5e2e12;
+    }
+
+    .review-time{
+      font-size: 12px;
+      color: #9c8376;
+    }
+
+    .review-content{
+      font-size: 14px;
+      color: #524038;
+      line-height: 1.6;
+      margin: 4px 0 6px;
+      word-wrap: break-word;
+    }
+
+    .review-reply{
+      background-color: #fff6f0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(198,161,141,0.4);
+      font-size: 13px;
+      color: #8a5435;
+      margin-top: 6px;
+    }
+
+    .no-review-text{
+      padding: 6px 0 2px;
+      font-size: 13px;
+      color: #9c8376;
+    }
+
+    .messages{
+      background: #fffaf8;
+      padding: 18px 18px 20px;
+      border-radius: 18px;
+      border: 1px solid #f0e0d6;
+      box-shadow: 0 8px 24px rgba(141,107,90,0.08);
+    }
+
+    @media (max-width: 768px){
+      .messages{
+        padding: 16px 14px 18px;
+      }
+    }
+
+    .form-header{
+      background: linear-gradient(135deg,#ffeee0,#f9e5d6);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: -18px -18px 16px -18px;
+    }
+
+    .form-header .title{
+      font-size: 18px;
+      font-weight: 600;
+      color: #5e2e12;
+      letter-spacing: 0.02em;
+    }
+
+    .form-header .nickname{
+      font-size: 13px;
+      color: #7a6b63;
+    }
+
+    .messages label{
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #6a574f;
+    }
+
+    .messages input[type="text"],
+    .messages textarea{
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 10px;
+      border: 1px solid #d9c7bd;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+      font-family: inherit;
+      background-color: #fffdfb;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .messages input[type="text"]::placeholder,
+    .messages textarea::placeholder{
+      color: #c1b9b0;
+    }
+
+    .messages input[type="text"]:focus,
+    .messages textarea:focus{
+      outline: none;
+      border-color: #8d6b5a;
+      box-shadow: 0 0 0 1px rgba(141,107,90,0.18);
+      background-color: #ffffff;
+    }
+
+    .messages textarea{
+      resize: vertical;
+      min-height: 90px;
+      max-height: 260px;
+    }
+
+    .captcha-wrapper{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+
+    .captcha-input{
+      flex: 0 0 96px;
+      max-width: 120px;
+      text-align: center;
+      margin-bottom: 0;
+      height: 38px;
+    }
+
+    .captcha-img{
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #d9c7bd;
+      cursor: pointer;
+      background-color: #fff;
+    }
+
+    .btn-md{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: #4a3f35;
+      color: white;
+      border: none;
+      padding: 11px 22px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 18px rgba(74,63,53,0.45);
+      transition: background-color .22s ease, box-shadow .22s ease, transform .16s ease;
+    }
+
+    .btn-md:hover{
+      background-color: #3b322a;
+      box-shadow: 0 10px 24px rgba(74,63,53,0.56);
+      transform: translateY(-1px);
+    }
+
+    .btn-md:active{
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(74,63,53,0.4);
+    }
+
+    @media (max-width: 480px){
+      .btn-md{
+        width: 100%;
+      }
+
+      .captcha-wrapper{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .captcha-input{
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+      }
+
+      .captcha-img{
+        width: 100%;
+        margin-top: 6px;
+      }
+    }
+
+    .submit-success-msg{
+      background-color: #fff4f0;
+      border: 1px solid #f3d6cb;
+      color: #5e2e12;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: none;
+    }
+
+    .form-error-msg{
+      background-color: #ffe5e0;
+      color: #812b1c;
+      font-size: 13px;
+      border: 1px solid #f3c4bd;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: none;
+    }
+  </style>
+
+  <div class="comment-layout">
+    <div class="comment-left">
+      <div class="comment-summary-bar">
+        <div>
+          <div class="comment-summary-main">{$lang.zspjbntx}</div>
+          <div class="comment-summary-sub">{$lang.kkqt}</div>
+        </div>
+        <div class="comment-count-chip">
+          {if $comments|@count > 0}
+            {$comments|@count} {$lang.zly}
+          {else}
+            {$lang.qxlxd}
+          {/if}
+        </div>
+      </div>
+
+      <div class="reviews">
+        <!-- {if $comments} -->
+          <!-- {foreach from=$comments item=comment} -->
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">
+               <!-- {if $comment.username} -->
+  {$comment.username_first_char}
+<!-- {else} -->
+  {$lang.nmyh}
+<!-- {/if} -->
+              </div>
+              <div class="review-meta">
+                <div class="review-user">
+                  <!-- {if $comment.username} -->{$comment.username|escape:html}<!-- {else} -->{$lang.anonymous}<!-- {/if} -->
+                </div>
+                <!-- 只显示已有订单ID（核心修改：判断order_id有值才显示） -->
+                {if $comment.order_id && $comment.order_id > 0}
+                  <div class="order-id-tag">{$lang.gldd}：{$comment.order_id}</div>
+                {/if}
+                <!-- 星级评分（修复后保留） -->
+                <div class="star-rating">
+                  {assign var="star_num" value=$comment.comment_rank|intval}
+                  {if $star_num < 1 || $star_num > 5}
+                    {assign var="star_num" value=$comment.rank|intval}
+                  {/if}
+                  {if $star_num < 1 || $star_num > 5}
+                    {assign var="star_num" value=5}
+                  {/if}
+                  <span class="star {if $star_num >= 1}filled{/if}"></span>
+                  <span class="star {if $star_num >= 2}filled{/if}"></span>
+                  <span class="star {if $star_num >= 3}filled{/if}"></span>
+                  <span class="star {if $star_num >= 4}filled{/if}"></span>
+                  <span class="star {if $star_num >= 5}filled{/if}"></span>
+                </div>
+                <!-- {if $comment.add_time} -->
+                <div class="review-time">{$comment.add_time}</div>
+                <!-- {/if} -->
+              </div>
+            </div>
+            <div class="review-content">{$comment.content}</div>
+            <!-- {if $comment.re_content} -->
+            <div class="review-reply">
+              <strong>{$lang.admin_username}：</strong> {$comment.re_content}
+            </div>
+            <!-- {/if} -->
+          </div>
+          <!-- {/foreach} -->
+        <!-- {else} -->
+          <div class="no-review-text">{$zsmypl}</div>
+        <!-- {/if} -->
+      </div>
+    </div>
+
+    <div class="comment-right">
+      <div class="messages">
+        <div id="form-error" class="form-error-msg"></div>
+        <div id="success-message" class="submit-success-msg">
+          {$lang.lycgs}
+        </div>
+
+        <form action="comment.php" method="post" name="commentForm" id="commentForm" onsubmit="return submitComment(this)">
+          <div class="form-header">
+            <div class="title">{$lang.smtssss}</div>
+            <div class="nickname">
+              <!--{if $smarty.session.user_name}-->
+                {$smarty.session.user_name}
+              <!--{else}-->
+                {$lang.anonymous_m}
+              <!--{/if}-->
+            </div>
+          </div>
+
+          <!-- 星级选择器（保留） -->
+          <label>{$lang.pjxs}：</label>
+          <div class="star-selector" id="starSelector">
+            <span class="star" data-rank="1"></span>
+            <span class="star" data-rank="2"></span>
+            <span class="star" data-rank="3"></span>
+            <span class="star" data-rank="4"></span>
+            <span class="star" data-rank="5"></span>
+          </div>
+          <input type="hidden" name="comment_rank" id="comment_rank" value="5">
+
+          <input type="text" name="email" id="email" value="{$smarty.session.email|escape}" placeholder="{$lang.piem}" />
+          <textarea name="content" placeholder="{$lang.war} ..."></textarea>
+          <input type="hidden" name="cmt_type" value="{$comment_type}" />
+          <input type="hidden" name="id" value="{$id}" />
+
+          <!-- {if $enabled_captcha} -->
+          <div class="captcha-wrapper">
+            <input type="text" name="captcha" class="captcha-input" placeholder="{$lang.qsryfyzm}">
+            <img loading="lazy" src="/captcha.php?{$rand}" alt="captcha" class="captcha-img" onclick="this.src='/captcha.php?'+Math.random()" />
+          </div>
+          <!-- {/if} -->
+
+          <button type="button" onclick="submitComment(this.form)" class="btn-md">
+            {$lang.tjpl}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 修复1：将 updateStars 函数暴露到全局作用域
+function updateStars(rank, isHover = false) {
+  const starSelector = document.getElementById('starSelector');
+  if (!starSelector) return; // 防止元素未加载
+  const stars = starSelector.querySelectorAll('.star');
+  stars.forEach((star, index) => {
+    if (index + 1 <= rank) {
+      star.classList.add('filled');
+    } else {
+      if (!isHover) {
+        star.classList.remove('filled');
+      }
+    }
+  });
+}
+
+// 初始化星级选择器
+document.addEventListener('DOMContentLoaded', function() {
+  const starSelector = document.getElementById('starSelector');
+  const commentRankInput = document.getElementById('comment_rank');
+  const stars = starSelector ? starSelector.querySelectorAll('.star') : [];
+  
+  // 默认选中5星
+  updateStars(5);
+
+  // 星级点击事件
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      const rank = parseInt(this.dataset.rank);
+      updateStars(rank);
+      commentRankInput.value = rank;
+    });
+  });
+
+  // 星级悬停效果
+  stars.forEach(star => {
+    star.addEventListener('mouseover', function() {
+      const rank = parseInt(this.dataset.rank);
+      updateStars(rank, true);
+    });
+  });
+
+  if (starSelector) {
+    starSelector.addEventListener('mouseleave', function() {
+      const currentRank = parseInt(commentRankInput.value) || 5;
+      updateStars(currentRank);
+    });
+  }
+});
+
+function showError(message) {
+  const box = document.getElementById('form-error');
+  if (!box) return;
+  box.textContent = message;
+  box.style.display = 'block';
+  window.scrollTo({ top: box.offsetTop - 100, behavior: 'smooth' });
+}
+
+function submitComment(form) {
+  const email = form.email.value.trim();
+  const content = form.content.value.trim();
+  const captchaInput = form.captcha ? form.captcha.value.trim() : '';
+  const commentRank = form.comment_rank.value || 5;
+  const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  // 清空之前的错误提示
+  const errorBox = document.getElementById('form-error');
+  if (errorBox) errorBox.style.display = 'none';
+
+  // 验证逻辑
+  if (email === '') {
+    showError('{$lang.qsrnddy}。');
+    form.email.focus();
+    return false;
+  }
+
+  if (!emailRegex.test(email)) {
+    showError('{$lang.qsrzqdys}。');
+    form.email.focus();
+    return false;
+  }
+
+  if (content === '') {
+    showError('{$lang.qqrlynr}。');
+    form.content.focus();
+    return false;
+  }
+
+  if (form.captcha && captchaInput === '') {
+    showError('{$lang.qsryfyzm}。');
+    form.captcha.focus();
+    return false;
+  }
+
+  // 显示成功提示
+  const successMsg = document.getElementById('success-message');
+  if (successMsg) successMsg.style.display = 'block';
+
+  // 构造请求参数
+  var cmt = new Object;
+  cmt.email           = form.elements['email'].value;
+  cmt.content         = form.elements['content'].value;
+  cmt.type            = form.elements['cmt_type'].value;
+  cmt.id              = form.elements['id'].value;
+  cmt.enabled_captcha = form.elements['enabled_captcha'] ? form.elements['enabled_captcha'].value : '0';
+  cmt.captcha         = form.elements['captcha'] ? form.elements['captcha'].value : '';
+  cmt.rank            = commentRank;
+  cmt.comment_rank    = commentRank;
+  
+  // 修复2：兼容 objToJSONString 不存在的情况
+  try {
+    Ajax.call('/comment.php', 'cmt=' + (typeof objToJSONString === 'function' ? objToJSONString(cmt) : JSON.stringify(cmt)), commentResponse, 'POST', 'JSON');
+  } catch (e) {
+    showError('提交失败：' + e.message);
+    if (successMsg) successMsg.style.display = 'none';
+    return false;
+  }
+  
+  // 重置表单
+  form.reset();
+  document.getElementById('comment_rank').value = 5;
+  updateStars(5); // 现在能正常调用全局函数
+  
+  // 修复3：刷新验证码图片
+  const captchaImg = form.querySelector('.captcha-img');
+  if (captchaImg) captchaImg.src = '/captcha.php?' + Math.random();
+  
+  return false;
+}
+
+function commentResponse(result) {
+  if (result && result.message) {
+    if (result.error !== 0) {
+      showError(result.message);
+      const successMsg = document.getElementById('success-message');
+      if (successMsg) successMsg.style.display = 'none';
+    }
+  }
+
+  if (result && result.error == 0) {
+    var layer = document.getElementById('ECS_COMMENT');
+    if (layer && result.content) {
+      layer.innerHTML = result.content;
+    }
+  }
+}
+</script>

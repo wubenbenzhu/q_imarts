@@ -1,0 +1,41 @@
+<!-- $Id: agency_info.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/../js/transport.js"></script>
+<script type="text/javascript" src="/../js/region1.js"></script>
+<div class="main-div">
+<form method="post" action="keywords_list.php" name="theForm" enctype="multipart/form-data" >
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">關鍵字</td>
+    <td><input type="text" name="keywords" maxlength="60" value="{$suppliers.keywords}" /></td>
+  </tr>
+  <tr>
+    <td class="label">關鍵字英文</td>
+    <td><input type="text" name="keywords_en" maxlength="60" value="{$suppliers.keywords_en}" /></td>
+  </tr>
+  <tr>
+    <td class="label">類型</td>
+    <td><select id="k_id" name="k_id">
+	{foreach from=$type_list item=type_list}
+	<option value="{$type_list.id}" {if $suppliers.id eq  $type_list.id}selected="selected" {/if}>{$type_list.type_mes}</option>
+	{/foreach}
+	</select></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" class="button" value="{$lang.button_submit}" id="sub"  onsubmit="return validate()"/>
+      <input type="reset" class="button" value="{$lang.button_reset}" />
+      <input type="hidden" name="act" value="{$form_action}" />
+      <input type="hidden" name="id" value="{$suppliers.id}" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+
+{include file="pagefooter.htm"}

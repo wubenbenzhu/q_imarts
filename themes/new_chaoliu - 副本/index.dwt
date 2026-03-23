@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Keywords" content="{$keywords}" />
+<meta name="Description" content="{$description}" />
+<!--
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+-->
+
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+{insert_scripts files='json2.js,common.js,transport.js'}
+<title>{$page_title}</title>
+</head>
+<body >
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem --> 
+
+<!--banner輪播 start--> 
+<script src="{$ecs_html_path}/js/jquery-1.9.1.js"></script> 
+<script src="{$ecs_html_path}/js/carousel.js"></script> 
+<script>
+        $(function () {
+            $("#sliderA").excoloSlider();
+			 $("#sliderB").excoloSlider();
+			  $("#sliderC").excoloSlider();
+			  $("#sliderD").excoloSlider();
+			  $("#sliderE").excoloSlider();
+        });
+    </script>
+<div class="banner-box">
+  <div id="sliderA" class="slider"> 
+    <!--{foreach from=$ad_hds item=index} 首頁四粉絲頁引領到站--> 
+    <a href="{$index.ad_link}"><img src="{$index.ad_code}" alt="{$index.ad_name}"></a> <a href="{$index.ad_link}"><img src="{$index.ad_code}" alt="{$index.ad_name}"></a> 
+    <!--{/foreach}--> 
+  </div>
+</div>
+
+
+<!-- QUNMARA 分類卡片區塊：自動排版 -->
+<!-- #BeginLibraryItem "/library/category_layout.lbi" --><!-- #EndLibraryItem --> 
+<!-- QUNMARA 分類卡片區塊：自動排版 -->
+
+<!--banner沒圖的時候顯示--> 
+{if $four_catelist}
+<!-- 產品類別 Product Categories -->
+<section class="category_list">
+  <div class="container">
+    <h2 class="section-title" id="categories">{$cplb}</h2>
+    <div class="promo-grid"> 
+      <!--{foreach from=$four_catelist item=goods name=name}-->
+      <div class="promo-card"> <a class="cover" style="background-image:url(data/catlogo/{$goods.cat_logo});" href="./category.php?id={$goods.cat_id}" title="{$goods.cat_name}"></a>
+        <h3>{$goods.cat_name}</h3>
+        <p>{$goods.cat_desc}</p>
+        <a href="./category.php?id={$goods.cat_id}">
+        <button class="hero-btn" style="margin-top:10px;">{$ckgdlss}</button>
+        </a> </div>
+      <!--{/foreach}--> 
+      
+    </div>
+  </div>
+</section>
+{/if}
+<!-- 推廣中心 Promotions -->
+<section class="promotion_list">
+  <div class="container">
+    <h2 class="section-title" id="promotions">{$tgzx}</h2>
+    <div class="promo-grid1"> 
+      <!--{foreach from=$activity_show_all item=activity_lists}--> 
+      <a href="activity_son.php?step=show_goods&id={$activity_lists.act_id}" title="{$activity_lists.act_name}">
+      <div class="promo-card">
+        <h3>{$activity_lists.act_name}</h3>
+        <p>{$activity_lists.favourable_note}</p >
+      </div>
+      </a> 
+      <!--{/foreach}--> 
+	  <!--{if $promote_goods_list}-->
+	  <a href="./promote.php" title="{$xscx}">
+      <div class="promo-card">
+        <h3>{$xscx}</h3>
+        <p></p >
+      </div>
+      </a> 
+	  <!--{/if}--> 
+      <!--{if $volume_goods_list}-->
+	  <a href="./volume.php" title="{$tgjsyh}">
+      <div class="promo-card">
+        <h3>{$tgjsyh}</h3>
+        <p></p >
+      </div>
+      </a> 
+	   <!--{/if}--> 
+    </div>
+  </div>
+</section>
+
+<!-- 最新到貨 New Arrivals -->
+<section class="news_list">
+  <div class="container">
+    <h2 class="section-title" id="new-arrivals">{$zxdh}</h2>
+    <div class="products-grid"> 
+      <!--{foreach from=$new_goods item=goods name=name}-->
+      <div class="product-card"> <a href="{$goods.url}" class="cover" style="background-image:url(https://www.qunmara.com/{$goods.thumb});" title="{$goods.short_style_name}"></a> <a href="{$goods.url}">
+        <h3>{$goods.short_style_name}</h3>
+        </a>
+        <p>{$goods.goods_brief}</p>
+        <a href="{$goods.url}">
+        <button class="hero-btn" style="margin-top:10px;">{$ljgm}</button>
+        </a> </div>
+      <!--{/foreach}--> 
+      
+    </div>
+  </div>
+</section>
+
+
+<!--{foreach from=$ad_hdss item=index} 首頁四粉絲頁引領到站-->
+<section class="guanggao"><a href="{$index.ad_link}"><img src="{$index.ad_code}" alt="{$index.ad_name}"/></a></section>
+<!--{/foreach}--> 
+
+<!-- 銷售排行 Best Sellers -->
+<section class="sale_list">
+  <div class="container">
+    <h2 class="section-title" id="best-sellers">{$xsph}</h2>
+    <div class="products-grid"> 
+      <!-- {foreach name=top_goods from=$top_goods item=goods}-->
+      <div class="product-card"> <a href="{$goods.url}" class="cover" style="background-image:url(https://www.qunmara.com/{$goods.thumb});" title="{$goods.short_name}Top{$smarty.foreach.top_goods.iteration}"></a>
+        <h3>{$goods.short_name}</h3>
+        <p>{$goods.goods_brief}</p>
+        <a href="{$goods.url}">
+        <button onClick="addToCart()" class="hero-btn" style="margin-top:10px;">{$jrgwc}</button>
+        </a> </div>
+      <!-- {/foreach} --> 
+      
+    </div>
+  </div>
+</section>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem --> 
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+</body>
+</html>

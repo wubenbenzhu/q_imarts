@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    <script type="text/javascript">
+		function changeareaid(areaid)
+		{
+			var code_r = document.getElementById("code_r");
+			var code_z = code_r.selectedIndex;  //选中项的索引
+		    var z = code_r.options[code_z].value;
+			if(z==852)
+			{
+				document.getElementById('careaid').innerHTML= '<select name="areaid"><option value="3">香港銅鑼灣</option> </select>';
+			}else if(z==853)
+			{
+				document.getElementById('careaid').innerHTML= '<select name="areaid"><option value="1">澳門高士德</option><option value="2">澳門信達城</option><option value="6">黑沙環分店</option><option value="12">渡船街4A店</option></select>';
+			}
+		}
+	</script>
+  </head>
+<style>
+#dl_tow select{
+                width: 32%;
+            }
+</style>
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+      <div class="container"> 
+        <br>
+        <div class="gap login-reg-box">
+          <div class="cover">
+             <!--{if $ad_hdu}--> <a href="{$ad_hdu.ad_link}"><img src="{$ad_hdu.ad_code}"></a> <!--{else}--> <a href="#"><img src="{$ecs_html_path}/img/product/top.jpg"> </a><!--{/if}-->
+          </div>
+          <div class="content">
+            <br>
+            <form action="user.php" method="post" name="formUser" enctype="multipart/form-data" onsubmit="return registers();">
+            <table>
+              <tr>
+                <td colspan="2">
+                  <span class="pull-right">已有賬號，<a class="main-color" href="user.php?act=login">直接登錄</a></span>
+                  <h3>歡迎註冊</h3>
+                </td>
+              </tr>
+              <tr>
+			  <tr>
+			  <td colspan="2">門店VIP註冊後自動綁定VIP帳戶</td>
+			  </tr>
+                <td>用戶名</td>
+                <td>
+                  <div class="input" id="username_class">
+                    <input type="text" name="username" onblur="checkname(this.value);" id="username"  value="{$smarty.session.info.name}" />
+                    <div class="error-tips" id="username_notice"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Email</td>
+                <td>
+                  <div class="input" id="email_class">
+                    <input type="text" name="email" id="email" onblur="checkEmail(this.value);" value="{$smarty.session.info.email}" />
+                    <input name="is_validated" type="hidden"  id="is_validated" value='1' />
+                    <div class="error-tips" id="email_notice"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>密　碼</td>
+                <td>
+                  <div class="input" id="password_class">
+                    <input type="password" name="password" id="password" onblur="check_password(this.value);" />
+                    <div class="error-tips" id="password_notice"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>確認密碼</td>
+                <td>
+                  <div class="input" id="confirm_password_class">
+                    <input type="password" name="confirm_password" id="confirm_password" onblur="check_conform_password(this.value);" />
+                  </div>
+                </td>
+              </tr>
+              <tr style="display:none">
+                <td>註冊類型</td>
+                <td>
+                  <div class="input">
+                      <select name="user_type" onchange="dl_change(this.value)">
+                        <option value="0">客戶</option>
+                        <option value="1">代理</option>
+                      </select>
+                  </div>
+                </td>
+              </tr>
+              
+              <tr>
+                <td>推薦人</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="parent_name" />
+                  </div>
+                </td>
+              </tr>
+              <!-- {foreach from=$extend_info_list item=field} -->
+              <!-- {if $field.id eq 6} -->
+              <tr>
+                <td>密碼提示問題</td>
+                <td>
+                  <div class="input">
+                    <select name='sel_question'>
+                    <option value='0'>{$lang.sel_question}</option>
+                    {html_options options=$passwd_questions}
+                    </select>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>密碼答案</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="passwd_answer" />
+                  </div>
+                </td>
+              </tr>
+              <!-- {else} -->
+              <!-- {if  $field.id eq 8} -->
+              <tr>
+                <td>{$field.reg_field_name}</td>
+                <td>
+                  <div class="input" >
+                    <select name="extend_field{$field.id}" id="code_r" onChange="changeareaid(this)">
+                    <option value="853" {if $user_rate==1}selected{/if}>853(澳門)</option>
+                    <option value="852" {if $user_rate==4}selected{/if}>852(香港)</option>
+                    <option value="86" {if $user_rate==8}selected{/if}>86(中國)</option>
+                    </select>
+                  </div>
+                </td>
+              </tr>
+              <!-- {else} -->
+              <!-- {if $field.id eq 5} -->
+              <tr>
+                <td>{$field.reg_field_name}</td>
+                <td>
+                  <div class="input" id="tel_class">
+                    <input name="is_call" type="hidden" id="is_call" value="0" />
+                    {if $smarty.session.facebook_user}
+                    <input name="extend_field{$field.id}" type="text" id="check_telt" onblur="check_password1(this.value,1);" placeholder="手機，不用填區號">
+                    {else}
+                    <input name="extend_field{$field.id}" type="text" id="check_telt" onblur="check_password1(this.value,0);" placeholder="手機，不用填區號">
+                    {/if}
+                    <div class="error-tips" id="tel_notice"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr id="is_show" style="display:none;">
+                <td></td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="tel_code" style="width:67%;">
+                    <input type="button" value="獲取驗證碼" id="zphoness" onclick="get_mobile_code_r({$smarty.session.send_code});" style="width:30%;">
+                  </div>
+                </td>
+              </tr>
+              <!-- {else} -->
+              <tr>
+                <td>{$field.reg_field_name}</td>
+                <td>
+                  <div class="input">
+                    <input type="text" id="extend_field{$field.id}" name="extend_field{$field.id}" />
+                  </div>
+                </td>
+              </tr>
+              <!-- {/if} -->
+              <!-- {/if} -->
+              <!-- {/if} -->
+              
+              <!-- {/foreach} -->
+              <tr>
+                <td>附近店鋪</td>
+                <td>
+                  <div class="input" id="careaid">
+                    <select name='areaid' >
+                      <!-- {foreach from=$area_list item=area} -->
+                      <option value="{$area.areaid}">{$area.areaname}</option>
+                      <!-- {/foreach} -->
+                    </select>
+                  </div>
+                </td>
+              </tr>
+              <tr id="dl_five" style="display:none">
+                <td>英文名</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="EnglishName" />
+                  </div>
+                </td>
+              </tr>
+              <tr id="dl_six" style="display:none">
+                <td>中文名</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="ChineseName" />
+                  </div>
+                </td>
+              </tr>
+              <tr id="dl_one" style="display:none">
+                <td>身份證號碼</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="sfz_number" />
+                  </div>
+                </td>
+              </tr>
+              <tr id="dl_tow" style="display:none">
+                <td>出生日期</td>
+                <td>
+                  <div class="input">
+                    {html_select_date field_order=YMD prefix=birthday start_year=-60 end_year=+1 display_days=true month_format=%m day_value_format=%02d time=$profile.birthday}
+                  </div>
+                </td>
+              </tr>
+              <tr id="dl_three" style="display:none">
+                <td>上傳本人身份證正面照</td>
+                <td>
+                  
+                </td>
+              </tr>
+              <tr id="dl_four" style="display:none">
+                <td>上傳本人身份證背面照</td>
+                <td>
+                 
+                </td>
+              </tr>
+              <!-- 判断是否启用验证码{if $enabled_captcha} -->
+              <tr>
+                <td>{$lang.comment_captcha}</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="captcha" style="width:68%;">
+                    <img src="captcha.php?{$rand}" alt="captcha" onClick="this.src='captcha.php?'+Math.random()" style="width:30%;"/>
+                  </div>
+                </td>
+              </tr>
+              <!--{/if}-->
+              <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input name="agreement" type="checkbox" value="1" checked="checked">
+                  <label for="agreement">我已閱讀并接受
+                   <!-- 修改部分  -->
+                    <span class="main-color show-reg-modal">《用戶協議》</span>
+                    <!-- end 修改部分  -->
+                  </label>
+                </td>
+              </tr>
+              {if $smarty.session.facebook_user}
+              <input name="act" type="hidden" value="face_user" >
+              <input name="aite_id" type="hidden" value="{$smarty.session.info.aite_id}" >
+              {else}
+              <input name="act" type="hidden" value="act_register" >
+              {/if}
+              <input type="hidden" name="back_act" value="{$back_act}" />
+              <tr>
+                <td></td>
+                <td>
+                  <button type="submit" class="btn btn-md">提交註冊</button>
+                </td>
+              </tr>
+            </table>
+            </form>
+            <br>
+            
+          </div>
+        </div>
+      </div>
+    <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+<!-- 修改部分 添加代码  -->
+    <div class="mask-modal reg-modal">
+    	<i class="iconfont icon-close"></i>
+    	<div class="content">
+    		<h3>私隱政策條款</h3>
+    		<br />
+    		<div class="text">
+					<p>本私隱政策條款旨在解釋明潮流生活百貨(「本公司」)及其網站http://www.qunmara.com (「本網站」)在收集、保留、儲存及分享個人資料方面的做法。潮流生活百貨有權修改本「私隱政策條款」，而有關修改將登載於本網站上。</p>
+					<p>本公司及本網站，均尊重向本公司屬下網站提供個人資料的人士之私隱權，並遵守國家地區的個人資料（私隱）條例的規定。</p>
+					<p>1. 本公司從本網站所收集的個人資料（定義見個人資料（私隱）條例），可能包括但不限於以下各項內容：</p>
+						<div style="padding-left: 1rem;">
+							<p>* 閣下必須提供姓名、聯絡地址、電話號碼、電子郵件帳號、交易記錄、及自願性地提供信用卡號碼、銀行名稱、信用卡有效日期及其他相關資料以訂購貨品或要求有關的服務；</p>
+					    <p>* 瀏覽者個人電腦網絡協定位址（IP Address）及地域等，曾瀏覽本網站的時間、瀏覽器類別及曾瀏覽的網頁；</p>
+					    <p>* 有些個人資料可能會在互聯網上經「曲奇檔案」(cookies)收集。曲奇檔案是個人電腦互聯網瀏覽器自動封存在某個網站的零碎資料，可經該網站存取。Cookies收的是不記名的集體統計資料，並不包括姓名、地址、電話、及電郵地址等個人聯絡資料。大多數互聯網瀏覽器都會自動採用曲奇檔案，閣下亦可以編輯瀏覽器選項封鎖此功能，然而閣下可能因此不能進入本網站的某些網頁。</p>
+						</div>
+					<p>2. 本網站於網上收集的客戶個人資料會用作本公司向閣下提供貨品或服務(包括但不限於聯絡買方以核實資料及完善交貨之安排)、處理查詢及投訴、做服務調查的用途，並不會作任何直銷之用，亦不會公開予任何與訂購無關的人士。此外閣下的個人資料亦可能按所需情況就上述用途而轉讓或披露予下述（包括但不限於）以下各方：</p>
+					  <div style="padding-left: 1rem;">  
+					    <p>* 提供貨品或服務(包括但不限於聯絡買方以核實資料及完善交貨之安排)；</p>
+					    <p>* 申請、日常運作、延續使用及終止使用本網站所提供的貨品或服務；</p>
+					    <p>* 本公司的代理商、供應商、合作方或任何其他貨品或服務提供者，以供其用於同等或相關的用途；</p>
+					    <p>* 核實閣下身份；</p>
+					    <p>* 按對本公司有約束力的任何法例要求，向任何香港政府機關披露個人資料；</p>
+					    <p>* 內部統計調查和分析。</p>
+					  </div>
+					<p>3. 本公司在收集閣下的個人資料時，將會：</p>
+					  <div style="padding-left: 1rem;">  
+					    <p>* 向閣下說明本公司正在收集閣下的個人資料以及收集的用途；</p>
+					    <p>* 說明本公司如何儲存個人資料的方法，以及可供閣下查閱、更改及刪除已儲存個人資料的方法。</p>
+					  </div>
+					<p>4. 本公司內部設有員工守則，務求確保員工不會將閣下資料使用於上述指定的用途以外，並提醒員工必須將閣下的個人資料保密。閣下的個人資料不論如何儲存，將只限於本公司已獲授權查閱該等資料的員工方可查閱。凡以電子方式儲存的個人資料，將以加密保障，以及只限明報教育出版有限公司的獲授權人員方可查閱。被指定負責處理個人資料的員工，只在按照本收集個人資料聲明的規定下方會被指示進行相關處理。</p>
+					<p>5. 若基於任何理由（包括向閣下追討閣下欠本公司的任何款項），本公司有必要在法律程序中對閣下採取行動時，閣下明示同意，在識別閣下身份及對閣下中需要使用閣下採取法律行動時，可以閣下所提供的個人資料作依據。</p>
+					<p>6. 本公司在為貫徹閣下的個人資料被收集的目的所需的時間內保留閣下的個人資料。本公司亦可為統計目的而保留個人資料檔案。直至該等資料已不再存有任何直接或有關的用途後，便會刪除或銷毀該等資料。</p>
+					<p>7. 閣下有權要求查閱及更正由本公司持有有關閣下的個人資料。有關要求，可電郵至incollectionmarts@gmail.com，本網站在接獲此等要求後，將盡快處理。</p>
+
+    		</div>
+    	</div>
+    </div>
+    <!-- end 修改部分 -->
+</body>
+{insert_scripts files='common.js,utils.js,transport.js'}
+<script type="text/javascript">
+
+var process_request = "{$lang.process_request}";
+{foreach from=$lang.passport_js item=item key=key}
+var {$key} = "{$item}";
+{/foreach}
+
+function checkname(name)
+{
+  if(name.length>0){
+    var callback = function(result)
+    {
+      if(result)
+      {
+        document.getElementById('username_notice').innerHTML = '用戶名重複';
+        document.getElementById('username_class').setAttribute("class", "input show"); 
+      }else{
+        document.getElementById('username_notice').innerHTML = '';
+        document.getElementById('username_class').setAttribute("class", "input"); 
+      }
+    }
+    Ajax.call('user.php?act=check_name', 'name=' + name, callback, 'GET', 'JSON');
+  }else{
+    document.getElementById('username_notice').innerHTML = '用戶名不能爲空';
+    document.getElementById('username_class').setAttribute("class", "input show"); 
+  }
+}
+function checkEmail(email)
+{
+  if(email.length>0){
+    if (Utils.isEmail(email)){
+      var callback = function(result)
+      {
+        if(result)
+        {
+          document.getElementById('email_notice').innerHTML = '郵箱重複';
+          document.getElementById('email_class').setAttribute("class", "input show"); 
+        }else{
+          document.getElementById('email_notice').innerHTML = '';
+          document.getElementById('email_class').setAttribute("class", "input"); 
+        }
+      }
+      Ajax.call('user.php?act=check_email1', 'email=' + email, callback, 'GET', 'JSON');
+    }
+    else{
+      document.getElementById('email_notice').innerHTML = '郵箱格式不正確';
+      document.getElementById('email_class').setAttribute("class", "input show"); 
+    }
+  }else{
+    document.getElementById('email_notice').innerHTML = '郵箱不能爲空';
+    document.getElementById('email_class').setAttribute("class", "input show"); 
+  }
+}
+function check_password(pas)
+{
+  if(pas.length>0){
+    if ( pas.length < 6 )
+    {
+      document.getElementById('password_notice').innerHTML = '密碼不能小于6位';
+      document.getElementById('password_class').setAttribute("class", "input show"); 
+    }
+    else
+    {
+      document.getElementById('password_notice').innerHTML = '';
+      document.getElementById('password').setAttribute("class", "input"); 
+    }
+  }else{
+    document.getElementById('password_notice').innerHTML = '密碼不能爲空';
+    document.getElementById('password_class').setAttribute("class", "input show"); 
+  }
+}
+function check_conform_password(pas)
+{
+  if(pas.length>0){
+    document.getElementById('confirm_password_class').setAttribute("class", "input"); 
+  }else{
+    document.getElementById('confirm_password_class').setAttribute("class", "input show"); 
+  }
+}
+
+function dl_change(t)
+{
+    if(t==1)
+    {
+      document.getElementById('dl_one').style.display = '';
+      document.getElementById('dl_tow').style.display = '';
+      document.getElementById('dl_three').style.display = '';
+      document.getElementById('dl_four').style.display = '';
+      document.getElementById('dl_five').style.display = '';
+      document.getElementById('dl_six').style.display = '';
+    }else
+    {
+      document.getElementById('dl_one').style.display = 'none';
+      document.getElementById('dl_tow').style.display = 'none';
+      document.getElementById('dl_three').style.display = 'none';
+      document.getElementById('dl_four').style.display = 'none';
+      document.getElementById('dl_five').style.display = 'none';
+      document.getElementById('dl_six').style.display = 'none';
+    }
+}
+
+
+function get_mobile_code_r(send_code1){
+    var mobile = document.getElementById("check_telt").value;
+    var code = document.getElementById("code_r").value;
+    if(mobile.length == 0)
+    {
+        alert('請填寫手機號碼');
+        return false;
+    }
+    
+    $.post('http://localhost/webpost/sms.php', {mobile:jQuery.trim($('#check_telt').val()),code:jQuery.trim($('#code_r').val()),send_code:send_code1}, function(msg) {
+        alert(jQuery.trim(unescape(msg)));
+        if(msg=='提交成功'){
+            RemainTime();
+        }
+    });
+};
+
+var iTime = 59;
+var Account;
+
+function RemainTime(){
+    document.getElementById('zphoness').disabled = true;
+    var iSecond,sSecond="",sTime="";
+    if (iTime >= 0){
+        iSecond = parseInt(iTime%60);
+        iMinute = parseInt(iTime/60)
+        if (iSecond >= 0){
+            if(iMinute>0){
+                sSecond = iMinute + "分" + iSecond + "秒";
+            }else{
+                sSecond = iSecond + "秒";
+            }
+        }
+        sTime=sSecond;
+        if(iTime==0){
+            clearTimeout(Account);
+            sTime='獲取驗證碼';
+            iTime = 59;
+            document.getElementById('zphoness').disabled = false;
+        }else{
+            Account = setTimeout("RemainTime()",1000);
+            iTime=iTime-1;
+        }
+    }else{
+        sTime='沒有倒計時';
+    }
+    document.getElementById('zphoness').value = sTime;
+}
+
+function check_password1(t,v=0)
+{
+  if(t.length>0){
+    var callback = function(result)
+    {
+      if(result)
+      {
+        if(result == 1)
+        {
+          document.getElementById('check_telt').value='';
+          document.getElementById('is_call').value='0';
+          document.getElementById('is_show').style.display='none';
+          document.getElementById('tel_notice').innerHTML = '手機號重複請重新填寫';
+          document.getElementById('tel_class').setAttribute("class", "input show"); 
+        }
+        else
+        {
+          document.getElementById('is_call').value=result;
+          document.getElementById('is_show').style.display='';
+          document.getElementById('tel_notice').innerHTML = '';
+          document.getElementById('tel_class').setAttribute("class", "input"); 
+        }
+      }else{
+        document.getElementById('tel_notice').innerHTML = '';
+        document.getElementById('tel_class').setAttribute("class", "input"); 
+      }
+    }
+      Ajax.call('user.php?act=is_tel', 'tel=' + t+'&is_face='+v, callback, 'GET', 'JSON');
+  }else{
+    document.getElementById('tel_notice').innerHTML = '手機號不能爲空';
+    document.getElementById('tel_class').setAttribute("class", "input show"); 
+  }
+}
+
+/* *
+ * 处理注册用户
+ */
+function registers()
+{
+    var frm  = document.forms['formUser'];
+    var username  = Utils.trim(frm.elements['username'].value);
+    var email  = frm.elements['email'].value;
+    var password  = Utils.trim(frm.elements['password'].value);
+    var confirm_password = Utils.trim(frm.elements['confirm_password'].value);
+    var checked_agreement = frm.elements['agreement'].checked;
+    var msn = frm.elements['extend_field1'] ? Utils.trim(frm.elements['extend_field1'].value) : '';
+    var qq = frm.elements['extend_field2'] ? Utils.trim(frm.elements['extend_field2'].value) : '';
+    var home_phone = frm.elements['extend_field4'] ? Utils.trim(frm.elements['extend_field4'].value) : '';
+    var office_phone = frm.elements['extend_field3'] ? Utils.trim(frm.elements['extend_field3'].value) : '';
+    var mobile_phone = frm.elements['extend_field5'] ? Utils.trim(frm.elements['extend_field5'].value) : '';
+    var passwd_answer = frm.elements['passwd_answer'] ? Utils.trim(frm.elements['passwd_answer'].value) : '';
+    var sel_question =  frm.elements['sel_question'] ? Utils.trim(frm.elements['sel_question'].value) : '';     
+    var areaid  = Utils.trim(frm.elements['areaid'].value);
+    var user_type  = Utils.trim(frm.elements['user_type'].value);
+    var parent_name  = frm.elements['parent_name'].value;
+    var extend_field10  = Utils.trim(frm.elements['extend_field10'].value);
+
+    // 检查输入
+    var msg = '';
+    if (username.length == 0)
+    {
+        msg += username_empty + '\n';
+    }
+    else if (username.match(/^\s*$|^c:\\con\\con$|[%,\'\*\"\s\t\<\>\&\\]/))
+    {
+        msg += username_invalid + '\n';
+    }
+    else if (username.length < 3)
+    {
+        msg += username_shorter + '\n';
+    }
+
+    if(user_type == 1)
+    {
+        if(parent_name.length == 0)
+        {
+            msg += '-選擇代理必須填寫推薦人 '+ '\n';
+        }
+    }
+  
+    if(areaid == 7)
+    {
+        if(email.length == 0 && extend_field10.length == 0)
+        {
+            msg +='-郵箱，微信號至少填寫一个' + '\n';
+        }
+        else
+        {
+            if ( ! (Utils.isEmail(email)) && email.length > 0 )
+            {
+                msg += email_invalid + '\n';
+            }
+            else
+            {
+                Ajax.call( 'user.php?act=check_email', 'email=' + email, function(result){
+                    if ( result !== 'ok' )
+                    {
+                        msg += msg_email_registered + '\n';
+                    }   
+                } , 'GET', 'TEXT', false, true ); 
+            }    
+        }
+    }
+    else
+    {
+        if (email.length == 0)
+        {
+           msg += email_empty + '\n';
+        }
+        else
+        {
+            if ( ! (Utils.isEmail(email)))
+            {
+                msg += email_invalid + '\n';
+            }
+            else
+            {
+                Ajax.call( 'user.php?act=check_email', 'email=' + email, function(result){
+                    if ( result !== 'ok' )
+                    {
+                        msg += msg_email_registered + '\n';
+                    }   
+                } , 'GET', 'TEXT', false, true );
+            }
+        }
+    }
+
+    if (password.length == 0)
+    {
+        msg += password_empty + '\n';
+    }
+    else if (password.length < 6)
+    {
+        msg += password_shorter + '\n';
+    }
+    if (/ /.test(password) == true)
+    {
+        msg += passwd_balnk + '\n';
+    }
+    if (confirm_password != password )
+    {
+        msg += confirm_password_invalid + '\n';
+    }
+    if(checked_agreement != true)
+    {
+        msg += agreement + '\n';
+    }
+
+    if (msn.length > 0 && (!Utils.isEmail(msn)))
+    {
+        msg += msn_invalid + '\n';
+    }
+
+    if (qq.length > 0 && (!Utils.isNumber(qq)))
+    {
+        msg += qq_invalid + '\n';
+    }
+
+    if (office_phone.length>0)
+    {
+        var reg = /^[\d|\-|\s]+$/;
+        if (!reg.test(office_phone))
+        {
+            msg += office_phone_invalid + '\n';
+        }
+    }
+    if (home_phone.length>0)
+    {
+        var reg = /^[\d|\-|\s]+$/;
+
+        if (!reg.test(home_phone))
+        {
+          msg += home_phone_invalid + '\n';
+        }
+    }
+    if (mobile_phone.length>0)
+    {
+        var reg = /^[\d|\-|\s]+$/;
+        if (!reg.test(mobile_phone))
+        {
+          msg += mobile_phone_invalid + '\n';
+        }
+    }
+    if (passwd_answer.length > 0 && sel_question == 0 || document.getElementById('passwd_quesetion') && passwd_answer.length == 0)
+    {
+        msg += no_select_question + '\n';
+    }
+
+    for (i = 4; i < frm.elements.length - 4; i++) // 从第五项开始循环检查是否为必填项
+    {
+        needinput = document.getElementById(frm.elements[i].name + 'i') ? document.getElementById(frm.elements[i].name + 'i') : '';
+
+        if (needinput != '' && frm.elements[i].value.length == 0)
+        {
+          msg += '- ' + needinput.innerHTML + msg_blank + '\n';
+        }
+    }
+
+    if (msg.length > 0)
+    {
+        alert(msg);
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}
+
+</script>
+  <script>
+    $(document).ready(function() {
+    	// 修改部分 添加代码  
+      $(document).on('click','.show-reg-modal',function(){
+      	openModal($('.reg-modal'));
+      })
+      // end 修改部分
+      $('.mask-modal').click(function(e){
+		    if(e.target.className.indexOf('mask-modal') >= 0){
+		      closeModal();
+		    }
+		  })
+    })
+  </script>
+</html>

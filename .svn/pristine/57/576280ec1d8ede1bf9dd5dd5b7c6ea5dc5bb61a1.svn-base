@@ -1,0 +1,9 @@
+				<div class="mobile-dropmenu">
+					{if $is_user }
+					<a href="#" class="active">{if $smarty.session.area_rate_id==1}澳門{else}香港{/if}</a>
+                {else}{$user_info}
+                    <!-- {foreach from=$rate_list item=rate} -->
+						<a href="?<?php echo $_SERVER["QUERY_STRING"];?>&rate_id={$rate.area_exchange_rate_id}" {if $smarty.session.area_rate_id == $rate.area_exchange_rate_id}class="active"{/if}>{$rate.area_name}</a>
+                    <!-- {/foreach} -->
+					{/if}
+					</div>

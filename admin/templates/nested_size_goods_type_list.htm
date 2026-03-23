@@ -1,0 +1,62 @@
+{if $full_page}
+{include file="pageheader.htm"}
+{/if}
+
+<div style="margin:8px 0;">
+  <a href="garment_size_guide.php?act=list" class="action-link">{$lang.garment_size_guide_list} &raquo;</a>
+</div>
+
+<div style="margin:8px 0;color:#666;">
+  {$lang.nested_size_goods_type_list_hint}
+</div>
+
+<div class="main-div">
+  <table cellspacing="1" cellpadding="3" width="100%">
+    <tr>
+      <th>{$lang.garment_size_guide_col_type_id}</th>
+      <th>{$lang.garment_size_guide_col_type_name}</th>
+      <th>{$lang.nested_size_col_enabled}</th>
+      <th>{$lang.nested_size_col_axes}</th>
+      <th>{$lang.nested_size_col_measure_keys}</th>
+      <th>{$lang.nested_size_col_updated}</th>
+      <th>{$lang.handler}</th>
+    </tr>
+    {foreach from=$type_rows item=row}
+    <tr align="center">
+      <td>{$row.cat_id}</td>
+      <td align="left">{$row.cat_name|escape}</td>
+      <td>
+        {if $row.cfg_exists}
+          {if $row.enabled}{$lang.yes}{else}{$lang.no}{/if}
+        {else}
+          <span style="color:#999">{$lang.nested_size_not_configured}</span>
+        {/if}
+      </td>
+      <td align="left" style="font-size:12px;">
+        {if $row.cfg_exists}
+          {$row.axes_display|escape}
+        {else}
+          —
+        {/if}
+      </td>
+      <td align="left" style="font-size:11px;">
+        {if $row.cfg_exists}
+          {$row.measure_display|escape}
+        {else}
+          —
+        {/if}
+      </td>
+      <td>{if $row.updated_at_text}{$row.updated_at_text}{else}—{/if}</td>
+      <td>
+        <a href="nested_size_goods_type.php?act=edit&goods_type_id={$row.cat_id}">{$lang.edit}</a>
+      </td>
+    </tr>
+    {foreachelse}
+    <tr><td colspan="7">{$lang.no_records}</td></tr>
+    {/foreach}
+  </table>
+</div>
+
+{if $full_page}
+{include file="pagefooter.htm"}
+{/if}

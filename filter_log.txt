@@ -1,0 +1,14 @@
+[2025-09-01 14:57:31] Values SQL: SELECT attr_value_id, attr_value 
+                  FROM `webpos_qunmara`.`ecs_attribute_value`
+                  WHERE attr_value_id IN (157,14)
+[2025-09-01 14:58:41] Values SQL: SELECT goods_attr_id, attr_value 
+                  FROM `webpos_qunmara`.`ecs_goods_attr`
+                  WHERE goods_attr_id IN (157,14)
+[2025-09-01 15:04:50] Goods SQL: SELECT DISTINCT g.goods_id 
+            FROM `webpos_qunmara`.`ecs_goods` AS g
+            JOIN `webpos_qunmara`.`ecs_goods_attr` AS ga ON g.goods_id = ga.goods_id
+            WHERE g.is_delete = 0 AND g.is_on_sale = 1 AND ((ga.attr_id = 5 AND (ga.attr_value = '34/75')) OR (ga.attr_id = 6 AND (ga.attr_value = 'A')))
+[2025-09-01 15:05:12] Goods SQL: SELECT DISTINCT g.goods_id 
+            FROM `webpos_qunmara`.`ecs_goods` AS g
+            JOIN `webpos_qunmara`.`ecs_goods_attr` AS ga ON g.goods_id = ga.goods_id
+            WHERE g.is_delete = 0 AND g.is_on_sale = 1 AND ((ga.attr_id = 5 AND (ga.attr_value = '34/75')) OR (ga.attr_id = 6 AND (ga.attr_value = 'A')))

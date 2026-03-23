@@ -1,0 +1,90 @@
+<!-- $Id: agency_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<style type="text/css">
+/* 增强样式 */
+.keyword-cell { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.keyword-count { font-weight: bold; color: #d9534f; }
+.keyword-action a { display: inline-block; margin-right: 8px; }
+.sort-link { text-decoration: none; color: #333; font-weight: bold; }
+.sort-link:hover { color: #4361ee; }
+.sort-link.active { color: #d9534f; }
+.badge-hot { background-color: #d9534f; color: white; padding: 2px 6px; border-radius: 10px; font-size: 12px; margin-left: 5px; }
+</style>
+<form method="post" action="" name="listForm" onsubmit="return confirm(batch_drop_confirm);">
+<div class="list-div" id="listDiv">
+{/if}
+
+  <table cellpadding="3" cellspacing="1">
+    <tr>
+      <th> 
+          ID </th>
+      <th>關鍵詞</th>
+	  <th>搜索次數</th>
+      <th>最後搜索時間</th>
+	  <th>中/英(根据用户使用的是中文还是英文默认)</th>
+	  <th>是否顯示</th>	
+      <th>操作</th>
+    </tr>
+    <!-- 关键词列表循环 -->
+    {if $keywords}
+    {foreach from=$keywords item=kw}
+    <tr>
+      <td align="center">{$kw.id}</td>
+      <td class="keyword-cell">
+        <a href="../search.php?keywords={$kw.keyword|escape:url}" target="_blank" title="查看搜索结果">
+          {$kw.keyword}
+          {if $kw.count > 100}<span class="badge-hot">热门</span>{/if}
+        </a>
+      </td>
+      <td align="center" class="keyword-count">{$kw.count}</td>
+      <td align="center">{$kw.formatted_time}</td>
+	  <td align="center">{$kw.lg}</td>
+	  <td align="center">
+    <img src="images/{if $kw.is_show eq 1}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_show', {$kw.id})" /></td>
+      <td align="center" class="keyword-action">
+	  <a href="search_keywords.php?act=edit&id={$kw.id}" title="编辑"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+        <a href="search_keywords.php?act=remove&id={$kw.id}" onclick="return confirm('确定要删除此关键词吗？')">删除</a>
+      </td>
+    </tr>
+    {/foreach}
+    {else}
+    <tr><td colspan="5" align="center" style="padding:20px;">没有找到搜索关键词记录</td></tr>
+    {/if}
+  </table>
+<table id="page-table" cellspacing="0">
+  <tr>
+   
+    <td align="right" nowrap="true">
+    {include file="page.htm"}
+    </td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+</form>
+
+<script type="text/javascript" language="javascript">
+  <!--
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+      // 开始检查订单
+      startCheckOrder();
+  }
+  {/literal}
+  //-->
+</script>
+{include file="pagefooter.htm"}
+{/if}

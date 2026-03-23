@@ -1,0 +1,55 @@
+        <style>
+        /* 只在商品詳情頁 PC 版調整縮圖寬度：一行盡量 5 個，左右貼齊主圖 */
+        @media (min-width: 1025px) {
+          /* 讓縮圖容器跟主圖一樣寬，兩邊唔留白 */
+          .product_page .smallshow .middle_box {
+            width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+          }
+
+          /* 清掉 ul 預設邊距，寬度跟主圖一致 */
+          .product_page .smallshow .middle {
+            width: 100% !important;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+
+          /* 每行剛好 5 個縮圖（20% * 5 = 100%） */
+          .product_page .smallshow .middle > li {
+            width: 20% !important;
+            margin: 0 !important;
+          }
+        }
+        </style>
+
+        <div class="left">
+        <div class="bg">
+            <div class="bg_left">
+            <div class="show"> <img loading="lazy" src="/{$pictures.0.img_original}" alt="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}">
+                <input type="hidden" id="lang_s" name="lang_s" value="{$lang_s}"/>
+                <div class="mask" ></div>
+              </div>
+            <div class="smallshow">
+                {if $pictures|@count gt 1}
+                <p class="prev prevnone"></p>
+                {/if}
+                <div class="middle_box">
+                <ul class="middle">
+                    <!-- {foreach from=$pictures item=picture name=p_foreach}--><!--縮圖開始-->
+                    <li><img loading="lazy" src="/{$picture.img_original}" alt="{$goods.goods_name|escape:html}"></li>
+                    <!--{/foreach}-->
+                    
+                  </ul>
+              </div>
+                {if $pictures|@count gt 1}
+                <p class="next"></p>
+                {/if}
+              </div>
+          </div>
+          </div>
+        
+       
+        
+      </div>

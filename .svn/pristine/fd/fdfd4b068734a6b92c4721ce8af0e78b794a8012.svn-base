@@ -1,0 +1,70 @@
+<!-- $Id: privilege_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellspacing='1' cellpadding='3' id='list-table'>
+  <tr>
+    <th>id</th>
+    <th>地区</th>
+    <th>分類</th>
+    <th>操作</th>
+  </tr>
+  {foreach from=$rate_list item=list}
+  <tr>
+    <td class="first-cell" >{$list.area_exchange_rate_id}</td>
+    <td align="center">{$list.area_name}</td>
+    <td align="center"><select name="cat_id_{$list.area_exchange_rate_id}" id="catid_{$list.area_exchange_rate_id}"><option value="0">請選擇分類</option>{$cat_list}</select></td>
+    <td align="center"><input type="button" value="生成PDF文件" class="button" onclick="pdf_out({$list.area_exchange_rate_id});" /></td>
+ </tr>
+  {/foreach}
+</table>
+
+{if $full_page}
+</div>
+<script type="text/javascript" language="JavaScript">
+  {literal}
+ 
+ function pdf_out(rate_id)
+ {
+	 var catid = document.getElementById("catid_"+rate_id).value;
+	 
+  if (confirm('防误操作二次确认'))
+  {
+	//window.alert(area_id);
+	document.getElementById("listDiv").innerHTML = '请稍后，执行中.......'
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+				   //alert(res.content.goods_id);
+				   var text = document.getElementById("listDiv").innerHTML
+			      if(res.content.goods_id>0)
+			    	  {
+						document.getElementById("listDiv").innerHTML = '商品ID:'+res.content.goods_id+' 处理完成<br>'+text;
+			    	  	Ajax.call('pdf.php?act=pdf_goods_out', "goods_id=" + res.content.goods_id+"&rate_id="+rate_id+"&cat_id="+catid+"&py="+res.content.py, callback, "GET", "JSON");
+			    	  }
+					  else{
+						  if(res.content.ty_name.length>0)
+						  {
+							  document.getElementById("listDiv").innerHTML = 'PDF文件生成中...<br>'+text;
+			    	  		  Ajax.call('pdf.php?act=ajax_pdf', "goods_id=0&ty="+res.content.ty+"&ty_name="+res.content.ty_name+"&rate_id="+rate_id+"&cat_id="+catid, callback, "GET", "JSON");
+						  }
+					  }
+		       }
+		   }
+           Ajax.call('pdf.php?act=pdf_goods_out', "goods_id=0&rate_id="+rate_id+"&cat_id="+catid+"&py=0", callback, "GET", "JSON");
+  }
+ }
+</script>
+{include file="pagefooter.htm"}
+{/if}

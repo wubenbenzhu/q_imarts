@@ -1,0 +1,293 @@
+{insert_scripts files='showdiv.js'} 
+  <script type="text/javascript">
+  function showspan()
+  {
+	  var showBtn = document.getElementById("showid");
+	  var checkoutBtn = document.getElementById("checkout");
+	  if (showBtn) showBtn.style.display = "";
+	  if (checkoutBtn) checkoutBtn.style.display = "none";
+  }
+  function set_num(fu,id){
+	  var n = Number(document.getElementById(id).value);
+	  if(fu == '-'){
+		  if(n>1){
+		  	document.getElementById(id).value = n-1;
+			showspan();
+		  }
+	  }
+	  if(fu == '+'){
+		  document.getElementById(id).value = n+1;
+		  showspan();
+	  }
+  }
+  function delete_cart(recid,goods_name,goods_id)
+  {
+  if (confirm('{$lang.drop_goods_confirm}')){
+  
+
+   location.href='flow.php?step=drop_goods&id='+recid;
+   
+   }
+  }
+</script>
+
+
+
+
+ <form id="formCart" name="formCart" method="post" action="flow.php">
+
+<!--新購物車結算 start-->
+<div class="cart-container">
+    <h1>{$gwc}</h1>
+{foreach from=$grouped_goods key=prec_id item=group name=outer}
+
+    <!-- 任選兩件-->
+    <div class="cart-group" data-type="set2" data-condition="2" data-price="399">
+	 <!-- {foreach from=$group item=goods key=goods_key name=outer1} -->
+	 {if $smarty.foreach.outer1.first}
+   {if $goods.act_name} <h2>{$goods.act_name}</h2>{/if}
+  {/if}
+      <!-- 商品 -->
+      <div class="cart-item" data-price="220">
+	   <a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="goods.php?id={$goods.goods_id}"{/if} target="_blank">
+        <img loading="lazy" src="/{$goods.goods_thumb}" /></a>
+        <div class="cart-info">
+          <p><a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="goods.php?id={$goods.goods_id}"{/if} target="_blank"><strong>{$goods.goods_name}</strong></a><span class="item-price">-{$goods.market_price}</span></p>
+            <span class="discounted-price"><span class="discounted-value">{$goods.goods_price}</span></span> <!-- 折扣价默认显示，需通过JS控制 -->
+          
+ 
+          <input type="hidden" name="goods_attr[{$goods.rec_id}]" id="goods_attr_{$goods.rec_id}" value="{$goods.goods_attr_id}">
+              	<input type="hidden" name="{$goods.rec_id}_spec_{$goods.goods_id}" id="{$goods.rec_id}_spec_{$goods.goods_id}_{$goods_key}" value="{$goods.goods_id}_{$goods_key}"/>
+          <div class="cart-attr" id="{$goods.rec_id}_{$goods.goods_id}_div">
+             <!-- {foreach from=$goods.spe item=spec1 key=spec_key1} -->
+                  <select name="{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_{$goods_key}" id="{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_id_{$goods_key}" onchange="change({$goods.goods_id},'{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_id_{$goods_key}',{$goods.rec_id},{$spec_key1},11,{$goods_key})">
+                   <!-- {foreach from=$spec1 item=value key=key} -->
+                 <option value="{$goods.goods_id}_{$value.id}_{$goods_key}" {if $value.css == 1} selected="selected" {/if}>{$value.label}</option>
+                  <!--{/foreach}-->
+                  </select>
+                <!-- {/foreach} -->
+          </div>
+		   <!-- {foreach from=$goods.spe item=spec1 key=spec_key1} -->
+                 <!-- {foreach from=$spec1 item=value key=key} -->
+                 {if $value.css==1}<input type="hidden" name="_{$goods.rec_id}_{$goods.goods_id}_jiu_{$goods_key}" id="{$goods.rec_id}_{$goods.goods_id}_{$spec_key1}_jiu_{$goods_key}" value="{$value.id}_{$spec_key1}"/>{/if}
+                 <!--{/foreach}-->
+              	<!--{/foreach}-->
+        </div>
+        <div class="cart-controls">
+		
+		   {if $goods.act_name_p eq 2}
+		   {$goods.goods_number}
+		 
+		  {elseif $goods.act_name_p eq 1}
+		  {$goods.goods_number}
+            {else}
+		  {if $goods.package_goods_list_goods ==1 && $goods.extension_code !='package_buy'}
+
+		  
+                                <span class="minus disable">-</span>
+                                <input type="number" value="{$goods.goods_number}" disabled/>
+                               <span class="plus disable">+</span>
+                                {else}
+                                {if $goods.zengsong >0 ||$goods.is_jianshu==1}
+                                <span class="minus disable">-</span>
+                                <input type="number" value="{$goods.goods_number}" disabled/>
+                                <span class="plus disable">+</span>
+                                {else}
+                                {if $goods.is_gift >0 }
+                                 <span class="minus disable">-</span>
+                                 <input type="number" value="{$goods.goods_number}" disabled/>
+                                 <span class="plus disable">+</span>
+                                {else}
+								 <span class="minus " onClick="set_num('-','goods_number_{$goods.rec_id}')">-</span>
+                  				<input type="number" value="{$goods.goods_number}" min="1"  name="goods_number[{$goods.rec_id}]" id="goods_number_{$goods.rec_id}" onchange="showspan()"/>
+                  				 <span class="plus" onClick="set_num('+','goods_number_{$goods.rec_id}')">+</span>
+                                {/if}
+                                {/if}
+                                {/if}
+								 {/if}
+          <span class="cart-remove" onClick="delete_cart({$goods.rec_id},'{$goods.goods_name}',{$goods.goods_id})">{$scssss}</span>
+        </div>
+      </div>
+       <!--{/foreach}-->
+    </div>
+{/foreach}
+    
+
+    <!-- 結算區 -->
+    <div class="cart-summary" id="summary">
+	<!--{if $shipping_free}--> <p> <span class="label">{$zhpxxf}</span> <span class="label">{$mxmyf}</span></p><!--{else}--><!--{/if}-->
+      <p>{$gggggg} <strong id="item-count">{$total_num}</strong> {$jspzg}</p>
+      <p>{$xjjjjj}:<strong id="subtotal"><!--{if $dl_pd eq 1}-->{$di_total}+{$fdl_total}<!--{else}-->{$shopping_money}<!--{/if}--></strong></p>
+      <a href="flow.php?step=checkout" class="jeizhang_button" id="checkout">{$ljjz}</a>
+	  <button class="jeizhang_button" type="button" onclick="document.getElementById('formCart').submit()" id="showid" style="display:none;">{$gxgwc}</button>
+    </div>
+  </div>
+  <input type="hidden" name="step" value="update_cart" />
+     </form>
+  
+ 
+<!--新購物車結算 end-->
+
+
+ <!--購物車結算S-->
+ <form id="formCart_old" name="formCart_old" method="post" action="flow.php" style="display:none;">
+<div class="product_page">
+          <div class="container1400"> 
+                
+                 <!--產品標題 s-->
+                 <div class="hot_product_title mt2">
+                    <div class="mb1" style="text-align:left;"><h2>{$gwcsp}({$total_num})</h2></div>
+                </div>
+                <!--產品標題e-->
+                
+                
+                <table width="100%">
+                      <tr class="settlement_title">
+                          <td width="350">{$spmc}</td>
+                          <td>{$spsx}</td>
+                          <td>{$spjg}</td>
+                          <td>{$spsl}</td>
+                          <td>{$xjjjjj}</td>
+                          <td>{$czzzz}</td>
+                       </tr>
+                       <!-- {foreach from=$goods_list item=goods key=goods_key} -->
+					   
+					   {if $goods.act_name_p eq 2}
+                       <tr class="settlement_content">
+                          <td > 
+						  <div id="shuru_{$goods.rec_id}">
+						   {$goods.goods_attr_shuru}
+						   </div>
+						  <a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="goods.php?id={$goods.goods_id}"{/if} target="_blank" class="name" style="text-decoration: none;">
+						     <div>
+                                    <div class="settlement_proimg mb_5"><img loading="lazy" src="/{$goods.goods_thumb}"/></div>
+                                    <span>{$goods.goods_name}</span>
+									 {if $goods.huo_name } <br/><span class="shop_tips">{$goods.huo_name}</span>{/if}
+                 					 {if $goods.extension_id>0}  <div class="shopcart-discount"><i class="iconfont icon-activity"></i> &nbsp;{$ccpcytg}</div>{/if}                                   </div>
+								   </a>                         </td>
+                         <td>
+						 <input type="hidden" name="goods_attr[{$goods.rec_id}]" id="goods_attr_{$goods.rec_id}" value="{$goods.goods_attr_id}">
+              	<input type="hidden" name="{$goods.rec_id}_spec_{$goods.goods_id}" id="{$goods.rec_id}_spec_{$goods.goods_id}_{$goods_key}" value="{$goods.goods_id}_{$goods_key}"/>
+                              <div class="mb_5" id="{$goods.rec_id}_{$goods.goods_id}_div">
+                              <!-- {foreach from=$goods.spe item=spec1 key=spec_key1} -->
+                              <select class="select_cart" name="select" id="select" onChange="change({$goods.goods_id},'{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_id_{$goods_key}',{$goods.rec_id},{$spec_key1},11,{$goods_key})">
+                                <!-- {foreach from=$spec1 item=value key=key} -->
+                                <option value="{$goods.goods_id}_{$value.id}_{$goods_key}" {if $value.css == 1} selected="selected" {/if}>{$value.label}</option>
+                                <!--{/foreach}-->
+                              </select>
+                              <!-- {/foreach} -->
+							 
+                             </div>
+							 <!-- {foreach from=$goods.spe item=spec1 key=spec_key1} -->
+                 <!-- {foreach from=$spec1 item=value key=key} -->
+                 {if $value.css==1}<input type="hidden" name="_{$goods.rec_id}_{$goods.goods_id}_jiu_{$goods_key}" id="{$goods.rec_id}_{$goods.goods_id}_{$spec_key1}_jiu_{$goods_key}" value="{$value.id}_{$spec_key1}"/>{/if}
+                 <!--{/foreach}-->
+              	<!--{/foreach}-->                         </td>
+                         <td></td>
+                         <td> {$sll}：{$goods.goods_number}
+                               <br> {$yjjjj}：{$goods.market_price}</td>
+                         <td></td>
+                         <td onClick="delete_cart({$goods.rec_id},'{$goods.goods_name}',{$goods.goods_id})">{$sccccc}</td>
+                      </tr>
+					  {else}
+					  <tr class="settlement_content">
+                          <td> {if $goods.act_name_p eq 1}
+                <a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="#"{/if} target="_blank" class="name shopcart-acrivity" style="text-decoration: none;">
+					 <div class="settlement_proimg mb_5"><img loading="lazy"  src="#"/></div>
+                                    <span>&nbsp;{$goods.goods_name}{if $goods.act_name}({$goods.act_name}){/if}</span>                </a>
+               
+               {else}
+                    <a {if $goods.extension_code =='package_buy'}href="package.php"{else}href="goods.php?id={$goods.goods_id}"{/if} target="_blank" class="name" style="text-decoration: none;">
+					<div class="settlement_proimg mb_5"><img loading="lazy"  src="/{$goods.goods_thumb}"/></div>
+                      <div class="cover" {if $goods.goods_thumb }style="background-image:url(/{$goods.goods_thumb})"{/if}>{$goods.goods_name}{if $goods.extension_id>0} <div class="shopcart-discount"><i class="iconfont icon-activity"></i> &nbsp;{$ccpcytg}</div>{/if}
+                      {if $goods.act_name}<span style="color:red">({$goods.act_name})</span>{/if}
+                      {if $goods.song_num || $goods.act_name_p eq 4 }<div class="shopcart-discount"><i class="iconfont icon-activity"></i> &nbsp;{$ccpxyzs}</div>
+                      {elseif $goods.zk_type eq 2}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> &nbsp;{$ccpxyzsdd}</div>
+                      {elseif $goods.zk_type eq 1}<div class="shopcart-discount"><i class="iconfont icon-activity"></i> &nbsp;{$ccpxyddmj}</div>{elseif $goods.huo_name } <br/><span class="shop_tips">{$goods.huo_name}</span>{/if}</div>
+                    </a>
+                    
+               {/if}                         </td>
+                         <td>
+						  <div id="shuru_{$goods.rec_id}">
+						   {$goods.goods_attr_shuru}
+						   </div>
+                              <input type="hidden" name="goods_attr[{$goods.rec_id}]" id="goods_attr_{$goods.rec_id}" value="{$goods.goods_attr_id}">
+              	<input type="hidden" name="{$goods.rec_id}_spec_{$goods.goods_id}" id="{$goods.rec_id}_spec_{$goods.goods_id}_{$goods_key}" value="{$goods.goods_id}_{$goods_key}"/>
+                              <div class="mb_5" id="{$goods.rec_id}_{$goods.goods_id}_div">
+                              <!-- {foreach from=$goods.spe item=spec1 key=spec_key1} -->
+                  <select class="select_cart" name="{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_{$goods_key}" id="{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_id_{$goods_key}" onchange="change({$goods.goods_id},'{$goods.rec_id}_spec_{$goods.goods_id}_{$spec_key1}_id_{$goods_key}',{$goods.rec_id},{$spec_key1},11,{$goods_key})">
+                   <!-- {foreach from=$spec1 item=value key=key} -->
+                 <option value="{$goods.goods_id}_{$value.id}_{$goods_key}" {if $value.css == 1} selected="selected" {/if}>{$value.label}</option>
+                  <!--{/foreach}-->
+                  </select>
+                <!-- {/foreach} -->
+                             </div>
+							 <!-- {foreach from=$goods.spe item=spec1 key=spec_key1} -->
+                 <!-- {foreach from=$spec1 item=value key=key} -->
+                 {if $value.css==1}<input type="hidden" name="_{$goods.rec_id}_{$goods.goods_id}_jiu_{$goods_key}" id="{$goods.rec_id}_{$goods.goods_id}_{$spec_key1}_jiu_{$goods_key}" value="{$value.id}_{$spec_key1}"/>{/if}
+                 <!--{/foreach}-->
+              	<!--{/foreach}-->                         </td>
+                         <td>{if $goods.package_goods_list_goods ==1}{$goods.market_price}{else}{$goods.goods_price}{/if}{if $goods.act_name_p eq 1}{else} <div class="original-price"></div>{/if}</td>
+                         <td>{if $goods.act_name_p eq 1}
+              {else}
+                <div class="num-box">
+                				{if $goods.package_goods_list_goods ==1 && $goods.extension_code !='package_buy'}
+                                <span class="minus disable"><i class="iconfont icon-minus"></i></span>
+                                <input type="number" value="{$goods.goods_number}" class="numberinput" disabled/>
+                                <span class="plus disable"><i class="iconfont icon-plus"></i></span>
+                                {else}
+                                {if $goods.zengsong >0 ||$goods.is_jianshu==1}
+                                <span class="minus disable"><i class="iconfont icon-minus"></i></span>
+                                <input type="number" value="{$goods.goods_number}" class="numberinput" disabled/>
+                                <span class="plus disable"><i class="iconfont icon-plus"></i></span>
+                                {else}
+                                {if $goods.is_gift >0 }
+                                <span class="minus disable"><i class="iconfont icon-minus"></i></span>
+                                 <input type="number" value="{$goods.goods_number}" class="numberinput" disabled/>
+                                 <span class="plus disable"><i class="iconfont icon-plus"></i></span>
+                                {else}
+                                <span class="minus disable" onClick="set_num('-','goods_number_{$goods.rec_id}')"><i class="iconfont icon-minus"></i></span>
+                  				<input type="number" value="{$goods.goods_number}" class="numberinput" min="1"  name="goods_number[{$goods.rec_id}]" id="goods_number_{$goods.rec_id}" onchange="showspan()"/>
+                  				<span class="plus" onClick="set_num('+','goods_number_{$goods.rec_id}')"><i class="iconfont icon-plus"></i></span>
+                                {/if}
+                                {/if}
+                                {/if}                </div>
+                {/if}</td>
+                         <td>{$goods.subtotal}</td>
+                         <td onClick="delete_cart({$goods.rec_id},'{$goods.goods_name}',{$goods.goods_id})">{$sccccc}</td>
+                      </tr>
+					  {/if} 
+                       <!-- {/foreach} -->
+                      
+                      
+                      
+                      
+                      
+                      <tr class="settlement_title2">
+                          <td>                         </td>
+                         <td>                         </td>
+                         <td></td>
+                         <td colspan="2" style="text-align:right;"><!--{if $hd_num>0}--><span class="main-color">{$hd_num}</span>{$jspcy}<!--{/if}--> {$zggggg}<span class="main-color">{$total_num}</span>{$jspzg}</td>
+                         <td><span class="settlement_price"><!--{if $dl_pd eq 1}-->{$di_total}+{$fdl_total}<!--{else}-->{$shopping_money}<!--{/if}--></span></td>
+                      </tr>
+                      
+                      
+                      <tr class="settlement_title1">
+                          <td>                         </td>
+                         <td>                         </td>
+                         <td></td>
+                         <td></td>
+                         <td></td>
+                         <td><a href="flow.php?step=checkout" class="section_btn cart_button_sty" id="checkout_old">{$ljjz}</a>
+						 	<button class="section_btn cart_button_sty" type="button" onclick="document.getElementById('formCart_old').submit()" id="showid_old" style="display:none;">{$gxgwc}</button>						 </td>
+                      </tr>
+                 </table>
+
+               
+    </div>               
+</div>
+<input type="hidden" name="step" value="update_cart" />
+</form>
+<!--購物車結算E-->
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+

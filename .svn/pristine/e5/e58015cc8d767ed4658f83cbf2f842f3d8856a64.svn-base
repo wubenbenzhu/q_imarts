@@ -1,0 +1,316 @@
+<!-- $Id: bonus_type_info.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+{include file="pageheader.htm"}
+<div class="main-div">
+<form action="bonus.php" method="post" name="theForm" enctype="multipart/form-data" onsubmit="return validate()">
+<table width="100%">
+  <tr>
+    <td class="label">{$lang.type_name}</td>
+    <td>
+      <input type='text' name='type_name' maxlength="30" value="{$bonus_arr.type_name}" size='20' />    
+    </td>
+  </tr>
+  <tr>
+  	<td class="label">類型英文名稱</td>
+  	<td>
+      <input type='text' name='type_name_en' maxlength="30" value="{$bonus_arr.type_name_en}" size='20' />    
+    </td>
+  </tr>
+  <tr>
+    <td class="label">
+      <a href="javascript:showNotice('Type_money_a');" title="{$lang.form_notice}">
+      <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.type_money}</td>
+    <td>
+    <input type="text" name="type_money" value="{$bonus_arr.type_money}" size="20" />
+    <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="Type_money_a">{$lang.type_money_notic}</span>    
+    </td>
+  </tr>
+  <tr>
+  <td class="label">受眾會員</td>
+  <td>
+  <select name="vip_status">
+  <option value="0" {if $bonus_arr.vip_status ==0}selected="selected" {/if}>所有會員</option>
+  <option value="1" {if $bonus_arr.vip_status ==1}selected="selected" {/if}>VIP</option>
+  <option value="2" {if $bonus_arr.vip_status ==2}selected="selected" {/if}>新客專享</option>
+  </select>
+  </td>
+  </tr>
+  <tr>
+  <td class="label">用戶領取後過期時間</td>
+  <td>
+  <select name="time_out">
+  <option value="3" {if $bonus_arr.time_out ==3}selected="selected" {/if}>3天</option>
+  <option value="7" {if $bonus_arr.time_out ==7}selected="selected" {/if}>七天</option>
+  <option value="30" {if $bonus_arr.time_out ==30}selected="selected" {/if}>一個月</option>
+  <option value="180" {if $bonus_arr.time_out ==180}selected="selected" {/if}>半年</option>
+  </select>
+  </td>
+  </tr>
+  <tr>
+  	<td class="label">（設置系統自動發放。當數量到達后就停止）自動發放數：</td>
+  	<td>
+     <input type='text' name='fa_max' maxlength="30" value="{if $bonus_arr.fa_max}{$bonus_arr.fa_max}{else}100{/if}" size='20' />
+  </tr>
+  <tr>
+  <td class="label">使用通道：</td>
+  <td><select name="use_type">
+  <option value="0" {if $bonus_arr.use_type ==0}selected="selected" {/if}>門店+網點</option>
+  <option value="1" {if $bonus_arr.use_type ==1}selected="selected" {/if}>網點</option>
+  <option value="2" {if $bonus_arr.use_type ==2}selected="selected" {/if}>門店</option>
+  </select></td>
+  </tr>
+  <tr>
+  <td class="label">活動說明：</td>
+  <td>
+  <textarea name="bonus_desc" style="margin: 0px; width: 331px; height: 87px;">{$bonus_arr.bonus_desc}</textarea>
+  </td>
+  </tr>
+  <tr>
+  <td class="label">注意事項：</td>
+  <td>
+  <textarea name="bonus_need" style="margin: 0px; width: 331px; height: 87px;">{$bonus_arr.bonus_need}</textarea>
+  </td>
+  </tr>
+  <tr>
+  <td class="label">使用說明：</td>
+  <td>
+  <textarea name="bonus_use_desc" style="margin: 0px; width: 331px; height: 87px;">{$bonus_arr.bonus_use_desc}</textarea>
+  </td>
+  </tr>
+  <tr>
+    <td class="label"><a href="javascript:showNotice('NoticeMinGoodsAmount');" title="{$lang.form_notice}"> <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}" /></a>{$lang.min_goods_amount}</td>
+    <td><input name="min_goods_amount" type="text" id="min_goods_amount" value="{$bonus_arr.min_goods_amount}" size="20" />
+    <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="NoticeMinGoodsAmount">{$lang.notice_min_goods_amount}</span> </td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.send_method}</td>
+    <td>
+      <input type="radio" name="send_type" value="0" {if $bonus_arr.send_type eq 0} checked="true" {/if} onClick="showunit(0)"  />按用戶發放
+      <input type="radio" name="send_type" value="1" {if $bonus_arr.send_type eq 1} checked="true" {/if} onClick="showunit(1)"  />按商品發放
+      <input type="radio" name="send_type" value="2" {if $bonus_arr.send_type eq 2} checked="true" {/if} onClick="showunit(2)"  />按訂單金額發放 
+      <input type="radio" name="send_type" value="3" {if $bonus_arr.send_type eq 3} checked="true" {/if} onClick="showunit(3)"  />線下發放的现金卷
+      
+  </tr>
+  <tr>
+  	<td  class="label">參與地區</td>
+    <td>
+    	{foreach from=$area_list item=area}
+        <input type="checkbox" name="areaid[]" id="areaid_check" value="{$area.area_exchange_rate_id}" {if $area.is_checkbox eq 1}checked="checked"{/if} />{$area.area_name}
+        {/foreach}
+        全選<input id="qxareaid" name="qxareaid" type="checkbox" onclick="handlePromote1(this.checked);">
+    </td>
+  </tr>
+  <tr id="1" style="display:none">
+    <td class="label">
+      <a href="javascript:showNotice('Order_money_a');" title="{$lang.form_notice}">
+      <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.min_amount}</td>
+    <td>
+      <input name="min_amount" type="text" id="min_amount" value="{$bonus_arr.min_amount}" size="20" />
+      <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="Order_money_a">{$lang.order_money_notic}</span>    
+    </td>
+  </tr>
+  <tr>
+    <td class="label">
+      <a href="javascript:showNotice('Send_start_a');" title="{$lang.form_notice}">
+      <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.send_startdate}</td>
+    <td>
+      <input name="send_start_date" type="text" id="send_start_date" size="22" value='{$bonus_arr.send_start_date}' readonly="readonly" /><input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('send_start_date', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>
+      <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="Send_start_a">{$lang.send_startdate_notic}</span>    
+    </td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.send_enddate}</td>
+    <td>
+      <input name="send_end_date" type="text" id="send_end_date" size="22" value='{$bonus_arr.send_end_date}' readonly="readonly" /><input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('send_end_date', '%Y-%m-%d', false, false, 'selbtn2');" value="{$lang.btn_select}" class="button"/>    
+    </td>
+  </tr>
+  <tr>
+    <td class="label">
+	  <a href="javascript:showNotice('Use_start_a');" title="{$lang.form_notice}">
+      <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>
+	{$lang.use_startdate}</td>
+    <td>
+      <input name="use_start_date" type="text" id="use_start_date" size="22" value='{$bonus_arr.use_start_date}' readonly="readonly" /><input name="selbtn3" type="button" id="selbtn3" onclick="return showCalendar('use_start_date', '%Y-%m-%d', false, false, 'selbtn3');" value="{$lang.btn_select}" class="button"/>
+	  <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="Use_start_a">{$lang.use_startdate_notic}</span>    
+    </td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.use_enddate}</td>
+    <td>
+      <input name="use_end_date" type="text" id="use_end_date" size="22" value='{$bonus_arr.use_end_date}' readonly="readonly" /><input name="selbtn4" type="button" id="selbtn4" onclick="return showCalendar('use_end_date', '%Y-%m-%d', false, false, 'selbtn4');" value="{$lang.btn_select}" class="button"/>    
+    </td>
+  </tr>
+  <tr>
+      <td class="label">首頁現金券圖(120*106)</td>
+      <td><input type="file" name="bonus_img" size="35" id="bonus_img" onchange="is_yes()" />
+              {if $bonus_arr.bonus_img}
+                <img src="images/yes.gif" border="0" />
+                <input type="button" value="删除logo" onclick="if (confirm('确认删除現金券圖片吗?'))location.href='bonus.php?act=drop_thumb&id={$bonus_arr.type_id}&type=0'">
+              {else}
+                <img src="images/no.gif" />
+              {/if}
+      </td>
+  </tr>
+  <tr>
+  	<td class="label">現金券台灣手機圖</td>
+    <td>
+    	<input type="file" name="bonus_thumb" size="35" />
+              {if $bonus_arr.bonus_thumb}
+                <img src="images/yes.gif" border="0" />
+                <input type="button" value="删除logo" onclick="if (confirm('确认删除現金券台灣圖吗?'))location.href='bonus.php?act=drop_thumb&id={$bonus_arr.type_id}&type=1'">
+              {else}
+                <img src="images/no.gif" />
+              {/if}
+              <br /><label for="auto_thumb" style="display:none"><input type="checkbox" id="auto_thumb" name="auto_thumb" checked="true" value="1" onclick="handleAutoThumb(this.checked)"/>自動生成現金券縮略圖</label>
+    </td>
+  </tr>
+    <tr>
+  	<td class="label">是否首頁顯示</td>
+    <td>
+    	<select name="is_online" id="is_online" >
+    <option value="1" {if $bonus_arr.bonus_online eq 1}selected="selected"{/if}>是</option>
+    <option value="0" {if $bonus_arr.bonus_online eq 0}selected="selected"{/if}>否</option>
+</select>
+    </td>
+  </tr>
+  <tr>
+  	<td class="label">現金券圖連接</td>
+    <td><input type="text" name="bonus_link" size="35" value="{$bonus_arr.bonus_link}"/></td>
+  </tr>
+  <tr>
+    <td class="label">&nbsp;</td>
+    <td>
+      <input type="submit" value="{$lang.button_submit}" class="button" />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="act" value="{$form_act}" />
+      <input type="hidden" name="type_id" value="{$bonus_arr.type_id}" />    
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+
+{literal}
+<script language="javascript">
+<!--
+document.forms['theForm'].elements['type_name'].focus();
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+  validator = new Validator("theForm");
+  validator.required("type_name",      type_name_empty);
+  validator.required("type_money",     type_money_empty);
+  validator.isNumber("type_money",     type_money_isnumber, true);
+  validator.islt('send_start_date', 'send_end_date', send_start_lt_end);
+  validator.islt('use_start_date', 'use_end_date', use_start_lt_end);
+  if (document.getElementById(1).style.display == "")
+  {
+    var minAmount = parseFloat(document.forms['theForm'].elements['min_amount'].value);
+    if (isNaN(minAmount) || minAmount <= 0)
+    {
+	  validator.addErrorMsg(invalid_min_amount);
+    }	
+  }
+  if(document.forms['theForm'].elements['send_type'].value!=0){
+	  var len = document.forms["theForm"].areaid_check.length; 
+	  var checked = false; 
+	
+	  for (i = 0; i < len; i++) 
+	  { 
+		  if (document.forms["theForm"].areaid_check[i].checked == true) 
+		  { 
+			  checked = true; 
+			  break; 
+		  } 
+	  } 
+	  if (!checked) 
+	  { 
+		  alert("請選店鋪");
+		  return false; 
+	  }
+  }
+  return validator.passed();
+}
+onload = function()
+{
+  {/literal}
+  get_value = '{$bonus_arr.send_type}';
+  {literal}
+
+  showunit(get_value);
+  // 开始检查订单
+  startCheckOrder();
+  
+}
+/* 现金卷类型按订单金额发放时才填写 */
+function gObj(obj)
+{
+  var theObj;
+  if (document.getElementById)
+  {
+    if (typeof obj=="string") {
+      return document.getElementById(obj);
+    } else {
+      return obj.style;
+    }
+  }
+  return null;
+}
+
+function is_yes()
+{
+	var file=document.getElementById('bonus_img').value;
+	if(file)
+	{
+		document.getElementById('is_img').disabled='';
+	}
+	else{
+		document.getElementById('is_img').disabled=true;
+	}
+}
+
+function showunit(get_value)
+{
+  // 仅保留按订单金额发放时显示min_amount输入框
+  gObj("1").style.display =  (get_value == 2) ? "" : "none";
+  
+  // 关键修改：移除按钮禁用逻辑，所有发放类型都能选择时间
+  document.forms['theForm'].elements['selbtn1'].disabled = false;
+  document.forms['theForm'].elements['selbtn2'].disabled = false;
+
+  return;
+}
+function handlePromote1(checked)
+{
+    if(checked)
+    {
+        var ids = document.getElementsByName('areaid[]');      
+        for (var i = 0; i < ids.length; i++)       
+        {             
+                ids[i].checked = true;      
+        }  
+    }else
+    {
+        var ids = document.getElementsByName('areaid[]');      
+        for (var i = 0; i < ids.length; i++)       
+        {             
+                ids[i].checked = false;      
+        } 
+    }
+}
+function handleAutoThumb(checked)
+{
+    document.forms['theForm'].elements['bonus_thumb'].disabled = checked;
+}
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

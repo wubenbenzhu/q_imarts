@@ -1,0 +1,583 @@
+<!-- $Id: tag_edit.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/../js/transport.js"></script>
+<style>
+:root{
+  --bg:#f6f4f2;
+  --panel:#fff;
+  --text:#2b2b2b;
+  --muted:#6b6b6b;
+  --border:#e6e0db;
+  --brand:#6b4b3e;
+  --brand2:#f7ece8;
+  --danger:#b42318;
+  --ok:#027a48;
+  --radius:14px;
+  --shadow:0 10px 26px rgba(0,0,0,.06);
+  --sans:-apple-system,BlinkMacSystemFont,"DM Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--sans);
+  
+  color:var(--text);
+}
+.wrap{max-width:1040px;margin:36px auto 56px;padding:0 18px}
+.crumb{font-size:12px;color:var(--muted);margin:0 0 10px}
+.crumb b{color:var(--brand)}
+.topbar{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+h1{margin:0 0 6px;font-size:22px}
+.sub{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--border);
+  background:#fff;cursor:pointer;text-decoration:none;color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;
+}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{border-color:#eadbd4;color:var(--brand);background:#fff}
+.btn.small{height:34px;padding:0 12px;border-radius:9px;font-size:13px}
+.btn.icon{padding:0 12px}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:16px;
+}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card-hd{
+  padding:14px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-weight:600;
+}
+.card-bd{padding:16px}
+
+.form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+@media(max-width:720px){.form{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:8px}
+.label{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:13px;color:#3a3a3a;
+}
+.label small{color:var(--muted);font-size:12px;font-weight:500}
+input,select,textarea{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 12px;
+  font-size:14px;
+  background:#fff;
+}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:#d8c1b6;box-shadow:0 0 0 4px rgba(107,75,62,.10);
+}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:-2px}
+.hint.danger{color:var(--danger)}
+.readonly{background:#f7f7f7;color:#333;border-color:#ececec}
+.mono{font-family:var(--mono);letter-spacing:.2px}
+
+.split{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+
+.notice{
+  padding:12px;border-radius:12px;border:1px solid #eadbd4;background:rgba(247,236,232,.6);
+  color:#4a3b34;font-size:13px;line-height:1.55;
+}
+
+.radio-box{
+  padding:12px;border:1px dashed #e6d6cf;border-radius:12px;background:#faf5f3;
+}
+.radio{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.radio:last-child{margin-bottom:0}
+.radio input{transform:scale(1.05);margin-top:2px}
+.radio small{color:var(--muted);font-size:12px}
+
+.hr{height:1px;background:var(--border);margin:16px 0}
+
+/* Inline Prefix Panel */
+.prefix-panel{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  background:#fff;
+}
+.prefix-panel .panel-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.pill{
+  font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid #eadbd4;
+  background:var(--brand2);color:var(--brand);
+}
+.pill.sys{
+  background:#f3f3f3;border-color:#e5e5e5;color:#444;
+}
+
+/* Sidebar */
+.side h3{margin:0 0 10px;font-size:14px}
+.meta{display:grid;gap:10px}
+.meta-item{
+  border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;
+}
+.meta-item .k{font-size:12px;color:var(--muted);margin-bottom:6px}
+.meta-item .v{font-size:14px;font-weight:700}
+.note{
+  margin-top:12px;
+  font-size:12px;color:var(--muted);line-height:1.55;
+  padding:12px;border-radius:12px;background:#fafafa;border:1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <p class="crumb"><b>標籤管理</b> › 新增 Tag（含前綴）</p>
+
+  <div class="topbar">
+    <div>
+      <h1>新增 Tag（含前綴）</h1>
+      <p class="sub">同一頁完成「前綴（Prefix）」與「Tag」建立。前綴建議保持少量且穩定。</p>
+    </div>
+    <div class="actions">
+      <a class="btn ghost" href="/admin/tag_manage.php?act=list">返回列表</a>
+      <button class="btn primary" type="submit" >儲存 Tag</button>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Main -->
+    <section class="card">
+      <div class="card-hd">
+        Tag 建立表單
+        <span class="pill">Admin only</span>
+      </div>
+
+      <div class="card-bd">
+
+        <div class="notice">
+          <b>小提示：</b><br>
+          1) <b>Prefix</b> 係規則（少量、穩定），<b>Tag</b> 係詞彙（可多）。<br>
+          2) 選擇 <span class="mono">fit</span> 類型時，建議設為「僅系統使用（不顯示）」。
+        </div>
+
+        <div class="hr"></div>
+
+        <form class="form" id="tagForm" action="tag_manage.php" method="post" onsubmit="return validateForm()">
+		<input type="hidden" name="id" value="{$tag.tag_id}" /></td>
+		<input type="hidden" name="act" value="{$insert_or_update}" />
+          <!-- Prefix selector + inline add -->
+          <div class="field">
+            <div class="label">
+              <span>前綴（Prefix）</span>
+              <small>必選</small>
+            </div>
+
+            <div class="split">
+              <select id="prefixSelect" name="prefixSelect" class="select" style="flex:1;min-width:240px">
+    <option value="" {if !$tag.prefix_code}selected{/if}>請選擇</option>
+    {foreach from=$prefix_list item=prefix}
+    <option value="{$prefix.prefix_code}" 
+            data-zh="{$prefix.prefix_zh}" 
+            data-default-visible="{$prefix.is_visible}"
+            {if $tag.prefix_code == $prefix.prefix_code}selected{/if}>
+        {$prefix.prefix_zh}（{$prefix.prefix_code}_）
+    </option>
+    {/foreach}
+</select>
+
+              <button class="btn small" id="togglePrefixPanel" type="button">＋ 新增前綴</button>
+            </div>
+
+            <div class="hint">選擇前綴後，系統會自動組合完整 Tag（<span class="mono">prefix_key</span>）。</div>
+          </div>
+
+          <!-- Visibility -->
+          <div class="field">
+            <div class="label">
+              <span>顯示設定</span>
+              <small>前台 Filter</small>
+            </div>
+
+            <!-- 显示设置 - 根据数据库值自动选中 -->
+			<div class="radio-box" id="visibleBox">
+				<div class="radio">
+					<input type="radio" name="visible" id="vis1" value="1" {if $tag.is_visible == 1}checked{/if}>
+					<label for="vis1">顯示於分類頁篩選<br><small>客人可勾選（style/feel/scene/support/coverage）</small></label>
+				</div>
+				<div class="radio">
+					<input type="radio" name="visible" id="vis0" value="0" {if $tag.is_visible == 0}checked{/if}>
+					<label for="vis0">僅系統使用（不顯示）<br><small>導購／推薦／預設篩選（fit 建議用）</small></label>
+				</div>
+			</div>
+
+            <div class="hint" id="fitHint" style="display:none">
+              已選 <span class="mono">fit_</span>：建議設為「僅系統使用」。可避免前台出現敏感問題選項。
+            </div>
+          </div>
+
+          <!-- Inline Prefix Add Panel (hidden by default) -->
+          <div class="field" style="grid-column:1/-1; display:none" id="prefixPanelWrap">
+            <div class="prefix-panel">
+              <div class="panel-hd">
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                  <b>新增前綴（Prefix）</b>
+                  <span class="pill">規則層</span>
+                </div>
+                <button class="btn small" type="button" id="closePrefixPanel">收起</button>
+              </div>
+
+              <div class="form" style="grid-template-columns:1fr 1fr">
+                <div class="field">
+                  <div class="label">
+                    <span>前綴英文代碼</span><small>例如：material</small>
+                  </div>
+                  <input class="mono" id="newPrefixCode" placeholder="只限小寫英文（不含底線）">
+                  <div class="hint danger" id="prefixCodeErr" style="display:none">格式錯誤：只可小寫英文字母（a-z）。</div>
+                </div>
+
+                <div class="field">
+                  <div class="label">
+                    <span>前綴中文名稱</span><small>例如：材質</small>
+                  </div>
+                  <input id="newPrefixZh" placeholder="顯示給後台操作理解">
+                  <div class="hint">中文名稱用於後台顯示，不影響系統 key。</div>
+                </div>
+
+                <div class="field">
+                  <div class="label">
+                    <span>前台顯示規則</span><small>預設</small>
+                  </div>
+                  <div class="radio-box">
+                    <div class="radio">
+                      <input type="radio" name="newPrefixVisible" id="npv1" value="1" checked>
+                      <label for="npv1">可顯示於分類頁 Filter</label>
+                    </div>
+                    <div class="radio">
+                      <input type="radio" name="newPrefixVisible" id="npv0" value="0">
+                      <label for="npv0">僅系統使用（不顯示）</label>
+                    </div>
+                  </div>
+                  <div class="hint">建議：只有「客人會主動選」的才設為顯示。</div>
+                </div>
+
+                <div class="field">
+                  <div class="label">
+                    <span>用途說明（選填）</span><small>維護用</small>
+                  </div>
+                  <textarea id="newPrefixNote" placeholder="例如：材質用於襪類與睡衣篩選"></textarea>
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                  <div class="split" style="justify-content:flex-end">
+                    <button class="btn" type="button" id="resetPrefixPanel">清空</button>
+                    <button class="btn primary" type="button" id="savePrefixBtn">建立前綴</button>
+                  </div>
+                  <div class="hint"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CN name -->
+          <div class="field">
+            <div class="label">
+              <span>中文標籤名稱</span>
+              <small>前台顯示</small>
+            </div>
+            <input id="tagZh" name="tagZh" placeholder="例如：柔軟 / 無鋼圈 / 上班穿" value="{$tag.tag_words}">
+            <div class="hint">建議用「人話」：避免使用過度敏感的「問題字眼」。</div>
+          </div>
+
+          <!-- EN key -->
+          <div class="field">
+            <div class="label">
+              <span>英文代碼（不含前綴）</span>
+              <small>系統用</small>
+            </div>
+            
+			<input id="tagKey" name="tagKey" class="mono" placeholder="soft / wireless / workday" value="{$tag.tag_key}">
+            <div class="hint">規則：小寫英文＋底線（a-z, 0-9, _）。</div>
+          </div>
+
+          <!-- Preview -->
+          <div class="field" style="grid-column:1/-1">
+            <div class="label">
+              <span>完整英文 Tag（自動生成）</span>
+              <small>Readonly</small>
+            </div>
+            <input id="tagPreview" name="tagPreview" class="readonly mono" value="{$tag.tag_full}" readonly placeholder="例如：feel_soft">
+           
+			<div class="hint">實際儲存的 key：<span class="mono">prefix_key</span></div>
+          </div>
+
+          <!-- Description -->
+          <div class="field" style="grid-column:1/-1">
+            <div class="label">
+              <span>Tag 說明（選填）</span>
+              <small>後台維護</small>
+            </div>
+            <textarea id="tagNote" name="tagNote" placeholder="例如：分類頁 Filter / 首頁入口 / By Fit 導購用途">{$tag.tag_note}</textarea>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="card">
+      <div class="card-hd">即時摘要</div>
+      <div class="card-bd side">
+        <h3>將會建立</h3>
+        <div class="meta">
+          <div class="meta-item">
+            <div class="k">Prefix</div>
+            <div class="v" id="sumPrefix">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">中文名稱</div>
+            <div class="v" id="sumZh">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">英文 Key（不含前綴）</div>
+            <div class="v mono" id="sumKey">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">完整 Tag（系統）</div>
+            <div class="v mono" id="sumFull">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">前台顯示</div>
+            <div class="v" id="sumVisible">—</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>建議規則：</b><br>
+          • Prefix 盡量少（穩定）<br>
+          • Tag 可以多（靈活）<br>
+          • fit_ 只用於導購/推薦，不作 Filter<br>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const prefixSelect = document.getElementById('prefixSelect');
+  const tagKey = document.getElementById('tagKey');
+  const tagZh = document.getElementById('tagZh');
+  const tagPreview = document.getElementById('tagPreview');
+
+  const sumPrefix = document.getElementById('sumPrefix');
+  const sumZh = document.getElementById('sumZh');
+  const sumKey = document.getElementById('sumKey');
+  const sumFull = document.getElementById('sumFull');
+  const sumVisible = document.getElementById('sumVisible');
+
+  const fitHint = document.getElementById('fitHint');
+  const vis1 = document.getElementById('vis1');
+  const vis0 = document.getElementById('vis0');
+
+  const togglePrefixPanel = document.getElementById('togglePrefixPanel');
+  const prefixPanelWrap = document.getElementById('prefixPanelWrap');
+  const closePrefixPanel = document.getElementById('closePrefixPanel');
+
+  const newPrefixCode = document.getElementById('newPrefixCode');
+  const newPrefixZh = document.getElementById('newPrefixZh');
+  const savePrefixBtn = document.getElementById('savePrefixBtn');
+  const resetPrefixPanel = document.getElementById('resetPrefixPanel');
+  const prefixCodeErr = document.getElementById('prefixCodeErr');
+
+  function normalizeKey(v){
+    return (v || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9_]/g,'')
+      .replace(/__+/g,'_')
+      .replace(/^_+|_+$/g,'');
+  }
+
+  function updatePreview(){
+    const p = prefixSelect.value;
+    const k = normalizeKey(tagKey.value);
+    const full = (p && k) ? (p + '_' + k) : '';
+    tagPreview.value = full;
+
+    const pOpt = prefixSelect.options[prefixSelect.selectedIndex];
+    const pLabel = p ? (pOpt.textContent.trim()) : '—';
+
+    sumPrefix.textContent = p ? pLabel : '—';
+    sumZh.textContent = tagZh.value.trim() || '—';
+    sumKey.textContent = k || '—';
+    sumFull.textContent = full || '—';
+
+    const vis = document.querySelector('input[name="visible"]:checked')?.value;
+    sumVisible.textContent = (vis === '1') ? '顯示於分類頁篩選' : (vis === '0' ? '僅系統使用' : '—');
+  }
+
+  function applyPrefixDefaults(){
+    const opt = prefixSelect.options[prefixSelect.selectedIndex];
+    if(!opt || !opt.dataset) return;
+
+    const defVis = opt.dataset.defaultVisible;
+    if(prefixSelect.value === 'fit'){
+      fitHint.style.display = 'block';
+      vis0.checked = true; // 建議系統用
+    }else{
+      fitHint.style.display = 'none';
+      if(defVis === '1') vis1.checked = true;
+      if(defVis === '0') vis0.checked = true;
+    }
+    updatePreview();
+  }
+
+  // Events
+  prefixSelect.addEventListener('change', applyPrefixDefaults);
+  tagKey.addEventListener('input', function(){ tagKey.value = normalizeKey(tagKey.value); updatePreview(); });
+  tagZh.addEventListener('input', updatePreview);
+  document.getElementById('visibleBox').addEventListener('change', updatePreview);
+
+  togglePrefixPanel.addEventListener('click', () => {
+    prefixPanelWrap.style.display = (prefixPanelWrap.style.display === 'none' || !prefixPanelWrap.style.display) ? 'block' : 'none';
+  });
+  closePrefixPanel.addEventListener('click', () => { prefixPanelWrap.style.display = 'none'; });
+
+  resetPrefixPanel.addEventListener('click', () => {
+    newPrefixCode.value = '';
+    newPrefixZh.value = '';
+    document.getElementById('npv1').checked = true;
+    document.getElementById('newPrefixNote').value = '';
+    prefixCodeErr.style.display = 'none';
+  });
+
+  savePrefixBtn.addEventListener('click', () => {
+	//wxr 新增
+	var npv = 1;
+	if(document.getElementById('npv1').checked == true)
+	{
+		
+	}else
+	{
+		npv = 0;
+	}
+	var newPrefixNote = document.getElementById('newPrefixNote').value;
+	
+	//wxr 新增
+	
+	
+    const code = (newPrefixCode.value || '').trim().toLowerCase();
+    const zh = (newPrefixZh.value || '').trim();
+    const ok = /^[a-z]+$/.test(code);
+    prefixCodeErr.style.display = ok ? 'none' : 'block';
+    if(!ok) return;
+
+    // Avoid duplicates
+    for(const o of prefixSelect.options){
+      if(o.value === code){
+        alert('此前綴已存在：' + code);
+        return;
+      }
+    }
+// 新增：使用ECShop的Ajax.call异步提交到服务器
+    const postData = 'code=' + encodeURIComponent(code) + 
+                    '&zh=' + encodeURIComponent(zh) + 
+                    '&note=' + encodeURIComponent(newPrefixNote) + 
+                    '&is_visible=' + encodeURIComponent(npv);
+    
+    Ajax.call('prefix.php?act=add_prefix', postData, function(result) {
+        if(result.message =='前缀添加成功') {
+            // 服务器保存成功，再更新前端界面
+            const isVisible = document.querySelector('input[name="newPrefixVisible"]:checked')?.value || '1';
+            const opt = document.createElement('option');
+            opt.value = code;
+            opt.dataset.zh = zh || code;
+            opt.dataset.defaultVisible = isVisible;
+            opt.textContent = (zh ? (zh + ' ') : '') + `(${code}_)`;
+            prefixSelect.appendChild(opt);
+
+            prefixSelect.value = code;
+            applyPrefixDefaults();
+            prefixPanelWrap.style.display = 'none';
+            
+            alert('前缀添加成功！');
+        } else {
+            alert('保存失败：' + (result.message || '未知错误'));
+        }
+    }, 'POST', 'JSON');
+    
+  });
+
+  // init
+  updatePreview();
+})();
+
+function validateForm() {
+    // 1. 进行所有必要的检查
+    const prefixSelect = document.getElementById('prefixSelect');
+    const tagZh = document.getElementById('tagZh');
+    const tagKey = document.getElementById('tagKey');
+
+    if (!prefixSelect.value) {
+        alert('请选择前缀');
+        prefixSelect.focus();
+        return false; // 返回 false，阻止表单提交
+    }
+    if (!tagZh.value.trim()) {
+        alert('请输入中文标签名称');
+        tagZh.focus();
+        return false;
+    }
+    if (!tagKey.value.trim()) {
+        alert('请输入英文代码');
+        tagKey.focus();
+        return false;
+    }
+
+    // 2. 所有检查通过，返回 true，表单将正常提交
+    return true;
+}
+
+// 在页面加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+    // 获取外部按钮
+    const externalSaveBtn = document.querySelector('.topbar .btn.primary');
+    const tagForm = document.getElementById('tagForm');
+    
+    if (externalSaveBtn && tagForm) {
+        // 为外部按钮添加点击事件
+        externalSaveBtn.addEventListener('click', function() {
+            // 手动触发表单验证和提交
+            if (validateForm()) {
+                tagForm.submit(); // 通过JS提交表单
+            }
+        });
+        
+        // 移除按钮的type="submit"属性，避免冲突
+        externalSaveBtn.type = 'button';
+    }
+});
+</script>
+{include file="pagefooter.htm"}

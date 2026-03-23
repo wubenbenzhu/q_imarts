@@ -1,0 +1,83 @@
+.login-reg-box{
+    position: relative;
+    display: table;
+    font-size: .75rem;
+    .cover{
+        vertical-align: middle;
+        text-align: center;
+        
+    }
+    .btn{
+        border-radius: 0;
+    }
+    .content,.cover{
+        display: table-cell;
+        width: 50%;
+        padding:0 1rem;
+        
+    }
+    .content{
+        border-left: 1px dashed #ddd;
+        padding: 1rem;
+        
+    }
+    a{
+        color: $text-color;
+        display: inline-block;
+        &:hover{
+            opacity: .8;
+        }
+    }
+    .main-color{
+        color: $main-text-color;
+    }
+    .split{
+        color: #888;
+        margin: 0 .5rem;
+    }
+    input{
+        vertical-align: middle;
+    }
+    input[type="text"],input[type="password"],select{
+        background: $background;
+        width:340px ;
+        padding: .5rem;
+        border: 1px solid #ddd;
+        &:focus{
+            border-color:$main-bg ;
+            color: $main-text-color;
+        }
+    }
+    input[type="checkbox"]{
+        cursor: pointer;
+    }
+    label{
+        margin-left: .2rem;
+        cursor: pointer;
+    }
+    table{
+        td{
+            padding: .5rem;
+            vertical-align: top;
+            &:first-child{
+                padding-top: 1rem;
+            }
+            &.noinput{
+                padding: .5rem;
+                vertical-align: middle;
+            }
+        }
+        
+            
+    }
+    .input{
+        &.show .error-tips{
+            display: block;
+        }
+        .error-tips{
+            display: none;
+            color: $main-text-color;
+            margin-top: .2rem;
+        } 
+    } 
+}

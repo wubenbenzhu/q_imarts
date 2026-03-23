@@ -1,0 +1,404 @@
+<!-- $Id: goods_list.htm 17126 2010-04-23 10:30:26Z liuhui $ -->
+<style type="text/css">
+<!--
+.thumbnail span{position:relative;z-index:0;}
+.thumbnail:hover{background-color:transparent;z-index:50;}
+.thumbnail span{}
+.thumbnail span img{border-width:0;padding:2px;position:absolute;background-color:#FFFFE0;left:-1000px;border:1px dashed gray;visibility:hidden;color:#000;text-decoration:none;padding:5px;}
+.thumbnail:hover img{visibility:visible;top:-30px;left:0px;}
+p{margin-top:200px}
+-->
+</style>
+{if $full_page}
+{include file="pageheader.htm"}
+
+
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/colorselector.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+<!-- 商品搜索 -->
+{include file="goods_search_rate.htm"}
+<!-- 商品列表 -->
+<form method="post" action="" name="listForm" onsubmit="return confirmSubmit(this)">
+  <!-- start goods list -->
+  <div class="list-div" id="listDiv">
+{/if}
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>
+      <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" />
+      <a href="javascript:listTable.sort('goods_id'); ">{$lang.record_id}</a>{$sort_goods_id}
+    </th>
+    <th><a href="javascript:listTable.sort('goods_name'); ">{$lang.goods_name}</a>{$sort_goods_name} </th>
+    <th><a href="javascript:listTable.sort('goods_sn'); ">{$lang.goods_sn}</a>{$sort_goods_sn}</th>
+    <th><a href="javascript:listTable.sort('shop_price'); ">地区价格</a>{$sort_shop_price}</th>
+    <th><a href="javascript:listTable.sort('is_on_sale'); ">online显示</a>{$sort_is_on_sale}</th>
+
+    {if $use_storage}
+    <th><a href="javascript:listTable.sort('goods_number'); ">{$lang.goods_number}</a>{$sort_goods_number}</th>
+    <th>独立库存</th>
+    {/if}
+    <th>{$lang.handler}</th>
+  <tr>
+  {foreach from=$goods_list item=goods}
+  <tr>
+    <td><input type="checkbox" name="checkboxes[]" value="{$goods.goods_id}" id="checkboxes"/>{$goods.goods_id} </td>
+    <td class="first-cell" style="{if $goods.is_promote}color:red;{/if}"><span onclick="listTable.edit(this, 'edit_goods_name', {$goods.goods_id})">
+    <a class="thumbnail" href="#">{$goods.goods_name|escape:html} 
+    <span><img {if $goods.goods_thumb1}src="{$goods.goods_thumb}"{else}src="../{$goods.goods_thumb}"{/if} /></span></a></span></td>
+    <td><span onclick="listTable.edit(this, 'edit_goods_sn', {$goods.goods_id})">{$goods.goods_sn}</span></td>
+    <td align="right"><span onclick="listTable.edit(this, 'edit_goods_rate_price', '{$goods.goods_id}_{$goods.rate_id}')"> {$goods.shop_price}
+
+    <!-- </span> --></td>
+    <td align="center"><img src="images/{if $goods.onlinex}yes{else}no{/if}.gif" onclick="listTable.toggle(this, 'toggle_on_rate', '{$goods.goods_id}_{$goods.rate_id}')" /></td>
+   
+    {if $use_storage}
+    <td align="right"><!--<span onclick="listTable.edit(this, 'edit_goods_number', {$goods.goods_id})">-->{$goods.goods_number}<!--</span>--></td>
+    <td align="right">{if $goods.dlnum eq ''}无生成货品号{else}{$goods.dlnum}{/if}</td>
+    {/if}
+    <td align="center">
+      <a href="../goods.php?id={$goods.goods_id}" target="_blank" title="{$lang.view}"><img src="images/icon_view.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=edit&goods_id={$goods.goods_id}{if $code neq 'real_goods'}&extension_code={$code}{/if}" title="{$lang.edit}"><img src="images/icon_edit.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=copy&goods_id={$goods.goods_id}{if $code neq 'real_goods'}&extension_code={$code}{/if}" title="{$lang.copy}"><img src="images/icon_copy.gif" width="16" height="16" border="0" /></a>
+      <a href="javascript:;" onclick="listTable.remove({$goods.goods_id}, '{$lang.trash_goods_confirm}')" title="{$lang.trash}"><img src="images/icon_trash.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=product_list&goods_id={$goods.goods_id}&attr={$specifications[$goods.goods_type]}" title="{$lang.item_list}"><img src="images/icon_docs.gif" width="16" height="16" border="0" /></a>
+      <a href="goods.php?act=add_price&goods_id={$goods.goods_id}{if $code neq 'real_goods'}&extension_code={$code}{/if}" title="價格設置">  <img src="images/icon_edit1.gif" width="16" height="16" border="0" /></a>
+      <a href="javascript:void(0);" onclick="window.open('goods_nested_size.php?goods_id={$goods.goods_id}&amp;autogen=1', 'ns{$goods.goods_id}', 'width=1020,height=760,scrollbars=yes,resizable=yes');" title="{if $goods.nested_size_row_count gt 0}{if $goods.nested_size_confirmed}{$lang.nested_size_goods_list_ruler_ok}{else}{$lang.nested_size_goods_list_ruler_pending}{/if}{else}{$lang.nested_size_goods_list_ruler_empty}{/if}"><span style="display:inline-block;min-width:16px;height:16px;line-height:16px;text-align:center;border-radius:2px;font-size:11px;font-weight:bold;color:#fff;vertical-align:middle;{if $goods.nested_size_row_count gt 0}{if $goods.nested_size_confirmed}background:#1a7f37;{else}background:#e68619;{/if}{else}background:#888888;{/if}">尺</span></a>
+      {if $add_handler}
+        |
+        {foreach from=$add_handler item=handler}
+        <a href="{$handler.url}&goods_id={$goods.goods_id}" title="{$handler.title}"><img src="images/{$handler.img}" width="16" height="16" border="0" /></a>
+        {/foreach}
+      {/if}
+    </td>
+  </tr>
+  {foreachelse}
+  <tr><td class="no-records" colspan="10">{$lang.no_records}</td></tr>
+  {/foreach}
+</table>
+<!-- end goods list -->
+
+<!-- 分页 -->
+<table id="page-table" cellspacing="0">
+  <tr>
+    <td align="right" nowrap="true">
+    {include file="page.htm"}
+    </td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+
+<div>
+  <input type="hidden" name="act" value="batch" />
+  <select name="type" id="selAction" onchange="changeAction()">
+    <option value="">{$lang.select_please}</option>
+
+  </select>
+  <!--現金券發放  -->
+  
+  <select name="bonus" style="display:none;" id="bouns">
+  	{foreach from=$bouns_list item=bouns}
+    <option value="{$bouns.type_id}">{$bouns.type_name}{if $bouns.send_type == 4}{$bouns.type_money}%{else}{$bouns.type_money}{/if}</option>
+    {/foreach}
+    <option value="drop_bonus">退出發放</option>
+  </select>
+  <!--現金券發放  -->
+  <!-- 設置供應商分成  -->
+  <div id="goods_fencheng_d" style="display:none">
+  <select name="fencheng_list">
+  供應商：<option value=''>選擇供應商</option>
+  {html_options options=$suppliers_list_name_fc  selected=$smarty.get.suppliers_id}
+  </select> (不修改供應商可以不選擇)
+  分成：<input type="text" id="fen_cheng" name="fen_cheng" >
+  <select id="fenchengtype" name="fenchengtype">
+			<option value="1" >数字</option>
+			<option value="2" >百分比</option>
+  </select>
+  </div>
+  <!-- 設置供應商分成  -->
+  <!-- 設置online顯示店鋪  -->
+  <div id="area_shop_price" style="display:none">
+ 參與地區:{foreach from=$area_shop_price key=key item=arealist}
+ <input id="areaid_check_online" name="area_shop_price[]" type="checkbox" value="{$arealist.area_exchange_rate_id}"  />{$arealist.area_name}
+  {/foreach}
+   全選<input id="qxareaid_online" name="qxareaid_online" type="checkbox" onclick="handlePromote3(this.checked);">
+  </div>
+  <!-- 設置online顯示店鋪  -->
+  <!-- 批量編輯商品數量優惠 -->
+  <div id="plbjsl"  style="display:none">
+              <table width="100%" id="tbody-volume" align="center">
+                {foreach from=$volume_price_list item=volume_price name="volume_price_tab"}
+                <tr>
+                  <td>
+                     {if $smarty.foreach.volume_price_tab.iteration eq 1}
+                       <a href="javascript:;" onclick="addVolumePrice(this)">[+]</a>
+                     {else}
+                       <a href="javascript:;" onclick="removeVolumePrice(this)">[-]</a>
+                     {/if}
+                     {$lang.volume_number} <input type="text" id="v_number" name="volume_number[]" size="8" value="{$volume_price.number}"/>
+                     {$lang.volume_price} <input type="text" id="v_price" name="volume_price[]" size="8" value="{$volume_price.price}"/>
+                    {$lang.volume_price} <select name="volume_type[]"><option value="1">减少百分比</option><option value="3">减少指定数</option></select>
+                  </td>
+                </tr>
+                {/foreach}
+                
+              </table>
+              
+            
+  </div>
+  <!-- 批量編輯商品數量優惠 -->
+  <!-- 折扣促銷 -->
+  <span id="date" style="display:none;" > <input name="promotion_num" type="text" value="请输入折扣" onfocus="if(value=='请输入折扣') {value=''}" onblur="if (value=='') {value='请输入折扣'}" style="display:none;"  />
+  打9折就輸入90
+  時間：<input name="promote_start_date" type="text" id="promote_start_date" size="12" value='{$goods.promote_start_date}' readonly="readonly" /><input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('promote_start_date', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>- <input name="promote_end_date" type="text" id="promote_end_date" size="12" value='{$goods.promote_end_date}' readonly="readonly" /><input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('promote_end_date', '%Y-%m-%d', false, false, 'selbtn2');" value="{$lang.btn_select}" class="button"/> 
+  
+
+  </span>
+  
+  <select name="target_cat" style="display:none">
+    <option value="0">{$lang.select_please}</option>{$cat_list}
+  </select>
+  <!-- 折扣促銷 -->
+	{if $suppliers_list > 0}
+  <!--二级主菜单：转移供货商-->
+  <select name="suppliers_id" style="display:none">
+    <option value="-1">{$lang.select_please}</option>
+    <option value="0">{$lang.lab_to_shopex}</option>
+    {foreach name=sln from=$suppliers_list item=sl}
+      <option value="{$sl.suppliers_id}">{$sl.suppliers_name}</option>
+    {/foreach}
+  </select>
+  <!--end!-->
+	{/if}  
+  {if $code neq 'real_goods'}
+  <input type="hidden" name="extension_code" value="{$code}" />
+  {/if}
+  <input type="submit" value="{$lang.button_submit}" id="btnSubmit" name="btnSubmit" class="button" disabled="true" />
+ 
+  
+</div>
+</form>
+
+<script type="text/javascript">
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+    startCheckOrder(); // 开始检查订单
+    document.forms['listForm'].reset();
+  }
+
+  /**
+   * @param: bool ext 其他条件：用于转移分类
+   */
+  function confirmSubmit(frm, ext)
+  {
+      if (frm.elements['type'].value == 'trash')
+      {
+          return confirm(batch_trash_confirm);
+      }else if (frm.elements['type'].value == 'not_best')
+      {
+          return confirm('確定取消精品');
+      }
+      else if (frm.elements['type'].value == 'not_new')
+      {
+          return confirm('確定取消新品');
+      }
+      else if (frm.elements['type'].value == 'not_hot')
+      {
+          return confirm('確定取消熱銷');
+      }
+      else if (frm.elements['type'].value == 'not_promotion')
+      {
+          return confirm('確定取消促銷');
+      }
+      else if (frm.elements['type'].value == 'not_on_sale')
+      {
+          return confirm(batch_no_on_sale);
+      }
+      else if (frm.elements['type'].value == 'move_to')
+      {
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['target_cat'].value != 0;
+      }
+      else if (frm.elements['type'].value == '')
+      {
+          return false;
+      }else if (frm.elements['type'].value == 'volume_price')
+      {
+    	  if(document.getElementById('v_number').value==''||document.getElementById('v_price').value=='')
+    		  {
+    		     alert('請填寫完整數據');
+    		     return false;
+         		 
+    		  }
+    	  
+      }
+	  //折扣促銷
+	  else if (frm.elements['type'].value == 'promotion')
+      {
+         
+         
+          ext = (ext == undefined) ? true : ext;
+          return ext && frm.elements['promotion_num'].value != 0;
+      }
+      else if(frm.elements['type'].value == 'goods_fencheng')
+      {
+    	  if(document.getElementById('fen_cheng').value == '')
+    		{
+    		  alert('請填寫分成數');
+    		  return false;
+    		}
+      }
+      else
+      {
+          return true;
+      }
+  }
+
+  function changeAction()
+  {
+      var frm = document.forms['listForm'];
+
+      // 切换分类列表的显示
+      frm.elements['target_cat'].style.display = frm.elements['type'].value == 'move_to' ? '' : 'none';
+      
+     
+      document.getElementById('goods_fencheng_d').style.display = frm.elements['type'].value == 'goods_fencheng' ? '' : 'none';
+      document.getElementById('area_shop_price').style.display = frm.elements['type'].value == 'area_shop_price' ? '' : 'none';
+      document.getElementById('bouns').style.display = frm.elements['type'].value == 'edit_bonus' ? '' : 'none';
+     
+      
+      
+	  //折扣二级显示
+	  document.getElementById('plbjsl').style.display = frm.elements['type'].value == 'volume_price' ? '' : 'none';
+	   frm.elements['promotion_num'].style.display = frm.elements['type'].value == 'promotion' ? '' : 'none';
+			document.getElementById('date').style.display=frm.elements['type'].value == 'promotion' ? '' : 'none';	
+			{if $suppliers_list > 0}
+      frm.elements['suppliers_id'].style.display = frm.elements['type'].value == 'suppliers_move_to' ? '' : 'none';
+			{/if}
+
+ 
+  }
+  
+  
+{/literal}
+
+
+
+
+
+	  /**
+	   * 鏂板?涓€涓?紭鎯犱环鏍
+	   */
+	  function addVolumePrice(obj)
+	  {
+	    var src      = obj.parentNode.parentNode;
+	    var tbl      = document.getElementById('tbody-volume');
+          
+	    var validator  = new Validator('listForm');
+	    
+	    checkVolumeData("0",validator);
+	    
+	    if (!validator.passed())
+	    {
+	      return false;
+	    }
+
+	    var row  = tbl.insertRow(tbl.rows.length);
+	    var cell = row.insertCell(-1);
+	    cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice)(.*)(\[)(\+)/i, "$1removeVolumePrice$3$4-");
+
+	    var number_list = document.getElementsByName("volume_number[]");
+	    var price_list  = document.getElementsByName("volume_price[]");
+
+	    number_list[number_list.length-1].value = "";
+	    price_list[price_list.length-1].value   = "";
+	  }
+
+	  /**
+	   * 鍒犻櫎浼樻儬浠锋牸
+	   */
+	  function removeVolumePrice(obj)
+	  {
+	    var row = rowindex(obj.parentNode.parentNode);
+	    var tbl = document.getElementById('tbody-volume');
+
+	    tbl.deleteRow(row);
+	  }
+	  /**
+	   * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+	   */
+	  function checkVolumeData(isSubmit,validator)
+	  {
+	    var volumeNum = document.getElementsByName("volume_number[]");
+	    var volumePri = document.getElementsByName("volume_price[]");
+	    var numErrNum = 0;
+	    var priErrNum = 0;
+
+	    for (i = 0 ; i < volumePri.length ; i ++)
+	    {
+	      if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_num_not_null);
+	        numErrNum++;
+	      }
+
+	      if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_num_not_number);
+	        numErrNum++;
+	      }
+
+	      if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+	      {
+	        validator.addErrorMsg(volume_price_not_null);
+	        priErrNum++;
+	      }
+
+	      if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+	      {
+	        validator.addErrorMsg(volume_price_not_number);
+	        priErrNum++;
+	      }
+	    }
+	  }
+
+	  function handlePromote3(checked)
+	  {
+		 
+
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('area_shop_price[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('area_shop_price[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	     
+	  }
+</script>
+{include file="pagefooter.htm"}
+{/if}

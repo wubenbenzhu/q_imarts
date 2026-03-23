@@ -1,0 +1,33 @@
+<!-- 📄 library/articles_nav.lbi -->
+<div class="article-nav">
+  <div>
+    {if $prev}
+      <a href="/{$prev.url}" class="prev">← {$lang.prev_article}：{$prev.title|escape}</a>
+    {else}
+      <span class="no-link">← {$lang.prev_article}：{$lang.myll}</span>
+    {/if}
+  </div>
+  <div>
+    {if $next}
+      <a href="/{$next.url}" class="next">{$lang.next_article}：{$next.title|escape} →</a>
+    {else}
+      <span class="no-link">{$lang.next_article}：{$lang.myll} →</span>
+    {/if}
+  </div>
+</div>
+
+<style>
+.article-nav {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  color: #666;
+}
+.article-nav .no-link {
+  color: #ccc;
+}
+</style>

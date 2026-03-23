@@ -1,0 +1,489 @@
+<!-- library/socials.lbi  -->
+{literal}
+<style>
+:root{
+  --brand-accent:#c88b6e;
+  --brand-accent-dark:#a86f52; 
+  --brand-brown:#5a2e1f;
+  --brand-sub:#8a6b5c;
+  --bg-soft:#fdf6ee;
+  --card:#ffffff;
+  --line:#e9dfd7;
+  --shadow:0 8px 20px rgba(0,0,0,.08);
+  --radius:16px;
+  --gap:16px;
+  --container:1280px;
+
+  --reels-h-pc:640px;
+  --tools-h-pc:280px;
+}
+
+.qs-wrap{max-width:var(--container);margin:0 auto;padding:24px 8px}
+.qs-title{font-weight:800;font-size:20px;margin:0 0 12px}
+.qs-sub{color:var(--brand-sub);font-size:13px;margin:0 0 16px}
+
+/* ===== PC：左（FB貼文+工具）右（Reels） ===== */
+@media (min-width:1024px){
+  .qs-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-areas:
+      "youtube reels reels"
+      "tools   reels reels";
+    grid-gap:16px;
+  }
+  .qs-youtube{grid-area:youtube;}
+  .qs-tools{grid-area:tools;min-height:var(--tools-h-pc);}
+  .qs-reels{grid-area:reels;}
+
+  /* ✅ PC 只顯示 2 條 Reels */
+  .qs-reels-track .qs-reel-card:nth-child(n+3){display:none;}
+}
+
+/* ===== iPad：上 Reels；下 貼文(3/5) | Tools(2/5) ===== */
+@media (min-width:768px) and (max-width:1023px){
+  .qs-grid{
+    display:grid;
+    grid-template-columns:3fr 2fr;          
+    grid-template-areas:
+      "reels reels"
+      "youtube tools";
+    column-gap:16px;
+    row-gap:64px;
+    align-items:stretch;
+  }
+
+  .qs-youtube{grid-area:youtube; display:flex; flex-direction:column;}
+  .qs-tools{grid-area:tools;   display:flex; flex-direction:column; min-height:var(--tools-h-pc);}
+  .qs-reels{grid-area:reels;}
+
+  .qs-youtube .qs-media{
+    width:100%;
+    height:auto;
+    min-height:360px;
+    aspect-ratio:auto !important;
+    flex:1 1 auto;
+    position:relative;
+    overflow:hidden; /* ✅ 防止 FB iframe 高度頂爆 */
+  }
+
+  .qs-card{height:100%;}
+  .qs-reels-track .qs-reel-card:nth-child(n+3){display:none;}
+}
+
+/* ===== 手機：只顯示 1 條 Reels ===== */
+@media (max-width:767px){
+  .qs-reels-track .qs-reel-card:nth-child(n+2){display:none;}
+}
+
+/* 卡片 */
+.qs-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.qs-card h3{font-size:16px;margin:2px 0 10px;font-weight:800}
+
+/* ✅ 左側卡容器：PC 固定高 360 (= 640 - 280) */
+.qs-youtube .qs-media{aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;}
+@media (min-width:1024px){
+  .qs-youtube .qs-media{height:calc(var(--reels-h-pc) - var(--tools-h-pc));aspect-ratio:auto;overflow:hidden;}
+}
+
+.qs-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.qs-link{color:var(--brand-accent);text-decoration:none;font-size:13px}
+.qs-link:hover{color:var(--brand-accent-dark)}
+.qs-hint{color:var(--brand-sub);font-size:12px}
+
+/* ✅ FB 貼文 iframe：保持原裝碼，但用外框控制高度 */
+.qs-fbpost-frame{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  position:relative;
+}
+.qs-fbpost-frame iframe{
+  display:block;
+  margin:0 auto;
+  max-width:100%;
+}
+
+/* 手機：若想貼文唔太細，可給一個較高的最小高度 */
+@media (max-width:767px){
+  .qs-youtube .qs-media{min-height:520px;}
+}
+
+/* ✅ Reels：固定 640 高 */
+.qs-reels-track{display:flex;justify-content:center;gap:16px;padding:10px 0;overflow:hidden;}
+.qs-reel-card{flex:0 0 auto;overflow:hidden;}
+.qs-reel-media{width:360px;height:640px;position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fff1ea,#fff);}
+.qs-reel-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 8px;border-radius:999px}
+
+/* 按鈕 */
+.qs-reels .qs-reels-actions{text-align:center;margin-top:12px;}
+.qs-btn{display:inline-block;background:var(--brand-accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;cursor:pointer;text-decoration:none}
+.qs-btn:hover{background:var(--brand-accent-dark)}
+.qs-btn.ghost{background:#fff;color:var(--brand-brown);border:1px solid #e0d2c9;}
+.qs-btn.ghost:hover{border-color:var(--brand-accent-dark);}
+.qs-btn.auto{width:auto;padding:8px 16px;display:inline-flex;align-items:center;gap:6px;}
+.qs-btn.full{width:100%}
+
+/* 訂單工具 */
+.qs-tools{background:var(--bg-soft);padding:20px;text-align:center}
+.qs-tabs{display:flex;gap:8px;margin-bottom:16px}
+.qs-tab{flex:1;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;background:#f0e6de;border:1px solid #e0d2c9;color:var(--brand-brown)}
+.qs-tab.active{background:var(--brand-accent);color:#fff;border-color:var(--brand-accent-dark)}
+.qs-tab-content{display:none}
+.qs-tab-content.active{display:block}
+.qs-form-group{margin-bottom:12px;text-align:left}
+.qs-form-group label{font-size:13px;color:var(--brand-brown);display:block;margin-bottom:4px}
+.qs-form-group input{width:100%;padding:8px;border:1px solid #d8c6b9;border-radius:6px}
+</style>
+{/literal}
+
+<div class="qs-wrap">
+  <h2 class="qs-title">FB 貼文｜FB Reels｜{$lang.ddgj}</h2>
+  <p class="qs-sub">{$lang.czhdzx}</p>
+
+  <section class="qs-grid">
+    <!-- FB 貼文（取代 YouTube） -->
+    <article class="qs-card qs-youtube">
+      <h3>📰 FB 貼文</h3>
+      <div class="qs-media">
+        <div class="qs-fbpost-frame">
+          <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Ficmarts%2Fposts%2Fpfbid02z1iorH819SbgrvNAswvN5U76aES8jMP88A3HbWYfaHFz1LfwwzGxTQhGe7L229Xxl&show_text=true&width=500"
+            width="500" height="778"
+            style="border:none;overflow:hidden"
+            scrolling="no" frameborder="0"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+        </div>
+      </div>
+
+      <div class="qs-row">
+        <a class="qs-link" href="https://www.facebook.com/icmarts/" target="_blank" rel="noopener">{$lang.qwpd}</a>
+        <span class="qs-hint">{$lang.gkldy}</span>
+      </div>
+    </article>
+
+    <!-- 訂單工具（原樣保留） -->
+    <aside class="qs-card qs-tools">
+      <div class="qs-tabs" role="tablist" aria-label="{$lang.ddgj}">
+        <button class="qs-tab active" role="tab" aria-selected="true" data-tab="qs-pay">{$lang.jxfk}</button>
+        <button class="qs-tab" role="tab" aria-selected="false" data-tab="qs-query">{$lang.order_query}</button>
+      </div>
+      
+      <form action="reg.php" method="post" class="qs-tab-content active" id="qs-pay">
+        <div class="qs-form-group">
+          <label id="mobile_name2">{if $smarty.session.area_rate_id ==1}{$lang.am}{else}{$lang.xg}{/if}</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" name="code2" id="code2" class="qs-input" 
+                   {if $smarty.session.area_rate_id ==1}value="853"{else}value="852"{/if} 
+                   onchange="change_code2()" style="width:60px;">
+            <input type="text" id="mobile2" name="mobile" placeholder="{$lang.sjhmm}" 
+                   class="qs-input" onchange="check_payment()" style="flex:1;">
+            <input type="hidden" name="unpay" value="1">
+          </div>
+        </div>
+        <div id="btn_tel2">
+          <button type="submit" class="qs-btn full">{$lang.cx}</button>
+        </div>
+      </form>
+      
+      <form onSubmit="return check_in()" action="reg.php" method="post" name="formUser" class="qs-tab-content" id="qs-query">
+        <div class="qs-form-group">
+          <label id="mobile_name">{if $smarty.session.area_rate_id ==1}{$lang.am}{else}{$lang.xg}{/if}</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" name="code" id="code" class="qs-input" 
+                   {if $smarty.session.area_rate_id ==1}value="853"{else}value="852"{/if} 
+                   onchange="change_code()" style="width:60px;">
+            <input type="text" id="mobile" name="mobile" placeholder="{$lang.sjhmm}" 
+                   class="qs-input" onchange="check_user()" style="flex:1;">
+          </div>
+        </div>
+        
+        <div id="pull_paw" style="display:none; margin-top:12px;">
+          <div class="qs-form-group">
+            <label>{$lang.password}</label>
+            <input type="password" id="password" name="password" placeholder="{$lang.srmm}" class="qs-input">
+          </div>
+        </div>
+        
+        <div id="pull_ty" style="display:none; margin-top:12px;">
+          <div class="qs-form-group">
+            <label>{$lang.comment_captcha}</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="mobile_code" name="mobile_code" placeholder="{$lang.qsryzm}" class="qs-input" style="flex:1;">
+              <button id="zphone" type="button" class="qs-btn ghost" 
+                      onClick="get_mobile_code({$send_code});" style="white-space:nowrap;">
+                {$lang.hqyzm}
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div id="btn_tel" style="margin-top:12px;">
+          <button type="submit" class="qs-btn full">{$lang.cx}</button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Reels（原樣保留） -->
+    <section class="qs-card qs-reels">
+      <h3>🎬 FB Reels</h3>
+
+      <div class="qs-reels-track">
+        {if $fb_reels|@count gt 0}
+          {foreach from=$fb_reels item=reel}
+            <div class="qs-reel-card">
+              <div class="qs-reel-media">
+                {if $reel.embed_html ne ''}
+                  {$reel.embed_html nofilter}
+                {else}
+                  <iframe
+                    src="https://www.facebook.com/plugins/video.php?href={$reel.permalink|escape:url}&show_text=false&width=360&height=640"
+                    style="border:none;overflow:hidden;width:100%;height:100%"
+                    scrolling="no" frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowfullscreen loading="lazy"></iframe>
+                {/if}
+                {if $reel.label}<span class="qs-reel-badge">{$reel.label|escape}</span>{/if}
+              </div>
+            </div>
+          {/foreach}
+        {else}
+          <div class="qs-reel-card">
+            <div class="qs-reel-media">
+              <iframe
+                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F631774299211201&show_text=false&width=360&height=640"
+                style="border:none;overflow:hidden;width:100%;height:100%"
+                scrolling="no" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen loading="lazy"></iframe>
+              <span class="qs-reel-badge">Reel #1</span>
+            </div>
+          </div>
+
+          <div class="qs-reel-card">
+            <div class="qs-reel-media">
+              <iframe
+                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F620156734021332&show_text=false&width=360&height=640"
+                style="border:none;overflow:hidden;width:100%;height:100%"
+                scrolling="no" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen loading="lazy"></iframe>
+              <span class="qs-reel-badge">Reel #2</span>
+            </div>
+          </div>
+        {/if}
+      </div>
+
+      <div class="qs-reels-actions">
+        <a href="https://www.facebook.com/icmarts/reels/" target="_blank" rel="noopener" class="qs-btn ghost auto">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="16" rx="4" ry="4" fill="#1877F2"/>
+            <path d="M10 9v6l5-3-5-3z" fill="#fff"/>
+          </svg>
+          {$lang.ckgdlss} Reels
+        </a>
+      </div>
+    </section>
+  </section>
+</div>
+
+{literal}
+<script>
+// 區號改變事件
+function change_code() {
+  var code = document.getElementById("code").value;
+  if(code=='852') {
+    document.getElementById("mobile_name").innerHTML = "香港";
+  } else if(code=='853') {
+    document.getElementById("mobile_name").innerHTML = '澳門';
+  } else {
+    document.getElementById("mobile_name").innerHTML = '中國';
+  }
+}
+
+function change_code2() {
+  var code = document.getElementById("code2").value;
+  if(code=='852') {
+    document.getElementById("mobile_name2").innerHTML = "香港";
+  } else if(code=='853') {
+    document.getElementById("mobile_name2").innerHTML = '澳門';
+  } else {
+    document.getElementById("mobile_name2").innerHTML = '中國';
+  }
+}
+
+// 檢查用戶狀態
+function check_user() {
+  var code = document.getElementById("code").value;
+  var mobile = document.getElementById("mobile").value;
+  
+  if(code == '' || code.length == 0) {
+    alert('{$lang.qsrqh}');
+  } else if(mobile == '' || mobile.length == 0) {
+    alert('{$lang.qsrsjhm}');
+  } else {
+    Ajax.call('user.php', 'act=chuange_mobile&mobile=' + mobile + '&code='+ code, changeUserResponse, 'GET', 'JSON');
+  }
+}
+
+// 用戶狀態響應處理
+function changeUserResponse(res) {
+  if (res.err_msg.length > 0) {
+    alert(res.err_msg);
+  } else {
+    document.getElementById('pull_paw').style.display = 'none';
+    document.getElementById('pull_ty').style.display = 'none';
+    document.getElementById('btn_tel').innerHTML = '';
+    
+    if (res.qty2 > 0) {
+      document.getElementById('btn_tel').innerHTML = `
+        <a href="user.php?act=fboath&type=facebook" class="qs-btn full" style="background:#1877F2; color:white;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 12C22 6.477 17.523 2 12 2C6.477 2 2 6.477 2 12C2 16.991 5.657 21.128 10.438 21.879V14.89H7.898V12H10.438V9.797C10.438 7.291 11.93 5.907 14.215 5.907C15.309 5.907 16.453 6.102 16.453 6.102V8.562H15.193C13.95 8.562 13.563 9.333 13.563 10.124V12H16.336L15.893 14.89H13.563V21.879C18.343 21.129 22 16.992 22 12Z" fill="white"/>
+          </svg>
+          使用Facebook登錄查詢
+        </a>
+      `;
+    } else if(res.qty > 0) {
+      document.getElementById('pull_paw').style.display = 'block';
+      document.getElementById('btn_tel').innerHTML = '<button type="submit" class="qs-btn full">{$lang.order_query}</button>';
+    } else if(res.qty1 > 0) {
+      document.getElementById('pull_ty').style.display = 'block';
+      document.getElementById('btn_tel').innerHTML = '<button type="submit" class="qs-btn full">{$lang.order_query}</button>';
+      document.getElementById("mobile_name").innerHTML = '{$lang.qqryzm}';
+    } else {
+      document.getElementById('btn_tel').innerHTML = '<div class="qs-hint">{$lang.qsjmyddxx}</div>';
+    }
+  }      
+}
+
+// 繼續付款檢查
+function check_payment() {
+  var code = document.getElementById("code2").value;
+  var mobile = document.getElementById("mobile2").value;
+  
+  if(code == '' || code.length == 0) {
+    alert('{$lang.qsrqh}');
+  } else if(mobile == '' || mobile.length == 0) {
+    alert('{$lang.qsrsjhm}');
+  } else {
+    Ajax.call('user.php', 'act=chuange_mobile2&mobile=' + mobile + '&code='+ code, changeUserResponse2, 'GET', 'JSON');
+  }
+}
+
+// 繼續付款響應處理
+function changeUserResponse2(res) {
+  if (res.err_msg.length > 0) {
+    alert(res.err_msg);
+  } else {
+    if (res.qty > 0) {   
+      document.getElementById('btn_tel2').innerHTML = '<button type="submit" class="qs-btn full">{$lang.cx}</button>';
+    } else {
+      document.getElementById('btn_tel2').innerHTML = '<div class="qs-hint">{$lang.gsjmydfkxx}</div>';
+    }
+  }
+}
+
+// 表單提交驗證
+function check_in() {
+  var mobile = document.getElementById("mobile").value;
+  var mobile_code = document.getElementById("mobile_code").value;
+  var password = document.getElementById("password").value;
+  var code = document.getElementById("code").value;
+
+  if(code == "" || code.length == 0) {
+    alert('{$lang.qsrqh}');
+    return false;
+  }
+  if(mobile == "" || mobile.length == 0) {
+    alert('{$lang.qsrsjhm}');
+    return false;
+  }
+  
+  var password_style = document.getElementById("pull_paw").style.display;
+  var mobile_code_style = document.getElementById("pull_ty").style.display;
+ 
+  if((mobile_code == "" || mobile_code.length == 0) && (password_style == "none")) {
+    alert('{$lang.qqryzm}');
+    return false;
+  }
+  if((password == "" || password.length == 0) && (mobile_code_style == "none")) {
+    alert('{$lang.txdlmm}');
+    return false;
+  }
+  return true;
+}
+
+// 獲取手機驗證碼
+function get_mobile_code(send_code1) {
+  var mobile = document.getElementById("mobile").value;
+  if(mobile == '') {
+    alert('{$lang.qsrsjhm}');
+    return false;
+  }
+  
+  $.post('./sms.php', {
+    mobile: jQuery.trim($('#mobile').val()),
+    code: jQuery.trim($('#code').val()),
+    send_code: send_code1
+  }, function(msg) {
+    alert(jQuery.trim(unescape(msg)));
+    if(msg == '發送短信成功') {
+      RemainTime();
+    }
+  });
+}
+
+// 倒計時函數
+var iTime = 59;
+var Account;
+function RemainTime() {
+  document.getElementById('zphone').disabled = true;
+  var iSecond, sTime = "";
+  
+  if (iTime >= 0) {
+    iSecond = parseInt(iTime % 60);
+    iMinute = parseInt(iTime / 60);
+    
+    if (iMinute > 0) {
+      sTime = iMinute + "分" + iSecond + "秒";
+    } else {
+      sTime = iSecond + "秒";
+    }
+    
+    if(iTime == 0) {
+      clearTimeout(Account);
+      sTime = '{$lang.hqyzm}';
+      iTime = 59;
+      document.getElementById('zphone').disabled = false;
+    } else {
+      Account = setTimeout(RemainTime, 1000);
+      iTime = iTime - 1;
+    }
+  } else {
+    sTime = '{$lang.mydjs}';
+  }
+  
+  document.getElementById('zphone').innerText = sTime;
+}
+
+(function(){
+  var tabs=document.querySelectorAll('.qs-tab');
+  var contents=document.querySelectorAll('.qs-tab-content');
+  if(!tabs.length) return;
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.remove('active'); t.setAttribute('aria-selected','false');});
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      contents.forEach(function(c){c.classList.remove('active');});
+      var target=document.getElementById(tab.dataset.tab);
+      if(target) target.classList.add('active');
+    });
+  });
+})();
+</script>
+{/literal}

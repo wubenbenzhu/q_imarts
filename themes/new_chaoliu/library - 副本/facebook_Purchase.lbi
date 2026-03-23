@@ -1,0 +1,31 @@
+<script type="text/javascript">
+var fbp = '{$fbp}';
+  var user_sess = '{$user_sess}';
+  var event_id = '{$event_id}';
+
+  console.log(JSON.stringify({
+  // 基础参数
+  value: {$order_amount},       // 必需，订单总金额（最多两位小数）
+  currency: 'HKD',      // 必需，ISO 4217货币代码
+  content_ids: [{$content_ids}],  // 必需，产品ID数组
+  content_type: 'product',        // 推荐，商品类型（product/product_group）
+  num_items: {$num_items},         // 总商品数量）
+  order_id: '{$order_id}'   // 订单唯一标识
+}));
+console.log(JSON.stringify({eventID:event_id,external_id:user_sess,fbp:fbp}));
+  
+  fbq('track', 'Purchase', {
+  // 基础参数
+  value: {$order_amount},       // 必需，订单总金额（最多两位小数）
+  currency: 'HKD',      // 必需，ISO 4217货币代码
+  content_ids: [{$content_ids}],  // 必需，产品ID数组
+  content_type: 'product',        // 推荐，商品类型（product/product_group）
+  num_items: {$num_items},         // 总商品数量）
+  order_id: '{$order_id}'   // 订单唯一标识
+}, {eventID:event_id,external_id:user_sess,fbp:fbp});
+  
+  Ajax.call('flow.php?step=order_cart_info&order_id='+{$order_id}, '' , appendORderToCartHtmlResponse, 'POST', 'JSON');
+  function appendORderToCartHtmlResponse(result)
+  {
+  }
+</script>

@@ -1,0 +1,154 @@
+<!-- AJAX 篩選容器 -->
+<div id="ajax-filter-container">
+    <div class="loading-indicator">
+        <i class="iconfont icon-loading"></i> {$lang.sxtj}...
+    </div>
+</div>
+
+<script type="text/javascript">
+$(document).ready(function() {
+    // 篩選API地址
+    var filterApiUrl = 'cat_filter.php?id={$category}';
+    var $filterContainer = $('#ajax-filter-container');
+
+    // 加載篩選數據
+    function loadFilter() {
+        $.ajax({
+            url: filterApiUrl,
+            dataType: 'json',
+            timeout: 5000,
+            beforeSend: function() {
+                $filterContainer.html('<div class="loading-indicator"><i class="iconfont icon-loading"></i> {$lang.sxtj}...</div>');
+            },
+            success: function(data) {
+                if (!data || data.error) {
+                    throw new Error(data ? data.error : '無效的響應數據');
+                }
+                renderFilter(data);
+            },
+            error: function(xhr, status, err) {
+                var errorMsg = '加載失敗: ';
+                if (xhr.status === 0) {
+                    errorMsg += '網絡連接錯誤';
+                } else if (xhr.status == 404) {
+                    errorMsg += '請求地址不存在';
+                } else if (xhr.status == 500) {
+                    errorMsg += '服務器錯誤';
+                } else {
+                    errorMsg += err || status;
+                }
+                showError(errorMsg);
+            }
+        });
+    }
+
+    // 顯示錯誤
+    function showError(msg) {
+        $filterContainer.html(
+            '<div class="filter-error">' +
+            '   <i class="iconfont icon-warning"></i> ' + msg +
+            '   <button onclick="loadFilter()" class="btn-retry">{$lang.czsbcs}</button>' +
+            '</div>'
+        );
+    }
+
+    // 渲染篩選器
+    function renderFilter(data) {
+        try {
+            // 檢查數據完整性
+            if (!data.brand_list || !data.filter_attr_list) {
+                throw new Error('篩選數據不完整');
+            }
+
+            // 品牌篩選
+            var brandHtml = '<div class="filter-group"><h4>{$lang.brand}</h4>';
+            $.each(data.brand_list, function(i, brand) {
+                var checked = brand.checked ? ' checked' : '';
+                brandHtml += `
+                    <label>
+                        <input type="checkbox" name="brand[]" value="${brand.brand_id}"${checked}>
+                        ${brand.brand_name} <span class="count">(${brand.goods_num})</span>
+                    </label>
+                `;
+            });
+            brandHtml += '</div>';
+
+            // 屬性篩選
+            var attrHtml = '';
+            $.each(data.filter_attr_list, function(i, attr) {
+                attrHtml += '<div class="filter-group"><h4>' + attr.attr_name + '</h4>';
+                $.each(attr.attr_values, function(j, val) {
+                    var checked = (val.checked) ? ' checked' : '';
+                    attrHtml += '<label>' +
+                        '<input type="checkbox" name="attr_' + attr.attr_id + '[]" value="' + val.value + '"' + checked + '>' +
+                        val.value +
+                    '</label>';
+                });
+                attrHtml += '</div>';
+            });
+
+            // 價格範圍
+            var priceHtml = '<div class="filter-group"><h4>{$lang.price_grade}</h4>' +
+                '<input type="number" name="min_price" value="' + (data.min_price || '') + '" placeholder="最低價" class="price-input">' +
+                '<span class="price-separator">-</span>' +
+                '<input type="number" name="max_price" value="' + (data.max_price || '') + '" placeholder="最高價" class="price-input">' +
+            '</div>';
+
+            // 標籤雲
+            var tagHtml = '';
+            if (data.category_tags && data.category_tags.length > 0) {
+                tagHtml = '<div class="tag-cloud"><h4>{$lang.rmbq}</h4><div class="tags">';
+                $.each(data.category_tags, function(i, tag) {
+                    tagHtml += '<a href="search.php?keywords=' + encodeURIComponent(tag.tag_words) + '" class="tag-item">#' + tag.tag_words + '</a>';
+                });
+                tagHtml += '</div></div>';
+            }
+
+            // 組合 HTML - 使用 Smarty 變量 {$category} 替代 ECS.CAT_ID
+            var formHtml = `
+                <form method="get" action="category.php" id="ajax-filter-form">
+                    <input type="hidden" name="id" value="{$category}">
+                    ${brandHtml}
+                    ${attrHtml}
+                    ${priceHtml}
+                    <div class="filter-actions">
+                        <button type="submit" class="filter-submit">
+                            <i class="iconfont icon-search"></i> {$lang.ljss}
+                        </button>
+                        <button type="button" class="filter-reset" onclick="resetFilter()">
+                            <i class="iconfont icon-refresh"></i> {$lang.cztj}
+                        </button>
+                    </div>
+                </form>
+                ${tagHtml}
+            `;
+
+            $filterContainer.html(formHtml);
+
+            // 表單提交事件
+            $('#ajax-filter-form').on('submit', function(e) {
+                e.preventDefault();
+                applyFilters();
+            });
+
+        } catch(e) {
+            console.error('渲染篩選器錯誤:', e);
+            showError('篩選條件渲染失敗: ' + e.message);
+        }
+    }
+
+    // 應用篩選
+    function applyFilters() {
+        var formData = $('#ajax-filter-form').serialize();
+        window.location.href = 'category.php?' + formData;
+    }
+
+    // 重置篩選
+    window.resetFilter = function() {
+        window.location.href = 'category.php?id=' + {$category};
+    };
+
+    // 初始加載
+    loadFilter();
+});
+</script>

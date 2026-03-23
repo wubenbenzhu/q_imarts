@@ -1,0 +1,81 @@
+<div class="activity-list">
+						<div class="index-title">
+							<i class="iconfont icon-activity"></i> 限時活動
+						</div>
+						
+						<!--{if $package_goods_list}-->
+                        <div  class="activity-box">
+							<div class="content index-group-activity">
+								<a href="activity-group.html" class="title">組合活動優惠</a>
+								<div class="swiper-container">
+									<div class="swiper-wrapper">
+                                        <!--{foreach from=$package_goods_list item=package_g}-->
+                                    {if $package_g.price_thumb}
+                                    	<div class="swiper-slide">
+											<a href="./package.php" class="cover" style="background-image:url('.././data/actlogo/{$package_g.price_thumb}') ;"></a>
+										</div>
+                                    {else}
+                                    	<div class="swiper-slide">
+											<a href="./package.php" class="no-cover">
+                                            <!--{foreach from=$package_g.goods_list item=package_goods_l name=name}-->
+                                            	<!-- {if $smarty.foreach.name.iteration <= 3}-->
+												<div class="item" style="background-image:url('.././{$package_goods_l.goods_thumb}') ;"></div>	
+                                                <!--{/if}-->
+                                            <!--{/foreach}-->																			
+											</a><!-- no-cover -->
+										</div>
+                                    {/if}
+									<!--{/foreach}-->
+									</div>
+								</div>
+							</div>
+							<!-- content -->
+						</div>
+                        <!--{/if}-->
+						
+                        <!--{foreach from=$activity_show_all item=activity_show name=activity_showactivity_show}-->
+		                <div class="activity-box">
+		                  <div class="content">
+		                    <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="title">{$activity_show.act_name}</a>
+		                    <div class="time">活動時間：{$activity_show.start_time}~{$activity_show.end_time}</div>
+		                    <!--{if $activity_show.favourable_logo}-->
+		                    <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="cover" style="background-image:url(.././data/actlogo/{$activity_show.favourable_logo})"></a>
+		                  	<!--{else}-->
+		                    <div class="no-cover">
+		                    <!--{foreach from=$activity_show.goods_list item=goods_list_img name=goods_list_imgs}-->
+		                      <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url(.././{$goods_list_img.goods_thumb})"></a>
+		                    <!--{/foreach}-->
+		                    </div>
+		                    <!--{/if}-->
+		                  </div>
+		                </div>
+		                <!--{/foreach}-->
+
+                        <!--{if $promote_goods_list}-->
+			            <div class="activity-box">
+			              <div class="content">
+			                <a href="./promote.php" class="title">限時促銷</a>
+			                <div class="time">活動時間：{$promote_goods_listone.gmt_start_time}~{$promote_goods_listone.gmt_end_time}</div>
+			                <div class="no-cover">
+			                <!--{foreach from=$promote_goods_list item=promote_goods_list}-->
+			                  <a href="./promote.php" class="item cover" style="background-image:url(.././{$promote_goods_list.thumb})"></a>
+			                 <!--{/foreach}-->
+			                </div>
+			              </div>
+			            </div>
+			            <!--{/if}-->
+                        <!--{if $volume_goods_list}-->  
+		                <div class="activity-box">
+		                  <div class="content">
+		                    <a href="./volume.php" class="title">團購件數優惠</a>
+		                    <div class="time">活動時間：{$volume_goods_listone.volume_start_date}~{$volume_goods_listone.volume_end_date}</div>
+		                    <div class="no-cover">
+		                    <!--{foreach from=$volume_goods_list item=volume_goods_list}-->
+		                      <a href="./volume.php" class="item cover" style="background-image:url(.././{$volume_goods_list.goods_thumb})"></a>
+		                     <!--{/foreach}-->
+		                    </div>
+		                  </div>
+		                </div> 
+			            <!--{/if}-->
+
+					</div>

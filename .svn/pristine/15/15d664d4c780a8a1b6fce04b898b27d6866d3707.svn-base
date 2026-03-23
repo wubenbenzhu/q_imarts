@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Keywords" content="{$keywords}" />
+<meta name="Description" content="{$description}" />
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+      <div class="container"> 
+        <br>
+        <div class="gap login-reg-box">
+       
+          <!--*找回密碼界面 -->
+          <!--{if $action eq 'get_password'} -->
+          {insert_scripts files='utils.js'}
+          <script type="text/javascript">
+          {foreach from=$lang.password_js item=item key=key}
+            var {$key} = "{$item}";
+          {/foreach}
+          </script>
+          <div class="content">
+            <br>
+            <form action="user.php" method="post" name="getPassword" onsubmit="return submitPwdInfo();">
+            <table>
+              <tr>
+                <td colspan="2"><h3>{$lang.username_and_email}</h3></td>
+              </tr>
+              <tr>
+                <td>{$lang.username}</td>
+                <td>
+                  <div class="input">
+                    <input name="user_name" type="text">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>{$lang.email}</td>
+                <td>
+                  <div class="input">
+                    <input name="email" type="text">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input type="hidden" name="act" value="send_pwd_email" />
+                  <input type="submit" name="submit" value="{$lang.submit}" class="btn btn-md" />
+                  
+                  <span class="pull-right" style="padding-top:.6rem">
+                    <input name="button" type="button" onclick="history.back()" value="{$lang.back_page_up}" />
+                  </span> 
+                </td>
+              </tr>
+            </table>
+            </form>
+            <br>
+          </div>
+          <!--{/if}-->
+
+          <!--*通過問題找回密碼的確認找回賬號界面 -->
+          <!--{if $action eq 'qpassword_name'} -->
+          {insert_scripts files='json2.js,transport.js'}
+          <div class="content">
+            <br>
+           <form action="user.php" method="post">
+            <table>
+              <tr>
+                <td colspan="2"><h3>通過電話短信找回密碼</h3></td>
+              </tr>
+              <tr>
+              <td>手機國家號</td>
+              <td>
+              <select name="code" id="code">
+                    <option value="853" selected="">853(澳門)</option>
+                    <option value="852">852(香港)</option>
+                    <option value="86">86(中國)</option>
+                    </select>
+              </td>
+              </tr>
+              <tr>
+                <td>電話：</td>
+                <td>
+                  <div class="input">
+                    <input name="mobile" id="mobile" type="text" onChange="check_user()" style="width: 280px;"><span style="    background: #f26746;
+    padding: 6px;
+    outline: none;
+    color: #fff;
+    border-style: none;
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: .8rem;
+    border-radius: .2rem;">確定</span>
+                  </div>
+                </td>
+              </tr>
+              <tr style="display:none" id="mes_code">
+              	<td>
+                	<input id="zphone" type="button" class="pull-right btn"  value=" 按此獲取手機驗證碼 " onClick="get_mobile_code({$send_code});" >
+                </td>
+                <td>
+                 	
+                 	<input size="13" type="text" id="mobile_code" name="mobile_code" placeholder="輸入驗證碼" onChange="check_code()">
+                </td>
+              </tr>
+              <tr style="display:none" id="mes_m">
+			  
+              	<td style="color:red;white-space:nowrap">
+                該號碼沒有註冊用戶！
+                </td>
+              </tr>
+               <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input type="hidden" name="act" value="get_password" />
+                  <input type="submit" name="submit" id="submit_t" value="{$lang.submit}" class="btn btn-md" disabled style="color:#CCC"   />
+                </td>
+              </tr>
+            </table>
+           </form>
+            <br>
+          </div>
+          <script type="text/javascript">
+		  
+function check_user()
+	{
+		var code = document.getElementById("code").value;
+		var mobile = document.getElementById("mobile").value;
+		if(code == ''||code.length==0)
+		{
+			alert('請輸入區號');
+			
+		}else if(mobile == '手機號碼' || mobile.length==0)
+		{
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile_pass&mobile=' + mobile + '&code='+ code, changeUserResponse, 'GET', 'JSON');
+		}
+	}
+	function check_code()
+	{
+		var mobile_code = document.getElementById("mobile_code").value;
+		if( mobile_code.length==0)
+		{
+			alert('請輸入驗證碼');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=chuange_mobile_code&mobile_code=' + mobile_code , changeUserCodeResponse, 'GET', 'JSON');
+		}
+	}
+	function changeUserCodeResponse(res)
+	{
+		if(res.qty)
+		{
+			document.getElementById('submit_t').disabled = '';
+			document.getElementById('submit_t').style.color = '';
+		}else
+		{
+			alert('驗證碼錯誤');
+		}
+	}
+	function changeUserResponse(res)
+{
+	if(res.qty)
+	{
+		document.getElementById('mes_code').style.display = '';
+		document.getElementById('mes_m').style.display='none';
+		
+	}else
+	{
+		document.getElementById('mes_code').style.display = 'none';
+		document.getElementById('mes_m').style.display='';
+	}
+}
+
+
+function get_mobile_code(send_code1){
+	
+		var mobile = document.getElementById("mobile").value;
+		if(mobile == '手機號碼')
+		{
+			alert('請填寫手機號碼');
+			return false;
+		}
+		
+        $.post('./sms.php', {mobile:jQuery.trim($('#mobile').val()),code:jQuery.trim($('#code').val()),send_code:send_code1}, function(msg) {
+            alert(jQuery.trim(unescape(msg)));
+			if(msg=='提交成功'){
+				RemainTime();
+			}
+        });
+	}
+	
+var iTime = 59;
+	var Account;
+	function RemainTime(){
+		document.getElementById('zphone').disabled = true;
+		var iSecond,sSecond="",sTime="";
+		if (iTime >= 0){
+			iSecond = parseInt(iTime%60);
+			iMinute = parseInt(iTime/60)
+			if (iSecond >= 0){
+				if(iMinute>0){
+					sSecond = iMinute + "分" + iSecond + "秒";
+				}else{
+					sSecond = iSecond + "秒";
+				}
+			}
+			sTime=sSecond;
+			if(iTime==0){
+				clearTimeout(Account);
+				sTime='獲取手機驗證碼';
+				iTime = 59;
+				document.getElementById('zphone').disabled = false;
+			}else{
+				Account = setTimeout("RemainTime()",1000);
+				iTime=iTime-1;
+			}
+		}else{
+			sTime='沒有倒計時';
+		}
+		document.getElementById('zphone').value = sTime;
+	}
+		   </script>
+          <!--{/if}-->
+<!-- {if $action eq 'reset_password'} -->
+    <script type="text/javascript">
+    {foreach from=$lang.password_js item=item key=key}
+      var {$key} = "{$item}";
+    {/foreach}
+    </script>		
+<div class="usBox">
+  <div class="usBox_2 clearfix">
+  
+    <form action="user.php" method="post" name="getPassword2" onSubmit="return submitPwd()">
+      <br />
+
+      
+      <div class="xiugai-mima">
+        <div class="xiugai-title"><p>{$sdxmm}</p></div>
+      
+        <div>
+            <p>{$xmm}:</p>
+            <p><input name="new_password" type="password" size="25" class="inputBg"  required minlength="6" placeholder="{$qsrxmm}" /></p>
+        </div>
+     
+        
+        <div>
+          <p>{$zcqrxmm}:</p>
+          <p><input name="confirm_password" type="password" size="25"  class="inputBg"  required placeholder="{$qzcsr}" /></p>
+        </div>
+        
+        <div class="xiugai-btn">
+
+     
+
+            <input type="hidden" name="act" value="act_edit_password" />
+            <input type="hidden" name="uid" value="{$uid}" />
+            <input type="hidden" name="code" value="{$code}" />
+            <input type="submit" name="submit" value="{$lang.confirm_submit}" />
+        </div>
+        
+       <div class="xiugai-lasttext"><p>{$qxzyzs}。</p></div>
+        
+      </div>
+      <br />
+    </form>
+  </div>
+</div>
+<!--{/if}-->
+
+
+
+        </div>
+      </div>
+    <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+<script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script>   
+      
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script> 
+</body>
+</html>

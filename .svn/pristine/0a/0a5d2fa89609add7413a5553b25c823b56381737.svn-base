@@ -1,0 +1,210 @@
+<!-- $Id: goods_info.htm 17126 2010-04-23 10:30:26Z liuhui $ -->
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,selectzone.js,colorselector.js"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+{if $warning}
+<ul style="padding:0; margin: 0; list-style-type:none; color: #CC0000;">
+  <li style="border: 1px solid #CC0000; background: #FFFFCC; padding: 10px; margin-bottom: 5px;" >{$warning}</li>
+</ul>
+{/if}
+
+<!-- start goods form -->
+<div class="tab-div">
+    <!-- tab bar -->
+    <div id="tabbar-div">
+      <p>
+       
+        <span class="tab-front" id="price-tab">圖片設置</span>
+        
+      </p>
+    </div>
+
+    <!-- tab body -->
+    <div id="tabbody-div">
+      <form enctype="multipart/form-data" action="" method="post" name="theForm" >
+        <!-- 鏈€澶ф枃浠堕檺鍒 -->
+        <input type="hidden" name="MAX_FILE_SIZE" value="2097152" />
+        <input type="hidden" name="goods_id_c" value="{$goods.goods_id}" id="goods_id_c" />
+         
+        <!-- 價格設置 -->
+        <table width="90%" id="price-table" align="center"  >
+        <tr><td class="label">地區:</td><td>
+        <select name="area_exchange" id="area_exchange" onchange="get_area();">
+        <option value="">請選擇地區</option>
+        {foreach from=$area_exchange_rate item=area_exchange_rate}
+        <option value="{$area_exchange_rate.area_exchange_rate_id}" {if $area_exchange_rate.on_check eq 1} selected = "selected"{/if}>{$area_exchange_rate.area_name}({$area_exchange_rate.title})</option>
+        {/foreach}
+        </select>
+<tr><td class="label">店铺设置</td><td><div id="area_list"> 
+{foreach from=$area_list item=area_list}
+<input id="areaid" type="checkbox" name="areaid[]" value="{$area_list.areaid}">{$area_list.areaname} 
+{/foreach}{if $area_list}<input id="areaid" type="checkbox" name="areaid[]" value="0">地區價<input type="checkbox" name="" id="" onclick="handlePromote1(this.checked);" />全選{else}店铺選擇{/if}</div></td></tr>
+        <tr><td class="label">店铺顯示</td><td><div id="area_list_d">{foreach from=$area_list_t item=area_list_s}
+<input type="radio" name="areaid_d" onclick="get_se_area();" value="{$area_list_s.areaid}" {if $areadx eq $area_list_s.areaid} checked="checked" {/if}>
+{$area_list_s.areaname} 
+{/foreach}{if $area_list}<input type="radio" name="areaid_d" value="0" onclick="get_se_area();" {$dqarea}>該地區{else}店铺選擇查詢該店價格{/if}</div></td></tr>
+
+    <tr>
+      <td  class="label">
+        <a href="javascript:showNotice('NameNotic');" title="{$lang.form_notice}">
+        <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.ad_name}</td>
+      <td>
+        <input type="text" name="ad_name" value="{$ads.ad_name}" size="35"  disabled/>
+        <br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="NameNotic">{$lang.ad_name_notic}</span>
+      </td>
+    </tr>
+    <tr>
+      <td  class="label">{$lang.start_date}</td>
+      <td>
+        <input name="start_time" type="text" id="start_time" size="22" value='{$ads.start_time}' readonly="readonly" />  </td>
+    </tr>
+    <tr>
+      <td class="label">{$lang.end_date}</td>
+      <td>
+        <input name="end_time" type="text" id="end_time" size="22" value='{$ads.end_time}' readonly="readonly" />
+        </td>
+    </tr>
+  <tr>
+      <td class="label">網頁廣告圖片</td>
+      <td><input type="file" name="package_logo" id="logo" size="45">
+    <br />
+    {if $ads.price_thumb}
+    <img src="../data/actlogo/{$ads.price_thumb}" />  <input type="hidden" name="price_thumb_img" value="{$ads.price_thumb}"> 
+    {/if}</td>
+   </tr>
+   <tr>
+   <td class="label">廣告鏈接</td>
+   <td><input type="text" name="price_thumb_link" value="{$ads.price_thumb_link}" size="35"></td>
+   </tr>
+   <tr>
+      <td class="label">手機廣告圖片</td>
+      <td><input type="file" name="package_logo_mobile" id="logo_mobile" size="45">
+    <br />
+    {if $ads.price_thumb_mobile}
+    <img src="../data/actlogo/{$ads.price_thumb_mobile}" />  <input type="hidden" name="price_thumb_img_mobile" value="{$ads.price_thumb_mobile}"> 
+    {/if}</td>
+   </tr>
+   <tr>
+   <td class="label">手機廣告鏈接</td>
+   <td><input type="text" name="price_thumb_link_mobile" value="{$ads.price_thumb_link_mobile}" size="35"></td>
+   </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <input type="button" value="{$lang.button_submit}" class="button" onclick="validate('{$package.id}')" />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+
+        <input type="hidden" name="act" value="insert_price" />
+        <input type="hidden" id="t_id" name="id" value="{$ads.id}" />
+        <input type="hidden" name="type_thumb" value="{$type_thumb}" />
+    </td>
+  </tr>
+        </table>
+       <!-- 價格設置 -->
+      
+      </form>
+    </div>
+</div>
+<!-- end goods form -->
+{insert_scripts files="validator.js,tab.js"}
+
+<script language="JavaScript">
+  var goodsId = '{$goods.goods_id}';
+  var elements = document.forms['theForm'].elements;
+  var sz1 = new SelectZone(1, elements['source_select1'], elements['target_select1']);
+  var sz2 = new SelectZone(2, elements['source_select2'], elements['target_select2'], elements['price2']);
+  var sz3 = new SelectZone(1, elements['source_select3'], elements['target_select3']);
+  var marketPriceRate = {$cfg.market_price_rate|default:1};
+  var integralPercent = {$cfg.integral_percent|default:0};
+
+  {literal}
+  onload = function()
+  {
+     // handlePromote(document.forms['theForm'].elements['is_promote'].checked);
+
+      if (document.forms['theForm'].elements['auto_thumb'])
+      {
+          handleAutoThumb(document.forms['theForm'].elements['auto_thumb'].checked);
+      }
+
+      // 妫€鏌ユ柊璁㈠崟
+      startCheckOrder();
+      {/literal}
+      {foreach from=$user_rank_list item=item}
+     // set_price_note({$item.rank_id});
+      {/foreach}
+      {literal}
+      document.forms['theForm'].reset();
+  }
+
+  function validate(id)
+  {
+      var validator = new Validator('theForm');
+      //var goods_sn  = document.forms['theForm'].elements['goods_sn'].value;
+	  var len = document.forms["theForm"].areaid.length; 
+	  var checked = false; 
+	  for (i = 0; i < len; i++) 
+	  { 
+	      if (document.forms["theForm"].areaid[i].checked == true) 
+	      { 
+	          checked = true; 
+	          break; 
+	      } 
+	  } 
+	  if (!checked) 
+	  { 
+		  alert("請選店鋪");
+	      return false; 
+	  }
+	  document.forms['theForm'].submit();
+}
+  
+  function get_area(){
+	   var frm = document.forms['theForm'];
+	   var id = frm.elements['t_id'].value;
+	   var area_exchange = frm.elements['area_exchange'].value;
+	   window.location.href="price_thumb.php?act=edit_img&area_exchange="+area_exchange+ "&id="+id+"&radio_area=0";
+	  
+ }
+ function get_se_area(){
+	  var radios = document.getElementsByName("areaid_d");
+	  var tag = false;
+	  var val;//选择的值
+	  for(radio in radios) {
+	     if(radios[radio].checked) {
+	        tag = true;
+	        val = radios[radio].value;
+	        break;
+	     }
+	  }
+	
+	  
+	   var frm = document.forms['theForm'];
+	   var id = frm.elements['t_id'].value;
+	   var goods_id = document.getElementById('goods_id_c').value;
+		  var area_exchange = frm.elements['area_exchange'].value;
+		 window.location.href="price_thumb.php?act=edit_img&area_exchange="+area_exchange + "&radio_area="+val+ "&id="+id;
+	  
+}
+  {/literal}
+	  function handlePromote1(checked)
+	  {
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('areaid[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('areaid[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	  }
+</script>
+{include file="pagefooter.htm"}

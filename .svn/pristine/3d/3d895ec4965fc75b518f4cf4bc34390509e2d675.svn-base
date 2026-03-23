@@ -1,0 +1,191 @@
+{* file: library/index_coupn.lbi *}
+{if $coupons|@count gt 0 || $show_skeleton}
+
+<div class="idx-coupons idx-coupons--container" data-cb>
+  {if $block_title}
+    <div class="idx-coupons__title">{$block_title|escape}</div>
+  {/if}
+
+  <button class="idx-nav idx-nav--prev" type="button" aria-label="上一頁" data-cb-prev>&lsaquo;</button>
+  <div class="idx-coupons__viewport" data-cb-viewport>
+    <div class="idx-coupons__track" data-cb-track>
+
+      {if $coupons|@count gt 0}
+        {foreach from=$coupons item=coupon}
+        <a class="idx-coupon" href="{$coupon.coupon_url|escape}" target="_blank" rel="noopener">
+          <div class="idx-coupon__left">
+            <div class="idx-currency" aria-hidden="true">¥</div>
+            <div class="idx-amount">{$coupon.cur_money}</div>
+            <div class="idx-title">{$coupon.type_name|escape}</div>
+            <div class="idx-meta">
+              <span>最低單 ¥{$coupon.min_order}</span>
+              <span>至 {$coupon.use_end|escape}</span>
+              {if $coupon.is_vip eq 1}<span class="vip">VIP</span>{/if}
+            </div>
+          </div>
+          <div class="idx-coupon__right">
+            {if $coupon.qr_img}
+              <img loading="lazy" decoding="async" src="/{$coupon.qr_img|escape}" alt="{$coupon.type_name|escape} QR">
+            {elseif $coupon.index_img}
+              <img loading="lazy" decoding="async" src="/{$coupon.index_img|escape}" alt="{$coupon.type_name|escape}">
+            {else}
+              <img loading="lazy" decoding="async" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={$coupon.coupon_url|escape:url}" alt="QR">
+            {/if}
+            {if $coupon.soon_expire}<span class="idx-badge soon">即將到期</span>{/if}
+            {if $coupon.is_expired}<span class="idx-badge expired">已失效</span>{/if}
+          </div>
+        </a>
+        {/foreach}
+      {elseif $show_skeleton}
+        {section name=i loop=3}
+        <a class="idx-coupon is-skeleton" href="javascript:void(0)" aria-hidden="true">
+          <div class="idx-coupon__left">
+            <div class="idx-currency">¥</div>
+            <div class="idx-amount sk-bar"></div>
+            <div class="idx-title sk-bar"></div>
+            <div class="idx-meta">
+              <span class="sk-chip"></span>
+              <span class="sk-chip"></span>
+              <span class="sk-chip sk-vip"></span>
+            </div>
+          </div>
+          <div class="idx-coupon__right">
+            <div class="sk-qr"></div>
+          </div>
+        </a>
+        {/section}
+      {/if}
+
+    </div>
+  </div>
+  <button class="idx-nav idx-nav--next" type="button" aria-label="下一頁" data-cb-next>&rsaquo;</button>
+</div>
+
+<style>
+/* 容器：PC 最大 1280px，置中 */
+.idx-coupons--container{max-width:1280px;margin:0 auto}
+
+/* 外框 */
+.idx-coupons{--cb-gap:12px;--cb-card-min:320px;--cb-card-max:420px;--cb-border:#e9e3df;
+  position:relative;background:#fff8f5;padding:14px;border:1px solid var(--cb-border);border-radius:16px}
+
+/* 標題 */
+.idx-coupons__title{font:700 18px/1.3 'DM Sans',system-ui,-apple-system,sans-serif;color:#5a4a43;margin:0 0 10px 6px}
+
+/* 視窗 & 軌道 */
+.idx-coupons__viewport{overflow:hidden;overscroll-behavior-x:contain}
+.idx-coupons__track{display:flex;gap:var(--cb-gap);padding:2px;will-change:transform;scroll-behavior:smooth}
+.idx-coupons__track.is-centered{justify-content:center}
+
+/* 卡片 */
+.idx-coupon{display:flex;align-items:center;gap:12px;text-decoration:none;
+  min-width:var(--cb-card-min);max-width:var(--cb-card-max);flex:0 0 auto;padding:12px 14px;background:#fff;
+  border:2px dashed #d6b19d;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.idx-coupon:hover{box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.idx-coupon__left{flex:1;color:#5a4a43}
+.idx-currency{font-size:14px;color:#c88b6e}
+.idx-amount{font-size:28px;line-height:1;font-weight:800;color:#c88b6e;margin-top:-2px}
+.idx-title{font-size:16px;font-weight:700;margin-top:2px}
+.idx-meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#7a6c65}
+.idx-meta .vip{font-weight:700;color:#a86f52}
+.idx-coupon__right{position:relative;width:120px;height:120px;flex-shrink:0;border-left:2px dashed #d6b19d;padding-left:10px;display:flex;align-items:center;justify-content:center}
+.idx-coupon__right img{max-width:100%;max-height:100%;border-radius:8px}
+.idx-badge{position:absolute;top:6px;right:6px;font-size:11px;font-weight:700;color:#fff;padding:2px 6px;border-radius:999px}
+.idx-badge.soon{background:#ffa940}
+.idx-badge.expired{background:#bfbfbf}
+
+/* 骨架樣式 */
+.is-skeleton .idx-currency{opacity:.35}
+.sk-bar{height:20px;width:160px;background:linear-gradient(90deg,#f3e9e3 25%,#fff5f0 37%,#f3e9e3 63%);border-radius:6px;animation:sk 1.3s infinite}
+.sk-bar + .sk-bar{margin-top:6px;width:120px}
+.sk-chip{display:inline-block;height:14px;width:72px;border-radius:999px;background:linear-gradient(90deg,#f3e9e3 25%,#fff5f0 37%,#f3e9e3 63%);animation:sk 1.3s infinite}
+.sk-chip + .sk-chip{width:88px}
+.sk-vip{width:40px}
+.sk-qr{width:100px;height:100px;border-radius:10px;background:linear-gradient(90deg,#f3e9e3 25%,#fff5f0 37%,#f3e9e3 63%);animation:sk 1.3s infinite}
+@keyframes sk{0%{background-position:0 0}100%{background-position:200% 0}}
+
+/* 導航箭頭（溢出才顯示） */
+.idx-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:36px;height:36px;border-radius:999px;border:1px solid #d6b19d;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);
+  font-size:20px;line-height:34px;text-align:center;color:#a86f52;cursor:pointer;display:none}
+.idx-nav:hover{filter:brightness(.98)}
+.idx-nav--prev{left:6px}
+.idx-nav--next{right:6px}
+
+/* RWD：桌面可放更多卡 */
+@media (min-width:768px){
+  .idx-coupons{--cb-card-min:340px;--cb-card-max:400px}
+}
+@media (min-width:1024px){
+  .idx-coupons{--cb-card-min:360px;--cb-card-max:420px}
+}
+
+/* 焦點 & 拖曳 */
+.idx-coupon:focus,.idx-nav:focus{outline:2px solid #c88b6e;outline-offset:2px}
+.idx-coupons__viewport.dragging{cursor:grabbing}
+</style>
+
+<script>
+(function(){
+  // 從 <script> 向上回溯，找到最近的 .idx-coupons 作為根節點
+  function findRootFromScript(scr){
+    var el = scr.previousElementSibling;
+    while (el && !(el.classList && el.classList.contains('idx-coupons'))) {
+      el = el.previousElementSibling;
+    }
+    return el;
+  }
+  var scriptEl = document.currentScript;
+  var root = findRootFromScript(scriptEl);
+  if(!root) return;
+
+  var viewport = root.querySelector('[data-cb-viewport]');
+  var track    = root.querySelector('[data-cb-track]');
+  var prevBtn  = root.querySelector('[data-cb-prev]');
+  var nextBtn  = root.querySelector('[data-cb-next]');
+
+  function isOverflowing(){ return track.scrollWidth > viewport.clientWidth + 2; }
+
+  function updateNav(){
+    var overflow = isOverflowing();
+    prevBtn.style.display = nextBtn.style.display = overflow ? 'block' : 'none';
+    track.classList.toggle('is-centered', !overflow);
+    if(!overflow) return;
+    prevBtn.disabled = viewport.scrollLeft <= 0;
+    var end = Math.ceil(viewport.scrollLeft + viewport.clientWidth) >= track.scrollWidth - 2;
+    nextBtn.disabled = end;
+  }
+
+  function getStep(){
+    var card = track.querySelector('.idx-coupon');
+    if(!card) return viewport.clientWidth * 0.8;
+    var gap = parseInt(getComputedStyle(track).gap) || 12;
+    return card.clientWidth + gap;
+  }
+  function scrollByStep(dir){ viewport.scrollBy({ left: dir * getStep(), behavior: 'smooth' }); }
+
+  // 導航
+  prevBtn.addEventListener('click', function(){ scrollByStep(-1); });
+  nextBtn.addEventListener('click', function(){ scrollByStep(+1); });
+  viewport.addEventListener('scroll', updateNav);
+  window.addEventListener('resize', updateNav);
+
+  // 觸控/拖曳（手機 & iPad）
+  var isDown=false, startX=0, startLeft=0;
+  function down(e){ isDown=true; startX=(e.touches?e.touches[0].clientX:e.clientX); startLeft=viewport.scrollLeft; viewport.classList.add('dragging'); }
+  function move(e){ if(!isDown) return; var x=(e.touches?e.touches[0].clientX:e.clientX); viewport.scrollLeft = startLeft - (x - startX); }
+  function up(){ isDown=false; viewport.classList.remove('dragging'); }
+  viewport.addEventListener('mousedown', down);
+  viewport.addEventListener('mousemove', move);
+  viewport.addEventListener('mouseup', up);
+  viewport.addEventListener('mouseleave', up);
+  viewport.addEventListener('touchstart', down, {passive:true});
+  viewport.addEventListener('touchmove',  move, {passive:true});
+  viewport.addEventListener('touchend',   up);
+
+  // 圖片載入可能影響寬度，load 後再校正一次
+  window.addEventListener('load', updateNav);
+  updateNav();
+})();
+</script>
+{/if}

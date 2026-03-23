@@ -1,0 +1,2648 @@
+@charset "UTF-8";
+/* CSS Document */	
+		
+@media (min-width: 0px) {
+.message_PC{ display:none;}
+.message_APP{ display:block;}
+
+.shoucang_PC{ display:none;}
+.shoucang_APP{ display:block;}
+
+.ActivityGroup_PC{ display:none;}
+.ActivityGroup_APP{ display:block;}
+
+.account_detail_PC{ display:none;}
+.account_detail_APP{ display:block;}
+
+
+.shouhuo_PC{ display:none;}
+.shouhuo_APP{ display:block;}
+
+
+.match-discount .match-box .item {
+    padding: 0px;
+}
+.match-discount .match-box {
+        padding: 0rem;
+    }
+.match-discount .match-box .item:before {
+        left: -1.5rem;
+    }
+.product_price-flex{display: grid;}
+.match-discount .match-box .item {
+        margin-left: 1.3rem;
+    }
+.yanzheng-BOX{
+	display: grid;
+    gap: 20px;
+	width:auto;
+	}
+.yanzhengma{
+    display: inline-block;
+    padding: 0px 20px;
+    background: #A9745A;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    -webkit-appearance: none;
+    border: none;
+    border-radius: 25px;
+	height:35px;
+}
+	
+ h1, h2, h3 {
+        font-size: 18px;
+        font-family: 'DM Serif Display', sans-serif;
+        margin-bottom: .5rem;
+    }
+.login-title {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+    font-size: 20px;
+    color: #b94a48;
+    margin: 0px 0 0px;
+    text-align: center;
+}
+.address-list .address-info-default {
+    width: 100%;
+}
+.address-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 15px;
+}
+
+.tab {
+    padding:5px 10px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.hero-btn {
+        margin-top: 20px;
+        display: inline-block;
+        padding: 2px 20px;
+        background: #A9745A;
+        color: #ffffff !important;
+        font-size: 14px;
+        border-radius: 1rem;
+        text-decoration: none;
+        transition: 0.3s;
+        border: solid 0px #000;
+        line-height: 23px;
+        cursor: pointer;
+    }
+.AddressMenu_PC{ display:none;}
+.activity_page {
+    overflow: hidden;
+    background: #fffaf8;
+    padding: 10px;
+    margin-top: 90px;
+}
+.message_tdwidth{ width:auto;}
+.cart-container {
+    margin-top:90px;
+}
+.monaka-header-shadow {
+	display:none;
+}
+.dingdan_PC{display: none;}
+.dingdan_APP{display:block;margin-top: 90px;}
+
+.chongzhi_PC{ display:none;}
+.chongzhi_APP{ display:block;}
+.personal_title{
+        background: #fdf4f1;
+        color: #444;
+        border: 1px solid #efe2de;
+        padding-left: 10px;
+        margin-top: 0px;
+        height: 40px;
+        font-weight: bold;
+        margin-bottom: 0px;
+        display: flex;
+        justify-content: space-between;
+        border-radius: 4px;
+        align-items: center;
+        margin-bottom: 10px;
+}
+.address_title {
+    background: #fdf4f1;
+    color: #444;
+    border: 0px solid #ddd;
+    padding: 0px;
+    margin-top: 0px;
+    height: 130px;
+    font-weight: bold;
+    margin-bottom: 0px;
+    display: grid;
+    justify-content: space-between;
+    border-radius: 4px;
+    align-items: center;
+}
+.footer_sections {
+    text-align: left;
+}
+.orders_APP,orderOffline_APP,.checkApplication_APP,.MerchBill_APP{display:block;text-align: left;}
+.orders_PC,.orderOffline_PC,.checkApplication_PC,.MerchBill_PC{display:none;}
+/**zijin**/
+#menu #nav_tag {
+    display: flex;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background:none;
+    flex-wrap: wrap;
+}
+#menu #nav_tag li {
+    float: left;
+    width: 100%;
+    padding: 2px 2px;
+    cursor: pointer;
+    color: #000;
+}
+
+#menu #nav_tag li:last-child{
+        float: left;
+        width: 60%;
+        padding: 3px 3px;
+        cursor: pointer;
+        color: #000;
+    }
+
+#menu #nav_tag li a {
+    display: block;
+    line-height: 33px;
+    text-decoration: none;
+    padding: 0px 5px;
+    text-align: center;
+    color: #000;
+    background: #fff;
+    border: solid 1px #ddd;
+    border-radius: 5px;
+}
+
+.select_address {
+    height: auto;
+    height: 33px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: solid 1px #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 32%;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.PC-ordertitle{display:none;}
+
+.sousuo_button
+ {
+        right: 50px;
+    }
+.monaka-logo {
+    margin: 0;
+    height: 80px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 60px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.headertop_PC{display:none;}
+.footer__end-links {
+    text-align: left;
+    padding-left:0px;
+    display:flex;
+	gap: 8px;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 6px !important;
+    background-size: 16px !important;
+}
+.smallshow>.next{
+    right: 2px !important;
+    background-size: 16px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 23px !important;
+    margin-right: 20px !important;
+    width: 85% !important;
+}
+.smallshow .middle>li {
+    width: 70px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+.nav-link {
+    text-decoration: none;
+    color: #4a3f35;
+    display: block;
+    padding: 3px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+}
+@media (min-width: 320px) {
+.left-activity .activity-box {
+    margin-bottom: 1rem;
+    width: 100%;
+    display: block;
+    cursor: pointer;
+}
+.activitysetting-block{
+    background: #fdf4f1;
+    border-radius: 8px;
+    padding: 0px;
+    margin: 0px 0;
+    overflow: hidden;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.sousuo_button {
+    right: 50px;
+}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 0px;
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(1, 1fr);
+    gap: 15px;
+    padding: 0 00px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.chongzhi-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    padding: 0 0px;
+    text-align:left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 0 0px;
+}
+.footerbottom-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.monaka-logo {
+    margin: 0;
+    height: 90px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 70px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+	display:flex;
+	gap: 8px;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 6px !important;
+    background-size: 16px !important;
+}
+.smallshow>.next{
+    right: 2px !important;
+    background-size: 16px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 23px !important;
+    margin-right: 20px !important;
+    width: 85% !important;
+}
+.smallshow .middle>li {
+    width: 70px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+}	
+@media (min-width: 480px) {
+.product_price-flex{ display: inline-flex;}
+.activity_page {
+    overflow: hidden;
+
+    background: #fffaf8;
+    padding:10px;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.sousuo_button {
+    right: 50px;
+}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(1, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.chongzhi-grid{
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    padding: 0 0px;
+	text-align:left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.footerbottom-grid {
+
+
+
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.monaka-logo {
+    margin: 0;
+    height: 90px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 75px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+	display:flex;
+	gap: 8px;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 15px !important;
+}
+.smallshow>.next{
+    right: 15px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 45px !important;
+    margin-right: 20px !important;
+    width: 80% !important;
+}
+.smallshow .middle>li {
+    width: 90px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+
+}	
+@media (min-width: 540px) {
+.match-discount .match-box .item {
+    margin-left: 2rem;
+}
+
+.sousuo_button {
+    right: 50px;
+}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}	
+.chongzhi-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+}
+.footerbottom-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.footer-title {
+    font-size:20px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.footer-title {
+    font-size:20px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+h1, h2, h3 {
+    font-size:16px;
+    margin-bottom: .5rem;
+}
+body {
+    margin: 0;
+    font-family: 'DM Sans', 'Noto Serif TC', sans-serif;
+    background: #FDF8F6;
+    color: #4A3F35;
+    font-size: 14px;
+}
+
+.monaka-logo {
+    margin: 0;
+    height: 100px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 80px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+	display:flex;
+	gap: 8px;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 10px !important;
+}
+.smallshow>.next{
+    right: 10px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 34px !important;
+    margin-right: 20px !important;
+    width: 87% !important;
+}
+.smallshow .middle>li {
+        width: 110px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+}
+@media (min-width: 768px) {	
+
+.yanzheng-BOX{
+	display:flex;
+	}
+.yanzhengma{
+    display: inline-block;
+    padding: 0px 20px;
+    background: #A9745A;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    -webkit-appearance: none;
+    border: none;
+    border-radius: 25px;
+	height:35px;
+}
+	
+	
+	
+.APP-ordertitle{display:none;}
+.PC-ordertitle{display:grid;}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+.sousuo_button {
+    right: 50px;
+}
+.topleft_APP{}
+.search_APP .monaka-flex{ display:block !important}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 0px 15px;
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 15px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0 15px;
+
+}
+.chongzhi-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0 15px;
+}
+.footerbottom-grid {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 10px 20px;
+        align-items: center;
+        justify-items: center;
+    }
+.section-title {
+    font-size: 30px;
+    margin: 40px 0 40px;
+    text-align: center;
+}
+.footer-title {
+    font-size:22px;
+    margin: 80px 0 80px;
+    text-align: center;
+}
+h1, h2, h3 {
+    font-size: 18px;
+    color: #472a0d;
+}
+body {
+    margin: 0;
+    font-family: 'DM Sans', 'Noto Serif TC', sans-serif;
+    background: #FDF8F6;
+    color: #4A3F35;
+    font-size: 15px;
+    overflow: hidden;
+}
+.monaka-logo {
+    margin: 0;
+    height: 100px;
+    overflow: hidden;
+    padding-right: 15px;
+}
+.monaka-logo img {
+    height: 80px;
+    width: auto;
+}
+.header_indexbox_address {
+	display:block;
+	padding-top: 0px;
+	padding-left: 15px;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;}
+
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+	display:flex;
+	gap: 8px;
+}
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 10px !important;
+	background-size: 20px !important;
+}
+.smallshow>.next{
+    right: 10px !important;
+	        background-size: 20px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 40px !important;
+    margin-right: 20px !important;
+    width: 90% !important;
+}
+.smallshow .middle>li {
+        width: 110px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+
+.login-box {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 0px;
+    padding: 0 20px;
+    justify-items: center;
+}
+.login-boxLeft{
+    width: 100%;
+    padding: 0rem 3rem;
+    border-right: solid 0px #ddd;
+}
+}
+@media (min-width: 1024px) {
+.match-discount {
+    padding: 20px;
+}
+
+    .match-discount .match-box .item:before {
+        left: -1.9rem;
+    }
+.login-title {
+    padding-bottom: 3rem;
+    padding-top: 3rem;
+    font-size: 20px;
+    color: #b94a48;
+    margin: 0px 0 0px;
+    text-align: center;
+}
+.address-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 15px;
+}
+.address-list .address-info-default {
+    width: 100%;
+    flex: 1 1 240px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+.tab {
+    padding: 6px 20px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.hero-btn {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 5px 25px;
+    background: #A9745A;
+    color: #ffffff !important;
+    font-size: 16px;
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: 0.3s;
+    border: solid 0px #000;
+    line-height: 23px;
+    cursor: pointer;
+}
+.AddressMenu_PC{display: flex;}
+.left-activity .activity-box {
+    margin-bottom: 1rem;
+    width: 300px;
+    display: block;
+    cursor: pointer;
+}
+.activitysetting-block{
+    background: #fffaf8;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 0px 0;
+    overflow: hidden;
+}
+.activity_page {
+    overflow: hidden;
+    background: #fffaf8;
+    margin-top: 0px;
+    padding: 20px;
+}
+.message_tdwidth{ width:200px;}
+.cart-container {
+    margin-top: 40px;
+}
+.monaka-header-shadow {
+	display:block;
+}
+.monaka-header {
+    position: relative;
+}
+.message_PC{ display:block;}
+.message_APP{ display:none;}
+
+.account_detail_PC{ display:block;}
+.account_detail_APP{ display:none;}
+.shouhuo_PC{display: inline-table;}
+.shouhuo_APP{ display:none;}
+
+.shoucang_PC{display: inline-table;}
+.shoucang_APP{ display:none;}
+
+
+.ActivityGroup_PC{ display:block;}
+.ActivityGroup_APP{ display:none;}
+
+
+
+
+
+
+
+
+
+
+.dingdan_PC{ display:block;}
+.dingdan_APP{ display:none;}
+.login-boxLeft{
+    width: 100%;
+    padding: 0rem 3rem;
+    border-right: solid 1px #ddd;
+}
+.login-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0px;
+    padding: 0 20px;
+    justify-items: center;
+}
+.chongzhi_PC{ display:block;}
+.chongzhi_APP{ display:none;}
+.personal_title {
+    background: #f8eae6;
+    color: #444;
+    border: 1px solid #f8eae6;
+    padding-left: 10px;
+    margin-top: 0px;
+    height: 40px;
+    font-weight: bold;
+    margin-bottom: 0px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.address_title{
+    color: #444;
+    border: solid 1px #f8eae6;
+    background: #f8eae6;
+    padding-left: 10px;
+    padding-right: 0px;
+    margin-top: 0px;
+    height: 38px;
+    font-weight: bold;
+    margin-bottom: 0px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.footer_sections {
+    text-align: center;
+}
+.orders_APP,.orderOffline_APP,.checkApplication_APP,.MerchBill_APP{display:none;}
+.orders_PC,.orderOffline_PC,.checkApplication_PC,.MerchBill_PC{display: inline-table;}
+
+
+/**zijin**/
+#menu #nav_tag {
+    display: flex;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background:#f8eae6;
+    align-items: center;
+}
+#menu #nav_tag li {
+    float: left;
+    width: auto;
+    padding: 0px 0px;
+    cursor: pointer;
+    color: #000;
+}
+#menu #nav_tag li:last-child{
+        float: left;
+        width: 30%;
+        padding: 0px 0px;
+        cursor: pointer;
+        color: #000;
+}
+#menu #nav_tag li a {
+    display: block;
+    line-height: 40px;
+    text-decoration: none;
+    padding: 0 25px;
+    text-align: center;
+    color: #000;
+    border:none;
+    background:none;
+}
+
+
+
+.select_address {
+    height: auto;
+    height: 33px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: 1px solid #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 120px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.select_address1 {
+    width: auto;
+    height: auto;
+    height: 33px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: 1px solid #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 50%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.selectAddress{
+    height: 40px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: 1px solid #ddd;
+    color: #333;
+    background-color: #fefefe;
+
+    text-transform: none;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.login_input {
+    font-size: 15px;
+    letter-spacing: 0.021429rem;
+    height: 33px;
+    background-color: #fefefe;
+    border: 1px solid #ddd;
+    color: #000;
+    text-rendering: optimizeLegibility;
+    margin-bottom: 0;
+    cursor: pointer;
+    width: 50%;
+    padding-left: 6px;
+    border-radius: 5px;
+}
+.loginInput {
+    font-size: 15px;
+    letter-spacing: 0.021429rem;
+    height: 40px;
+    background-color: #fefefe;
+    border: 1px solid #ddd;
+    color: #000;
+    text-rendering: optimizeLegibility;
+    margin-bottom: 0;
+    cursor: pointer;
+    width: 100%;
+    padding-left: 6px;
+    border-radius: 5px;
+}
+
+.APP-ordertitle{display:none;}
+.PC-ordertitle{display:grid;}
+.nav-link {
+    text-decoration: none;
+    color: #4a3f35;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.monaka-menu-search-field {
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: inherit;
+  bottom: 0px;
+  -webkit-transition: all .25s ease;
+  transition: all .25s ease;
+  -webkit-transform: translateY(-75px);
+  transform: translateY(-75px);
+  will-change: transform, opacity;
+  }
+.meun_PC{
+        display:block;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: left;
+} 
+
+.select_box {
+    display: flex;
+	padding:0px 0px 0px 0px;
+}
+.footer__end-links {
+    text-align: right;
+    padding-left:0px;
+    display: flex;
+}
+.footer__end-links img{
+	margin-left: 5px;
+	margin-right: 5px;
+}	
+.sousuo_button {
+    right: 50px;
+}
+.topleft_APP{display:none;}
+.search_APP .monaka-flex{ display:none !important}
+.headertop_PC{display:flex;}
+.promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.chongzhi-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+
+}
+.footerbottom-grid {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 10px 20px;
+        align-items: center;
+        justify-items: center;
+    }
+.monaka-logo {
+    margin: 0;
+    height: 200px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 160px;
+    width: auto;
+}
+.header_indexbox_address {
+	display:none;
+    padding-top: 0px;
+}
+.nav-right-app{ 
+    display: contents;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+/**detasils**/
+
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 16px !important;
+    background-size: 16px !important;
+    nt;
+}
+.smallshow>.next{
+    right: 16px !important;
+    background-size: 16px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 40px !important;
+    margin-right: 20px !important;
+    width: 80% !important;
+}
+.smallshow .middle>li {
+        width: 86px !important;
+}
+.left, .right {
+      flex: 1;
+      min-width: 300px;
+      text-align:left;
+      max-width: 600px;
+}
+.bg {
+    width:100%;
+    height: auto;
+    padding: 0px;
+    border: 0px solid #E8E8E8;
+    overflow: hidden;
+    min-width: 600px;
+    box-sizing: border-box;
+    background: #fff;
+}
+.bg_left {
+    width:100%;
+    height: auto;
+    float: left;
+}
+/**detasils**/
+
+}
+@media (min-width: 1280px) {
+.sousuo_button {
+    right: 50px;
+}
+.promo-grid {
+        grid-template-columns: repeat(5, 1fr);
+        padding: 0px 20px;
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.chongzhi-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+    }
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+    justify-items: center;
+}
+.footerbottom-grid {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    padding: 10px 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+.monaka-logo {
+    margin: 0;
+    height: 200px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 160px;
+    width: auto;
+}
+.header_indexbox_address {
+	display:none;
+    padding-top: 0px;
+}
+.nav-right-app{ 
+    display: contents;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+/**detasils**/
+
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 10px !important;
+    background-size: 18px !important;
+}
+.smallshow>.next{
+    right: 10px !important;
+    background-size: 18px !important;
+}
+.smallshow>.prev {
+	 background-size: 18px !important;
+}
+
+.smallshow>.middle_box {
+    margin-left: 30px !important;
+    margin-right: 20px !important;
+    width: 89% !important;
+}
+.smallshow .middle>li {
+        width:110px !important;
+}
+
+/**detasils**/
+}
+@media (min-width: 1366px) {
+.sousuo_button {
+    right: 50px;
+}
+}
+
+@media (min-width: ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬â„¢1440px) {
+.sousuo_button {
+    right: 180px;
+}
+}
+@media (min-width: 1600px) {
+}
+@media (min-width: 1920px) {
+}
+
+
+/* CSS Document */
+    /* ÃƒÆ’Ã‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¦Ãƒâ€šÃ‚Â©Ãƒâ€¦Ã‚Â¸ÃƒÆ’Ã‚Â§ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€¹Ã¢â‚¬Â  ÃƒÆ’Ã‚Â¤Ãƒâ€šÃ‚Â¸ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¨Ãƒâ€šÃ‚Â¡Ãƒâ€¦Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦Ãƒâ€šÃ‚Â©ÃƒÆ’Ã‚Â¦Ãƒâ€šÃ‚Â Ãƒâ€šÃ‚Â¼ */
+	
+		
+@media (min-width: 0px) {
+.message_PC{ display:none;}
+.message_APP{ display:block;}
+
+.account_detail_PC{ display:none;}
+.account_detail_APP{ display:block;}
+
+
+.shouhuo_PC{ display:none;}
+.shouhuo_APP{ display:block;}
+
+.tab {
+    padding:5px 10px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.hero-btn {
+        margin-top: 20px;
+        display: inline-block;
+        padding: 2px 20px;
+        background: #A9745A;
+        color: #ffffff !important;
+        font-size: 14px;
+        border-radius: 1rem;
+        text-decoration: none;
+        transition: 0.3s;
+        border: solid 0px #000;
+        line-height: 23px;
+        cursor: pointer;
+    }
+.AddressMenu_PC{ display:none;}
+.activity_page {
+    overflow: hidden;
+    background: #fffaf8;
+    padding: 10px;
+    margin-top: 90px;
+}
+.message_tdwidth{ width:auto;}
+.cart-container {
+    margin-top: 20px;
+}
+.cart-container .setting-block{
+	width:100%;
+}
+.monaka-header-shadow {
+	display:none;
+}
+.dingdan_PC{display: none;}
+.dingdan_APP{display:block;margin-top: 20px;background: #ffffff;margin: 0px;padding: 0px;}
+
+.chongzhi_PC{ display:none;}
+.chongzhi_APP{ display:block;}
+.personal_title{
+        background: #fdf4f1;
+        color: #444;
+        border: 1px solid #efe2de;
+        padding-left: 10px;
+        margin-top: 0px;
+        height: 40px;
+        font-weight: bold;
+        margin-bottom: 0px;
+        display: flex;
+        justify-content: space-between;
+        border-radius: 4px;
+        align-items: center;
+        margin-bottom: 10px;
+}
+.address_title {
+    background: #fdf4f1;
+    color: #444;
+    border: 0px solid #ddd;
+    padding: 5px;
+    margin-top: 0px;
+    height: auto;
+    font-weight: bold;
+    margin-bottom: 0px;
+    display: ;
+    justify-content: space-between;
+    border-radius: 4px;
+    align-items: center;
+}
+.footer_sections {
+    text-align: left;
+}
+.orders_APP,orderOffline_APP,.checkApplication_APP,.MerchBill_APP{display:block;text-align: left;}
+.orders_PC,.orderOffline_PC,.checkApplication_PC,.MerchBill_PC{display:none;}
+/**zijin**/
+#menu #nav_tag {
+    display: flex;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background:none;
+    flex-wrap: wrap;
+}
+#menu #nav_tag li {
+    float: left;
+    width: 50%;
+    padding: 2px 2px;
+    cursor: pointer;
+    color: #000;
+}
+
+#menu #nav_tag li:last-child{
+        float: left;
+        width: 100%;
+        padding: 3px 3px;
+        cursor: pointer;
+        color: #000;
+    }
+
+#menu #nav_tag li a {
+    display: block;
+    line-height: 28px;
+    text-decoration: none;
+    padding: 0px 5px;
+    text-align: center;
+    color: #000;
+    background: #fff;
+    border: solid 1px #ddd;
+    border-radius: 5px;
+}
+
+.select_address {
+    height: auto;
+    height: 33px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: solid 1px #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 30%;
+    cursor: pointer;
+    /* border-radius: 4px; */
+    margin-bottom: 5px;
+}
+.address_input {
+    letter-spacing: .02142857rem;
+    padding-left: 06px;
+    height: 33px;
+    background-color: #fefefe;
+    border: 1px solid #ddd;
+    color: #000;
+    text-rendering: optimizeLegibility;
+    margin-bottom: 0;
+    cursor: pointer;
+    width: 69%;
+    border-radius: 5px;
+}
+.PC-ordertitle{display:none;}
+
+.sousuo_button
+ {
+        right: 50px;
+    }
+.monaka-logo {
+    margin: 0;
+    height: 80px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 60px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.headertop_PC{display:none;}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+    font-family: 'DM Serif Display', sans-serif;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 6px !important;
+    background-size: 16px !important;
+}
+.smallshow>.next{
+    right: 2px !important;
+    background-size: 16px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 23px !important;
+    margin-right: 20px !important;
+    width: 85% !important;
+}
+.smallshow .middle>li {
+    width: 70px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+.meun_APP{
+	display: grid;
+	gap: 5px 15px;
+	grid-template-columns: repeat(2, 1fr);
+	text-align: left;
+}
+.nav-link {
+    text-decoration: none;
+    color: #4a3f35;
+    display: block;
+    padding: 0px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+}
+@media (min-width: 320px) {
+.left-activity .activity-box {
+    margin-bottom: 1rem;
+    width: 100%;
+    display: block;
+    cursor: pointer;
+}
+.activitysetting-block{
+    background: #fdf4f1;
+    border-radius: 8px;
+    padding: 0px;
+    margin: 0px 0;
+    overflow: hidden;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.sousuo_button {
+    right: 50px;
+}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 0px;
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(1, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.chongzhi-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    padding: 0 0px;
+    text-align:left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 0 0px;
+}
+.footerbottom-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.monaka-logo {
+    margin: 0;
+    height: 90px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 73px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+}
+.select_box {
+    display: flex;
+    padding:10px 0px 10px 0px;
+    flex-direction: column;
+}
+
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 6px !important;
+    background-size: 16px !important;
+}
+.smallshow>.next{
+    right: 2px !important;
+    background-size: 16px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 23px !important;
+    margin-right: 20px !important;
+    width: 85% !important;
+}
+.smallshow .middle>li {
+    width: 70px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+}	
+@media (min-width: 480px) {
+.activity_page {
+    overflow: hidden;
+    background: #fffaf8;
+    padding:10px;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.sousuo_button {
+    right: 50px;
+}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(1, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.chongzhi-grid{
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+
+    gap: 10px;
+    padding: 0 0px;
+	text-align:left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.footerbottom-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.monaka-logo {
+    margin: 0;
+    height: 90px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 75px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 15px !important;
+}
+.smallshow>.next{
+    right: 15px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 45px !important;
+    margin-right: 20px !important;
+    width: 80% !important;
+}
+.smallshow .middle>li {
+    width: 90px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+
+}	
+@media (min-width: 540px) {
+section img{
+  width:100%;
+  display: flex; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  justify-content: center;
+  }	
+.sousuo_button {
+    right: 50px;
+}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 0px;
+}	
+.chongzhi-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+}
+.footerbottom-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.section-title {
+    font-size: 26px;
+    margin: 20px 0 20px;
+    text-align: center;
+}
+.footer-title {
+    font-size:20px;
+    margin: 0px 0 0px;
+    text-align: center;
+}
+.footer-title {
+    font-size:20px;
+    margin: 0px 0 0px;
+    text-align: center;
+}
+h1, h2, h3 {
+    font-size:16px;
+    font-family: 'DM Serif Display', sans-serif;
+    margin-bottom: .5rem;
+}
+body {
+    margin: 0;
+    font-family: 'DM Sans', 'Noto Serif TC', sans-serif;
+    background: #FDF8F6;
+    color: #4A3F35;
+    font-size: 14px;
+}
+
+.monaka-logo {
+    margin: 0;
+    height: 100px;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 80px;
+    width: auto;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 10px !important;
+}
+.smallshow>.next{
+    right: 10px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 34px !important;
+    margin-right: 20px !important;
+    width: 87% !important;
+}
+.smallshow .middle>li {
+        width: 110px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+}
+@media (min-width: 768px) {	
+section img{
+  width:auto;
+  display: flex; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  justify-content: center;
+  }
+.APP-ordertitle{display:none;}
+.PC-ordertitle{display:grid;}
+.select_box {
+    display: flex;
+	padding:10px 0px 10px 0px;
+}
+.sousuo_button {
+    right: 50px;
+}
+.topleft_APP{}
+.search_APP .monaka-flex{ display:block !important}
+.headertop_PC{display:none;}
+.promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 0px 15px;
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 15px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0 15px;
+}
+.chongzhi-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0 15px;
+}
+.footerbottom-grid {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 10px 20px;
+        align-items: center;
+        justify-items: center;
+    }
+.section-title {
+    font-size: 30px;
+    margin: 40px 0 40px;
+    text-align: center;
+}
+.footer-title {
+    font-size:22px;
+    padding: 0px 0 60px;
+    margin-top: 0px;
+    text-align: center;
+}
+h1, h2, h3 {
+    font-size: 18px;
+    color: #472a0d;
+}
+body {
+    margin: 0;
+    font-family: 'DM Sans', 'Noto Serif TC', sans-serif;
+    background: #FDF8F6;
+    color: #4A3F35;
+    font-size: 15px;
+    overflow: hidden;
+}
+.monaka-logo {
+    margin: 0;
+    height: 100px;
+    overflow: hidden;
+    padding-right: 15px;
+}
+.monaka-logo img {
+    height: 80px;
+    width: auto;
+}
+.header_indexbox_address {
+	display:block;
+	padding-top: 0px;
+	padding-left: 15px;
+}
+.nav-right-app{ 
+    display: flex;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;}
+
+.footer__end-links {
+    text-align: left;
+	padding-left:0px;
+}
+/**detasils**/
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 10px !important;
+	background-size: 20px !important;
+}
+.smallshow>.next{
+    right: 10px !important;
+	        background-size: 20px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 40px !important;
+    margin-right: 20px !important;
+    width: 90% !important;
+}
+.smallshow .middle>li {
+        width: 110px !important;
+}
+.left, .right {
+    flex: 1;
+    min-width: 100%;
+    text-align: left;
+}
+.bg{width:100% !important; min-width:100% !important;}
+.bg_left{width: 100% !important;}
+/**detasils**/
+
+.login-box {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 0px;
+    padding: 0 20px;
+    justify-items: center;
+}
+.login-boxLeft,.login-boxRight{
+    width: 100%;
+    padding: 0rem 3rem;
+    border-right: solid 0px #ddd;
+}
+}
+@media (min-width: 1024px) {
+section img{
+  width: 100%;
+  display: flex; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  justify-content: center;
+  }	
+.match-discount .match-box .item {
+    padding: 10px;
+}
+.tab {
+    padding: 6px 20px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.hero-btn {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 5px 25px;
+    background: #A9745A;
+    color: #ffffff !important;
+    font-size: 16px;
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: 0.3s;
+    border: solid 0px #000;
+    line-height: 23px;
+    cursor: pointer;
+}
+.AddressMenu_PC{display: flex;}
+.AddressMenu_PC ul{width:150px;}
+.left-activity .activity-box {
+    margin-bottom: 1rem;
+    width: 300px;
+    display: block;
+    cursor: pointer;
+}
+.activitysetting-block{
+    background: #fffaf8;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 0px 0;
+    overflow: hidden;
+}
+.activity_page {
+    overflow: hidden;
+    background: #fffaf8;
+    margin-top: 0px;
+    padding: 20px;
+}
+.message_tdwidth{ width:200px;}
+.cart-container {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.cart-container .setting-block{
+	width:75%;
+}	
+.monaka-header-shadow {
+	display:block;
+}
+.monaka-header {
+    position: relative;
+    z-index: 999;
+}
+.message_PC{ display:block;}
+.message_APP{ display:none;}
+
+.account_detail_PC{ display:block;}
+.account_detail_APP{ display:none;}
+.shouhuo_PC{display: inline-table;}
+.shouhuo_APP{ display:none;}
+
+.dingdan_PC{ display:block;}
+.dingdan_APP{ display:none;}
+.login-boxLeft,.login-boxRight{
+    width: 100%;
+    padding: 0rem 3rem;
+    border-right: solid 1px #ddd;
+}
+.login-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0px;
+    padding: 0 20px;
+    justify-items: center;
+    margin-bottom: 80px;
+}
+.chongzhi_PC{ display:block;}
+.chongzhi_APP{ display:none;}
+.personal_title {
+    background: #f8eae6;
+    color: #444;
+    border: 1px solid #f8eae6;
+    padding-left: 10px;
+    margin-top: 0px;
+    height: 40px;
+    font-weight: bold;
+    margin-bottom: 0px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.address_title{
+   background: #fdf4f1;
+   color: #444;
+   border: 0px solid #ddd;
+   padding: 10px 10px;
+   margin-top: 3px;
+   height: auto;
+   font-weight: bold;
+   margin-bottom: 0px;
+   display: flex;
+   justify-content: space-between;
+   border-radius: 4px;
+   align-items: center;
+}
+
+.footer_sections {
+    text-align: center;
+}
+.orderOffline_APP,.checkApplication_APP,.MerchBill_APP{display:none;}
+.orderOffline_PC,.checkApplication_PC,.MerchBill_PC{display: inline-table;}
+.orders_APP{display:none;}
+.orders_PC{display: block;}
+
+
+.select_address {
+    height: auto;
+    height: 33px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: 1px solid #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 24.5%;
+    cursor: pointer;
+    border-radius: 4px;
+}
+	.address_input {
+        letter-spacing: .02142857rem;
+        padding-left: 06px;
+        height: 33px;
+        background-color: #fefefe;
+        border: 1px solid #ddd;
+        color: #000;
+        text-rendering: optimizeLegibility;
+        margin-bottom: 0;
+        cursor: pointer;
+        width: 74.5%;
+        border-radius: 5px;
+    }
+.select_address1 {
+    width: auto;
+    height: auto;
+    height: 33px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: 1px solid #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.selectAddress{
+    height: 40px;
+    background-repeat: no-repeat;
+    background-position: 100%;
+    background-size: 2rem 1.2857142857rem;
+    border: 1px solid #ddd;
+    color: #333;
+    background-color: #fefefe;
+    text-transform: none;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.login_input {
+    font-size: 15px;
+    letter-spacing: 0.021429rem;
+    height: 33px;
+    background-color: #fefefe;
+    border: 1px solid #ddd;
+    color: #000;
+    text-rendering: optimizeLegibility;
+    margin-bottom: 0;
+    cursor: pointer;
+    width: 100%;
+    padding-left: 6px;
+    border-radius: 5px;
+}
+.loginInput {
+    font-size: 15px;
+    letter-spacing: 0.021429rem;
+    height: 40px;
+    background-color: #fefefe;
+    border: 1px solid #ddd;
+    color: #000;
+    text-rendering: optimizeLegibility;
+    margin-bottom: 0;
+    cursor: pointer;
+    width: 100%;
+    padding-left: 6px;
+    border-radius: 5px;
+}
+
+.APP-ordertitle{display:none;}
+.PC-ordertitle{display:grid;}
+.nav-link {
+    text-decoration: none;
+    color: #4a3f35;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.monaka-menu-search-field {
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: inherit;
+  bottom: 0px;
+  -webkit-transition: all .25s ease;
+  transition: all .25s ease;
+  -webkit-transform: translateY(-75px);
+  transform: translateY(-75px);
+  will-change: transform, opacity;
+  }
+.meun_PC{
+        display:block;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: left;
+
+} 
+.select_buttton{
+
+	text-align: left;
+    padding-left: 8px;
+    padding-top: 5px;
+}
+.select{
+	width: 90%;
+	height: 1.5rem;
+	border-color: #ddd;
+	display: block;
+	margin: .25rem 0;
+	margin-left: 8px;
+	font-size: 14px;
+}
+.select_box {
+    display: flex;
+    padding:0px 0px 0px 0px;
+    flex-direction: column-reverse;
+}
+.footer__end-links {
+    text-align: right;
+    padding-left:0px;
+    display: flex;
+}
+.footer__end-links img{
+	margin-left: 5px;
+	margin-right: 5px;
+}	
+.sousuo_button {
+    right: 50px;
+}
+
+.topleft_APP{display:none;}
+.search_APP .monaka-flex{ display:none !important}
+.headertop_PC{display:flex;background: #fff0eb;}
+.promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.chongzhi-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.footerbottom-grid {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 10px 20px;
+        align-items: center;
+        justify-items: center;
+    }
+.monaka-logo {
+    margin: 20px 20px;
+    height: auto;
+    overflow: hidden;
+}
+.monaka-logo img {
+    height: 101px;
+    width: auto;
+}
+.header_indexbox_address {
+	display:none;
+    padding-top: 0px;
+}
+.nav-right-app{ 
+    display: contents;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+/**detasils**/
+
+.product_page {
+    padding-top:1rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 16px !important;
+    background-size: 16px !important;
+    nt;
+}
+.smallshow>.next{
+    right: 16px !important;
+    background-size: 16px !important;
+}
+.smallshow>.middle_box {
+    margin-left: 40px !important;
+    margin-right: 20px !important;
+    width: 80% !important;
+}
+.smallshow .middle>li {
+        width: 86px !important;
+}
+.left, .right {
+      flex: 1;
+      min-width: 300px;
+      text-align:left;
+      max-width: 600px;
+}
+.bg {
+    width:100%;
+    height: auto;
+    padding: 0px;
+    border: 0px solid #E8E8E8;
+    overflow: hidden;
+    min-width: 600px;
+    box-sizing: border-box;
+    background: #fff;
+}
+.bg_left {
+    width:100%;
+    height: auto;
+    float: left;
+}
+/**detasils**/
+
+}
+@media (min-width: 1140px) {
+	/**zijin**/
+#menu #nav_tag {
+    display: flex;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background:#f8eae6;
+    align-items: center;
+}
+#menu #nav_tag li {
+    width: auto;
+    float: left;
+    padding: 0px 0px;
+    cursor: pointer;
+    color: #000;
+}
+#menu #nav_tag li:last-child{
+        float: left;
+        max-width: 30%;
+        padding: 0px 0px;
+        cursor: pointer;
+        color: #000;
+}
+#menu #nav_tag li a {
+    display: block;
+    line-height: 150%;
+    text-decoration: none;
+    padding: 6px 9px;
+    text-align: center;
+    color: #000;
+    border:none;
+    background:none;
+}
+	    .monaka-menu-item a {
+        padding: 0 10px;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        text-decoration: none;
+        color: currentColor;
+    }
+}
+@media (min-width: 1280px) {
+/**zijin**/
+#menu #nav_tag {
+    display: flex;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background:#f8eae6;
+    align-items: center;
+}
+#menu #nav_tag li {
+    float: left;
+    width: auto;
+    padding: 0px 0px;
+    cursor: pointer;
+    color: #000;
+}
+#menu #nav_tag li:last-child{
+        float: left;
+        width: 30%;
+        padding: 0px 0px;
+        cursor: pointer;
+        color: #000;
+}
+#menu #nav_tag li a {
+    display: block;
+    line-height: 150%;
+    text-decoration: none;
+    padding: 6px 20px;
+    text-align: center;
+    color: #000;
+    border:none;
+    background:none;
+}
+	
+    .AddressMenu_PC ul {
+        width: 180px;
+    }
+.monaka-menu-item a {
+        padding: 0 15px;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        text-decoration: none;
+        color: currentColor;
+    }
+.select_buttton{
+	text-align: left;
+	padding-left: 8px;
+	padding-top: 5px;
+}
+.select_box{
+	display: grid;
+	flex-direction: row;
+}
+.select{
+	width: 90%;
+	height: 1.5rem;
+	border-color: #ddd;
+	display: block;
+	margin: .25rem 0;
+	margin-left: 8px;
+	font-size: 14px;
+}
+.sousuo_button {
+    right: 50px;
+}
+.promo-grid {
+        grid-template-columns: repeat(5, 1fr);
+        padding: 0px 20px;
+}
+.promo-grid1 {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+.chongzhi-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 0px;
+        text-align: left;
+    }
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+    justify-items: center;
+}
+.footerbottom-grid {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    padding: 10px 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+.monaka-logo {
+    margin: 30px 30px;
+    height: auto;
+    overflow: hidden;
+}
+.monaka-logo img {
+
+    height: 124px;
+    width: auto;
+}
+.header_indexbox_address {
+	display:none;
+    padding-top: 0px;
+}
+.nav-right-app{ 
+    display: contents;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+/**detasils**/
+
+.product_page {
+    padding-top: 3rem !important;
+}
+.smallshow>.prev.prevnone {
+    left: 10px !important;
+    background-size: 18px !important;
+}
+.smallshow>.next{
+    right: 10px !important;
+    background-size: 18px !important;
+}
+.smallshow>.prev {
+	 background-size: 18px !important;
+}
+
+.smallshow>.middle_box {
+    margin-left: 30px !important;
+    margin-right: 20px !important;
+    width: 89% !important;
+}
+.smallshow .middle>li {
+        width:110px !important;
+}
+
+/**detasils**/
+}
+@media (min-width: 1366px) {
+.sousuo_button {
+    right: 50px;
+}
+}
+@media (min-width: ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬â„¢1440px) {
+.sousuo_button {
+    right: 180px;
+}
+}
+@media (min-width: 1600px) {
+}
+@media (min-width: 1920px) {
+}
+
+

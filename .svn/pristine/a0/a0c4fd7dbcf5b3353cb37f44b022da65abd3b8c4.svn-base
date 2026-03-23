@@ -1,0 +1,18 @@
+<div class="size-vip-wrapper flex flex-col gap-4">
+
+  <!-- Bra 尺碼計算區塊 -->
+  <div class="size-vip-section">
+    <!--{include file="library/index_bra_size_calc.lbi"}-->
+  </div>
+
+  <!-- VIP NEWS 區塊 -->
+  <div class="size-vip-section">
+    <!--{include file="library/index_vip_news_adv.lbi"}-->
+  </div>
+
+  <!-- 門市資訊區塊 -->
+  <div class="size-vip-section">
+    <!--{include file="library/index_store.lbi"}-->
+  </div>
+
+</div>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/font/iconfont.css">    
+    <script src="{$ecs_tw_path}/js/jquery.min.js"></script>
+    {insert_scripts files='common.js,user.js'}
+      {* 包含脚本文件 *}
+                        {insert_scripts files='utils.js,transport.js,region.js,shopping_flow.js'}
+    <script type="text/javascript">
+	/* *
+ * 检查收货地址信息表单中填写的内容
+ */
+function checkConsignee1(frm)
+{
+  if (frm.elements['country'] && frm.elements['country'].value == 0)
+  {
+    alert('請選擇國家');
+	return false;
+  }
+
+  if (frm.elements['province'] && frm.elements['province'].value == 0 && frm.elements['province'].length > 1)
+  {
+    alert('請選擇省');
+	return false;
+  }
+
+  if (frm.elements['city'] && frm.elements['city'].value == 0 && frm.elements['city'].length > 1)
+  {
+   alert('請選擇市');
+	return false;
+  }
+
+
+
+  if (Utils.isEmpty(frm.elements['qymc'].value))
+  {
+     alert('企業名稱不能為空');
+	return false;
+  }
+  if (Utils.isEmpty(frm.elements['fzrm'].value))
+  {
+     alert('負責人姓名不能為空');
+	return false;
+  }
+  if (Utils.isEmpty(frm.elements['email'].value))
+  {
+     alert('電郵不能為空');
+	return false;
+  }
+  if (Utils.isEmpty(frm.elements['tel'].value))
+  {
+     alert('聯絡電話不能為空');
+	return false;
+  }
+  if (Utils.isEmpty(frm.elements['content'].value))
+  {
+     alert('留言內容不能為空');
+	return false;
+  }
+ 
+  return true;
+}
+	</script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<br/>
+<div class="inside-page">
+    <div class="container clearfix">
+      <div class="left-side box-w20">
+        <div class="left-nav">
+          <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>網店信息</a>
+            </dt>
+             <!-- {foreach from=$articles_list item=art name=name} -->
+            <dd>
+              <a href="{$art.url}">{$art.title}</a>
+            </dd>
+            <!--{/foreach}-->
+          </dl>
+          <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>潮流信息</a>
+            </dt>
+            <dd><a class="adda" href="article_cat.php?id=16">潮流生活百貨頻道</a></dd>
+             <!-- {foreach from=$art_cat_left.children item=art} -->
+            <dd>
+              <a href="{$art.url}">{$art.name}</a>
+            </dd>
+            <!--{/foreach}-->
+          </dl>
+          <!--{foreach from=$helps item=help}-->
+            <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>{$help.cat_name}</a>
+            </dt>
+           <!-- {foreach from=$help.article item=item} -->
+                            <dd><a href="{$item.url}">{$item.short_title}</a></dd>
+                            <!-- {/foreach} -->
+          
+           </dl>
+           <!--{/foreach}-->
+        </div>
+      </div>
+      <div class="right-side box-w80">
+        
+        <div class="right-content">
+          <div class="breadcrumbs">
+            <a href="#">網店信息</a> &gt;
+            <span>{$article.title|escape:html}</span>
+          </div>
+          <form action="article.php?id=57&tj=1" method="post" name="theForm" onsubmit="return checkConsignee1(this)">
+          <div class="mod-main">
+            <div class="boxs minHeight">
+              <div class="profile-list">
+                <div class="u-form">
+                  <div class="u-form-row">
+                    <label class="label-title">國家：</label>
+                   <select name="country" id="selCountries_{$sn}" class="address-select" onchange="region.changed(this, 1, 'selProvinces_{$sn}')">
+                                                      <option value="0">{$lang.please_select}{$name_of_region[0]}</option>
+                                                      <!-- {foreach from=$country_list item=country} -->
+                                                      <option value="{$country.region_id}" >{$country.region_name}</option>
+                                                      <!-- {/foreach} -->
+                                                    </select>
+                                                    <select name="province" class="address-select" id="selProvinces_{$sn}" onchange="region.changed(this, 2, 'selCities_{$sn}')">
+                                                      <option value="0">{$lang.please_select}{$name_of_region[1]}</option>
+                                                      <!-- {foreach from=$province_list.$sn item=province} -->
+                                                      <option value="{$province.region_id}" >{$province.region_name}</option>
+                                                      <!-- {/foreach} -->
+                                                    </select>
+                                                    <select name="city" class="address-select" id="selCities_{$sn}" onchange="region.changed(this, 3, 'selDistricts_{$sn}')">
+                                                      <option value="0">{$lang.please_select}{$name_of_region[2]}</option>
+                                                      <!-- {foreach from=$city_list.$sn item=city} -->
+                                                      <option value="{$city.region_id}" >{$city.region_name}</option>
+                                                      <!-- {/foreach} -->
+                                                    </select>
+                                                    <select name="district" class="address-select" id="selDistricts_{$sn}" {if !$district_list.$sn}style="display:none"{/if}>
+                                                      <option value="0">{$lang.please_select}{$name_of_region[3]}</option>
+                                                      <!-- {foreach from=$district_list.$sn item=district} -->
+                                                      <option value="{$district.region_id}" >{$district.region_name}</option>
+                                                      <!-- {/foreach} -->
+                                                    </select>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">企業名稱：</label>
+                    <input type="text" name="qymc" class="u-input long" id="qymc">
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">負責人姓名：</label>
+                    <input type="text" class="u-input long" name="fzrm" id="fzrm">
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">電郵：</label>
+                    <input type="text"  class="u-input long" name="email" id="email">
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">個人聯絡電話：</label>
+                    <input type="text" class="u-input long" name="tel" id="tel">
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title">留言內容：</label>
+                    <textarea type="text" name="content" id="content" class="u-input long"></textarea>
+                  </div>
+                  <div class="u-form-row">
+                    <label class="label-title"></label>
+                    <button type="submit"  class="btn">提交</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </form>
+          
+          
+        </div>
+      </div>
+    </div>
+  </div>
+      <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+
+  </body>
+</html>

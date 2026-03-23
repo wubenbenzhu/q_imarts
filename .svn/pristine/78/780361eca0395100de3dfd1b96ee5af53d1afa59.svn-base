@@ -1,0 +1,28 @@
+<div class="bg-[#fffaf3] rounded-2xl shadow-md p-3 w-full max-w-full flex flex-col gap-2">
+  <!-- 商品圖片區 -->
+  <div class="overflow-hidden rounded-xl w-full mx-auto">
+    <a href="{$comment.url}" title="{$comment.goods_name|escape}{if $comment.keywords} - {$comment.keywords}{/if}" target="_blank" class="block">
+      <img src="/{$comment.img_url}" alt="{$comment.goods_name|escape}{if $comment.keywords} - {$comment.keywords}{/if}"
+           class="transition-transform duration-300 ease-in-out hover:scale-[1.05] rounded-xl w-full">
+    </a>
+  </div>
+
+  <!-- 商品名稱 -->
+  <p class="text-[#5c3b2f] font-semibold text-sm text-center mt-1">{$comment.goods_name}</p>
+
+  <!-- 留言滾動區 -->
+  <div class="h-20 overflow-hidden relative">
+    <div class="flex flex-col transition-transform duration-500 comment-scroll-inner">
+      {foreach from=$comment.messages item=msg}
+      <div class="text-[14px] text-[#3e2f2c] py-1 text-center">「{$msg}」</div>
+      {/foreach}
+    </div>
+  </div>
+
+  <!-- 分享按鈕（品牌色，高級版） -->
+  <a href="https://www.facebook.com/sharer/sharer.php?u={$comment.share_url}" target="_blank"
+     class="inline-block mt-2 bg-[#a86f52] text-white !text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wide transition hover:bg-[#935d44] hover:-translate-y-0.5 hover:shadow-lg text-center">
+    {$lang.fxz} Facebook
+  </a>
+</div>
+

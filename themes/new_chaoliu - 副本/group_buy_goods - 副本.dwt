@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+   	<meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">
+    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {insert_scripts files='json2.js,common.js,transport.js'}
+  </head>
+<script>
+
+var goodsId = {$goods_id};
+$(document).ready(function(e) {
+	var imglength = $(".bulk_details_tab_content img").length;
+
+	for (i = 0; i < imglength; i++){
+		if($(".bulk_details_tab_content img").eq(i).width()>698){
+			$(".bulk_details_tab_content img").eq(i).width(698)
+		}else if($(".bulk_details_tab_content img").eq(i).width()<698){
+			$(".bulk_details_tab_content img").eq(i).width();
+		}
+	}
+	
+ 	$(".page-pre").mouseover(function() {
+            $(this).children().attr("src", "images/pagehover01.png");
+        }).mouseleave(function() {
+            $(this).children().attr("src", "images/etc_0006_d.gif");
+        });
+        $(".page-next").mouseover(function() {
+            $(this).children().attr("src", "images/pagehover.png");
+        }).mouseleave(function() {
+            $(this).children().attr("src", "images/etc_0007_d.gif");
+        });
+		
+		
+
+		var t = $(".text_box1");
+		$(".add1").click(function () {
+			t.val(parseInt(t.val()) + 1)
+		});
+		$(".min1").click(function () {
+			t.val(parseInt(t.val()) - 1)
+		});
+		
+		
+		$(".bulk_choose_tab tbody tr td").each(function(){
+			var i=$(this);
+			var p=i.find("li,dd");
+			p.click(function(){
+				if(!!$(this).hasClass("selected")){
+					$(this).removeClass("selected");	
+				}else{
+					$(this).addClass("selected").siblings("li,dd").removeClass("selected");
+				};
+			});
+		});
+		
+		 $(".bulk_details_tab_menu li").click(function() {
+            var index = $(this).index();
+            $(this).addClass("on").siblings().removeClass("on");
+            $(".bulk_details_tab_content").eq(index).show().siblings(".bulk_details_tab_content").hide();
+        });
+		
+		
+		var an = $(".single_bulk_title b").html();
+		
+		$(".text1").val(an);
+		
+		/*放大鏡*/
+		$(".spec-scroll .items li:first img").css("border-color","#DC2E62")
+		$(".spec-scroll .items li img").click(function(){
+			$(this).css("border-color","#DC2E62").parent().siblings().children("img").css("border-color","#eaeaea");
+		});
+
+});
+</script>
+{* 包含脚本文件 *}
+{insert_scripts files='common.js,lefttime.js'}
+{insert_scripts files='json2.js,transport.js'}
+<script type="text/javascript">
+  {foreach from=$lang.js_languages item=item key=key}
+    var {$key} = "{$item}";
+  {/foreach}
+  
+  function changecss(id,ids)
+  {
+	 
+	  
+	  var controls = document.getElementsByName(ids);
+	  for(var i=0;i<controls.length;i++)//这里是length还是count记不清了
+	{
+		controls[i].style.color="";
+	}
+	document.getElementById(id).style.color='#E66C91';
+	}
+	
+	
+	
+	
+	
+	/**
+ * 点选可选属性或改变数量时修改商品价格的函数
+ */
+function changePrice(d)
+{
+	 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+  
+  var spec_arr = new Array();
+  var j = 0;
+  var t = 1;
+  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+
+    var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+
+    if (prefix == 'jiushuxing_')
+    {
+      spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+	
+      
+	  if(spec_arr[j] == "")
+		{
+			t = 0;
+		}
+		j++ ;
+    }
+	
+  }
+  if(t == 1)
+  {
+	 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+   
+  }
+}
+  
+ document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+  
+  
+Ajax.call('goods.php', 'act=group_price&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr, changePriceResponse, 'GET', 'JSON');
+ 
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	
+	  if(res.message_pan==1)
+	{
+		var table = document.getElementById('cesi');
+	table.getElementsByTagName('tbody')[0].innerHTML = res.message_t;
+	}
+	
+	
+  }
+   
+}
+
+function changeP(b, c, v,t,d,lx,jiage) {
+	
+	document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+	var frm=document.forms['ECS_FORMBUY'];
+	var cur_id="";
+	var spec_id="";
+    document.getElementById('spec_value_' + c).checked=true;
+	
+	document.getElementById('url_' + c).className="selected";
+	document.getElementById('sp_value_' + c).style.background="#ffebec";
+	for (var i = 0; i < frm.elements[b].length; i++) {
+		cur_id=frm.elements[b][i].id.substr(11);
+        document.getElementById('url_' + cur_id).className="";
+		document.getElementById('sp_value_' + cur_id).style.background="#fff";
+		if (frm.elements[b][i].checked)
+		{
+		   document.getElementById('url_' + c).className="selected";
+			document.getElementById('sp_value_' + cur_id).style.background="#ffebec";
+		}
+    }
+	
+
+	spec_id=b.substr(5);
+	if(jiage.length>3)
+	jiage1 = jiage.substr(3,jiage.length);
+	
+	if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+	{
+		if(jiage1=='$0.00')
+		{
+		v = v;
+		}else
+		{
+			
+		}
+	}else{
+		v = v;
+		}
+	document.getElementById('value_' + spec_id).innerHTML=v;
+	chea_attr_value();
+	changePrice(d);
+
+}
+function chea_attr_value(){
+	var i=0;
+	{foreach from=$specification item=spec key=spec_key}
+		var val = document.getElementById("value_{$spec_key}").innerHTML;
+		val   =   val.replace(/\s+/g,"");  
+		if(val.length == 0){
+			i=1;
+		}
+	{/foreach}
+
+	
+}
+</script>
+</head>
+<body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<form action="group_buy.php?act=buy" method="post" name="ECS_FORMBUY" id="ECS_FORMBUY">
+<div class="wrap">
+	<div class="bulk_cont clearfix">
+		<div class="single_bulk_cont">
+			<h3 class="single_bulk_title">
+				<b>[最新團購]</b>{$gb_goods.goods_name|escape:html}
+				<p>起止時間：	{$group_buy.formated_start_date} -- {$group_buy.formated_end_date}</p>
+			</h3>
+			
+            <div class="cont fl">
+				<div id="preview" class="spec-preview"> <span class="jqzoom"><img jqimg="{$gb_goods.goods_thumb}" src="{$gb_goods.goods_thumb}" /></span> </div>
+					<!--缩图开始-->
+					<div class="spec-scroll">
+					  <div class="items">
+						<ul>
+                        <!-- {foreach from=$pictures item=picture name=p_foreach}-->	
+						  <li><img bimg="{if $picture.thumb_url}{$picture.img_original}{else}{$picture.img_url}{/if}" src="{if $picture.thumb_url}{$picture.thumb_url}{else}{$picture.img_url}{/if}" onclick="preview(this);" ></li>
+						 <!--{/foreach}-->
+						
+						</ul>
+					  </div>
+					</div>
+					<!--缩图结束-->
+			</div>
+            
+			<div class="single_bulk_info">
+				<p>價格階梯：</p>
+				<div class="single_bulk_info_tab">
+					<table width="100%">
+						<thead>
+							<tr>
+								<td>數量</td>
+								<td>價格</td>
+							</tr>
+						</thead>
+						<tbody>
+                        <!-- {foreach from=$group_buy.price_ladder item=item} -->
+							<tr>
+								<td>{$item.amount}</td>
+								<td>{$item.formated_price}</td>
+							</tr>
+							<!-- {/foreach} -->
+						</tbody>
+					</table>
+				</div>	
+			</div>
+            <!-- {foreach from=$specification item=spec1 key=spec_key1} -->
+                           
+                            <input type="hidden" name="jiushuxing_{$spec_key1}"  id="jiushuxing_{$spec_key1}" value="">
+                            <span id="value_{$spec_key1}" style="display:none"></span>
+                            <!-- {/foreach} -->
+          <div class="deal_discount">
+				<div class="single_bulk_choose">
+					<table class="bulk_choose_tab" id="cesi">
+						<thead>
+							<tr>
+								<td width="70"> {$lang.gb_deposit} </td>
+								<td>{$group_buy.formated_deposit}</td>
+							</tr>
+							<tr>
+								<td>{$lang.gb_restrict_amount} </td>
+								<td><b>{$group_buy.restrict_amount}</b></td>
+							</tr>
+						</thead>
+                        
+                         
+						<tbody>
+                        <!-- {foreach from=$specification item=spec key=spec_key} 循环规格开始 -->
+						
+							<tr>
+								<td>{$spec.name}</td>
+								<td>
+									   <ul>
+                            <!-- {foreach from=$spec.values item=value key=key} -->
+                                 <li><span {if $value.xianshi==1} onclick="changeP('spec_{$spec_key}','{$value.id}','{$value.label}',this,{$value.id},{$spec_key},{if $value.price} '{$value.format_price}'{else}0{/if})" {/if} name="sp_url_{$spec_key}" id="url_{$value.id}"   {if $value.css == 1}class="selected"{/if}>
+                                <a id="sp_value_{$value.id}" {if $value.css == 1}style="background:#ffebec;"{/if}{if $value.xianshi==1}{else}style="background-color:#ccc;"{/if} >{$value.label} {if $value.price gt 0}{elseif $value.price lt 0}{$lang.minus}[{$value.format_price|abs}]{/if}  </a>
+                                <input style="display:none" id="spec_value_{$value.id}" type="radio" name="spec_{$spec_key}" value="{$value.id}" {if $key eq 0}checked{/if} />
+                                </span>
+                                </li>
+                            <!-- {/foreach} -->
+                            </ul>
+								</td>
+							</tr>
+							<!-- {/foreach} 循环规格结束 -->
+                           
+						</tbody>
+                      
+						<tfoot>
+							<tr>
+								<td>購買數量</td>
+								<td>
+									<input class="min1"  type="button" value="-" /><input class="text_box1"  type="text" value="1" name="number"  /><input class="add1"  type="button" value="+" />
+                                     <input type="hidden" name="group_buy_id" value="{$group_buy.group_buy_id}" />
+								</td>
+							</tr>
+							<tr>
+								<td>{$lang.gb_cur_price} </td>
+								<td><b>{$group_buy.formated_cur_price}</b></td>
+							</tr>
+                            <tr>
+                            	<td> 原價</td>
+                                <td>{$goods.shop_price_formated}</td>
+                            </tr>
+							<tr>
+								<td></td>
+								<td>
+									<button>立即搶購</button>
+								</td>
+							</tr>
+						</tfoot>
+					</table>	
+				</div>
+			</div>
+			<div class="cb"></div>
+			
+            
+			<div class="bulk_details_tab">
+				<ul class="bulk_details_tab_menu">
+					<li class="on">產品詳情</li>
+					<li>屬性詳情</li>
+					<li>尺碼詳情图</li>
+				</ul>
+				<div class="bulk_details_tab_cont">
+					<div class="bulk_details_tab_content">
+					{$goods.goods_desc}
+					</div>
+					<div class="bulk_details_tab_content Hide">
+					<table width="100%" border="0" cellpadding="3" cellspacing="1" bgcolor="#dddddd">
+                        <!-- {foreach from=$properties item=property_group key=key} -->
+                        <tr>
+                          <th colspan="2" bgcolor="#FFFFFF">{$key|escape}</th>
+                        </tr>
+                        <!-- {foreach from=$property_group item=property} -->
+                        <tr>
+                          <td bgcolor="#FFFFFF" align="left" width="30%" class="f1">[{$property.name|escape:html}]</td>
+                          <td bgcolor="#FFFFFF" align="left" width="70%">{$property.value}</td>
+                        </tr>
+                        <!-- {/foreach}-->
+                        <!-- {/foreach}-->
+                      </table>
+					</div>
+					<div class="bulk_details_tab_content Hide">
+					<!--{if $goods.cm_img}-->
+                    <img src="{$goods.cm_img}" style="width: 100%;" />
+                    <!--{else}-->
+                    <img src="images/23232.jpg" style="width: 100%;"/>
+                    <!--{/if}-->
+					</div>
+				</div>
+			</div>
+		</div>
+        </form>
+		<div class="other_bulk_cont">
+			<div class="other_bulk"> 
+				<h4><a href="">其他團購</a></h4>
+				<ul>
+                <!--{foreach from=$listgroup item=listgroup}-->
+					<li>
+						<a href="{$listgroup.url}">
+							<h5 class="other_bulk_title"><em>[特銷]</em>{$listgroup.act_name}</h5>
+							<img src="{$listgroup.goods_thumb}" width="100%"/> 
+						</a>
+						<div class="other_bulk_info">
+							<table class="other_bulk_price">
+								<tbody>
+									<tr>
+										<td>當前價格:</td>
+										<td><em>{$listgroup.formated_cur_price}</em></td>
+										<td rowspan="3"><a href="{$listgroup.url}" class="btn">去看看</a></td>
+									</tr>
+									<tr>
+										<td>原價：</td>
+										<td><del>{$listgroup.shop_price}</del></td>
+									</tr>
+									
+								</tbody>
+							</table>
+						</div>
+					</li>
+				<!-- {/foreach}-->
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+</body>
+<script type="text/javascript" src="{$ecs_html_path}/js/style.js"></script>
+</html>

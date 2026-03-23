@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+   <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<div class="container"> 
+  <div class="box-w100 buys_bgcolor">
+     <div class="mainsrp-itemlist">
+       <div class="items">
+          <div class="item_listgoods">
+		  <!-- {foreach from=$gb_list item=group_buy} 循环团购活动开始 -->
+	            <div class="box-w25">
+						<div class="product-box">
+						   <div class="Group_img">
+			                      <!-- {if $group_buy.is_shipping} --> <div class="buy_imgfudong"><img src="https://www.qunmara.com/images/mianyun1.png"></div>    <!-- {/if} -->
+			                      <div>
+                                  <a href="{$group_buy.url}"><img src="{$group_buy.goods_thumb}"></a>
+                                  </div>
+                            </div>
+							<div class="activity_content">
+							<p class="activity_title">{$group_buy.goods_name|escape:html}</p>
+                            <a href="{$group_buy.url}" class="activity_contitle">{$group_buy.goods_brief}</a>
+                            <p>團購價： <!-- {foreach from=$group_buy.price_ladder item=item} -->
+                               <span class="price">{$item.amount}件：{$item.formated_price}</span><br/>
+                                <!-- {/foreach} --></p>
+                            <p>零售價：{$group_buy.formated_cur_price} </p>
+                            <button class="activity_button">立即抢购</button>
+                            </div>
+                            
+						</div>
+			     </div>
+                 <!--{/foreach}-->
+	
+          </div>
+	    </div>
+      </div>
+    </div>
+</div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+
+</html>

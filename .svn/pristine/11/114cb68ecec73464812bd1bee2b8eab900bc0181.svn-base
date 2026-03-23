@@ -1,0 +1,77 @@
+<!-- $Id: goods_info.htm 17126 2010-04-23 10:30:26Z liuhui $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/colorselector.js"></script>
+
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+{if $warning}
+<ul style="padding:0; margin: 0; list-style-type:none; color: #CC0000;">
+  <li style="border: 1px solid #CC0000; background: #FFFFCC; padding: 10px; margin-bottom: 5px;" >{$warning}</li>
+</ul>
+{/if}
+
+<!-- start goods form -->
+<div class="tab-div">
+   
+
+    <div id="tabbody-div">
+      <form enctype="multipart/form-data" action="" method="post" name="theForm" >
+       
+        
+        
+        <table width="90%" id="general-table" align="center">
+          
+
+          <tr>
+            <td class="label">上傳店铺圖片：</td>
+            <td>
+              <input type="file" name="area_img" size="35" />
+              {if $area_info.area_img}
+                <a href="area.php?act=show_image&img_url={$area_info.area_img}" target="_blank"><img src="images/yes.gif" border="0" /></a>
+              {else}
+                <img src="images/no.gif" />
+              {/if}
+            </td>
+          </tr>
+            <td class="label">店铺营业时间：</td>
+            <td>
+              <input name="business_start_date" type="text" size="12" value='{$area_info.business_start_date}'/>—
+              <input name="business_end_date" type="text"   size="12" value='{$area_info.business_end_date}'/>
+            </td>
+          </tr>
+         
+        </table>
+
+        <div class="button-div">
+          <input type="button" value="确定" class="button" onclick="check('{$area_info.areaid}')" />
+        </div>
+        <input type="hidden" name="act" value="update" />
+      </form>
+    </div>
+</div>
+ 
+<script>
+ function check(areaid){
+     
+     if (document.forms['theForm'].elements['business_start_date'].value == '')
+      {
+          alert('店铺营业开始时间不能为空');
+          return;
+      }
+
+      if (document.forms['theForm'].elements['business_end_date'].value == '')
+      {
+          alert('店铺营业结束时间不能为空');
+          return;
+      }
+
+      document.forms['theForm'].submit();
+ }
+</script>
+   
+{include file="pagefooter.htm"}

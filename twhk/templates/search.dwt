@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/font/iconfont.css">    
+    {insert_scripts files='json2.js,transport.js'}
+    <script src="{$ecs_tw_path}/js/jquery.min.js"></script>
+    <script src="{$ecs_tw_path}/js/layer/layer.js"></script>
+    <script type="text/javascript">
+function getParent(obj)
+{
+    if(typeof(obj) != "object"){obj = document.getElementById(obj);}
+    if(obj)
+        return obj.parentElement || obj.parentNode;
+}
+
+function changeP(cradioname,v,goodsid,spec_key)
+{
+  var frm=document.forms['ECS_FORMBUY'];
+  var cur_id="";
+  document.getElementById('spec_value_' + v+ '_' + goodsid).checked=true;
+  document.getElementById('url_' + v + '_' + goodsid).setAttribute("class", "selected");
+  document.getElementById('attr_' + spec_key + '_' + goodsid).value= v;
+  document.getElementById('attr_a_' + spec_key + '_' + goodsid).value= v+"_"+spec_key;
+  console.log('spec_value_' + v+ '_' + goodsid);
+  console.log('url_' + v + '_' + goodsid);
+
+  for (var i = 0; i < frm.elements[cradioname].length; i++) {
+    cur_id=frm.elements[cradioname][i].id.substr(11);
+    
+
+    if (frm.elements[cradioname][i].checked)
+    {
+        document.getElementById('url_' + v+ '_' + goodsid).setAttribute("class", "selected");
+    }
+  }
+    
+  var name = "attr_a_" + goodsid;
+  var attr = '';
+  var attrquan= 1; //判断选择完全，在选时
+  for (var i = 0; i < frm.elements[name].length; i++) {
+    if(frm.elements[name][i].value == "")
+    {
+      attrquan = 0;
+    }
+    if(i != (frm.elements[name].length -1))
+    {
+      attr +=  frm.elements[name][i].value + ",";
+    }else
+    {
+      attr +=  frm.elements[name][i].value;
+    }
+  }
+  if(attrquan == 1)
+  {
+  for (var i = 0; i < frm.elements[name].length; i++) {
+    frm.elements[name][i].value = ""
+  }
+  }
+   Ajax.call('goods.php', 'act=category_price&goodsid=' + goodsid + '&attr=' + attr + '&attrquan=' + attrquan + '&attrvalue=' + v + '&attrkey=' + spec_key, changePriceResponse, 'GET', 'JSON');
+}
+function changePriceResponse(res)
+{
+  
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+    var goods_idone = 'onebeigoodsprice_'+res.goods_id;
+    var goods_idtow = 'towbeigoodsprice_'+res.goods_id;
+    var beigoodspriceid =  'beigoodsprice_'+res.goods_id;
+    var beivalue = document.getElementById(beigoodspriceid).value;
+    var goods_idonevalue = parseFloat(beivalue)+parseFloat(res.result);
+    var goods_idtowvalue = parseFloat(beivalue)+parseFloat(res.result);
+    document.getElementById(goods_idone).innerHTML = res.area_rate_code+' $ '+goods_idonevalue;
+    // document.getElementById(goods_idtow).innerHTML = res.area_rate_code+' $ '+goods_idtowvalue;
+    var id ='div_' + res.goods_id;
+document.getElementById(id).innerHTML = res.message;
+
+  }
+  
+
+}
+function addtocart(goodsid, p)
+{
+  var goods = new Object();
+  var frm = document.forms['ECS_FORMBUY'];
+  var name = "attr_" + goodsid;
+  var attr = new Array();
+  var number       = 1;
+  var j = 0;
+  var quick = 1;
+  
+if(p == 0)
+{
+  
+  for (var i = 0; i < frm.elements[name].length; i++) {
+    if(frm.elements[name][i].value == "")
+    {
+      alert('请选择完属性');
+      return  false;
+    }else
+    {
+      attr[j] = frm.elements[name][i].value;
+          j++ ;
+    }
+    
+    
+  }
+  if(j==0)
+  {
+    if(document.getElementsByName(name)[0].value == "")
+    {
+      alert('请选择完属性');
+      return  false;
+      }else
+    {
+      attr[j] = document.getElementsByName(name)[0].value
+    }
+  }
+}else
+{
+  
+}
+  if (frm.elements['number_'+goodsid])
+    {
+      number = document.getElementById('number_'+goodsid).value;
+    }
+	goods.sty    = (typeof(sty) == "undefined") ? 0 : parseInt(sty);
+    goods.quick    = quick;
+    goods.spec     = attr;
+    goods.goods_id = goodsid;
+    goods.number   = number;
+    goods.parent   = 0;
+    
+  Ajax.call('flow.php?step=add_to_cart', 'goods=' + objToJSONString(goods), addToCartResponse, 'POST', 'JSON');
+  
+}
+/* *
+ * 处理添加商品到购物车的反馈信息
+ */
+function addToCartResponse(result)
+{
+  
+  if (result.error > 0)
+  {
+    // 如果需要缺货登记，跳转
+    if (result.error == 2)
+    {
+      if (confirm(result.message))
+      {
+        location.href = 'user.php?act=add_booking&id=' + result.goods_id + '&spec=' + result.product_spec;
+      }
+    }
+    // 没选规格，弹出属性选择框
+    else if (result.error == 6)
+    {
+      openSpeDiv(result.message, result.goods_id, result.parent);
+    }
+    else
+    {
+      alert(result.message);
+    }
+  }
+  else
+  {
+  
+    var cartInfo = document.getElementById('ECS_CARTINFO');
+  var cartImg = document.getElementById('cart_shipping');
+    var cart_url = 'flow.php?step=cart';
+    if (cartInfo)
+    {
+      cartInfo.innerHTML = result.content+result.content1;
+    }
+  if (cartImg)
+    {
+      cartImg.innerHTML = result.content2;
+    }
+
+    if (result.one_step_buy == '1')
+    {
+      location.href = cart_url;
+    }
+    else
+    {
+      append_goods_to_cart_html();
+     layer.confirm('已成功加入購物車', {
+			  btn: ['結算','繼續購物'], 
+			  title: ['提示内容']
+			}, function(){
+			  console.log('结算');
+			  location.href = cart_url;
+			}, function(){
+			  console.log('繼續購物');
+			}); 
+    }
+  }
+}
+function OK()
+{
+  location.href = 'flow.php?step=cart';
+}
+function NO()
+{
+  
+}
+$(document).on("click",".reduce",function(){
+  var value = $(this).next("input").val();
+  if(value>1){
+    value--;
+    $(this).next("input").val(value);
+  }
+
+})
+$(document).on("click",".add",function(){
+  var value = $(this).prev("input").val();
+  if(value<100){
+    value++;
+    $(this).prev("input").val(value);
+  }
+
+})
+
+//追加刷新购物车
+function append_goods_to_cart_html(){
+  Ajax.call('flow.php?step=get_cart_info', '' , appendGoodsToCartHtmlResponse, 'POST', 'JSON');
+}
+
+function appendGoodsToCartHtmlResponse(result)
+{
+  if (result.error > 0)
+  {
+  }
+  else
+  {
+    document.getElementById('appendCart').innerHTML = result.content;
+    document.getElementById('cartGoodNum').innerHTML = result.number;
+    document.getElementById('cartGoodTotal').innerHTML = '總價：'+ result.amount; 
+  }
+}
+</script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+  <div class="facebook-page"></div>
+  
+
+  <div class="mainsrp-nav">
+    <div class="container">
+    <!--{if $ad_hd_ban}-->
+      <div class="banner-box">
+        <img src="{$ad_hd_ban.ad_code}">
+      </div>
+    <!--{/if}-->  
+      <div class="breadcrumb">
+        {$ur_here }
+      </div>
+
+      <div class="groups">
+       
+        <div class="row">
+          <div class="body box-w90">
+            <div class="box-w90"> 
+               <a href="{$url_zh}" style="color: black;">綜合排序</a>
+               <a href="{$url_date}" style="color: black;">按更新時間排序</a>
+            </div>
+          </div>
+        </div>
+   
+      </div>
+    </div>
+  </div>
+  <br>
+
+  <!-- 修改部分，涉及到产品列表class="mainsrp-itemlist"需要加多一个id="product-list"  -->
+  <div class="mainsrp-itemlist" id="product-list">
+  <!-- end 修改部分 -->
+    <div class="container">
+      <form action="" method="post" name="ECS_FORMBUY" id="ECS_FORMBUY" >
+      <input type="hidden" id="page" value="{$page}">
+      <input type="hidden" id="urlParam" value="{$urlParam}">
+      <div class="items">
+        <!-- 修改部分 -->
+        <!--{foreach name=goods_list from=$goods_list item=goods}-->
+        <!-- {if $goods.goods_id} -->
+        <div class="box-w25">
+          <div class="item">
+            <div class="mobile-shadow"></div>
+            <div class="pic-box">
+              <a href="{$goods.url}" class="pic">
+                <img src="http://www.qunmara.com/{$goods.pictures.0.thumb_url}" alt="">
+              </a>
+              <div class="ps-wrap">
+                <span class="ps-btn ps-prev iconfont icon-left disabled">
+                </span>
+                <div class="p-scroll">
+                  <ul style="transform:translateX(0)">
+                     <!-- {foreach from=$goods.pictures item=picture name=p_foreach key="mykey" }-->  
+                    <!--{if $mykey eq 0}-->
+                    <li class="ps-item curr">
+                    <!--{else}-->
+                    <li class="ps-item">
+                    <!--{/if}-->
+                      <img src="http://www.qunmara.com/{if $picture.thumb_url}{$picture.thumb_url}{else}{$picture.img_url}{/if}" alt="">
+                    </li>
+                    <!--{/foreach}-->
+                  </ul>
+                </div>
+                <span class="ps-btn ps-next iconfont icon-right">
+                </span>
+              </div>
+            </div>
+            <!-- 修改部分  把ctx-box修改并放进more-box -->
+            <div class="more-box">
+              <div class="ctx-box">
+                <div class="row title">
+                  <a href="{$goods.url}">{$goods.goods_name}</a>
+                </div>
+                <div class="row act">
+                  <a href="{$goods.url}">{$goods.goods_brief}</a>
+                </div>
+                <div class="price">
+                  <!--{if $goods.min_price}-->
+                  <del>{$goods.shop_price}</del>
+                  <input type="hidden" id="beigoodsprice_{$goods.goods_id}" value="{$goods.min_price}">
+                  <b class="price-highlight" id="onebeigoodsprice_{$goods.goods_id}">{$goods.min_price_format}起</b>
+                  <!--{else}-->
+                  <del>{$goods.market_price}</del>
+                  <input type="hidden" id="beigoodsprice_{$goods.goods_id}" value="<!--{if $goods.promote_price neq "" } -->{$goods.promote_price_c}<!--{else}-->{$goods.shop_price_c}<!--{/if}-->">
+                  <b class="price-highlight" id="onebeigoodsprice_{$goods.goods_id}">
+                  <!--{if $goods.promote_price neq "" } --> 
+                  {$goods.promote_price}<!--{else}--> 
+                  {$goods.shop_price} 
+                  <!--{/if}--></b>
+                  <!--{/if}-->
+                  </b>
+                </div>
+              </div>
+            <!-- end 修改部分 -->
+              <div class="showinfo">
+                <div id="div_{$goods.goods_id}">
+                <!--{foreach from=$goods.specification item=spe key=spec_key}-->
+                <dl>
+                  <dt class="box-w25">{$spe.name}:</dt>
+                  <dd class="box-w75">
+                    <ul class="infotop">
+                      <!--{foreach from=$spe.values item=spe_value}--> 
+                        <li id="url_{$spe_value.id}_{$goods.goods_id}" onclick="changeP('spec_{$spec_key}_{$goods.goods_id}','{$spe_value.id}',{$goods.goods_id},{$spec_key})" >
+                          <span name="sp_url_{$spec_key}_{$goods.goods_id}" >{$spe_value.label}</span>
+                          <input style="display:none" id="spec_value_{$spe_value.id}_{$goods.goods_id}" type="radio" name="spec_{$spec_key}_{$goods.goods_id}" value="{$spe_value.id}" />
+                        </li>
+                       <!--{/foreach}--> 
+                        <input type="hidden" name="attr_{$goods.goods_id}" id="attr_{$spec_key}_{$goods.goods_id}"  />
+                      </ul>
+                  </dd>
+                </dl>
+                <!--{/foreach}--> 
+                </div>
+                <!--{foreach from=$goods.specification item=spe key=spec_key}-->  
+                <input type="hidden" name="attr_a_{$goods.goods_id}" id="attr_a_{$spec_key}_{$goods.goods_id}" />
+                <!--{/foreach}-->
+
+                <dl>
+                  <dt class="box-w25">數量:</dt>
+                  <dd class="box-w75">
+                    <div class="buy-num-box">
+                      <input type="text" name="number_{$goods.goods_id}" id="number_{$goods.goods_id}" min="1" class="buy-num" value="1" onkeyup='1==this.value.length?this.value=this.value.replace(/[^1-9]/g,""):this.value=this.value.replace(/\D/g,"")' onafterpaste='1==this.value.length?this.value=this.value.replace(/[^1-9]/g,""):this.value=this.value.replace(/\D/g,"")'>
+                      <div class="amount-btn">
+                        <a class="add" onclick="changeNum(this,1)">
+                          <i class="iconfont icon-up"></i>
+                        </a>
+                        <a class="reduce" onclick="changeNum(this,-1)">
+                          <i class="iconfont icon-down"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </dd>
+                </dl>
+                <div class="btn-box">
+                  <span class="btn" {if $goods.specification } onclick="addtocart({$goods.goods_id},0)" {else} onclick="addtocart({$goods.goods_id},1)"{/if} >加入購物車</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--{/if}--> 
+        <!--{/foreach}--> 
+
+      </div>
+    </form>
+    </div>
+  </div>
+  <br>
+  <div class="loading-bar show">
+    <div class="rect"></div>
+    <div class="rect2"></div>
+    <div class="rect3"></div>
+    <div class="rect4"></div>
+    <div class="rect5"></div>
+  </div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  
+  
+</body>
+
+<script>
+    $(document).ready(function(){
+
+      $(".show-more").click(function(){
+        $(this).siblings(".show-more").show(),
+        $(this).hide(),
+        $(this).parents(".row").toggleClass("expand-mode")
+      }),
+
+      $("body").on("mouseover",".mainsrp-itemlist .ps-wrap li",function(){
+        var s=$(this).children("img").attr("src");
+        $(this).siblings(".curr").removeClass("curr"),
+        $(this).addClass("curr"),
+        $(this).parents(".ps-wrap").siblings(".pic").children("img").attr("src",s)
+      }),
+
+      $("body").on("click",".ps-btn",function(){
+        var s=$(this).siblings(".p-scroll").children().children("li").length,
+        i=$(".ps-item").outerWidth(!0),
+        t=parseFloat($(this).siblings(".p-scroll").children().css("transform").replace(/[^0-9\-,]/g,"").split(",")[4]);
+
+        $(this).hasClass("disabled")||($(this).hasClass("ps-next")?t-=i:t+=i),$(this).siblings(".p-scroll").children().css("transform","translateX("+t+"px)");
+        var l=s%4;
+        $(this).siblings(".ps-btn").removeClass("disabled"),
+        0==t?$(this).addClass("disabled"):0==l&&Math.abs(t)==i*(4*(s/4-1))?$(this).addClass("disabled"):Math.abs(t)==i*l&&$(this).addClass("disabled")
+      })
+    });
+
+    function changeNum(s,i){
+      var t=$(s).parent().siblings("input");
+      console.log(t.val()),i<0&&t.val()<=1||t.val(t.val()-0+i)
+    }
+
+    //0没页面追加，1有可以追加，2进行中
+    page_append = 1;
+
+    function show_goodsResponse(res)
+    {  
+      $('.loading-bar').removeClass('show');
+      if(res.msgCode == 'success')
+      {    
+        $(".mainsrp-itemlist .items").append(res.result);
+        
+        document.getElementById("page").value =  parseInt(document.getElementById("page").value) + 1;
+        page_append = 1;
+      } 
+      else 
+      {  
+        page_append = 0;
+      }
+    }
+
+    $(window).scroll(function(){
+       
+      //如果检测不到是否到达底部请检查浏览器是否100%宽高(-200代表没到达底部就追加)
+      if($(window).scrollTop()>=$(document).height()-$(window).height()-200 &&  page_append == 1){
+       
+        var urlParam = document.getElementById('urlParam').value;
+
+        var page = document.getElementById('page').value;
+
+        page_append = 2; 
+        
+        $('.loading-bar').addClass('show');
+
+    		Ajax.call('search.php', urlParam + '&page='+page, show_goodsResponse, 'GET', 'JSON');    
+        
+  		}
+      
+    })
+
+</script>
+
+</html>

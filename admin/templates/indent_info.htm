@@ -1,0 +1,337 @@
+<!-- $Id $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+
+
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+<div class="main-div">
+{if $yindent_goods_list eq ''}
+<form method="post" action="indent.php" enctype="multipart/form-data">
+<input type="hidden" name="act" value="excel" />
+<input name="file" type="file" size="40">
+<input type="submit" value="上传" class="button"/>
+<a href="indent.php?act=download" >下载excel文件</a>
+</form>
+{/if}
+<form method="post" action="indent.php" name="theForm" onsubmit="return validate()">
+<input type="hidden" name="y_sn" value="{$yindent_sn}"/>
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">订货单号</td>
+    <td><input type="text" name="yindent_sn" onchange="chan_sn()" maxlength="60" size="40" value="{$yindent_sn}" {if $yindent_sn}disabled{/if} />{$lang.require_field}</td>
+  </tr>
+  <!-- 商品搜索 -->
+  <tr>
+    <td class="label">
+      {$lang.search_goods}
+    </td>
+    <td>
+      <select name="cat_id"><option value="0">{$lang.all_category}</caption>{$cat_list}</select>
+      <select name="brand_id"><option value="0">{$lang.all_brand}</caption>{html_options options=$brand_list}</select>
+      
+      <input type="text" name="keyword" />
+      <input type="button" value="{$lang.button_search}" onclick="javascript:searchGoods();" class="button" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <table id="groupgoods-table" align="center" style="width:70%;">
+        <!-- 商品列表 -->
+        <tr>
+          <th>{$lang.all_goods}</th>
+          <th>{$lang.handler}</th>
+          <th>{$lang.package_goods}</th>
+        </tr>
+        <tr>
+          <td width="42%">
+            <select name="source_select" id="source_select" size="15" style="width:100%" multiple="true" ondblclick="addItem()">
+            </select>
+          </td>
+          <td align="center">
+          {foreach from=$dianpu item=dianpu_list}
+            <p>{$dianpu_list.areaname}数量：<input name="number[]" type="text" size="6" value="0" /></p>
+           {/foreach} 
+            <p><input type="button" value=">" onclick="addItem_list()" class="button" /></p>
+            <p><input type="button" value="<" onclick="dropItem_list()" class="button" /></p>
+            <p><input type="button" value="<<" onclick="dropItem(true)" class="button" /></p>
+          </td>
+          <td width="42%">
+            <select name="target_select" id="target_select" size="15" style="width:100%" multiple="true" ondblclick="dropItem(false)">
+              {foreach from=$yindent_goods_list item=yindent}
+              <option value="{$yindent.value}">{$yindent.text}[{foreach from=$yindent.products item=products}{$products.goods_attr_str}{/foreach}][{$yindent.areaname}][{$yindent.num}]</option>
+              {/foreach}
+            </select>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" value="{$lang.button_submit}" class="button" style="display:none;" id='sub'/>
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="act" value="{$form_act}" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+<script language="JavaScript">
+<!--
+{literal}
+var elements = document.forms['theForm'].elements;
+
+/**
+ * 检查订货单号是否重复
+ */
+function chan_sn(){
+	var sn=document.forms['theForm'].elements['yindent_sn'].value;
+	var filter = new Object;
+	filter.sn=sn;
+	Ajax.call('indent.php?is_ajax=1&act=chan_y_sn', filter, chanSnResponse, 'GET', 'JSON')
+}
+function chanSnResponse(res){
+	if(!res.error){
+		var su=document.getElementById('sub');
+		su.style.display='';
+	}else{
+		var su=document.getElementById('sub');
+		su.style.display='none';
+		alert('该订货单号已有，请修改！');
+	}
+}
+
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+    validator = new Validator("theForm");
+    validator.required("yindent_sn",  '订货单号不能为空');
+    //validator.isNullOption("goods_id", no_goods_id);
+
+    return validator.passed();
+}
+
+function searchGoods()
+{
+    var filter = new Object;
+    filter.keyword    = document.forms['theForm'].elements['keyword'].value;
+    filter.cat_id     = document.forms['theForm'].elements['cat_id'].value;
+    filter.brand_id   = document.forms['theForm'].elements['brand_id'].value;
+
+    Ajax.call('indent.php?is_ajax=1&act=search_goods', filter, searchGoodsResponse, 'GET', 'JSON')
+}
+
+function searchGoodsResponse(result)
+{
+  var frm = document.forms['theForm'];
+  var sel = frm.elements['source_select'];
+
+  if (result.error == 0)
+  {
+    /* 清除 options */
+    sel.length = 0;
+
+    /* 创建 options */
+    var goods = result.content;
+    if (goods)
+    {
+        for (i = 0; i < goods.length; i++)
+        {
+            /* 货品 options */
+            if (goods[i].products.length > 0)
+            {
+              for (var j = 0; goods[i].products[j]; j++)
+              {
+                var opt = document.createElement("OPTION");
+                opt.value = goods[i].value + '_' + goods[i].products[j].product_id;
+                opt.text  = goods[i].text + '[' + goods[i].products[j].goods_attr_str + ']';
+                sel.options.add(opt);
+              }
+            }
+            else
+            {
+              var opt = document.createElement("OPTION");
+              opt.value = goods[i].value;
+              opt.text  = goods[i].text;
+              sel.options.add(opt);
+            }
+        }
+    }
+    else
+    {
+        var opt = document.createElement("OPTION");
+        opt.value = 0;
+        opt.text  = search_is_null;
+        sel.options.add(opt);
+    }
+  }
+
+  if (result.message.length > 0)
+  {
+    alert(result.message);
+  }
+}
+/**
+   * 增加一个商品
+   */
+function addItem(){
+	var id=document.forms['theForm'].elements['source_select'].value;
+	var number=document.getElementsByName("number[]");
+	var sn=document.forms['theForm'].elements['y_sn'].value ? document.forms['theForm'].elements['y_sn'].value : 0;
+	var num='';
+	for (i = 0 ; i < number.length ; i ++)
+    {
+		if(i==0){
+			num=number.item(i).value;
+		}else{
+			num=num+'-'+number.item(i).value;
+		}
+    }
+	 var filter = new Object;
+	 filter.id=id;
+	 filter.ysn=sn;
+	 filter.num=num;
+	
+	Ajax.call('indent.php?is_ajax=1&act=add_package_goods', filter, addRemoveItemResponse, 'GET', 'JSON')
+}
+function addItem_list(){
+	var o = document.getElementById("source_select");  
+  	var str = "";  
+  	for(i=0;i<o.length;i++){     
+        if(o.options[i].selected){  
+           str+=o.options[i].value+",";  
+         }  
+     }   
+  	var number=document.getElementsByName("number[]");
+	var sn=document.forms['theForm'].elements['y_sn'].value ? document.forms['theForm'].elements['y_sn'].value : 0;
+	var num='';
+	for (i = 0 ; i < number.length ; i ++)
+    {
+		if(i==0){
+			num=number.item(i).value;
+		}else{
+			num=num+'-'+number.item(i).value;
+		}
+    }
+	 var filter = new Object;
+	 filter.id=str.substr(0,str.length-1);
+	 filter.ysn=sn;
+	 filter.num=num;
+	 
+	 Ajax.call('indent.php?is_ajax=1&act=add_list_goods', filter, addRemoveItemResponse, 'GET', 'JSON')
+
+}
+/**
+   * 删除商品
+   */
+function dropItem(bol){
+	var sn=document.forms['theForm'].elements['y_sn'].value ? document.forms['theForm'].elements['y_sn'].value : 0;
+	var id='';
+	if(bol){
+		var obj = document.getElementById('target_select');
+		var options = obj.options;
+		for(var i=0,len=options.length;i<len;i++){
+			var opt = options[i];
+			if(i){
+				id=id+"-"+opt.value;
+			}else{
+				id=opt.value;
+			}
+		}
+	}else{
+		id=document.forms['theForm'].elements['target_select'].value;
+		
+	}
+	var filter = new Object;
+	filter.id=id;
+	filter.ysn=sn;
+	
+	Ajax.call('indent.php?is_ajax=1&act=drop_package_goods', filter, addRemoveItemResponse, 'GET', 'JSON')
+}
+function dropItem_list(){
+	var sn=document.forms['theForm'].elements['y_sn'].value ? document.forms['theForm'].elements['y_sn'].value : 0;
+	var o = document.getElementById("target_select");  
+  	var str = "";  
+  	for(i=0;i<o.length;i++){     
+        if(o.options[i].selected){  
+           str+=o.options[i].value+",";  
+         }  
+     }
+	 
+	var filter = new Object;
+	filter.id=str.substr(0,str.length-1);
+	filter.ysn=sn;
+	 
+	 Ajax.call('indent.php?is_ajax=1&act=drop_list_goods', filter, addRemoveItemResponse, 'GET', 'JSON')
+}
+
+  /**
+   * 处理添加项返回的函数
+   */
+  function addRemoveItemResponse(result,txt)
+  {
+    if (!result.error)
+    {
+      createOptions(result.content);
+    }
+
+    if (result.message.length > 0)
+    {
+      alert(result.message);
+    }
+  }
+ /**
+   * 为select元素创建options
+   */
+  function createOptions(arr)
+  {
+     var frm = document.forms['theForm'];
+  	var sel = frm.elements['target_select'];
+    /* 清除 options */
+    sel.length = 0;
+	for (var i=0; i < arr.length; i++)
+    {
+      /* 货品 options */
+            if (arr[i].products.length > 0)
+            {
+              for (var j = 0; arr[i].products[j]; j++)
+              {
+                var opt = document.createElement("OPTION");
+                opt.value = arr[i].value;
+                opt.text  = arr[i].text + '[' + arr[i].products[j].goods_attr_str + ']['+arr[i].areaname+"]["+arr[i].num+"]";
+                sel.options.add(opt);
+              }
+            }
+            else
+            {
+              var opt = document.createElement("OPTION");
+              opt.value = arr[i].value;
+              opt.text  = arr[i].text+"["+arr[i].areaname+"]["+arr[i].num+"]";
+              sel.options.add(opt);
+            }
+    }
+  }
+
+/* 关联商品函数 */
+//function searchGoods_list(szObject, catId, brandId, keyword)
+//{
+//  var filters = new Object;
+//
+//  filters.cat_id = elements[catId].value;
+//  filters.brand_id = elements[brandId].value;
+//  filters.keyword = Utils.trim(elements[keyword].value);
+//
+//  szObject.loadOptions('get_goods_list', filters);
+//}
+//-->
+{/literal}
+</script>
+{include file="pagefooter.htm"}

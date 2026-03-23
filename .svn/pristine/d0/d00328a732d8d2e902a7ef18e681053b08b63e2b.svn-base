@@ -1,0 +1,93 @@
+<?php
+/**
+ * 取得最新補貨商品（排除近30天上架，依 last_stock_time 排序）
+ * 每日快取一次，並分組供手機版顯示
+ */
+function get_restock_goods() {
+  $GLOBALS['smarty']->caching = false;
+  $cache_key = 'restock_goods_' . date('Ymd');
+
+  // 若快取存在則使用快取資料
+  if (isset($GLOBALS['smarty']->_var[$cache_key])) {
+    return;
+  }
+
+  $now = gmtime();
+  $cutoff_add_time = $now - (30 * 86400);
+
+  $sql = "SELECT goods_id, goods_name ,goods_name_en, goods_brief,goods_brief_en, goods_thumb,goods_thumb_webp,
+  goods_img,goods_img_webp, last_stock_time,promote_price,shop_price,promote_start_date,keywords,keywords_en,goods_img_alt,goods_img_alt_en
+  ,promote_end_date,volume_start_date,volume_end_date
+          FROM " . $GLOBALS['ecs']->table('goods') . "
+          WHERE is_on_sale = 1
+            AND is_delete = 0
+            AND last_stock_time IS NOT NULL
+          ORDER BY last_stock_time DESC
+          LIMIT 12";
+//AND add_time < '$cutoff_add_time' AND goods_number > 0
+  $restock_goods = $GLOBALS['db']->getAll($sql);
+
+// 处理语言显示逻辑
+foreach ($restock_goods as &$goods) {
+    // 判断是否使用英文内容
+    $useEnglish = !empty($goods['goods_name_en'])&&isset($_SESSION['lang_s']) && $_SESSION['lang_s'] != 'zh-tw';
+    $goods['id'] = $goods['goods_id'];
+	$goods['url'] = build_uri('goods', array('gid'=>$goods['goods_id']), $goods['goods_name']);
+    // 商品名称处理（直接使用goods_name和goods_name_en）
+    $goods['goods_name'] = $useEnglish && !empty($goods['goods_name_en']) 
+        ? $goods['goods_name_en'] 
+        : $goods['goods_name'];
+    
+    // 商品简介处理（直接使用goods_brief和goods_brief_en）
+    $goods['goods_brief'] = $useEnglish && !empty($goods['goods_brief_en']) 
+        ? $goods['goods_brief_en'] 
+        : $goods['goods_brief'];
+		
+	$goods['keywords'] = $useEnglish && !empty($goods['keywords_en']) 
+        ? $goods['keywords_en'] 
+        : $goods['keywords'];	
+	
+	$goods['goods_img_alt'] = $useEnglish && !empty($goods['goods_img_alt_en']) 
+        ? $goods['goods_img_alt_en'] 
+        : $goods['goods_img_alt'];
+	
+	if(isset($goods['goods_img_alt'])&&$goods['goods_img_alt']!='')//图片ALT 如果有录入直接用。没有用关键字。关键字也没有用商品名
+	{}else
+	{
+		if(isset($goods['keywords'])&&$goods['keywords']!='')
+		{
+			$goods['goods_img_alt'] = $goods['keywords'];
+		}else
+		{
+			$goods['goods_img_alt'] = $goods['goods_name'];
+		}
+	}		
+	//处理价格：促销，件数，活动，正常价格等
+	$min_price = get_goods_price_small($goods['goods_id']);//获取最低的价格返回
+	if(isset($min_price)&&$min_price>0)
+	{
+		$goods['promote_price'] = price_format($min_price);//页面只有一个价格。用最低价返回
+	}else
+	{
+		$goods['promote_price'] = 0;
+	}
+	$shop_price_rate = get_price_area($goods['goods_id'],0,'shop_price',0,0,$_SESSION['area_rate_id']);//取地区价格
+	$goods['shop_price'] = price_format($shop_price_rate);
+	
+}
+unset($goods); // 解除引用
+
+
+  // 手機分頁，每 4 件為一組
+  //$restock_mobile_groups = array_chunk($restock_goods, 4);
+  //var_dump($restock_mobile_groups);die;
+  //$GLOBALS['smarty']->assign('restock_goods', $restock_goods);
+  // $GLOBALS['smarty']->assign('restock_mobile_groups', $restock_mobile_groups);
+  $GLOBALS['smarty']->assign('restock_goods', $restock_goods); // 平台補貨商品
+  $GLOBALS['smarty']->assign('restock_goods_mobile_groups', array_chunk($restock_goods, 4)); // 手機每頁 4 件（2x2）
+  
+  $GLOBALS['smarty']->_var[$cache_key] = true;
+}
+
+// 可在首頁調用此函數（例如 index.php）
+get_restock_goods();

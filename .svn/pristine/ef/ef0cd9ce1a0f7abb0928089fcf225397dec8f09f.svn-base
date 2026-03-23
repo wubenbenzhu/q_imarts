@@ -1,0 +1,41 @@
+<!-- 📄 articles_editors_waterfall.lbi -->
+<div class="max-w-[1280px] mx-auto px-2">
+
+  <!-- ✅ 手機 + iPad 顯示的 Filter 區塊 -->
+  <div class="block lg:hidden mb-4">
+    {include file="library/editors_filter_mobile.lbi"}
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-2">
+
+    <!-- ✅ 只在桌機顯示 Sidebar（1024px 以上） -->
+    <div class="hidden lg:block w-full lg:w-1/4">
+      {include file="library/editors_sidebar.lbi"}
+    </div>
+
+    <!-- ✅ 文章瀑布流 -->
+    <div class="w-full lg:w-3/4">
+      <div class="columns-2 sm:columns-2 md:columns-2 lg:columns-3 gap-2 space-y-2" id="editorsArticlesWaterfall">
+	  
+        <!--{foreach from=$articles item=article}-->
+          <div class="break-inside-avoid">
+            {include file="library/articles_card.lbi" article=$article}
+          </div>
+        <!--{/foreach}-->
+      </div>
+    </div>
+
+
+<!-- 作者浮窗 -->
+<div id="editorModal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white rounded-xl shadow-lg w-11/12 max-w-md p-6 relative">
+    <button onclick="closeEditorModal()" class="absolute top-2 right-3 text-[#888] text-xl font-bold">×</button>
+    <div id="editorModalContent">
+      <p class="text-center text-sm text-gray-400">{$lang.please_waiting}</p>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>

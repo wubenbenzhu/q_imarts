@@ -1,0 +1,160 @@
+<!-- $Id: favourable_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js"}
+{insert_scripts files="validator.js"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+<div class="form-div">
+  <form action="javascript:searchActivity()" name="searchForm">
+    <img src="images/icon_search.gif" width="26" height="22" border="0" alt="SEARCH" />
+    {$lang.goods_name} <input type="text" name="keyword" size="30" />
+    <input name="is_going" type="checkbox" id="is_going" value="1" />
+    {$lang.act_is_going}
+    <input type="submit" value="{$lang.button_search}" class="button" />
+  </form>
+</div>
+
+<form method="post" action="favourable.php" name="listForm" onsubmit="return confirmSubmit(this)">
+<!-- start favourable list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+  <table cellpadding="3" cellspacing="1" >
+    <tr>
+      <th>
+        <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" />
+        <a href="javascript:listTable.sort('act_id'); ">{$lang.record_id}</a>{$sort_act_id}</th>
+      <th><a href="javascript:listTable.sort('act_name'); ">{$lang.act_name}</a>{$sort_act_name}</th>
+      <th><a href="javascript:listTable.sort('start_time'); ">{$lang.start_time}</a>{$sort_start_time}</th>
+      <th><a href="javascript:listTable.sort('end_time'); ">{$lang.end_time}</a>{$sort_end_time}</th>
+      <th>{$lang.min_amount}</th>
+      <th>{$lang.max_amount}</th>
+      <th>優惠方式</th>
+     
+      <th><a href="javascript:listTable.sort('sort_order'); ">{$lang.sort_order}</a>{$sort_sort_order}</th>
+      <th>{$lang.handler}</th>
+    </tr>
+
+    {foreach from=$favourable_list item=favourable}
+    <tr>
+      <td><input value="{$favourable.act_id}" name="checkboxes[]" type="checkbox">{$favourable.act_id}</td>
+      <td>{$favourable.act_name|escape:html}</td>
+      <td align="right">{$favourable.start_time}</td>
+      <td align="right">{$favourable.end_time}</td>
+      <td align="right">{$favourable.min_amount}</td>
+      <td align="right">{$favourable.max_amount}</td>
+      <td align="right">{if $favourable.act_type eq 0}{$lang.fat_goods}{elseif $favourable.act_type eq 1}{$lang.fat_price}{elseif $favourable.act_type eq 2}{$lang.fat_discount}{elseif $favourable.act_type eq 3}買幾送幾活動{elseif $favourable.act_type eq 4}買幾折扣幾{elseif $favourable.act_type eq 5}買幾總價格幾{elseif $favourable.act_type eq 6}遞加商品遞加折扣{/if}</td>
+      
+      <td align="center"><span onclick="listTable.edit(this, 'edit_sort_order', {$favourable.act_id})">{$favourable.sort_order}</span></td>
+      <td align="center">
+        <a href="favourable.php?act=edit&amp;id={$favourable.act_id}" title="{$lang.edit}"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+        <a href="javascript:;" onclick="listTable.remove({$favourable.act_id},'{$lang.drop_confirm}')" title="{$lang.remove}"><img src="images/icon_drop.gif" border="0" height="16" width="16" /></a>    
+        <a href="favourable.php?act=edit_price&amp;id={$favourable.act_id}" title="价格设置"><img src="images/icon_edit1.gif" border="0" height="16" width="16" /></a>
+          </td>
+    	
+    </tr>
+    {foreachelse}
+    <tr><td class="no-records" colspan="13">{$lang.no_records}</td></tr>
+    {/foreach}
+  </table>
+
+  <table cellpadding="4" cellspacing="0">
+    <tr>
+      <td>
+      <select name="type" id="selAction" onchange="changeAction()">
+      	<option value="">請選擇</option>
+        <option value="drop">{$lang.drop}</option>
+        <option value="edit">修改</option>
+      </select>
+      <span id="date" style="display:none;" >時間：<input name="start_date" type="text" id="start_date" size="12" value='' readonly="readonly" /><input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('start_date', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>- <input name="end_date" type="text" id="end_date" size="12" value='' readonly="readonly" /><input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('end_date', '%Y-%m-%d', false, false, 'selbtn2');" value="{$lang.btn_select}" class="button"/> </span>
+      <input type="submit" name="drop" id="btnSubmit" value="{$lang.button_submit}" class="button" disabled="true" />
+      <input type="hidden" name="act" value="batch" />
+      </td>
+      <td align="right">{include file="page.htm"}</td>
+    </tr>
+  </table>
+
+{if $full_page}
+</div>
+<!-- end favourable list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+<!--
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+    document.forms['searchForm'].elements['keyword'].focus();
+
+    startCheckOrder();
+  }
+  
+    /**
+   * @param: bool ext 其他条件：用于转移分类
+   */
+  function confirmSubmit(frm, ext)
+  {
+      if (frm.elements['type'].value == 'drop')
+      {
+          return confirm(batch_drop_confirm);
+      }else if (frm.elements['type'].value == 'edit')
+      {
+		  if(document.getElementById('end_date').value){
+			  return true;
+		  }else{
+			  alert("請確定結束時間");
+			  return false;
+		  }
+      }
+      else if (frm.elements['type'].value == '')
+      {
+          return false;
+      }
+	  
+  }
+
+  /**
+   * 搜索团购活动
+   */
+  function searchActivity()
+  {
+
+    var keyword = Utils.trim(document.forms['searchForm'].elements['keyword'].value);
+    listTable.filter['keyword'] = keyword;
+    if (document.forms['searchForm'].elements['is_going'].checked)
+    {
+      listTable.filter['is_going'] = 1;
+    }
+    else
+    {
+      listTable.filter['is_going'] = 0;
+    }
+    listTable.filter['page'] = 1;
+    listTable.loadList("favourable_list");
+  }
+  
+    function changeAction()
+  {
+      var frm = document.forms['listForm'];
+
+      // 切换分类列表的显示
+      document.getElementById('date').style.display = frm.elements['type'].value == 'edit' ? '' : 'none';
+
+ 
+  }
+  {/literal}
+//-->
+</script>
+
+{include file="pagefooter.htm"}
+{/if}

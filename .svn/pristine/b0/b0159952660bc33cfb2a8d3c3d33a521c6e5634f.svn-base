@@ -1,0 +1,6 @@
+<!--{foreach from=$articles item=article}-->
+          <div class="break-inside-avoid">
+            {include file="library/articles_card.lbi" article=$article}
+          </div>
+<!--{/foreach}-->
+

@@ -1,0 +1,46 @@
+  <div class="cart-container container1024 px-2">
+				<br />
+				<h2 class="main-color text-center">vip{$lang.tgxz}</h2>
+				<table class="table-form-tuiguang" align="center">
+					<tr >
+						<td>{$lang.dh}：</td>
+						<td colspan="2"> 
+						<div class="display:flex;">
+                        <input class="u-input" type="text" id="code1" size="3" name="code1" {if $smarty.session.area_rate_id ==1}value="853" placeholder="853"{else}value="852" placeholder="852"{/if}>
+						<input type="text" class="u-input long" id="mobile_vip" name="mobile_vip" placeholder="{$lang.sjhmm}">
+						</div>
+						</td>
+					</tr>
+				</table>
+				<br />
+				<div class="text-center" id="down">
+					<div class="btn btn-md" onClick="check_uservip()" >{$lang.cx}</div>
+				</div>
+				<br />
+<script language="javascript">
+function check_uservip()
+	{
+		var mobile = document.getElementById("mobile_vip").value;
+		
+		if(mobile == '手機號碼' || mobile.length==0)
+		{
+			
+			alert('{$lang.qsrsjhm}');
+				
+		}else
+		{
+			Ajax.call('user.php', 'act=vip_mobile&mobile=' + mobile, changePricevipResponse, 'GET', 'JSON');
+		}
+	}
+	function changePricevipResponse(res)
+	{
+		if (res.err_msg.length > 0)
+		  {
+			alert(res.err_msg);
+		  }
+		  else
+		  {
+				document.getElementById("down").innerHTML='<a href="'+res.qty2+'" download="Coupon"><button class="btn btn-block">{$lang.xztkk}</button></a>';
+		  }
+	}
+</script>

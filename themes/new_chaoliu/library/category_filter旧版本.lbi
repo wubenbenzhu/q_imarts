@@ -1,0 +1,195 @@
+<!-- 📍 Tailwind 版 category_filter.lbi（手機時 select 欄位寬度依屬性名稱自適應） -->
+<div class="w-full bg-[#fffaf8] py-2 px-2 sm:px-3 lg:px-4 border-b border-[#f0e4e1]">
+  <div class="max-w-[1280px] mx-auto flex flex-wrap justify-center items-center gap-1 text-sm text-[#854f3f]">
+    <!-- ↑↑ 加了 justify-center -->
+
+    <!--{if $filter_attr_list && count($filter_attr_list) > 0}-->
+      <!--{foreach from=$filter_attr_list item=filter_attr}-->
+        <select
+          id="bust-filter{$filter_attr.filter_attr_name_id}"
+          class="w-auto max-w-full px-4 py-2 rounded-md border border-[#c2a394] text-[#5c3a2d] bg-white 
+                 focus:outline-none focus:ring-1 focus:ring-[#cc9988] appearance-none 
+                 flex-shrink-0 whitespace-nowrap"
+          onChange="tzym({$filter_attr.filter_attr_name_id})"
+        >
+          <option value="" disabled selected hidden>{$filter_attr.filter_attr_name|escape:html}</option>
+          <!--{foreach from=$filter_attr.attr_list item=attr}-->
+            <option
+              value="{$attr.url}{if $online_sale}&online=1{/if}{if $online_sale_z}&online_sale_z=1{/if}{if $keyword_old}&keyword={$keyword_old}{/if}"
+              {if $urls == $attr.url}selected="selected"{/if}
+            >
+              {$attr.attr_value}
+            </option>
+          <!--{/foreach}-->
+        </select>
+      <!--{/foreach}-->
+    <!--{/if}-->
+
+<!-- 🔍 Keyword 搜尋欄（select + 清除） -->
+<form id="keyword-form" onsubmit="handleSearch(event)" class="flex items-center border border-[#c2a394] rounded-md overflow-hidden bg-white">
+  <select 
+    name="keyword"
+    id="keyword-select"
+    class="px-3 py-2 text-sm text-[#5c3a2d] border-none outline-none bg-white placeholder-[#b68e84] w-[160px] sm:w-[200px] lg:w-[240px]"
+    onchange="handleSearch(event);"
+  >
+    <option value="" disabled {if !$smarty.get.keyword}selected{/if}>{$lang.qxzgjz}</option>
+    {if $keyword_suggestions}
+      {foreach from=$keyword_suggestions item=kw}
+        <option value="{$kw|escape}" {if $smarty.get.keyword == $kw}selected{/if}>{$kw|escape}</option>
+      {/foreach}
+    {/if}
+  </select>
+
+  <!-- 動態切換按鈕：🔍 or ❌ -->
+  <button
+    type="{if $smarty.get.keyword}button{else}submit{/if}"
+    id="keyword-clear-btn"
+    class="px-2 text-[#5c3a2d] text-base"
+    {if $smarty.get.keyword}onclick="clearKeyword()"{/if}
+  >
+    {if $smarty.get.keyword}❌{else}🔍{/if}
+  </button>
+</form>
+<!-- 筛选保存值-->
+  	<input type="hidden" id="sx" value="{$sx}"/>
+	<input type="hidden" id="keyword_old" value="{$keyword_old}"/>
+    <input type="hidden" id="cat_id_now" value="{$category}"/>
+    <input type="hidden" id="page" value="{$page}"/>
+    <input type="hidden" id="size" value="{$size}"/>
+    <input type="hidden" id="brand" value="{$brand}"/>
+    <input type="hidden" id="price_max" value="{$price_max}"/>
+    <input type="hidden" id="price_min" value="{$price_min}"/>
+    <input type="hidden" id="sort" value="{$sort}"/>
+    <input type="hidden" id="order" value="{$order}"/>
+    <input type="hidden" id="filter_attr" value="{$temp_arrt_urls}"/>
+	<input type="hidden" id="online_sale_z" name="online_sale_z" value="{$online_sale_z}" />
+	<input type="hidden" id="zb_goods" name="zb_goods" value="{$zb_goods}" />
+<!-- 筛选保存值-->
+<script>
+function clearKeyword() {
+  const select = document.getElementById('keyword-select');
+  select.selectedIndex = 0; // 重置为"請選擇關鍵字"
+  
+  // 移除关键词参数并重新加载页面
+  const url = new URL(window.location.href);
+  url.searchParams.delete('keyword');
+  window.location.href = url.toString();
+}
+
+function handleSearch(event) {
+    event.preventDefault(); // 阻止默认提交行为
+
+    // 获取关键词：从下拉选择框获取
+    const keywordSelect = document.getElementById('keyword-select');
+    const keyword = keywordSelect.value || '';
+    
+    // 如果选择了关键词才继续
+    if (!keyword) {
+        return;
+    }
+
+    // 获取所有隐藏参数
+    const params = {
+        id: document.getElementById('cat_id_now').value,
+        price_max: document.getElementById('price_max').value,
+        price_min: document.getElementById('price_min').value,
+        filter_attr: document.getElementById('filter_attr').value,
+        online_sale_z: document.getElementById('online_sale_z').value,
+        keyword: encodeURIComponent(keyword)  // 编码关键词防特殊字符
+    };
+
+    // 拼接URL参数 
+    let url = '/category.php?';
+    for (const key in params) {
+        if (params[key] !== '') { // 跳过空值
+            url += `${key}=${params[key]}&`;
+        }
+    }
+    url = url.slice(0, -1); // 移除末尾的&
+
+    // 跳转页面 
+    window.location.href = url;
+}
+
+
+
+function handleSearchwjt(event) {
+    event.preventDefault(); // 阻止默认提交行为
+
+    // 获取关键词：从下拉选择框获取
+    const keywordSelect = document.getElementById('keyword-select');
+    const keyword = keywordSelect.value || '';
+    
+    // 如果选择了关键词才继续
+    if (!keyword) {
+        return;
+    }
+
+    // 获取所有隐藏参数
+    const params = {
+        id: document.getElementById('cat_id_now').value,
+        price_max: document.getElementById('price_max').value,
+        price_min: document.getElementById('price_min').value,
+        filter_attr: document.getElementById('filter_attr').value,
+        online_sale_z: document.getElementById('online_sale_z').value,
+        keyword: encodeURIComponent(keyword)  // 编码关键词防特殊字符
+    };
+
+    // 构建伪静态URL
+    let staticUrl = 'category-' + params.id;
+    
+    // 如果有价格或属性筛选，添加复杂参数
+    if (params.price_min || params.price_max || params.filter_attr) {
+        // 品牌固定为0（不限品牌）
+        staticUrl += '-b0';
+        
+        // 价格范围（如果没有设置价格，使用0）
+        staticUrl += '-min' + (params.price_min || '0');
+        staticUrl += '-max' + (params.price_max || '0');
+        
+        // 属性筛选（如果没有属性，使用0）
+        staticUrl += '-attr' + (params.filter_attr || '0');
+    }
+    
+    // 添加.html后缀
+    staticUrl += '.html';
+    
+    // 添加其他参数作为查询字符串（因为重写规则可能不包含这些参数）
+    let queryParams = [];
+    
+    // 添加关键词参数
+    if (params.keyword) {
+        queryParams.push('keyword=' + params.keyword);
+    }
+    
+   
+    
+    
+    // 如果有查询参数，添加到URL
+    if (queryParams.length > 0) {
+        staticUrl += '?' + queryParams.join('&');
+    }
+    
+    alert('生成的伪静态URL: ' + staticUrl);
+    
+    // 跳转页面 
+    //window.location.href = staticUrl;
+}
+	
+function tzym(filterAttrId) {
+    // 根据传入的ID后缀拼接下拉菜单的完整ID
+    var selectId = 'bust-filter' + filterAttrId;
+    // 获取对应的select元素
+    var selectElement = document.getElementById(selectId);
+    if (selectElement) {
+        // 获取选中的option的value（URL）
+        var selectedUrl = './' + selectElement.value;
+        // 跳转到指定URL
+		
+        window.location.href = selectedUrl;
+    } else {
+        console.error('下拉菜单元素未找到，ID:', selectId);
+    }
+}
+</script>

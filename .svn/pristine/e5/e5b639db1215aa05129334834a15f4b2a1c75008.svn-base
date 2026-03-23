@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>組合禮包</title>
+
+<link rel="icon" type="image/gif" href="{$ecs_mobile_path}/images/icon.png">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/{$css_type}">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/headermune.css">
+<link rel="stylesheet" type="text/css"  href="{$ecs_mobile_path}/css/syalert.css">
+
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		{insert_scripts files='./../js/json2.js,../js/common.js,../js/transport.js,../themes/new_chaoliu/js/layer/layer.js'}
+		 <script type="text/javascript">
+function change(goods_id,selectid,act_id,spec_key1,value_id,goods_key)
+{
+	
+	var selectvalue = document.getElementById(selectid).value;
+	var a = act_id+'_'+goods_id+'_'+spec_key1+'_jiu'+'_'+goods_key;
+	var name = '_'+act_id+'_'+goods_id+'_jiu'+'_'+goods_key;
+	var inputs = document.getElementsByName(name);
+	var numgoods = goods_id.toString().length;
+	numgoods = numgoods+1;
+	var valueid = selectvalue.substr(numgoods);
+	var valueid=valueid.substring(0,valueid.length-2);
+	
+	var spec_arr = new Array();
+	 var j = 0;
+	var pan = 0;
+	
+	document.getElementById(a).value = valueid+'_'+spec_key1;
+	for(i=0;i<inputs.length;i++)
+	{
+		 spec_arr[j] = inputs[i].value;
+		 j++ ;
+		if(inputs[i].value == "")
+		{
+			pan = 1;
+		}
+	}
+	if(pan == 0)
+	{
+		for(i=0;i<inputs.length;i++)
+		{
+			//inputs[i].value = '';
+		}
+	}
+	
+	Ajax.call('goods.php', 'act=price_libao&id=' + goods_id + '&xuanze=' + valueid+ '&mxuanze=' + spec_arr+'&pid='+act_id+'&goodskey='+goods_key, changePriceResponse, 'GET', 'JSON');
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+var id = res.pid+'_'+res.goods_id+'_div';
+	document.getElementById(id).innerHTML = res.mes;
+  }
+
+}
+</script>
+	</head>
+
+	<body>
+	<div class="container">
+		{include file='head.html'}
+		
+		  <!---產品列表-->
+<div class="activity2 mt1">
+       <div class="right-content">
+            <div class="mod-main">
+                <h3 class="title">
+                   <div>Hot Sale Combination 
+                       <small class="tips">熱銷組合</small>
+                   </div>
+                 </h3>
+              
+              
+              
+              <!-- {foreach from=$list item=spec key=spec_key}  -->
+            <!--第一个组合开始-->
+            <div class="activity mt1">
+              	<div class="group-title">{$spec.act_name}</div>
+               {if $spec.price_thumb} <div class="text-center">
+                <br>
+              		
+              		<img src="https://www.qunmara.com/data/actlogo/{$spec.price_thumb}" /> 
+              	</div>
+                {/if}
+                  
+                  <div class="group-product">
+	
+              		<!--组合产品S-->
+              		<div class="group-content">
+                    <!--{foreach from=$spec.goods_list item=goods_list key=goods_key}-->
+              			<div class="group-item">
+	          					<a href="./goods.php?id={$goods_list.goods_id}" class="cover" style="background-image:url(https://www.qunmara.com/{$goods_list.goods_thumb})">
+	          						<div class="info">
+	          							<div class="price">{$goods_list.shop_price}</div>
+	          							<div class="name">{$goods_list.goods_name}</div>
+	          						</div>
+	          					</a>
+	          					<div class="thumbnail-box">
+								<!--{foreach from=$goods_list.goods_imgs_list item=goods_imgs key=goods_img_key}-->
+                                	 <div class="cover" style="background-image:url(https://www.qunmara.com/{$goods_imgs.thumb_url}"></div>
+									 <!--{/foreach}-->
+	          						 
+                                                                    
+	          					</div>
+                                <input type="hidden" name="{$spec.act_id}_spec_{$goods_list.goods_id}" id="{$spec.act_id}_spec_{$goods_list.goods_id}_{$goods_key}" value="{$goods_list.goods_id}_{$goods_key}"/>
+                                <div id="{$spec.act_id}_{$goods_list.goods_id}_div">
+                                <!-- {foreach from=$goods_list.goods_spe item=spec1 key=spec_key1} -->
+	          					<p>
+	          						{$spec1.name}：
+	          						 <select class="select_cart" name="{$spec.act_id}_spec_{$goods_list.goods_id}_{$spec_key1}_{$goods_key}" id="{$spec.act_id}_spec_{$goods_list.goods_id}_{$spec_key1}_id_{$goods_key}" onchange="change({$goods_list.goods_id},'{$spec.act_id}_spec_{$goods_list.goods_id}_{$spec_key1}_id_{$goods_key}',{$spec.act_id},{$spec_key1},11,{$goods_key})">
+               <!-- {foreach from=$spec1.values item=value key=key} -->
+             {if $value.xianshi==1}<option value="{$goods_list.goods_id}_{$value.id}_{$goods_key}" {if $value.css == 1} selected="selected" {/if}>{$value.label}</option>{/if}
+              <!--{/foreach}-->
+              </select>
+	          					</p>
+	          					<!--{/foreach}-->
+                                 </div>
+                                 <!-- {foreach from=$goods_list.goods_spe item=spec1 key=spec_key1} -->
+              <input type="hidden" name="_{$spec.act_id}_{$goods_list.goods_id}_jiu_{$goods_key}" id="{$spec.act_id}_{$goods_list.goods_id}_{$spec_key1}_jiu_{$goods_key}" value=""/>
+              <!--{/foreach}-->
+	          					<p>數量：<span class="text">{$goods_list.goods_number}</span></p>
+	          				</div>
+              			
+                        
+                        <!--{/foreach}-->
+                        
+                        
+                         
+                    </div>
+                    <!--组合产品S--> 
+                    
+                    
+                    
+                    <!--组合总价S-->
+              		<div class="group-info">
+              			<div class="content">
+              				<div class="group-price">僅需{$spec.package_price} </div>
+              				<div class="original-price">該組盒原價：{$spec.subtotal}</div>
+              				<div class="discount-num">立省{$spec.saving} </div>
+              				<div>
+              					組合數量：
+              					<select id="num_{$spec.act_id}" class="select_cart">
+              						<option>1</option>
+              						<option>2</option>
+              						<option>3</option>
+              					</select>
+              				</div>
+              				<div class="text-center mt1">
+              					<div><a href="javascript:addPackageToCart({$spec.act_id})" class="active_addbtn">加入購物車</a></div>
+              				</div>
+              				<p>條碼：{$spec.package_code}</p>
+              			</div>
+              		</div>
+                    <!--组合总价E--> 
+	
+    
+    
+              	</div>
+                <!--第一个组合结束-->
+               <!--{/foreach}--> 
+                
+              </div>
+              
+                            
+            </div>  
+          </div>
+          </div>
+<!---產品列表-->
+
+           
+ </div> 
+ 
+ 
+				{include file='foot.html'}
+				
+		<div id="topcontrol"  class="topcontrol"><div id="scrollBar"><a href="#top">return top</a></div></div>
+
+	
+
+</div>
+		
+	</body>
+	
+	
+	
+
+<script  src="{$ecs_mobile_path}/js/common.js"></script>
+<script src="{$ecs_mobile_path}/js/scrolltopcontrol.js"></script>
+<script src="{$ecs_mobile_path}/js/headermune.js"></script>
+<script src="{$ecs_mobile_path}/js/register.js"></script>
+<script src="{$ecs_mobile_path}/js/syalert.min.js"></script>
+<script src="{$ecs_mobile_path}/js/develop.js"></script>
+<script src="{$ecs_mobile_path}/js/page.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+	$("#Pagination").pagination("15");
+});
+</script>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	
+</html>

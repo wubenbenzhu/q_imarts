@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <system.webServer>
+	<httpErrors errorMode="DetailedLocalOnly">
+         <remove statusCode="404" />
+         <error statusCode="404" path="/404.htm" responseMode="ExecuteURL" />
+       </httpErrors>
+        <security>
+            <requestFiltering>
+                <denyQueryStringSequences>
+                    <add sequence="233+" />
+                </denyQueryStringSequences>
+            </requestFiltering>
+        </security>
+    </system.webServer>
+</configuration>

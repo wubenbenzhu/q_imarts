@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {insert_scripts files='common.js,user.js,transport.js'}
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<div class="container"> 
+        <div class="box gap discount-info-list">
+          <div class="box-w100 nogap">
+            <div class="banner-box">
+              <a href="{$ad_hd_ban.ad_link}"><img src="{$ad_hd_ban.ad_code}" width="100%"></a>
+            </div>
+            <br>
+          </div>
+          <div class="box-w33 nogap">
+          <!--{foreach from=$bonus_img key=info item=bonus_img}-->
+            <!--{if $info eq 0}--><div class="discount-item active" data-id="#discount{$info}"><!--{else}--><div class="discount-item" data-id="#discount{$info}"><!--{/if}-->
+              <div class="discount-box">
+                <div class="content">
+                  <div class="title">{$bonus_img.type_name}</div>
+                  <div class="num">$<span>{$bonus_img.type_money}</span></div>
+                  <div class="time">{$bonus_img.send_start_date}~{$bonus_img.send_end_date}限量發送</div>
+                </div>
+  
+                <div class="cover" style="background-image:url(../img/product/top.jpg)">
+                 {if $bonus_img.is_receive == 1}
+                  <div class="btn" style="background:#888;" >已領取</div>
+                  {else}
+                  <a {if $bonus_img.send_by == 3}href="user.php?act=user_bonus&id={$bonus_img.type_id}"{else}href="user.php?act=receive_bonus&id={$bonus_img.type_id}"{/if}><div class="btn">領取</div></a>{/if}
+                  <div class="info" >{$bonus_img.use_type}</div>
+                </div>
+              </div>
+            </div>
+            <br>
+            <!--{/foreach}-->
+            
+           
+            
+          </div>
+          <div class="box-w66 nogap">
+            <div class="discount-info-box">
+            <!--{foreach from=$bonus_img key=infos item=bonus_imgs}-->
+            <!--{if $infos eq 0}-->
+              <div class="discount-container active" id="discount{$infos}">
+            <!--{else}-->
+            <div class="discount-container" id="discount{$infos}">
+            <!--{/if}-->  
+                <div class="title">領取期限</div>
+                <div class="content">{$bonus_imgs.send_start_date} ~ {$bonus_imgs.send_end_date}</div>
+                
+                
+                <div class="title">使用期限</div>
+                <div class="content">{$bonus_imgs.use_start_date} ~ {$bonus_imgs.use_end_date}</div>
+                
+                
+                <div class="title">使用通路</div>
+                <div class="content">{$bonus_imgs.use_type}</div>
+                
+                
+                <div class="title">活動說明</div>
+                <div class="content">
+                  <p>{$bonus_imgs.bonus_desc}</p>
+                  <p>買滿{$bonus_imgs.min_goods_amount}使用</p>
+                  <p>(使用範圍及期限請參考折價券規則說明)</p>
+                </div>
+                
+                <div class="title">注意事項</div>
+                <div class="content">
+                  <p>{$bonus_imgs.bonus_need}</p>
+                  <p>每檔折價券活動的數量均為限時限量，領完為止。</p>
+                </div>
+                
+                <div class="title">使用規則</div>
+                <div class="content">
+                 {$bonus_imgs.bonus_use_desc}
+                </div>
+              </div>
+              <!--{/foreach}-->
+              
+              
+            </div>
+          </div>
+        </div>
+      </div>
+<br/>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script>
+    $(document).ready(function() {
+      $('body').on('click','.discount-item',function(){
+        if(!$(this).hasClass('active')){
+          var discount_container = $(this).attr('data-id');
+          console.log(discount_container);
+          $('.discount-item').removeClass('active');
+          $('.discount-container').removeClass('active');
+          $(this).addClass('active');
+          $(discount_container).addClass('active');
+        }
+      })
+    })
+  </script>
+</html>

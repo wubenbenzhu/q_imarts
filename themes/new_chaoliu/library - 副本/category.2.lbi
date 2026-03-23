@@ -1,0 +1,10 @@
+
+{include file="library/filter_bar.lbi"}
+
+<div class="product-grid" id="product-grid">
+  {foreach from=$goods_list item=goods}
+    {include file="library/product_card.lbi"}
+  {/foreach}
+</div>
+
+{include file="library/load_more.lbi"}

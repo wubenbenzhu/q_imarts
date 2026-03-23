@@ -1,0 +1,270 @@
+<!-- QUNMARA 三欄式推廣活動展示區塊 -->
+<link rel="stylesheet" href="/themes/new_chaoliu/css/promo-shared.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+<style>
+  .promo-wrapper {
+    width: 100%;
+    background-color: #f7ece8;
+    padding: 20px 0;
+    box-sizing: border-box;
+  }
+  /* 全屏：內容橫向鋪滿視窗，只留左右 padding */
+  .index-promo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0px;
+    justify-content: space-between;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+  @media (min-width: 768px) {
+    .index-promo-row { padding: 0 24px; }
+  }
+  @media (min-width: 1024px) {
+    .index-promo-row { padding: 0 32px; }
+  }
+
+  .promo-col {
+    width: 100%;
+    max-width: 100%;
+  }
+  /* 產品圖全佔該欄 WRAP 寬度：slide 與卡片 100% 寬 */
+  .promo-wrapper .swiper-slide{
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .promo-wrapper .swiper-slide .promo-card--bundle,
+  .promo-wrapper .swiper-slide [class*="promo-card"]{
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  /* 三欄卡片內：產品名、關鍵字置中，價格排位與字體顏色（依屏寬流暢縮放） */
+  .promo-wrapper .promo-card-body{
+    padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(4px, 1vw, 8px);
+    text-align: center;
+  }
+  .promo-wrapper .promo-card-body .promo-card-name{
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size: clamp(13px, 0.6vw + 14px, 22px);
+    font-weight: 600;
+    color: #3a2d28;
+    line-height: 1.4;
+    margin: 0;
+    width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.8em;
+  }
+  .promo-wrapper .promo-card-body .promo-card-keyword{
+    font-size: clamp(11px, 0.4vw + 10px, 16px);
+    color: #7a6b63;
+    line-height: 1.3;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+  }
+  .promo-wrapper .promo-card-body .promo-tag{
+    display: inline;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .promo-wrapper .promo-card-body .promo-price-row{
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: clamp(6px, 1vw, 14px);
+    width: 100%;
+  }
+  .promo-wrapper .promo-card-body .promo-price-original{
+    font-size: clamp(12px, 0.4vw + 11px, 17px);
+    color: #9a8f88;
+    text-decoration: line-through;
+  }
+  .promo-wrapper .promo-card-body .promo-price-current{
+    font-size: clamp(13px, 0.5vw + 12px, 18px);
+    font-weight: 600;
+    color: #b54a4a;
+  }
+  .promo-wrapper .promo-card-body .promo-price-save{
+    font-size: clamp(12px, 0.4vw + 11px, 17px);
+    font-weight: 600;
+    color: #2d7a4a;
+  }
+  .promo-wrapper .promo-card-body .promo-price-vip{
+    font-size: clamp(12px, 0.4vw + 11px, 17px);
+    font-weight: 600;
+    color: #8d6b5a;
+  }
+
+  /* 捆綁優惠專用：節省價獨立置中放大，原價＋捆綁價放底部 */
+  .promo-wrapper .promo-card--bundle{
+    display: flex;
+    flex-direction: column;
+  }
+  .promo-wrapper .promo-card--bundle .promo-card-body--bundle{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .promo-wrapper .promo-card-body--bundle .promo-save-block{
+    display: block;
+    width: 100%;
+    text-align: center !important;
+    margin: clamp(6px, 0.6vw, 14px) 0 clamp(4px, 0.5vw, 10px);
+    font-size: clamp(14px, 0.6vw + 14px, 22px);
+    font-weight: 600;
+    color: #2d7a4a;
+  }
+  .promo-wrapper .promo-card-body--bundle .promo-save-block .promo-price-save{
+    font-size: clamp(16px, 0.7vw + 15px, 26px) !important;
+    font-weight: 700 !important;
+  }
+  .promo-wrapper .promo-card-body--bundle .promo-price-row--bottom{
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(141,107,90,0.12);
+    justify-content: center;
+  }
+
+  /* 熱銷推薦／最新上架：VIP 價獨立置中放大，底排原價＋售價（與 bundle 同式） */
+  .promo-wrapper .promo-card--vip{
+    display: flex;
+    flex-direction: column;
+  }
+  .promo-wrapper .promo-card--vip .promo-card-body--vip{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .promo-wrapper .promo-card-body--vip .promo-vip-block{
+    display: none;
+    width: 100%;
+    text-align: center !important;
+    margin: clamp(6px, 0.6vw, 14px) 0 clamp(4px, 0.5vw, 10px);
+    font-size: clamp(14px, 0.6vw + 14px, 22px);
+    font-weight: 600;
+    color: #8d6b5a;
+  }
+  .promo-wrapper .promo-card-body--vip .promo-vip-block .promo-price-vip{
+    font-size: clamp(16px, 0.7vw + 15px, 26px) !important;
+    font-weight: 700 !important;
+  }
+  .promo-wrapper .promo-card-body--vip .promo-vip-block .promo-price-store-strike{
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(141,107,90,0.55);
+    font-weight: 500;
+    font-size: 0.7em;
+    margin-left: 8px;
+    color: rgba(141,107,90,0.6);
+  }
+  .promo-wrapper .promo-card-body--vip .promo-price-row--bottom{
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(141,107,90,0.12);
+    justify-content: center;
+  }
+
+  /* 三欄標題：依屏寬流暢縮放（捆綁優惠／熱銷推薦／最新上架） */
+  .promo-wrapper .promo-block-title{
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(14px, 0.7vw + 14px, 24px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #8d6b5a;
+    text-align: center;
+    margin-bottom: clamp(10px, 0.8vw, 22px);
+    padding-bottom: clamp(6px, 0.6vw, 14px);
+    border-bottom: 1px solid rgba(141,107,90,0.15);
+    line-height: 1.3;
+  }
+@media (min-width: 768px) {
+   .promo-col {
+      width: 32% !important;
+    }
+  }
+ @media (min-width: 480px) {
+   .promo-col {
+      width: 50%;
+    }
+  }
+</style>
+
+
+
+
+<div class="promo-wrapper">
+  <div class="index-promo-row">
+
+    <!-- 捆綁優惠 -->
+    <div class="promo-col">
+      <!--{if $bundle_list|@count > 0}-->
+        <!--{include file="library/index_promo_bundle_shared.lbi"}-->
+      <!--{else}-->
+        <!--{include file="library/index_fallback_best_carousel_optimized.lbi"}-->
+      <!--{/if}-->
+    </div>
+
+    <!-- 件數優惠 -->
+    <div class="promo-col">
+      <!--{if $volume_goods_list|@count > 0}-->
+        <!--{include file="library/index_promo_quantity_shared.lbi"}-->
+      <!--{else}-->
+        <!--{include file="library/index_fallback_hot_carousel_optimized.lbi"}-->
+      <!--{/if}-->
+    </div>
+
+    <!-- 限時特價 -->
+    <div class="promo-col">
+      <!--{if $promotion_goods_list|@count > 0}-->
+        <!--{include file="library/index_promo_limited_shared.lbi"}-->
+      <!--{else}-->
+        <!--{include file="library/index_fallback_new_carousel_optimized.lbi"}-->
+      <!--{/if}-->
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  ['.bundle-swiper', '.quantity-swiper', '.limited-swiper',
+   '.best-product-swiper', '.hot-product-swiper', '.new-product-swiper'
+  ].forEach(function(cls) {
+    if (document.querySelector(cls)) {
+      new Swiper(cls, {
+        spaceBetween: 12,
+        loop: true,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false
+        },
+        breakpoints: {
+          0: { slidesPerView: 'auto', freeMode: true },
+          768: { slidesPerView: 1, freeMode: false }
+        }
+      });
+    }
+  });
+</script>
+

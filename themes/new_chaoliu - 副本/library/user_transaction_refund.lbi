@@ -1,0 +1,131 @@
+   
+      {* 包含腳本檔 *}
+      {insert_scripts files='utils.js,transport.js,region.js,shopping_flow.js'}
+      <SCRIPT type="text/javascript">
+          {literal}
+          onload = function() {
+            if (!document.all)
+            {
+              document.forms['theForm'].reset();
+            }
+          }
+		  function show_goods(){
+			  var re_g = document.getElementById('re_g').value;
+			  if(re_g > 0){
+				  document.getElementById('re_goo').style.display = '';
+				  document.getElementById('re_tg').style.display = 'none';
+			  }else{
+				  document.getElementById('re_goo').style.display = 'none';
+				  document.getElementById('re_tg').style.display = '';
+			  }
+		  }
+		  function get_goods(){
+			  var name = document.getElementById('g_name').value;
+			  if(name.length > 0){
+				  var callback = function(res)
+					{
+					  if (res.error > 0)
+					  {
+						alert(res.message);
+					  }
+					  else
+					  {
+						document.getElementById('to_goods').innerHTML=res;
+					  }
+					}
+				  Ajax.call('user.php', 'act=get_re_goods&name=' + name, callback, 'GET', 'JSON');
+			  }else{
+				  alert('請輸入搜索的商品名');
+			  }
+		  }
+		  function get_goods_cat(){
+			  var name = document.getElementById('to_goods').value;
+			  if(name.length > 0){
+				  var callback = function(res)
+					{
+					  if (res.error > 0)
+					  {
+						alert(res.message);
+					  }
+					  else
+					  {
+						document.getElementById('to_goods_cat').innerHTML=res;
+					  }
+					}
+				  Ajax.call('user.php', 'act=get_goods_cat&name=' + name, callback, 'GET', 'JSON');
+			  }else{
+				  alert('請選擇商品名');
+			  }
+		  }
+          {/literal}
+        </SCRIPT>
+	 <DIV class="globalTitle">{$sqtkdsp}</DIV>
+      <FORM action="user.php" method="post" enctype="multipart/form-data" name="theForm" >
+	 <DIV class="content-div">
+            <TABLE width="98%" border="1" style="border:1px solid #DADADA;border-collapse:collapse;">
+              <TR align="center">
+                <TD width="40%"><STRONG>{$spmc}</STRONG></TD>
+                <TD><STRONG>{$sll}</STRONG></TD>
+                <TD><STRONG>{$xx}</STRONG></TD>
+              </TR>
+	       <TR align="center">
+                <TD><A href="{$refund_goods.url}"><IMG src="{$refund_goods.goods_thumb}" width="40" height="40" />{$refund_goods.goods_name}</A></TD>
+                <TD><STRONG><input type="text" name="tui_num" size="2" value="{$refund_goods.goods_number}"></STRONG></TD>
+                <TD><STRONG>{$refund_goods.goods_attr}</STRONG></TD>
+              </TR>
+	      </TABLE>
+	   </DIV>
+          <TABLE align="center" width="100%">
+          <tr id="re_cat">
+          <td>{$hhhd}：</td>
+          <td><select name="re_g" id="re_g" onChange="show_goods();">
+          <option value="0">{$bsp}</option>
+          <option value="1">{$qtsp}</option>
+          </select>
+          <STRONG id="re_tg"><select name="re_cat">
+                <!--{foreach from=$refund_cat item=recat} -->
+                	<!-- {if $recat.goods_attr eq $cat} -->
+                    <option value="{$recat.goods_attr}" selected>{$recat.goods_attr_value}</option>
+                    <!--{else}-->
+                    <option value="{$recat.goods_attr}">{$recat.goods_attr_value}</option>
+                    <!--{/if}-->
+                <!--{/foreach} -->
+                </select>
+                </STRONG>
+          </td>
+          </tr>
+          <tr id="re_goo" style="display:none;">
+          <td>{$sstj}:</td>
+          <td>
+                <input type="text" name="g_name" id="g_name" value=""><input type="button" value="{$sstj}" onClick="get_goods();">
+                <select name="to_goods" id="to_goods" onChange="get_goods_cat();">
+                </select>
+                <select name="to_goods_cat" id="to_goods_cat">
+                </select>
+                {$sll}：<input type="text" name="get_num" value="0" size="2">
+             </td>
+          </tr>
+	    <TR style="height:35px;">
+              <TD>{$thyy}:</TD>
+              <TD><SELECT name="refund_reason"><OPTION value="">{$qxzthyy}</OPTION>
+	      {html_options options=$refund_reason_options}
+	      </SELECT></TD></TR>
+
+	       <TR style="height:35px;">
+              <TD>{$thsmm}:</TD>
+              <TD><TEXTAREA name="refund_desc" cols="80" rows="5"></TEXTAREA></TD></TR>
+
+	      <!--<TR style="height:35px;">
+              <TD>上传圖片:</TD>
+              <TD>
+	      1.<INPUT type="file" name="refund_pic1" class="inputNowidth" size="45" /><BR />
+	      2.<INPUT type="file" name="refund_pic2" class="inputNowidth" size="45" /><BR />
+	      3.<INPUT type="file" name="refund_pic3" class="inputNowidth" size="45" /></TD></TR>-->
+<TR>
+    <TD colspan="2" align="center"><INPUT type="submit" name="Submit" value="{$tjse}"/>
+    <INPUT type="hidden" name="rec_id" value="{$refund_goods.rec_id}" />
+    <INPUT type="hidden" name="act" value="act_refund" />
+    </TD>
+    </TR>
+	  </TABLE>
+	  </FORM>

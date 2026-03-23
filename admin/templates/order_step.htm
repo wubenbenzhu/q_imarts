@@ -1,0 +1,1254 @@
+<!-- $Id -->
+
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/../js/transport.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+{if $step eq "consignee"}
+<script type="text/javascript" src="/../js/region1.js"></script>
+{/if}
+
+{if $step eq "user"}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return checkUser()">
+<div class="main-div" style="padding: 15px">
+  <label><input type="radio" name="anonymous" value="1" checked /> {$lang.anonymous}</label><br />
+  <label><input type="radio" name="anonymous" value="0" id="user_useridname" /> {$lang.by_useridname}</label>
+  <input name="keyword" type="text" value="" />
+  <input type="button" class="button" name="search" value="{$lang.button_search}" onclick="searchUser();" />
+  <select name="user"></select>
+  <p>{$lang.notice_user}</p>
+選擇店鋪:  <select  name="areaid" id="areaid">
+    
+    {foreach from=$areaname_list item=areanamelist}
+    
+   
+   <option value="{$areanamelist.areaid}"  >{$areanamelist.areaname}</option>
+    
+    {/foreach}
+    </select>訂單由該店鋪發貨，享受該店所以活動優惠
+    <br/>
+</div>
+<div style="text-align:center">
+  <p>
+    <input name="submit" type="submit" class="button" value="{$lang.button_next}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</div>
+
+</form>
+
+{elseif $step eq "goods"}
+<script>
+function actRadio(obj){
+  var id = 'radio_'+obj;
+  document.getElementById("isSelRadio").value = document.getElementById(id).value;
+}
+
+function nullRadio(){
+  var elems = document.getElementsByName("goods_radio");
+  document.getElementById("isSelRadio").value = '';
+
+  for (var i=0; i < elems.length; i++)
+  {  
+      elems[i].checked = '';    
+  }
+}
+
+
+function changeshuru(goods_id,attid,values,cart_id)
+{
+var newshuru = document.getElementById(cart_id+'shuru_'+goods_id+'_'+attid).value;
+
+var shuru = document.getElementById('shuru'+cart_id).innerHTML;
+Ajax.call('order.php', 'act=shuru_update&id=' + cart_id+'&shuru='+shuru+'&attid='+attid+'&values='+values+'&newshuru='+newshuru+'&goods_id='+goods_id, changeShuruResponse, 'GET', 'JSON');
+
+}
+function changeShuruResponse(res)
+{
+}
+</script>
+<form name="theForm" action="order.php?act=step_post&step=edit_goods&order_id={$order_id}&step_act={$step_act}" method="post">
+<div class="list-div">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th scope="col" onclick="nullRadio();">清空</th>
+    <th scope="col">{$lang.goods_name}</th>
+    <th scope="col">{$lang.goods_sn}</th>
+    <th scope="col">{$lang.goods_price}</th>
+    <th scope="col">{$lang.goods_number}</th>
+    <th scope="col">{$lang.goods_attr}</th>
+	<th scope="col">客戶輸入屬性</th>
+    <th scope="col">{$lang.subtotal}</th>
+    <th scope="col">{$lang.handler}</th>
+  </tr>
+  {foreach from=$goods_list item=goods name="goods"}
+  <tr>
+    <td><input type="radio" name="goods_radio" id="radio_{$goods.rec_id}" onclick="actRadio({$goods.rec_id});" value="{$goods.rec_id}"></td>
+    <td>
+    {if $goods.goods_id gt 0 && $goods.extension_code neq 'package_buy'}
+    <a href="#" onclick="getGoodsInfo({$goods.goods_id});">{$goods.goods_name}</a>
+    {elseif $goods.goods_id gt 0 && $goods.extension_code eq 'package_buy'}
+    {$goods.goods_name}
+    {/if}
+    </td>
+    <td>{$goods.goods_sn}<input name="rec_id[]" type="hidden" value="{$goods.rec_id}" /></td>
+    <td><input name="goods_price[]" type="text" style="text-align:right" value="{$goods.goods_price}" size="10" />
+        <input name="goods_id[]" type="hidden" style="text-align:right" value="{$goods.goods_id}" size="10" />
+        <input name="product_id[]" type="hidden" style="text-align:right" value="{$goods.product_id}" size="10" />
+        </td>
+    <td><input name="goods_number[]" type="text" style="text-align:right" value="{$goods.goods_number}" size="6" /></td>
+    <td><textarea name="goods_attr[]" cols="30" rows="{$goods.rows}" >{$goods.goods_attr}</textarea></td>
+	<td><div id="shuru{$goods.rec_id}">{$goods.goods_attr_shuru}</div></td>
+    <td align="right">{$goods.subtotal}</td>
+    <td>{if $goods.is_package neq 1}<a href="javascript:confirm_redirect(confirm_drop, 'order.php?act=process&func=drop_order_goods&rec_id={$goods.rec_id}&step_act={$step_act}&order_id={$order_id}')">{$lang.drop}</a>{/if}</td>
+  </tr>
+  {/foreach}
+  <tr>
+    <td colspan="4"><span class="require-field">{$lang.price_note}</span></td>
+    <td align="right"><strong>{$lang.label_total}</strong></td>
+    <td align="right">{$goods_amount}</td>
+    <td>{if $smarty.foreach.goods.total > 0}<input name="edit_goods" type="submit" value="{$lang.update_goods}" />{/if}
+    <input name="goods_count" type="hidden" value="{$smarty.foreach.goods.total}" /><input type="hidden" name="d_areaid" id="d_areaid" value="{$d_areaid}">
+    <input type="hidden" name="d_rate" id="d_rate" value="{$d_rate}"></td>
+  </tr>
+</table>
+</div>
+</form>
+
+<form name="goodsForm" action="order.php?act=step_post&step=add_goods&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return addToOrder()">
+<p>
+  {$lang.search_goods}
+  <input type="text" name="keyword" value="" />
+  <input type="hidden" name="d_areaid" id="d_areaid" value="{$d_areaid}">
+  <input type="hidden" name="d_rate" id="d_rate" value="{$d_rate}">
+  <input type="hidden" name="action" id="action" value="0">
+  <input type="hidden" name="is_append" id="is_append" value="0">
+  <input type="hidden" name="activity_remove" id="activity_remove" value="0">
+  <input type="hidden" name="activity_id_list" id="activity_id_list" value="">
+  <!-- 是否选中要编辑的 -->
+  <input type="hidden" name="isSelRadio" value="" id="isSelRadio"/>
+  <input type="button" name="search" value="{$lang.button_search}" onclick="searchGoods();" />
+  <select name="goodslist" id="goodslist" onchange="getGoodsInfo(this.value)"></select>
+  <input type="checkbox" name="is_package" value="1" id="is_package"/>(查礼包)
+  <input type="checkbox" name="is_activity" value="1" id="is_activity"/>(查活动)
+  <select name="goodslist2" id="goodslist2">
+      {foreach from=$activity_list item=activity key=key}
+          <option value="{$activity.act_id}" {if $key == 0}selected{/if}>{$activity.act_name}</option>
+      {/foreach}
+  </select>
+</p>
+<div class="list-div" id="list-div">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th width="100">{$lang.goods_name}</th>
+    <td id="goods_name">&nbsp;</td>
+  </tr>
+  <tr>
+    <th>{$lang.goods_sn}</th>
+    <td id="goods_sn">&nbsp;</td>
+  </tr>
+  <tr>
+    <th>{$lang.category}</th>
+    <td id="goods_cat">&nbsp;</td>
+  </tr>
+  <tr>
+    <th>{$lang.brand}</th>
+    <td id="goods_brand">&nbsp;</td>
+  </tr>
+  <tr>
+    <th>{$lang.goods_price}</th>
+    <td id="add_price">&nbsp;</td>
+  </tr>
+  <tr>
+    <th>{$lang.goods_attr}<input type="hidden" name="spec_count" value="0" id="spec_count" /></th>
+    <td id="goods_attr">&nbsp;</td>
+  </tr>
+  <tr>
+    <th>{$lang.goods_number}</th>
+    <td><input name="add_number" type="text" value="1" size="10"></td>
+  </tr>
+</table>
+</div>
+  <p align="center">
+   <input type="submit" name="add_goods" value="{$lang.add_to_order}">
+  </p>
+</form>
+<form action="order.php?act=step_post&step=goods&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return checkGoods()">
+  <p align="center">
+    <input name="{if $step_act eq 'add'}next{else}finish{/if}" type="submit" class="button" value="{if $step_act eq 'add'}{$lang.button_next}{else}{$lang.button_submit}{/if}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</form>
+
+{elseif $step eq "consignee"}
+<script type="text/javascript" src="/../js/transport.js"></script>
+<script type="text/javascript" src="/../js/region1.js"></script>
+<script type="text/javascript">
+region.isAdmin=true;
+</script>
+{if $order.cart_rate eq 7}
+{$map_html}
+{/if}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return checkConsignee()">
+<div class="list-div">
+{if $order.cart_rate eq 7}
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th width="150" align="left">{$lang.label_consignee}</th>
+    <td><input name="consignee" type="text" value="{$order.consignee}" />
+      {$lang.require_field}</td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_email}</th>
+    <td><input name="email" type="text" value="{$order.email}" size="40" />
+    {$lang.require_field}</td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_address}</th>
+    <td>{$order.address}<input name="address" type="hidden" value="{$order.address}" size="40" />
+    <input name="ReceiverStoreID" type="hidden" value="{$order.ReceiverStoreID}" />
+    {$lang.require_field}</td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_zipcode}</th>
+    <td><input name="zipcode" type="text" value="{$order.zipcode}" /></td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_tel}</th>
+    <td><input name="tel" type="text" value="{$order.tel}" />
+    {$lang.require_field}</td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_mobile}</th>
+    <td><input name="mobile" type="text" value="{$order.mobile}" /></td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_sign_building}</th>
+    <td><input name="sign_building" type="text" value="{$order.sign_building}" size="40" /></td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_best_time}</th>
+    <td><input name="best_time" type="text" value="{$order.best_time}" size="40" /></td>
+  </tr>
+</table>
+{else}
+<table cellpadding="3" cellspacing="1">
+  {if $address_list}
+  <tr>
+    <th align="left">{$lang.address_list}</th>
+    <td><select onchange="loadAddress(this.value)"><option value="0" selected>{$lang.select_please}</option>
+      {foreach from=$address_list item=address}<option value="{$address.address_id}" {if $smarty.get.address_id eq $address.address_id}selected{/if}>{$address.consignee|escape} {$address.email} {$address.address|escape} {$address.tel|escape}</option>{/foreach}
+    </select></td>
+  </tr>
+  {/if}
+  <tr>
+    <th width="150" align="left">{$lang.label_consignee}</th>
+    <td><input name="consignee" type="text" value="{$order.consignee}" />
+      {$lang.require_field}</td>
+  </tr>
+  {if $exist_real_goods}
+  <tr>
+    <th align="left">{$lang.label_area}</th>
+    <td><select name="country" id="selCountries" onChange="region.changed(this, 1, 'selProvinces')">
+        <option value="0" selected="true">{$lang.select_please}</option>
+        {foreach from=$country_list item=country}
+        <option value="{$country.region_id}" {if $order.country eq $country.region_id}selected{/if}>{$country.region_name}</option>
+        {/foreach}
+      </select> <select name="province" id="selProvinces" onChange="region.changed(this, 2, 'selCities')">
+        <option value="0">{$lang.select_please}</option>
+        {foreach from=$province_list item=province}
+        <option value="{$province.region_id}" {if $order.province eq $province.region_id}selected{/if}>{$province.region_name}</option>
+        {/foreach}
+      </select> <select name="city" id="selCities" onchange="region.changed(this, 3, 'selDistricts')">
+          <option value="0">{$lang.select_please}</option>
+          <!-- {foreach from=$city_list item=city} -->
+          <option value="{$city.region_id}" {if $order.city eq $city.region_id}selected{/if}>{$city.region_name}</option>
+          <!-- {/foreach} -->
+        </select>
+        <select name="district" id="selDistricts">
+          <option value="0">{$lang.select_please}</option>
+          <!-- {foreach from=$district_list item=district} -->
+          <option value="{$district.region_id}" {if $order.district eq $district.region_id}selected{/if}>{$district.region_name}</option>
+          <!-- {/foreach} -->
+        </select>
+        {$lang.require_field}</td>
+  </tr>
+  {/if}
+  <tr>
+    <th align="left">{$lang.label_email}</th>
+    <td><input name="email" type="text" value="{$order.email}" size="40" />
+    {$lang.require_field}</td>
+  </tr>
+  {if $exist_real_goods}
+  <tr>
+    <th align="left">{$lang.label_address}</th>
+    <td><input name="address" type="text" value="{$order.address}" size="40" />
+    {$lang.require_field}</td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_zipcode}</th>
+    <td><input name="zipcode" type="text" value="{$order.zipcode}" /></td>
+  </tr>
+  {/if}
+  <tr>
+    <th align="left">{$lang.label_tel}</th>
+    <td><input name="tel" type="text" value="{$order.tel}" />
+    {$lang.require_field}</td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_mobile}</th>
+    <td><input name="mobile" type="text" value="{$order.mobile}" /></td>
+  </tr>
+  {if $exist_real_goods}
+  <tr>
+    <th align="left">{$lang.label_sign_building}</th>
+    <td><input name="sign_building" type="text" value="{$order.sign_building}" size="40" /></td>
+  </tr>
+  <tr>
+    <th align="left">{$lang.label_best_time}</th>
+    <td><input name="best_time" type="text" value="{$order.best_time}" size="40" /></td>
+  </tr>
+  {/if}
+</table>
+{/if}
+</div>
+
+<div align="center">
+  <p>
+    {if $step_act eq "add"}{if $step_act eq "add"}<input type="button" value="{$lang.button_prev}" class="button" onclick="history.back()" />{/if}{/if}
+    <input name="{if $step_act eq 'add'}next{else}finish{/if}" type="submit" class="button" value="{if $step_act eq 'add'}{$lang.button_next}{else}{$lang.button_submit}{/if}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</div>
+</form>
+
+{elseif $step eq "shipping"}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return checkShipping()">
+<div class="list-div">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th width="5%">&nbsp;</th>
+    <th width="25%">{$lang.name}</th>
+    <th>{$lang.desc}</th>
+    <th width="15%">{$lang.shipping_fee}</th>
+    <th width="15%">{$lang.free_money}</th>
+  <th width="15%">{$lang.insure}</th>
+  </tr>
+  {foreach from=$shipping_list item=shipping}
+  <tr>
+    <td><input type="radio" name='shipping_radio' {if $order.shipping_id eq $shipping.shipping_id}checked{/if} 
+    {if $shipping.insure } onclick="selectShipping2({$shipping.shipping_id},{$shipping.support_cod},1,'{$shipping.shipping_code}')"{else} onclick="selectShipping2({$shipping.shipping_id},{$shipping.support_cod},0,'{$shipping.shipping_code}')"{/if}>
+    <input name="shipping" id="shipping_{$shipping.shipping_id}" style="display:none" type="radio" value="{$shipping.shipping_id}" {if $order.shipping_id eq $shipping.shipping_id}checked="true"{/if} supportCod="{$shipping.support_cod}" insure="{$shipping.insure}" onclick="selectShipping2(this)" /></td>
+    <td>{$shipping.shipping_name}</td>
+    <td>{$shipping.shipping_desc}</td>
+    <td><div align="right">{$shipping.format_shipping_fee}</div></td>
+    <td><div align="right">{$shipping.free_money}</div></td>
+    <td><div align="right">{$shipping.insure}</div></td>
+  </tr>
+   {if $shipping.shipping_id == 2}
+      {if $moren eq 1}<tr id="areaid_xs" > {else}<tr id="areaid_xs" style="display:none">{/if}
+        <td width="18%">取貨地點</td>
+        <td colspan="4" class="tl">
+        <!-- {foreach from=$arealist item=area} -->
+        <input type="radio"  value="{$area.areaid}" name="areaname" {if $order.areaid eq $area.areaid}checked{/if}>{$area.areaname}
+        <!-- {/foreach} --></td>
+        <td ></td>
+      </tr>
+    {/if}
+      {if $shipping.shipping_id == 5}
+        {if $moren eq 2}<tr id="sf" > {else}<tr id="sf" style="display:none">{/if}
+          <td width="18%">自取點</td>
+            <td colspan="4" class="tl">
+                  輸入站點碼查找：
+            <input type="text" class="u-input" name="se_sff" id="se_sff"><input type="button" class="button" onclick="chazhaof()" value="查找"/><br/>
+           
+            <input type="radio" value="0" name="sf" {if $order.shipping_sf eq 0}checked{/if}>本人所填寫之地址已是商業地址。註：如果收貨地址不是商業地址請從以下選擇適當站點。<br />
+             <div id="mes_sff">
+            <!-- {foreach from=$sf_list item=sf} -->
+            <input type="radio"  value="{$sf.id}" name="sf" {if $order.shipping_sf eq $sf.id}checked{/if}>點碼:{$sf.code} 服務站點:{$sf.sf_name}   {$sf.address}<font style="color:red;">({$sf.businesshours}) </font><br />
+            <!-- {/foreach} --></div></td>
+            <td ></td>
+          </tr>
+      {/if}
+      {if $shipping.shipping_id == 15}
+        {if $moren eq 3}<tr id="sf_letao" > {else}<tr id="sf_letao" style="display:none">{/if}
+          <td width="18%">自取點</td>
+            <td colspan="4" class="tl">
+          
+            <input type="radio" value="0" name="sf_letao" {if $order.shipping_sf eq 0}checked{/if}>本人所填寫之地址已是商業地址。註：如果收貨地址不是商業地址請從以下選擇適當站點。<br />
+            <!-- {foreach from=$sf_letao_list item=sf} -->
+            <input type="radio"  value="{$sf.id}" name="sf_letao" {if $order.sf_letao eq $sf.id}checked{/if}>點碼:{$sf.code} 服務站點:{$sf.sf_name}   {$sf.address}<font style="color:red;">({$sf.businesshours}) </font><br />
+            <!-- {/foreach} --></td>
+            <td ></td>
+          </tr>
+      {/if}
+      {if $shipping.shipping_id == 8}
+        <tr style="display:none">
+           <td>{$shipping.shipping_name}</td>
+            <td colspan="4" class="tl">
+            {$shipping.shipping_desc}
+            </td>
+            <td ></td>
+          </tr>
+      {/if}
+  {/foreach}
+</table>
+</div>
+
+<p align="right"><input name="insure" type="checkbox" value="1" {if $order.insure_fee > 0}checked{/if} />
+{$lang.want_insure}</p>
+
+  <p align="center">
+    {if $step_act eq "add"}<input type="button" value="{$lang.button_prev}" class="button" onclick="history.back()" />{/if}
+    
+    <input name="{if $step_act eq 'add'}next{else}finish{/if}" type="submit" class="button" value="{if $step_act eq 'add'}{$lang.button_next}{else}{$lang.button_submit}{/if}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+ 	
+  </p>
+</form>
+
+{elseif $step eq "payment"}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return checkPayment()">
+<div class="list-div">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th width="5%">&nbsp;</th>
+    <th width="20%">{$lang.name}</th>
+    <th>{$lang.desc}</th>
+    <th width="15%">{$lang.pay_fee}</th>
+  </tr>
+  {foreach from=$payment_list item=payment}
+  <tr>
+    <td><input type="radio" name="payment" value="{$payment.pay_id}" {if $order.pay_id eq $payment.pay_id}checked{/if} /></td>
+    <td>{$payment.pay_name}</td>
+    <td>{$payment.pay_desc}</td>
+    <td align="right">{$payment.pay_fee}</td>
+  </tr>
+  {/foreach}
+</table>
+</div>
+  <p align="center">
+    {if $step_act eq "add"}<input type="button" value="{$lang.button_prev}" class="button" onclick="history.back()" />{/if}
+    <input name="{if $step_act eq 'add'}next{else}finish{/if}" type="submit" class="button" value="{if $step_act eq 'add'}{$lang.button_next}{else}{$lang.button_submit}{/if}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</form>
+
+{elseif $step eq "other"}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post">
+<div class="list-div">
+{if $exist_real_goods and ($pack_list or $card_list)}
+<table cellpadding="3" cellspacing="1">
+  {if $pack_list}
+  <tr>
+    <th colspan="4" scope="col">{$lang.select_pack}</th>
+    </tr>
+  <tr>
+    <td width="5%" scope="col">&nbsp;</td>
+    <td width="35%" scope="col"><div align="center"><strong>{$lang.name}</strong></div></td>
+    <td width="22%" scope="col"><div align="center"><strong>{$lang.pack_fee}</strong></div></td>
+    <td width="22%" scope="col"><div align="center"><strong>{$lang.free_money}</strong></div></td>
+    </tr>
+  <tr>
+    <td><input type="radio" name="pack" value="0" {if $order.pack_id eq 0}checked{/if} /></td>
+    <td>{$lang.no_pack}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  {foreach from=$pack_list item=pack}
+  <tr>
+    <td><input type="radio" name="pack" value="{$pack.pack_id}" {if $order.pack_id eq $pack.pack_id}checked{/if} /></td>
+    <td>{$pack.pack_name}</td>
+    <td><div align="right">{$pack.format_pack_fee}</div></td>
+    <td><div align="right">{$pack.format_free_money}</div></td>
+    </tr>
+  {/foreach}
+  {/if}
+  {if $card_list}
+  <tr>
+    <th colspan="4" scope="col">{$lang.select_card}</th>
+    </tr>
+  <tr>
+    <td scope="col">&nbsp;</td>
+    <td scope="col"><div align="center"><strong>{$lang.name}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.card_fee}</strong></div></td>
+    <td scope="col"><div align="center"><strong>{$lang.free_money}</strong></div></td>
+    </tr>
+  <tr>
+    <td><input type="radio" name="card" value="0" {if $order.card_id eq 0}checked{/if} /></td>
+    <td>{$lang.no_card}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  {foreach from=$card_list item=card}
+  <tr>
+    <td><input type="radio" name="card" value="{$card.card_id}" {if $order.card_id eq $card.card_id}checked{/if} /></td>
+    <td>{$card.card_name}</td>
+    <td><div align="right">{$card.format_card_fee}</div></td>
+    <td><div align="right">{$card.format_free_money}</div></td>
+    </tr>
+  {/foreach}
+  {/if}
+</table>
+{/if}
+</div><br />
+<div class="list-div">
+<table cellpadding="3" cellspacing="1">
+  {if $exist_real_goods}
+  {if $card_list}
+  <tr>
+    <th>{$lang.label_card_message}</th>
+    <td><textarea name="card_message" cols="60" rows="3">{$order.card_message}</textarea></td>
+  </tr>
+  {/if}
+  <tr>
+    <th>{$lang.label_inv_type}</th>
+    <td><input name="inv_type" type="text" id="inv_type" value="{$order.inv_type}" size="40" /></td>
+  </tr>
+  <tr>
+    <th>{$lang.label_inv_payee}</th>
+    <td><input name="inv_payee" value="{$order.inv_payee}" size="40" text="text" /></td>
+  </tr>
+  <tr>
+    <th>{$lang.label_inv_content}</th>
+    <td><input name="inv_content" value="{$order.inv_content}" size="40" text="text" /></td>
+  </tr>
+  {/if}
+  <tr>
+    <th>{$lang.label_postscript}</th>
+    <td><textarea name="postscript" cols="60" rows="3">{$order.postscript}</textarea></td>
+  </tr>
+  <tr>
+    <th>{$lang.label_how_oos}</th>
+    <td><input name="how_oos" type="text" value="{$order.how_oos}" size="40" /></td>
+  </tr>
+  <tr>
+    <th>{$lang.label_to_buyer}</th>
+    <td><textarea name="to_buyer" cols="60" rows="3">{$order.to_buyer}</textarea></td>
+  </tr>
+</table>
+</div>
+  <p align="center">
+    {if $step_act eq "add"}<input type="button" value="{$lang.button_prev}" class="button" onclick="history.back()" />{/if}
+    <input name="{if $step_act eq 'add'}next{else}finish{/if}" type="submit" class="button" value="{if $step_act eq 'add'}{$lang.button_next}{else}{$lang.button_submit}{/if}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</form>
+
+{elseif $step eq "money"}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post">
+<div class="list-div">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th width="120">{$lang.label_goods_amount}</th>
+    <td width="150">{$order.formated_goods_amount}</td>
+  <th width="120">{$lang.label_discount}</th>
+    <td><input name="discount" type="text" id="discount" value="{$order.discount}" size="15" /></td>
+  </tr>
+  <tr>
+    <th>{$lang.label_tax}</th>
+    <td><input name="tax" type="text" id="tax" value="{$order.tax}" size="15" /></td>
+    <th>{$lang.label_order_amount}</th>
+    <td>{$order.formated_total_fee}</td>
+  </tr>
+  <tr>
+    <th>{$lang.label_shipping_fee}</th>
+    <td>{if $exist_real_goods}<input name="shipping_fee" type="text" value="{$order.shipping_fee}" size="15">{else}0{/if}</td>
+  <th width="120">{$lang.label_money_paid}</th>
+    <td>{$order.formated_money_paid} </td>
+  </tr>
+  <tr>
+    <th>{$lang.label_insure_fee}</th>
+    <td>{if $exist_real_goods}<input name="insure_fee" type="text" value="{$order.insure_fee}" size="15">{else}0{/if}</td>
+  <th>{$lang.label_surplus}</th>
+    <td>{if $order.user_id >0}
+        <input name="surplus" type="text" value="{$order.surplus}" size="15">
+  {/if} {$lang.available_surplus}{$available_user_money|default:0}</td>
+  </tr>
+  <tr>
+    <th>{$lang.label_pay_fee}</th>
+    <td><input name="pay_fee" type="text" value="{$order.pay_fee}" size="15"></td>
+  <th>{$lang.label_integral}</th>
+    <td>{if $order.user_id > 0}
+        <input name="integral" type="text" value="{$order.integral}" size="15">
+  {/if} {$lang.available_integral}{$available_pay_points|default:0}</td>
+  </tr>
+  <tr>
+    <th>{$lang.label_pack_fee}</th>
+    <td>{if $exist_real_goods}
+      <input name="pack_fee" type="text" value="{$order.pack_fee}" size="15">
+      {else}0{/if}</td>
+    <th>{$lang.label_bonus}</th>
+    <td>
+      <select name="bonus_id">
+        <option value="0" {if $order.bonus_id eq 0}selected{/if}>{$lang.select_please}</option>
+
+          {foreach from=$available_bonus item=bonus}
+
+        <option value="{$bonus.bonus_id}" {if $order.bonus_id eq $bonus.bonus_id}selected{/if} money="{$bonus.type_money}">{$bonus.type_name} - {$bonus.type_money}</option>
+
+          {/foreach}
+
+      </select>    </td>
+  </tr>
+  <tr>
+    <th>{$lang.label_card_fee}</th>
+    <td>{if $exist_real_goods}
+      <input name="card_fee" type="text" value="{$order.card_fee}" size="15">
+      {else}0{/if}</td>
+    <th>{if $order.order_amount >= 0} {$lang.label_money_dues} {else} {$lang.label_money_refund} {/if}</th>
+    <td>{$order.formated_order_amount}</td>
+  </tr>
+</table>
+</div>
+  <p align="center">
+    {if $step_act eq "add"}<input type="button" value="{$lang.button_prev}" class="button" onclick="history.back()" />{/if}
+    <input name="finish" type="submit" class="button" value="{$lang.button_finish}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</form>
+
+{elseif $step eq "invoice"}
+<form name="theForm" action="order.php?act=step_post&step={$step}&order_id={$order_id}&step_act={$step_act}" method="post" onsubmit="return checkShipping()">
+<div class="list-div">
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th width="5%">&nbsp;</th>
+    <th width="25%">{$lang.name}</th>
+    <th>{$lang.desc}</th>
+    </tr>
+  {foreach from=$shipping_list item=shipping}
+  <tr>
+    <td><input type="radio" name='shipping_radio' {if $order.shipping_id eq $shipping.shipping_id}checked{/if} 
+    {if $shipping.insure } onclick="selectShipping2({$shipping.shipping_id},{$shipping.support_cod},1,'{$shipping.shipping_code}')"{else} onclick="selectShipping2({$shipping.shipping_id},{$shipping.support_cod},0,'{$shipping.shipping_code}')"{/if}>
+    <input name="shipping" id="shipping_{$shipping.shipping_id}" style="display:none" type="radio" value="{$shipping.shipping_id}" {if $order.shipping_id eq $shipping.shipping_id}checked="true"{/if} supportCod="{$shipping.support_cod}" insure="{$shipping.insure}" onclick="selectShipping2(this)" /></td>
+    <td>{$shipping.shipping_name}</td>
+    <td>{$shipping.shipping_desc}</td>
+    </tr>
+    {if $shipping.shipping_id == 2}
+      <tr id="areaid_xs" style="display:none">
+        <td width="18%">取貨地點</td>
+        <td colspan="4" class="tl">
+        <!-- {foreach from=$arealist item=area} -->
+        <input type="radio"  value="{$area.areaid}" name="areaname" {if $order.areaid eq $area.areaid}checked{/if}>{$area.areaname}
+        <!-- {/foreach} --></td>
+        <td ></td>
+      </tr>
+       {/if}
+      {if $shipping.shipping_id == 5}
+        <tr id="sf" style="display:none">
+          <td width="18%">自取點</td>
+            <td colspan="4" class="tl">
+            <input type="radio" value="0" name="sf" {if $order.shipping_sf eq 0}checked{/if}>本人所填寫之地址已是商業地址。註：如果收貨地址不是商業地址請從以下選擇適當站點。<br />
+            <!-- {foreach from=$sf_list item=sf} -->
+            <input type="radio"  value="{$sf.id}" name="sf" {if $order.shipping_sf eq $sf.id}checked{/if}>點碼:{$sf.code} 服務站點:{$sf.sf_name}   {$sf.address}<font style="color:red;">({$sf.businesshours}) </font><br />
+            <!-- {/foreach} --></td>
+            <td ></td>
+          </tr>
+      {/if}
+      {if $shipping.shipping_id == 8}
+        <tr style="display:none">
+           <td>{$shipping.shipping_name}</td>
+            <td colspan="4" class="tl">
+            {$shipping.shipping_desc}
+            </td>
+            <td ></td>
+          </tr>
+      {/if}
+  {/foreach}
+  <tr>
+    <td colspan="3"><strong>{$lang.shipping_note}</strong></td>
+    </tr>
+  <tr>
+    <td colspan="3"><a href="javascript:showNotice('noticeinvoiceno');" title="{$lang.form_notice}"><img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a><strong>{$lang.label_invoice_no}</strong><input name="invoice_no" type="text" value="{$order.invoice_no}" size="30"/><br/><span class="notice-span" id="noticeinvoiceno" style="display:block;">{$lang.invoice_no_mall}</span></td>
+  </tr>
+</table>
+</div>
+
+  <p align="center">
+    {if $step_act eq "add"}<input type="button" value="{$lang.button_prev}" class="button" onclick="history.back()" />{/if}
+    <input name="{if $step_act eq 'add'}next{else}finish{/if}" type="submit" class="button" value="{if $step_act eq 'add'}{$lang.button_next}{else}{$lang.button_submit}{/if}" />
+    <input type="button" value="{$lang.button_cancel}" class="button" onclick="location.href='order.php?act=process&func=cancel_order&order_id={$order_id}&step_act={$step_act}'" />
+  </p>
+</form>
+{/if}
+
+<script language="JavaScript">
+function chazhao()
+{
+	alert();
+	return false;
+}
+function chazhaof()
+{
+	var sff = document.getElementById('se_sff').value;
+	
+	 Ajax.call('order.php?act=search_sff&se_sff=' + sff, '', chazhaofResponse, 'GET', 'JSON');
+	return false;
+}
+function chazhaofResponse(result)
+{
+  if (result.message.length > 0)
+  {
+    document.getElementById('mes_sff').innerHTML = result.message;
+  }
+}
+</script>
+<script language="JavaScript">
+  var step = '{$step}';
+  var orderId = {$order_id};
+  var act = '{$smarty.get.act}';
+{literal}
+
+
+  function checkUser()
+  {
+    var eles = document.forms['theForm'].elements;
+
+    /* 如果搜索会员，检查是否找到 */
+    if (document.getElementById('user_useridname').checked && eles['user'].options.length == 0)
+    {
+      alert(pls_search_user);
+      return false;
+    }
+    return true;
+  }
+
+  function checkGoods()
+  {
+    var eles = document.forms['theForm'].elements;
+
+    if (eles['goods_count'].value <= 0)
+    {
+      alert(pls_search_goods);
+      return false;
+    }
+    return true;
+  }
+
+  function checkConsignee()
+  {
+    var eles = document.forms['theForm'].elements;
+
+    if (eles['country'].value <= 0)
+    {
+      alert(pls_select_area);
+      return false;
+    }
+    if (eles['province'].options.length > 1 && eles['province'].value <= 0)
+    {
+      alert(pls_select_area);
+      return false;
+    }
+    if (eles['city'].options.length > 1 && eles['city'].value <= 0)
+    {
+      alert(pls_select_area);
+      return false;
+    }
+    if (eles['district'].options.length > 1 && eles['district'].value <= 0)
+    {
+      alert(pls_select_area);
+      return false;
+    }
+    return true;
+  }
+
+  function checkShipping()
+  {
+    if (!radioChecked('shipping'))
+    {
+      alert(pls_select_shipping);
+      return false;
+    }
+    return true;
+  }
+
+  function checkPayment()
+  {
+    if (!radioChecked('payment'))
+    {
+      alert(pls_select_payment);
+      return false;
+    }
+    return true;
+  }
+
+  /**
+   * 返回某 radio 是否被选中一个
+   * @param string radioName
+   */
+  function radioChecked(radioName)
+  {
+    var eles = document.forms['theForm'].elements;
+
+    for (var i = 0; i < eles.length; i++)
+    {
+      if (eles[i].name == radioName && eles[i].checked)
+      {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * 按用户编号或用户名搜索用户
+   */
+  function searchUser()
+  {
+    var eles = document.forms['theForm'].elements;
+
+    /* 填充列表 */
+    var idName = Utils.trim(eles['keyword'].value);
+    if (idName != '')
+    {
+      Ajax.call('order.php?act=search_users&id_name=' + idName, '', searchUserResponse, 'GET', 'JSON');
+    }
+  }
+
+  function searchUserResponse(result)
+  {
+    if (result.message.length > 0)
+    {
+      alert(result.message);
+    }
+
+    if (result.error == 0)
+    {
+      var eles = document.forms['theForm'].elements;
+
+      /* 清除列表 */
+      var selLen = eles['user'].options.length;
+      for (var i = selLen - 1; i >= 0; i--)
+      {
+        eles['user'].options[i] = null;
+      }
+      var arr = result.userlist;
+      var userCnt = arr.length;
+
+      for (var i = 0; i < userCnt; i++)
+      {
+        var opt = document.createElement('OPTION');
+        opt.value = arr[i].user_id;
+        opt.text = arr[i].user_name;
+        eles['user'].options.add(opt);
+      }
+    }
+  }
+
+  /**
+   * 按商品编号或商品名称或商品货号搜索商品
+   */
+  function searchGoods()
+  {  
+    var eles = document.forms['goodsForm'].elements;
+    var d_areaid = document.getElementById('d_areaid').value;
+    var d_rate = document.getElementById('d_rate').value;
+  	var package = document.getElementById('is_package');
+    var activity = document.getElementById('is_activity');
+    var act_id = document.getElementById('goodslist2').value;
+  	var is_package = 0;
+    var is_activity = 0;
+    
+  	if(package.checked){
+  		is_package = 1;
+  	}
+    if(activity.checked){
+      is_activity = 1;
+    }
+      /* 填充列表 */
+      var keyword = Utils.trim(eles['keyword'].value);
+      /*匹配是否已经搜索过这个商品，-1代表匹配不到*/
+      var string = document.getElementById('activity_id_list').value;
+      var t =  string.indexOf(keyword);
+
+      if (keyword != '')
+      { 
+        if(is_activity == 0){
+          Ajax.call('order.php?act=search_goods&keyword=' + keyword + '&d_areaid=' + d_areaid + '&d_rate=' + d_rate + '&is_package=' + is_package + '&is_activity=' + is_activity + '&act_id=' + act_id , '', searchGoodsResponse, 'GET', 'JSON');
+         }
+        else{
+          if(t == -1){
+            Ajax.call('order.php?act=search_goods&keyword=' + keyword + '&d_areaid=' + d_areaid + '&d_rate=' + d_rate + '&is_package=' + is_package + '&is_activity=' + is_activity + '&act_id=' + act_id , '', searchGoodsResponse, 'GET', 'JSON');
+          }
+        }
+      }
+  }
+
+  function searchGoodsResponse(result)
+  {
+    if (result.message.length > 0)
+    {
+      alert(result.message);
+    }
+    if (result.error == 0)
+    {   
+        var eles = document.forms['goodsForm'].elements;
+        var activity = document.getElementById('is_activity');
+
+        /* 清除列表 */
+        if(!activity.checked){
+          var selLen = eles['goodslist'].options.length;
+          for (var i = selLen - 1; i >= 0; i--)
+          {
+            eles['goodslist'].options[i] = null;
+          }
+        }
+        var arr = result.goodslist;
+        var goodsCnt = arr.length;
+        if (goodsCnt > 0)
+        {  
+          for (var i = 0; i < goodsCnt; i++)
+          {
+            var opt = document.createElement('OPTION');
+            opt.value = arr[i].goods_id;
+            opt.text = arr[i].name;
+            eles['goodslist'].options.add(opt);
+          }
+          getGoodsInfo(arr[0].goods_id);
+         
+        }
+        else
+        {
+          getGoodsInfo(0);
+        }
+    }
+
+  }
+
+  /**
+   * 取得某商品信息
+   * @param int goodsId 商品id
+   */
+  function getGoodsInfo(goodsId)
+  {
+    var package = document.getElementById('is_package');
+    var activity = document.getElementById('is_activity');
+     /*定义一个变量，用于记录上1步动作(0，single，package,activity)*/
+    var action = document.getElementById('action').value;
+     /*定义一个变量，判断activity是不是追加,1代表是*/
+    var is_append = document.getElementById('is_append').value;
+    /*定义一个变量，判断是不是activity的remove*/
+    var activity_remove = document.getElementById('activity_remove').value;
+    var is_package = 0;
+    var is_activity = 0;
+    if(package.checked){
+      is_package = 1;
+      document.getElementById('action').value = 'package';    
+    }
+    if(activity.checked){
+      is_activity = 1;
+      document.getElementById('action').value = 'activity';
+    }
+    if(is_package == 0 && is_activity == 0){
+      document.getElementById('action').value = 'single';
+    }
+    //回调有结果
+    if (goodsId > 0)
+    {   	    	  
+        if(action == 'single'){
+          document.getElementById('goods_name').innerHTML = '';
+          document.getElementById('goods_sn').innerHTML = '';
+          document.getElementById('goods_cat').innerHTML = '';
+          document.getElementById('goods_brand').innerHTML = '';
+          document.getElementById('add_price').innerHTML = '';
+          document.getElementById('goods_attr').innerHTML = '';
+        }
+        if(action == 'package'){
+          /*package条数，用于清空table*/
+           if(document.getElementById('package_remove') != undefined){ 
+                var remove = document.getElementById('package_remove').value;
+                clean_goods(remove);
+           }
+        }
+        if(action == 'activity'){
+            if(is_package ==1){
+              document.getElementById('activity_id_list').value ='';
+            }
+            if(is_activity==1){
+            }
+            if(is_package == 0 && is_activity==0){
+              document.getElementById('activity_id_list').value ='';
+              if(activity_remove >1){
+                var remove = Number(activity_remove) - 1;
+                clean_goods(remove);
+              }
+            }
+        }
+    	  var func = 'get_goods_info';
+    	  
+    	  if (is_package > 0){
+    		  func = 'get_package_info';
+    	  }
+        if(is_activity > 0){
+          func = 'get_activity_info';
+        }
+          Ajax.call('order.php?act=json&func='+func, 'goods_id=' + goodsId, getGoodsInfoResponse, 'get', 'json');
+    }
+    //回调没结果
+    else
+    {   
+        if(action == 'single'){
+          document.getElementById('goods_name').innerHTML = '';
+          document.getElementById('goods_sn').innerHTML = '';
+          document.getElementById('goods_cat').innerHTML = '';
+          document.getElementById('goods_brand').innerHTML = '';
+          document.getElementById('add_price').innerHTML = '';
+          document.getElementById('goods_attr').innerHTML = ''; 
+          document.getElementById('is_append').value = 0;       
+        }
+        if(action == 'package'){        
+            if(document.getElementById('package_remove') != undefined){ 
+               document.getElementById('is_append').value = 0;
+               var remove = document.getElementById('package_remove').value;          
+               clean_goods(remove);
+            }
+        }
+        if(action == 'activity'){           
+            if(is_activity ==1){
+            }
+            else{
+                document.getElementById('activity_id_list').value ='';
+                document.getElementById('activity_remove').value = 0;   
+                document.getElementById('is_append').value = 0;
+                if(activity_remove >1){
+                      var remove = Number(activity_remove) - 1;
+                      clean_goods(remove);
+                }
+                else{
+                  document.getElementById('goods_name').innerHTML = '';
+                  document.getElementById('goods_sn').innerHTML = '';
+                  document.getElementById('goods_cat').innerHTML = '';
+                  document.getElementById('goods_brand').innerHTML = '';
+                  document.getElementById('add_price').innerHTML = '';
+                  document.getElementById('goods_attr').innerHTML = '';    
+               }
+            } 
+        } 
+    }
+  }
+
+  function getGoodsInfoResponse(result)
+  {
+    var eles = document.forms['goodsForm'].elements;     
+    var is_append = document.getElementById('is_append').value;
+    var activity_remove = document.getElementById('activity_remove').value;
+
+  	if(result.if_package > 0){
+      document.getElementById('is_append').value = 0;
+      document.getElementById('activity_remove').value = 0;
+  		document.getElementById('list-div').innerHTML = result.table_info;
+  	}
+    if(result.if_activity > 0){
+      document.getElementById('is_append').value = 1;
+      document.getElementById('activity_remove').value = Number(activity_remove) + 1;
+      if(is_append == 0){
+        document.getElementById('list-div').innerHTML = result.table_info;
+        document.getElementById('activity_id_list').value=result.goods_id;
+      }
+      else{
+        /*把活动的id赋值给隐藏activity_id_list,第一次的值不做操作，以后的值才操作*/
+        var activity_id_list = document.getElementById('activity_id_list').value;
+        var goods_id = result.goods_id;
+        activity_id_list += ','+result.goods_id;
+        var newelement = document.getElementById('list-div').innerHTML;
+        newelement += result.table_info;
+        document.getElementById('list-div').innerHTML = newelement;
+        document.getElementById('activity_id_list').value=activity_id_list;
+      }
+    }
+  	else
+  	{
+      document.getElementById('is_append').value = 0;
+      document.getElementById('activity_remove').value = 0;
+      // 显示商品名称、货号、分类、品牌
+  		document.getElementById('goods_name').innerHTML = result.goods_name;
+  		document.getElementById('goods_sn').innerHTML = result.goods_sn;
+  		document.getElementById('goods_cat').innerHTML = result.cat_name;
+  		document.getElementById('goods_brand').innerHTML = result.brand_name;
+  		// 显示价格：包括市场价、本店价（促销价）、会员价
+  		var priceHtml = '<input type="radio" name="add_price" value="' + result.market_price + '" />市场价 [' + result.market_price + ']<br />' +
+  		  '<input type="radio" name="add_price" value="' + result.goods_price + '" checked />本店价 [' + result.goods_price + ']<br />';
+  		for (var i = 0; i < result.user_price.length; i++)
+  		{
+  		  priceHtml += '<input type="radio" name="add_price" value="' + result.user_price[i].user_price + '" />' + result.user_price[i].rank_name + ' [' + result.user_price[i].user_price + ']<br />';
+  		}
+  		priceHtml += '<input type="radio" name="add_price" value="user_input" />' + input_price + '<input type="text" name="input_price" value="" /><br />';
+  		
+  		document.getElementById('add_price').innerHTML = priceHtml;
+  	
+  		// 显示属性
+  		var specCnt = 0; // 规格的数量
+  		var attrHtml = '';
+  		var attrType = '';
+  		var attrTypeArray = '';
+  		var attrCnt = result.attr_list.length;
+  		var goods_type = result.goods_type;
+  		for (i = 0; i < attrCnt; i++)
+  		{
+  		  var valueCnt = result.attr_list[i].length;
+  	
+  		  // 规格
+  		  if (valueCnt > 0)
+  		  {
+  			attrHtml += result.attr_list[i][0].attr_name + ': ';
+  			for (var j = 0; j < valueCnt; j++)
+  			{
+  			  switch (result.attr_list[i][j].attr_type)
+  			  {
+  				case '0' :
+  				case '1' :
+  				  attrType = 'radio';
+  				  attrTypeArray = '';
+  				break;
+  	
+  				case '2' :
+  				  attrType = 'checkbox';
+  				  attrTypeArray = '[]';
+  				break;
+  			  }
+  			  attrHtml += '<input onclick="'+ 'ttt()" type="' + attrType + '" name="spec_' + specCnt + attrTypeArray + '" value="' + result.attr_list[i][j].goods_attr_id + '"';
+    			  if (j == 0)
+    			  {
+    				attrHtml += ' checked';
+    			  }
+    			  attrHtml += ' />' + result.attr_list[i][j].attr_value;
+    			  if (result.attr_list[i][j].attr_price > 0)
+    			  {
+    				attrHtml += ' [+' + result.attr_list[i][j].attr_price + ']';
+    			  }
+    			  else if (result.attr_list[i][j].attr_price < 0)
+    			  {
+    				attrHtml += ' [-' + Math.abs(result.attr_list[i][j].attr_price) + ']';
+    			  }
+    			}
+    			attrHtml += '<br />';
+    			specCnt++;
+    		  }
+    		  // 属性
+    		  else
+    		  {
+    			attrHtml += result.attr_list[i][0].attr_name + ': ' + result.attr_list[i][0].attr_value + '<br />';
+    		  }
+  		}
+  		eles['spec_count'].value = specCnt;
+  		attrHtml +="<span id='kc_all'>各個庫存："+result.kc_string+"</span>";
+  		document.getElementById('goods_attr').innerHTML = attrHtml;
+  		var obj = document.getElementById('goodslist');
+  		var options = obj.options;
+  		var len=options.length;
+  		if(len == 1&&attrCnt<=0&&goods_type<=0)
+  			{
+  				document.forms['goodsForm'].submit();
+  			}
+  	}
+  }
+
+  function ttt()
+  {
+	  var spec_count =  document.getElementById('spec_count').value;
+	  var tj = '' ;
+	  for(j=0;j<spec_count;j++)
+	  {
+		  var isAutoSend = document.getElementsByName('spec_'+j);
+		  for (var i = 0; i < isAutoSend.length; i++) {
+		  if (isAutoSend[i].checked == true) {
+		  
+		  tj = tj+isAutoSend[i].value+'|';
+		  }
+		  }
+	  }
+	    Ajax.call('order.php?act=ct_goods&tj=' + tj  , '', tttGoodsResponse, 'GET', 'JSON');
+          
+  }
+  function tttGoodsResponse(result)
+  {
+	document.getElementById('kc_all').innerHTML = result.content;
+  }
+  /*
+  **清空商品列表
+  */
+  function clean_goods(remove)
+  {    
+      var div = document.getElementById('list-div');
+      var tab = div.getElementsByTagName("table");
+
+      for(i=0 ; i < remove ;i++){
+        div.removeChild(tab[1]);
+      }
+     
+      document.getElementById('goods_name').innerHTML = '';
+      document.getElementById('goods_sn').innerHTML = '';
+      document.getElementById('goods_cat').innerHTML = '';
+      document.getElementById('goods_brand').innerHTML = '';
+      document.getElementById('add_price').innerHTML = '';
+      document.getElementById('goods_attr').innerHTML = '';
+  }
+
+  /**
+   * 把商品加入订单
+   */
+  function addToOrder()
+  {
+    var eles = document.forms['goodsForm'].elements;
+
+    // 检查是否选择了商品
+    if (eles['goodslist'].options.length <= 0)
+    {
+      alert(pls_search_goods);
+      return false;
+    }
+    return true;
+  }
+
+  /**
+   * 载入收货地址
+   * @param int addressId 收货地址id
+   */
+  function loadAddress(addressId)
+  {
+{/literal}
+    location.href += 'order.php?act={$smarty.get.act}&order_id={$smarty.get.order_id}&step={$smarty.get.step}&address_id=' + addressId;
+{literal}
+  }
+
+  /*
+  **改变配送方式2
+  */
+  var selectedShipping = null;
+
+  function selectShipping2(obj,supportCod,insure,code){
+    var id = 'shipping_'+ obj;
+    document.getElementById(id).checked = "true";
+    if (selectedShipping == obj)
+    {
+      return;
+    }
+    else
+    {
+      selectedShipping = obj;
+    }
+    if(code=='cac')
+    {
+      document.getElementById('areaid_xs').style.display = '';
+    }
+    else
+    { 
+      document.getElementById('areaid_xs').style.display = 'none';
+    }
+    if(code=='sto_express')
+    { 
+      document.getElementById('sf').style.display = '';
+    }
+    else
+    {
+      document.getElementById('sf').style.display = 'none';
+    }
+
+   
+  } 
+
+</script>
+{/literal}
+
+{include file="pagefooter.htm"}

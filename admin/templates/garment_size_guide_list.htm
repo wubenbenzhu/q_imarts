@@ -1,0 +1,44 @@
+{if $full_page}
+{include file="pageheader.htm"}
+{/if}
+
+{if $garment_sql_upgrade_hint}
+<div style="color:#c00;padding:10px;margin-bottom:10px;background:#fff5f5;border:1px solid #fcc;">
+  {$garment_sql_upgrade_hint}
+</div>
+{/if}
+
+<div style="margin:8px 0;">
+  <a href="garment_size_guide.php?act=list_goods" class="action-link">{$lang.garment_size_guide_goods_list} &raquo;</a>
+  &nbsp;|&nbsp;
+  <a href="nested_size_goods_type.php?act=list" class="action-link">{$lang.nested_size_goods_type_list} &raquo;</a>
+</div>
+
+<div class="main-div">
+  <table cellspacing="1" cellpadding="3" width="100%">
+    <tr>
+      <th>{$lang.garment_size_guide_col_type_id}</th>
+      <th>{$lang.garment_size_guide_col_type_name}</th>
+      <th>{$lang.garment_size_guide_col_code}</th>
+      <th>{$lang.garment_size_guide_col_title}</th>
+      <th>{$lang.handler}</th>
+    </tr>
+    {foreach from=$guide_rows item=row}
+    <tr align="center">
+      <td>{$row.cat_id}</td>
+      <td>{$row.cat_name|escape}</td>
+      <td>{if $row.guide_id}{$row.type_code|escape}{else}-{/if}</td>
+      <td align="left">{if $row.guide_id}{$row.title|escape}{else}<span style="color:#999">{$lang.garment_size_guide_not_set}</span>{/if}</td>
+      <td>
+        <a href="garment_size_guide.php?act=edit&goods_type_id={$row.cat_id}">{$lang.edit}</a>
+      </td>
+    </tr>
+    {foreachelse}
+    <tr><td colspan="5">{$lang.no_records}</td></tr>
+    {/foreach}
+  </table>
+</div>
+
+{if $full_page}
+{include file="pagefooter.htm"}
+{/if}

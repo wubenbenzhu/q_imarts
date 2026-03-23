@@ -1,0 +1,24 @@
+<!-- attrs_inner.lbi -->
+<!-- 添加 specs-container 容器 -->
+<div class="specs-container">
+
+<!--{foreach from=$specification item=spec key=spec_key}-->
+  <div class="attr-group" data-group="{$spec_key}">
+
+    <!--{foreach from=$spec.values item=value}-->
+	  <span class="attr-label {if $value.css&&$value.css eq 1}active{/if} {if isset($value.xianshi)&&$value.xianshi ==  0}disabled{/if}" 
+            data-value-id="{$value.id}" 
+            data-spec-key="{$spec_key}" 
+            {if isset($value.xianshi)&&$value.xianshi ==  0}data-disabled="true"{/if}
+            title="{if isset($value.xianshi)&&$value.xianshi ==  0}{$lang.cggzs}{/if}">
+        {$value.label|escape}
+        {if isset($value.xianshi)&&$value.xianshi ==  0}
+          <span class="soldout-tag">{$lang.q}</span>
+        {/if}
+      </span>
+    <!--{/foreach}-->
+	
+  </div>
+<!--{/foreach}-->
+
+</div>

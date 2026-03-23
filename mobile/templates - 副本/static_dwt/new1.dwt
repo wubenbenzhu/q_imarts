@@ -1,0 +1,216 @@
+<div class="new-product-list">
+            <div class="index-title index-title_left">
+              <i class="iconfont icon-new"></i> 新品介紹
+			 
+            </div>
+            <div class="activity-page">
+					<div class="box" style="padding: 0px 0rem;">
+						
+						<div class="box-w50 left" style="">
+                           
+
+
+							<!--{foreach from=$new_goods2 item=goods1 name=name1}-->
+							
+                          
+	<div class="product-box ">
+		<div class="content">
+			{if $goods1.z >3}    
+           <div class="monopoly_fudong"><img src=".././templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   <!--{foreach from=$goods1.pictures1 item=pictures1 }-->
+				   <div style="width:50%">
+						<a href="{$goods1.url}" class="monopoly_contentbox_in" style="background-image: url(.././{$pictures1.img_url});"></a>
+					</div>
+			   <!--{/foreach}-->
+           </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  <!--{foreach from=$goods1.pictures2 item=pictures2 }-->
+				   <div style="width:50%">
+						<a href="{$goods1.url}" class="monopoly_contentbox_in" style="background-image: url(.././{$pictures2.img_url});"></a>
+					</div>
+			   <!--{/foreach}-->
+           </div>
+           	{else}
+			<div class="monopoly_contentbox">
+               <div style="width:100%">
+                    <a href="{$goods1.url}" class="monopoly_contentbox_in" style="background-image: url(.././{$goods1.thumb});"></a>
+                </div>
+           
+                
+           </div>
+		  	{/if}
+           
+         </div>
+								<div class="info">
+									<a href="{$goods1.url}" class="title">{$goods1.short_style_name}</a>
+									<!-- {if $goods1.promotion_type} -->
+									<div class="act">
+									 										<p>{$goods1.promotion_type.act_name}</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods1.id})"></i></div>
+										<span class="original-price">
+				                            {$goods1.shop_price}
+				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods1.promotion_type.act_price} 起</b>
+									</div>
+									<!--{/if}-->
+									<!-- {if $goods1.shop_price_mes} -->
+									<div class="act">
+									 										<p>{$goods1.shop_price_mes}</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods1.id})"></i></div>
+										<span class="original-price">
+				                            {$goods1.shop_price_mes}
+				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods1.shop_price_mes_price} 起</b>
+									</div>
+									<!--{/if}-->				
+<!-- {if $goods1.promotion_type ||$goods1.shop_price_mes} -->
+                     <!-- {else}-->
+					 <div class="act">
+									 										
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods1.id})"></i></div>
+										<span class="original-price">
+				                            {$goods1.market_price}
+				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;"><!-- {if $goods1.promote_price neq ""} -->
+                          {$goods1.promote_price}
+                          <!-- {else}-->
+                          {$goods1.shop_price}
+                          <!--{/if}--></b>
+									</div>
+					  <!--{/if}-->
+								</div>
+							</div>
+                            <!--{/foreach}-->	
+                          
+						  
+                            							
+                             
+                            						</div>
+                         <!--新增banner图轮播开始-->
+                            <div class="product-box">
+							
+							
+<div class="wrapper1">
+  <div class="swiper-container1">
+
+    <div class="swiper-wrapper1">
+	<!--{foreach from=$new_goods item=goods name=name}-->
+	<!-- {if $smarty.foreach.name.index> 3}-->
+      <div class="swiper-slide1"><a href="{$goods.url}"/><img src="./.././{$goods.thumb}"></a></div>
+       <!--{/if}-->
+	  <!--{/foreach}-->
+    </div>
+  
+    <div class="box_productbanner_button" style="display:none"><button style="">查看更多>></button></div>
+    <div class="swiper-pagination1"></div>
+  </div>
+</div>
+							 </div>
+							   <!--新增banner图轮播结束-->
+                        						<div class="box-w50 right" style="
+">
+														
+                            							<!--{foreach from=$new_goods1 item=goods2 name=name2}-->
+														<div class="product-box ">
+		<div class="content">
+			{if $goods2.z >3}    
+           <div class="monopoly_fudong"><img src=".././templates/img/hotimg.png" alt="" width="97px" height="96px"></div>
+    
+           <div class="monopoly_contentbox">
+			   <!--{foreach from=$goods2.pictures1 item=pictures1 }-->
+				   <div style="width:50%">
+						<a href="{$goods2.url}" class="monopoly_contentbox_in" style="background-image: url(.././{$pictures1.img_url});"></a>
+					</div>
+			   <!--{/foreach}-->
+           </div>
+           
+           
+           
+           <div class="monopoly_contentbox">
+				  <!--{foreach from=$goods2.pictures2 item=pictures2 }-->
+				   <div style="width:50%">
+						<a href="{$goods2.url}" class="monopoly_contentbox_in" style="background-image: url(.././{$pictures2.img_url});"></a>
+					</div>
+			   <!--{/foreach}-->
+           </div>
+           	{else}
+			<div class="monopoly_contentbox">
+               <div style="width:100%">
+                    <a href="{$goods2.url}" class="monopoly_contentbox_in" style="background-image: url(.././{$goods2.thumb});"></a>
+                </div>
+           
+                
+           </div>
+		  	{/if}
+           
+         </div>
+								<div class="info">
+									<a href="{$goods1.url}" class="title">{$goods2.short_style_name}</a>
+									<!-- {if $goods2.promotion_type} -->
+									<div class="act">
+									 										<p>{$goods2.promotion_type.act_name}</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods2.id})"></i></div>
+										<span class="original-price">
+				                            {$goods2.shop_price}
+				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods2.promotion_type.act_price} 起</b>
+									</div>
+									<!--{/if}-->
+									<!-- {if $goods2.shop_price_mes} -->
+									<div class="act">
+									 										<p>{$goods2.shop_price_mes}</p>
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods2.id})"></i></div>
+										<span class="original-price">
+				                            {$goods2.shop_price_mes}
+				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;">{$goods2.shop_price_mes_price} 起</b>
+									</div>
+									<!--{/if}-->				
+<!-- {if $goods2.promotion_type ||$goods2.shop_price_mes} -->
+                     <!-- {else}-->
+					 <div class="act">
+									 										
+										 
+									</div>
+									<div class="price">
+										<div class="pull-right"><i class="iconfont icon-cart" onclick="addcart_modal({$goods2.id})"></i></div>
+										<span class="original-price">
+				                            {$goods2.market_price}
+				                        </span>
+										<b  class="priceon" style="color: #f26746;text-align: center;font-weight: bold;"><!-- {if $goods2.promote_price neq ""} -->
+                          {$goods2.promote_price}
+                          <!-- {else}-->
+                          {$goods2.shop_price}
+                          <!--{/if}--></b>
+									</div>
+					  <!--{/if}-->
+								</div>
+							</div>
+							<!--{/foreach}-->		
+                            							
+                             
+						</div>
+											</div>
+				
+				</div>
+          </div>

@@ -1,0 +1,32 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{$article.title|escape:'html'}",
+  "description": "{$article.brief|truncate:160:'...'}",
+  "image": [
+    {if $article.og_image}
+      "{$article.og_image|escape:'url'}"
+    {else}
+      "https://www.qunmara.com/images/share-default.jpg"
+    {/if}
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "{$article.author}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QUNMARA",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.qunmara.com/images/logo-share.png"
+    }
+  },
+  "datePublished": "{$article.add_time|date_format:'%Y-%m-%dT%H:%M:%S+08:00'}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{$smarty.server.REQUEST_SCHEME}://{$smarty.server.HTTP_HOST}{$smarty.server.REQUEST_URI}"
+  }
+}
+</script>

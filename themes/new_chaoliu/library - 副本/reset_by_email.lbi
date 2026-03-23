@@ -1,0 +1,196 @@
+<style>
+    .reset-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .reset-box input,.reset-box button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .reset-box button {
+      background: #c6a18d;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .reset-box button:disabled {
+      background: #aaa;
+    }
+    .reset-box .hidden {
+      display: none;
+    }
+    .reset-box #message {
+      margin-top: 10px;
+      color: #c33;
+      font-size: 14px;
+    }
+    .reset-box #countdown {
+      margin-top: 8px;
+      color: #999;
+    }
+   .reset-box #account_hint {
+      margin-top: 10px;
+      color: #333;
+      font-size: 14px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 6px;
+    }
+  </style>
+  
+  <div class="reset-box">
+  <h2>{$lang.emcsmm}</h2>
+
+  <!-- Step 1: Email address -->
+  <div id="step_email">
+    <label>{$lang.dzyjjj}</label>
+    <input type="email" id="email_input" placeholder="{$lang.piem}" />
+    <button id="send_email_code">{$lang.fsyzm}</button>
+  </div>
+
+  <!-- Step 2: Verification -->
+  <div id="step_code" class="hidden">
+    <div id="account_hint"></div>
+    <label>{$lang.qsryzm}</label>
+    <input type="text" id="verify_code" placeholder="{$lang.qsrnsdyzm}" />
+    <div id="countdown">60 {$lang.second}</div>
+    <button id="verify_code_btn">{$lang.qryzm}</button>
+  </div>
+
+  <!-- Step 3: Set new password -->
+  <div id="step_password" class="hidden">
+    <label>{$xmm}</label>
+    <input type="password" id="new_passwords" name="new_passwords" placeholder="{$xmm}" />
+    <label>{$zcqrxmm}</label>
+    <input type="password" id="confirm_passwords" name="confirm_passwords" placeholder="{$zcqrxmm}" />
+    <button id="submit_password">{$lang.tjxmm}</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+
+
+		   
+		   
+		   
+<script>
+let timerIntervals;
+function startCountdown() {
+  let time = 60;
+  const countdownEl = document.getElementById("countdown");
+  const sendBtn = document.getElementById("send_email_code");
+  sendBtn.disabled = true;
+
+  countdownEl.innerText = time + " {$lang.mhkcf}";
+  sendBtn.innerText = time + " {$lang.mhkcf}";
+
+  timerIntervals = setInterval(() => {
+    time--;
+    countdownEl.innerText = time + " {$lang.mhkcf}";
+    sendBtn.innerText = time + " {$lang.mhkcf}";
+    if (time <= 0) {
+      clearInterval(timerIntervals);
+      sendBtn.disabled = false;
+      sendBtn.innerText = "{$lang.czfsyzm}";
+      countdownEl.innerText = "";
+    }
+  }, 1000);
+}
+
+document.getElementById("send_email_code").addEventListener("click", () => {
+
+
+  const email = document.getElementById("email_input").value.trim();
+  const msg = document.getElementById("message");
+  const hint = document.getElementById("account_hint");
+
+  if (!email || !email.includes("@")) {
+    msg.innerText = "{$lang.qszqdd}";
+    return;
+  }
+
+  msg.innerText = "{$lang.zzzhz}";
+  setTimeout(() => {
+ 
+     // 使用ECShop的Ajax.call方法 [[39][40]]
+    Ajax.call('user.php?act=check_email_new', 'email=' + encodeURIComponent(email), function(result) {
+		
+        if (result.error == 0) {
+		var name =result.user_name;
+            // 驗證郵箱是否有賬戶
+           const found = true;
+   		   const userName = "email_user"; // 模擬帳號名稱
+            // 可选：启动倒计时防止重复发送 
+            msg.innerText = "{$lang.zymyfsn}";
+      		hint.innerText = `{$lang.wmjwzh}${name}{$lang.csmmss}`;
+      		document.getElementById("step_code").classList.remove("hidden");
+      		startCountdown();
+        } else {
+            // 郵箱沒有注冊賬戶
+           msg.innerText = "{$lang.zdzyjwzc}";
+        }
+    }, 'POST', 'JSON');
+
+  }, 800);
+});
+
+document.getElementById("verify_code_btn").addEventListener("click", () => {
+	const email = document.getElementById("email_input").value.trim();
+  const code = document.getElementById("verify_code").value.trim();
+  // 使用ECShop的Ajax.call方法 [[39][40]]
+   Ajax.call(
+    'user.php?act=check_verify_code',
+    'verify_code=' + encodeURIComponent(code) + '&email=' + encodeURIComponent(email), // 新增email参数
+    function(result) {
+	 if (result==1) {
+    clearInterval(timerIntervals);
+    document.getElementById("step_password").classList.remove("hidden");
+    document.getElementById("message").innerText = "{$zzcgqsdmm}";
+  } else {
+    document.getElementById("message").innerText = "{$lang.zzmcwcx}";
+  }
+	
+	}, 'POST', 'JSON');
+ 
+});
+
+document.getElementById("submit_password").addEventListener("click", () => {
+  const pw = document.getElementById("new_passwords").value;
+  const confirms = document.getElementById("confirm_passwords").value;
+  const code = document.getElementById("verify_code").value.trim();
+  const email = document.getElementById("email_input").value.trim();
+  if (pw.length < 6) {
+    alert("{$lang.xmmcd}");
+    return;
+  }
+  if (pw !== confirms) {
+    alert("{$lang.qxxmmbyz}");
+    return;
+  }
+  // 使用ECShop的Ajax方法[[10][22][31]]
+    Ajax.call(
+        'user.php?act=act_edit_password_ajax',
+        'old_password=' + encodeURIComponent(pw) + 
+        '&new_password=' + encodeURIComponent(confirms) + 
+        '&email=' + encodeURIComponent(email) + 
+        '&code=' + encodeURIComponent(code),
+        function(result) {
+            if (result.error === 0) {
+               alert("{$lang.mmsdcfq}");
+  location.href = "/user.php?act=login";
+            } else {
+                
+            }
+        },
+        'POST',
+        'JSON'
+    );
+  
+});
+</script>

@@ -1,0 +1,561 @@
+<!-- {if $fittings} -->
+
+<style>
+/* =========================
+   Shopify-like Fittings UI
+   ========================= */
+:root{
+  --qm-bg: #f7ece8;
+  --qm-card: #ffffff;
+  --qm-border: #f1dfd9;
+  --qm-text: #3a2a25;
+  --qm-sub: #7a5a52;
+  --qm-accent: #854f3f;
+  --qm-btn: #1f1f1f;   /* Shopify 常見深色 CTA */
+  --qm-btn-text:#fff;
+  --qm-radius: 18px;
+}
+
+.qm-match-wrap{
+  background: var(--qm-bg);
+  border: 1px solid var(--qm-border);
+  border-radius: var(--qm-radius);
+  padding: 14px;
+  margin: 18px 0;
+}
+
+.qm-match-head{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom: 10px;
+}
+.qm-match-title{
+  font-weight: 700;
+  color: var(--qm-text);
+  letter-spacing: .3px;
+  font-size: 16px;
+}
+.qm-match-badge{
+  font-size: 12px;
+  color: var(--qm-accent);
+  border: 1px solid var(--qm-border);
+  background:#fff;
+  padding:6px 10px;
+  border-radius: 999px;
+}
+
+.qm-match-grid{
+  display:grid;
+  grid-template-columns: 1fr 340px;
+  gap: 12px;
+}
+
+@media (max-width: 980px){
+  .qm-match-grid{ grid-template-columns:1fr; }
+}
+
+/* left list */
+.qm-match-list{
+  background: transparent;
+}
+
+.qm-cards{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 1024px){
+  .qm-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px){
+  /* Shopify 手機常見：橫向滑動 */
+  .qm-cards{
+    display:flex;
+    gap:10px;
+    overflow:auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+  }
+  .qm-card{ min-width: 78%; scroll-snap-align: start; }
+}
+
+/* card */
+.qm-card{
+  background: var(--qm-card);
+  border:1px solid var(--qm-border);
+  border-radius: var(--qm-radius);
+  overflow:hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+  position:relative;
+}
+
+.qm-card-top{
+  position:relative;
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position:center;
+  background-color:#fff;
+}
+
+.qm-check{
+  position:absolute;
+  top:10px; left:10px;
+  width: 22px; height:22px;
+  border-radius: 999px;
+  border:1px solid var(--qm-border);
+  background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  user-select:none;
+}
+.qm-check input{ display:none; }
+.qm-check .tick{
+  font-size: 14px;
+  color:#fff;
+  width: 18px; height:18px;
+  border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  background: transparent;
+}
+.qm-check.is-on .tick{
+  background: var(--qm-btn);
+}
+
+.qm-card-body{
+  padding: 10px 12px 12px;
+}
+.qm-card-name{
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--qm-text);
+  line-height: 1.25;
+  margin-bottom: 6px;
+  min-height: 32px;
+}
+.qm-card-price{
+  font-size: 13px;
+  color: var(--qm-sub);
+  margin-bottom: 10px;
+}
+.qm-card-price strong{
+  color: var(--qm-text);
+}
+
+.qm-options{
+  display:grid;
+  gap:8px;
+}
+.qm-options select{
+  width:100%;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--qm-border);
+  padding: 0 10px;
+  font-size: 13px;
+  background:#fff;
+  color: var(--qm-text);
+  outline:none;
+}
+.qm-actions{
+  margin-top: 10px;
+  display:flex;
+  gap:8px;
+}
+.qm-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--qm-border);
+  text-decoration:none;
+  color: var(--qm-text);
+  font-size: 13px;
+  background:#fff;
+  flex: 1;
+}
+.qm-link:hover{ border-color:#e7cfc7; }
+
+/* summary */
+.qm-summary{
+  background:#fff;
+  border: 1px solid var(--qm-border);
+  border-radius: var(--qm-radius);
+  padding: 12px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.05);
+  position: sticky;
+  top: 10px;
+  height: fit-content;
+}
+@media (max-width: 980px){
+  .qm-summary{ position:relative; top:auto; }
+}
+@media (max-width: 640px){
+  /* 手機底部 sticky */
+  .qm-summary{
+    position: sticky;
+    bottom: 10px;
+    top: auto;
+    z-index: 50;
+  }
+}
+
+.qm-summary-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 8px 0;
+  border-bottom:1px dashed #f2e3dd;
+  font-size: 13px;
+  color: var(--qm-sub);
+}
+.qm-summary-row:last-child{ border-bottom:0; }
+.qm-summary-row strong{ color: var(--qm-text); }
+.qm-summary-total{
+  font-size: 16px;
+  color: var(--qm-text);
+  font-weight: 800;
+}
+.qm-cta{
+  margin-top: 10px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--qm-btn);
+  color: var(--qm-btn-text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 800;
+  letter-spacing: .2px;
+  cursor:pointer;
+}
+.qm-cta:hover{ opacity:.92; }
+
+.qm-note{
+  margin-top: 8px;
+  font-size: 12px;
+  color:#8a6c64;
+  line-height: 1.35;
+}
+</style>
+
+
+<script type="text/javascript" charset="utf-8">
+/* ✅ 盡量保留你原本 JS，只做少少整理 + checkbox UI 同步 */
+
+function fittings_to_flow(parentId)
+{
+  var goods    = new Object();
+  var spec_arr = new Array();
+  var number   = 1;
+
+  goods.goods_id = document.getElementById("f_goods_id").value;
+  goods.number   = number;
+  goods.parent   = parentId;
+  goods.type     = 1;
+
+  var str = document.getElementsByName("check_goods");
+  var objarray = str.length;
+  var j = 0;
+
+  for (i=0;i<objarray;i++)
+  {
+    if(str[i].checked == true)
+    {
+      var sgoods = document.getElementsByName('s_' + str[i].value);
+      var sgoodsnum = sgoods.length;
+
+      if(sgoodsnum == 0) {
+        spec_arr[j] = '';
+      } else {
+        var spec_arr_c = new Array();
+        for(z=0;z<sgoodsnum;z++){
+          spec_arr_c[z] = sgoods[z].value;
+        }
+        spec_arr[j] = spec_arr_c;
+      }
+      j++;
+    }
+  }
+
+  goods.spec = spec_arr;
+
+  // parentspec
+  var sgoods2 = document.getElementsByName('s_' + parentId);
+  var sgoodsnum2 = sgoods2.length;
+  var spec_arr1 = '';
+
+  if(sgoodsnum2 > 0){
+    var spec_arr_c2 = new Array();
+    for(z=0;z<sgoodsnum2;z++){
+      spec_arr_c2[z] = sgoods2[z].value;
+    }
+    spec_arr1 = spec_arr_c2;
+  }
+  goods.parentspec = spec_arr1;
+
+  Ajax.call('flow.php?step=add_to_cart', 'goods=' + objToJSONString(goods), fittings_to_flow_response, 'POST', 'JSON');
+}
+
+function fittings_to_flow_response(result)
+{
+  if (result.error > 0)
+  {
+    if (result.error == 2)
+    {
+      if (confirm(result.message))
+      {
+        location.href = 'user.php?act=add_booking&id=' + result.goods_id;
+      }
+    }
+    else if (result.error == 6)
+    {
+      openSpeDiv(result.message, result.goods_id, result.parent);
+    }
+    else
+    {
+      alert(result.message);
+    }
+  }
+  else
+  {
+    location.href = 'flow.php';
+  }
+}
+
+function into_goods(){
+  var str = document.getElementsByName("check_goods");
+  var objarray = str.length;
+  var list = new Array();
+  var chestr = "";
+  var price = 0;
+  var shop_price = 0;
+  var j = 0;
+
+  for (i=0;i<objarray;i++){
+    if(str[i].checked == true){
+      chestr += str[i].value + ",";
+      list[j] = str[i].value;
+      j++;
+    }
+  }
+
+  for (i=0;i<list.length;i++){
+    var num1 = document.getElementById("price_"+list[i]).value;
+    var num2 = document.getElementById("shop_price_"+list[i]).value;
+    price = price + parseFloat(num1 || 0);
+    shop_price = shop_price + parseFloat(num2 || 0);
+  }
+
+  document.getElementById("f_goods_id").value = chestr;
+  document.getElementById("pname").innerHTML = j;
+  document.getElementById("pprice").innerHTML = price.toFixed(2);
+  document.getElementById("psaving").innerHTML = shop_price.toFixed(2);
+
+  // ✅ 同步左上角圓點 tick UI
+  for (i=0;i<objarray;i++){
+    var card = document.getElementById("qm_card_" + str[i].value);
+    if(card){
+      var tickWrap = card.querySelector(".qm-check");
+      if(tickWrap){
+        if(str[i].checked) tickWrap.classList.add("is-on");
+        else tickWrap.classList.remove("is-on");
+      }
+    }
+  }
+}
+
+function qmToggleCheckbox(goodsId){
+  var cb = document.getElementById("c_" + goodsId);
+  if(!cb || cb.disabled) return;
+  cb.checked = !cb.checked;
+  into_goods();
+}
+
+function changeP_p(b, c, v,t,d,lx) {
+  var d2 = document.getElementById(c+"_s_" +lx).value;
+  document.getElementById("jiushuxing_"+c+"_"+lx).value = d2+'_'+lx;
+
+  var spec_arr = new Array();
+  var j = 0;
+  var ok = 1;
+  var ss = document.getElementsByName("jiushuxing_"+c);
+
+  for(var i=0;i<ss.length;i++){
+    spec_arr[j] = ss[i].value;
+    if(spec_arr[j] == "") ok = 0;
+    j++;
+  }
+
+  Ajax.call('goods.php', 'act=price_p&id=' + c + '&xuanze=' + d2 + '&mxuanze=' + spec_arr, changePriceResponse_p, 'GET', 'JSON');
+}
+
+function changePriceResponse_p(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+    if(res.message_pan==1)
+    {
+      document.getElementById(res.id + '_h').innerHTML = res.message_t;
+    }
+    if(res.wuchan == 1)
+    {
+      document.getElementById('c_' + res.id).checked = false;
+      document.getElementById('c_' + res.id).disabled = true;
+      into_goods();
+    }
+  }
+}
+</script>
+
+
+<div class="qm-match-wrap">
+
+  <div class="qm-match-head">
+    <div class="qm-match-title">{$xpyh}</div>
+    <div class="qm-match-badge">Add-ons</div>
+  </div>
+
+  <div class="qm-match-grid">
+
+    <!-- LEFT: cards -->
+    <div class="qm-match-list">
+      <div class="qm-cards">
+
+        <!-- 主商品（當作固定已選） -->
+        <div class="qm-card" id="qm_card_main_{$goods.goods_id}">
+          <input type="checkbox" checked="checked" disabled style="display:none">
+          <input type="hidden" name="price" id="price" value="{$goods.shop_price}" />
+
+          <div class="qm-card-top" style="background-image:url('/{$pictures.0.img_url}');">
+            <!-- 固定已選圓點 -->
+            <div class="qm-check is-on" style="cursor:default;">
+              <span class="tick">✓</span>
+            </div>
+          </div>
+
+          <div class="qm-card-body">
+            <div class="qm-card-name">{$bsp}</div>
+
+            <div class="qm-card-price">
+              {$yhj}：
+              <strong>
+                <!-- {if $goods.min_price} -->{$goods.min_price}{$rise}<!--{else}-->{$goods.shop_price_formated}<!-- {/if} -->
+              </strong>
+            </div>
+
+            <span id="{$goods.goods_id}_h">
+              <!-- {foreach from=$specification item=spec key=spec_key} -->
+              <div class="qm-options">
+                <select name="s_{$goods.goods_id}"
+                        onChange="changeP_p('spec_{$spec_key}','{$goods.goods_id}','{$value.label}',this,{$value.id},{$spec_key})"
+                        id="{$goods.goods_id}_s_{$spec_key}">
+                  <!-- {foreach from=$spec.values item=value key=key} -->
+                    <!--{if $value.xianshi==1}-->
+                      <option value="{$value.id}">{$value.label}</option>
+                    <!--{else}--><!--{/if}-->
+                  <!--{/foreach}-->
+                </select>
+              </div>
+              <!-- {/foreach} -->
+            </span>
+
+            <!-- {foreach from=$specification item=spec key=spec_key} -->
+              <input type="hidden" name="jiushuxing_{$goods.goods_id}" id="jiushuxing_{$goods.goods_id}_{$spec_key}" value="">
+            <!-- {/foreach} -->
+          </div>
+        </div>
+
+        <!-- 加購商品列表 -->
+        <!--{foreach from=$fittings item=goods name=name}-->
+        <div class="qm-card" id="qm_card_{$goods.goods_id}">
+
+          <div class="qm-card-top" style="background-image:url('https://www.qunmara.com/{$goods.goods_thumb}');">
+            <div class="qm-check is-on" onclick="qmToggleCheckbox({$goods.goods_id});">
+              <input type="checkbox" checked="checked" name="check_goods" id="c_{$goods.goods_id}" value="{$goods.goods_id}" onClick="into_goods();">
+              <span class="tick">✓</span>
+            </div>
+
+            <input type="hidden" name="price_{$goods.goods_id}" id="price_{$goods.goods_id}" value="{$goods.fittings_price_value}" />
+            <input type="hidden" name="shop_price_{$goods.goods_id}" id="shop_price_{$goods.goods_id}" value="{$goods.shop_price_value}" />
+          </div>
+
+          <div class="qm-card-body">
+            <div class="qm-card-name">{$goods.goods_name|escape}</div>
+
+            <div class="qm-card-price">
+              {$yhj}：<strong>{$goods.fittings_price}</strong>
+            </div>
+
+            <span id="{$goods.goods_id}_h">
+              <!-- {foreach from=$goods.specification item=spec key=spec_key} -->
+              <div class="qm-options">
+                <select name="s_{$goods.goods_id}"
+                        onChange="changeP_p('spec_{$spec_key}','{$goods.goods_id}','{$value.label}',this,{$value.id},{$spec_key})"
+                        id="{$goods.goods_id}_s_{$spec_key}">
+                  <!-- {foreach from=$spec.values item=value key=key} -->
+                    <!--{if $value.xianshi==1}-->
+                      <option value="{$value.id}">{$value.label}</option>
+                    <!--{else}--><!--{/if}-->
+                  <!--{/foreach}-->
+                </select>
+              </div>
+              <!--{/foreach}-->
+            </span>
+
+            <!-- {foreach from=$goods.specification item=spec key=spec_key} -->
+              <input type="hidden" name="jiushuxing_{$goods.goods_id}" id="jiushuxing_{$goods.goods_id}_{$spec_key}" value="">
+            <!--{/foreach}-->
+
+            <div class="qm-actions">
+              <a href="./goods.php?id={$goods.goods_id}" target="_blank" class="qm-link">{$ckxq}</a>
+            </div>
+          </div>
+        </div>
+        <!-- {/foreach} -->
+
+      </div>
+    </div>
+
+
+    <!-- RIGHT: summary / checkout box -->
+    <div class="qm-summary">
+
+      <div class="qm-summary-row">
+        <span>{$yxz}</span>
+        <strong><span id="pname">{$f_goods.number}</span> {$jjjjjj}</strong>
+      </div>
+
+      <div class="qm-summary-row">
+        <span>{$yhj}</span>
+        <strong>$<span id="pprice">{$f_goods.goods_price}</span></strong>
+      </div>
+
+      <div class="qm-summary-row">
+        <span>{$yjjjj}</span>
+        <strong>$<span id="psaving">{$f_goods.shop_price}</span></strong>
+      </div>
+
+      <input type="hidden" name="f_goods_id" id="f_goods_id" value="{$f_goods.goods_id}" />
+
+      <div class="qm-cta" onclick="fittings_to_flow({$goods.goods_id})">
+        {$jrgwc}
+      </div>
+
+      <div class="qm-note">
+        • 手機可左右滑動揀加購<br/>
+        • 已選項目會自動計入總價
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="text/javascript">
+  // ✅ 初次載入同步一次 UI / 金額
+  try { into_goods(); } catch(e){}
+</script>
+
+<!-- {/if} -->

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title></title>
+
+
+
+<link rel="icon" type="image/gif" href="{$ecs_mobile_path}/images/icon.png">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/{$css_type}">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/headermune.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/syalert.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_mobile_path}/css/swiper.css">
+
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+	</head>
+
+	<body>
+	<div class="container">
+		{include file='head.html'}
+		
+		<div class="main-wrapper" >
+			<div class="slideout-mask">
+				<div class="account-set">
+					<div class="title">{$article.title|escape:html}</div>
+					<div class="content">
+						{if $article.article_id eq 5}
+						    <table class="gridtable">
+							    <tbody>
+							        <tr>
+							            <th>會員等級名稱</th>
+							            <th>積分下限</th>
+							            <th>積分上限</th>
+							            <th>初始折扣率</th>
+							        </tr>
+							        {foreach from=$article_use item=user_rank}
+							        <tr>
+							            <td>{$user_rank.rank_name}</td>
+							            <td>{$user_rank.min_points}</td>
+							            <td>{$user_rank.max_points}</td>
+							            <td>{$user_rank.discount}折</td>
+							        </tr>
+							        {/foreach}
+							    </tbody>
+							</table>
+				        {elseif $article.article_id eq 2}
+					        {foreach from=$article_area item=article_area}
+				            <div class="article_main  textCont">
+				            									<div class="article_main_p">
+<p><span class="keynote">{$article_area.area_name}：</span></p>
+<p>{$article_area.addressTra}</p> 
+<p><span class="keynote">TEL：</span>{$article_area.phone}</p>
+<p class="keynote">掃描二維碼關註：</p>
+<p><img src="https://www.qunmara.com/{$article_area.area_wechat_img}" width="150" height="150" alt=""></p>
+</div>
+					            {if $article_area.area_img}
+								<img class="article_main_p img-fluid" src="https://www.qunmara.com/{$article_area.area_img}" class="img-fluid"/>
+								{/if}
+
+						    </div>
+					        {/foreach}
+					    {elseif $article.article_id eq 1}
+                            {foreach from=$article_area item=article_area}
+				            <div class="article_main textCont">
+				            	<div class="article_main_p">
+<p><span class="keynote">{$article_area.area_name}：</span></p>
+<p>{$article_area.addressTra}</p> 
+<p><span class="keynote">TEL：</span>{$article_area.phone}</p>
+<p class="keynote">掃描二維碼關註：</p>
+<p><img src="https://www.qunmara.com/{$article_area.area_wechat_img}" width="150" height="150" alt=""></p>
+</div>
+					            {if $article_area.area_img}
+								<img class="article_main_p img-fluid" src="https://www.qunmara.com/{$article_area.area_img}" class="img-fluid"/>
+								{/if}
+						    </div>
+					        {/foreach}
+                        {elseif $article.article_id eq 55}
+                            {foreach from=$article_area item=article_area}
+				            <div class="article_main textCont">
+				            	<div class="article_main_p">
+<p><span class="keynote">{$article_area.area_name}：</span></p>
+<p>{$article_area.addressTra}</p> 
+<p><span class="keynote">TEL：</span>{$article_area.phone}</p>
+<p class="keynote">掃描二維碼關註：</p>
+<p><img src="https://www.qunmara.com/{$article_area.area_wechat_img}" width="150" height="150" alt=""></p>
+</div>
+					            {if $article_area.area_img}
+								<img class="article_main_p img-fluid" src="https://www.qunmara.com/{$article_area.area_img}" class="img-fluid"/>
+								{/if}
+						    </div>
+					        {/foreach}
+                        {else}
+                            <!-- <div class="article_main textCont">
+							<img class="article_main_p img-fluid" src="img/wrong8 copy.jpg" class="img-fluid"/>
+							<strong class="article_main_p">最傷害女人乳房的4個胸罩穿法！女人們一定要看，毀了胸部下半生都毀了！如遇到這問題請更換你的胸圍了。</strong>
+							<p>1、胸部有道鋼圈印記</p>
+							<p>這個就更明顯了，直接說明文胸的罩杯選擇過小。</p>
+							<p>要知道，鋼圈可就像個框架一樣，本應該是適合胸部輪廓然後給它一個承托力的，但如果過小壓在胸部那，就會像切豆腐一樣把原屬於胸部的脂肪給它切出去，乳房就會越變越小了。</p>
+							<p>要知道，乳房的70%的成份是脂肪，脂肪減少自然胸部也就縮水了。</p>
+							<p>罩杯上沿太空蕩或太壓胸空蕩說明罩杯太大，壓胸說明罩杯太小了。</p>
+							<p>一目瞭然。</p>
+						    </div> -->
+							{$article.content} 
+                        {/if}
+					</div>	
+					
+				</div>
+				
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+		</div>
+		{include file='foot.html'}
+	</body>
+
+<script  src="{$ecs_mobile_path}/js/common.js"></script>
+<script src="{$ecs_mobile_path}/js/scrolltopcontrol.js"></script>
+<script src="{$ecs_mobile_path}/js/headermune.js"></script>
+<script src="{$ecs_mobile_path}/js/syalert.min.js"></script>
+<script src="{$ecs_mobile_path}/js/develop.js"></script>
+<script src="{$ecs_mobile_path}/js/swiper.js"></script>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			
+			
+			
+			
+			
+			
+			
+		})
+	</script>
+
+</html>

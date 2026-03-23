@@ -1,0 +1,272 @@
+<!-- $Id: agency_info.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/../js/transport.js"></script>
+<script type="text/javascript" src="/../js/region1.js"></script>
+
+<script type="text/javascript">
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    updateKeywordInputs();
+    updateSelectionCount();
+    
+    // 绑定复选框变化事件
+    var checkboxes = document.querySelectorAll('.keyword-checkbox, input[name="cat_id[]"]');
+    checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+            updateKeywordInputs();
+            updateSelectionCount();
+        });
+    });
+});
+
+// 更新关键字输入框的值
+function updateKeywordInputs() {
+    // 处理中文关键字
+    var chineseCheckboxes = document.querySelectorAll('.keyword-checkbox[data-type="chinese"]:checked');
+    var chineseKeywords = [];
+    for (var i = 0; i < chineseCheckboxes.length; i++) {
+        chineseKeywords.push(chineseCheckboxes[i].value);
+    }
+    document.getElementById('keywords').value = chineseKeywords.join(',');
+    
+    // 处理英文关键字
+    var englishCheckboxes = document.querySelectorAll('.keyword-checkbox[data-type="english"]:checked');
+    var englishKeywords = [];
+    for (var i = 0; i < englishCheckboxes.length; i++) {
+        englishKeywords.push(englishCheckboxes[i].value);
+    }
+    document.getElementById('keywords_en').value = englishKeywords.join(',');
+}
+
+// 全选/全不选功能
+function selectAllKeywords(type) {
+    var checkboxes = document.querySelectorAll('.keyword-checkbox[data-type="' + type + '"]');
+    for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = true;
+    }
+    updateKeywordInputs();
+    updateSelectionCount();
+}
+
+function deselectAllKeywords(type) {
+    var checkboxes = document.querySelectorAll('.keyword-checkbox[data-type="' + type + '"]');
+    for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = false;
+    }
+    updateKeywordInputs();
+    updateSelectionCount();
+}
+
+// 分类全选/全不选功能
+function selectAllCategories() {
+    var checkboxes = document.querySelectorAll('input[name="cat_id[]"]');
+    for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = true;
+    }
+    updateSelectionCount();
+}
+
+function deselectAllCategories() {
+    var checkboxes = document.querySelectorAll('input[name="cat_id[]"]');
+    for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = false;
+    }
+    updateSelectionCount();
+}
+
+// 获取选中的分类
+function getSelectedCategories() {
+    var selected = [];
+    var checkboxes = document.querySelectorAll('input[name="cat_id[]"]:checked');
+    for (var i = 0; i < checkboxes.length; i++) {
+        selected.push(checkboxes[i].value);
+    }
+    return selected;
+}
+
+// 更新选中数量显示
+function updateSelectionCount() {
+    var chineseCount = document.querySelectorAll('.keyword-checkbox[data-type="chinese"]:checked').length;
+    var englishCount = document.querySelectorAll('.keyword-checkbox[data-type="english"]:checked').length;
+    var categoryCount = getSelectedCategories().length;
+    
+    // 更新显示
+    var chineseCountElement = document.getElementById('chineseKeywordsCount');
+    var englishCountElement = document.getElementById('englishKeywordsCount');
+    var categoryCountElement = document.getElementById('categoryCount');
+    
+    if (chineseCountElement) chineseCountElement.textContent = '已选: ' + chineseCount;
+    if (englishCountElement) englishCountElement.textContent = '已选: ' + englishCount;
+    if (categoryCountElement) categoryCountElement.textContent = '已选: ' + categoryCount;
+}
+
+// 表单验证
+function validateForm() {
+    var selectedCategories = getSelectedCategories();
+    var keywords = document.getElementById('keywords').value;
+    var keywordsEn = document.getElementById('keywords_en').value;
+    
+    if (selectedCategories.length === 0) {
+        alert('错误：请至少选择一个商品分类');
+        return false;
+    }
+    
+    if (!keywords.trim() && !keywordsEn.trim()) {
+        alert('错误：请至少选择一种关键字（中文或英文）');
+        return false;
+    }
+    
+    return true;
+}
+</script>
+
+<div class="main-div">
+<form method="post" action="keywords_list_goods.php" name="theForm" onsubmit="return validateForm()">
+<input type="hidden" name="act" value="{$form_action}" />
+<input type="hidden" name="id" value="{$suppliers.id}" />
+
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">分類</td>
+    <td>
+      <!-- 分类多选区域 -->
+      <div class="selection-area" id="category_selector">
+        {if $category_list}
+          {foreach from=$category_list item=category}
+            <label class="selection-label">
+              <input type="checkbox" name="cat_id[]" value="{$category.cat_id}" 
+                     {if isset($suppliers.cat_id) && is_array($suppliers.cat_id) && in_array($category.cat_id, $suppliers.cat_id)}checked="checked"{/if} />
+              <span>{$category.cat_name}</span>
+            </label>
+          {/foreach}
+        {else}
+          <span class="no-data">暂无分类可选</span>
+        {/if}
+      </div>
+      <div class="button-group">
+        <button type="button" onclick="selectAllCategories()" class="button">全选</button>
+        <button type="button" onclick="deselectAllCategories()" class="button">全不选</button>
+        <span class="selection-count" id="categoryCount">已选: 0</span>
+      </div>
+    </td>
+  </tr>
+  
+  <!-- 中文关键字多选区域 -->
+  <tr>
+    <td class="label">關鍵字（中文）</td>
+    <td>
+      <div class="selection-area" id="chinese_keywords_selector">
+        {if $chinese_keywords}
+          {foreach from=$chinese_keywords item=kw}
+            <label class="selection-label">
+              <input type="checkbox" value="{$kw}" name="keyword_checkbox[]" 
+                     class="keyword-checkbox" data-type="chinese"
+                     {if isset($suppliers.keywords_array) && is_array($suppliers.keywords_array) && in_array($kw, $suppliers.keywords_array)}checked="checked"{/if} />
+              <span>{$kw}</span>
+            </label>
+          {/foreach}
+        {else}
+          <span class="no-data">暂无中文关键字可选</span>
+        {/if}
+      </div>
+      <div class="button-group">
+        <button type="button" onclick="selectAllKeywords('chinese')" class="button">全选</button>
+        <button type="button" onclick="deselectAllKeywords('chinese')" class="button">全不选</button>
+        <span class="selection-count" id="chineseKeywordsCount">已选: 0</span>
+      </div>
+      <input type="hidden" name="keywords" id="keywords" value="{if isset($suppliers.keywords_mes)}{$suppliers.keywords_mes}{/if}" />
+    </td>
+  </tr>
+  
+  <!-- 英文关键字多选区域 -->
+  <tr>
+    <td class="label">關鍵字（英文）</td>
+    <td>
+      <div class="selection-area" id="english_keywords_selector">
+        {if $english_keywords}
+          {foreach from=$english_keywords item=kw}
+            <label class="selection-label">
+              <input type="checkbox" value="{$kw}" name="keyword_en_checkbox[]" 
+                     class="keyword-checkbox" data-type="english"
+                     {if isset($suppliers.keywords_en_array) && is_array($suppliers.keywords_en_array) && in_array($kw, $suppliers.keywords_en_array)}checked="checked"{/if} />
+              <span>{$kw}</span>
+            </label>
+          {/foreach}
+        {else}
+          <span class="no-data">暂无英文关键字可选</span>
+        {/if}
+      </div>
+      <div class="button-group">
+        <button type="button" onclick="selectAllKeywords('english')" class="button">全选</button>
+        <button type="button" onclick="deselectAllKeywords('english')" class="button">全不选</button>
+        <span class="selection-count" id="englishKeywordsCount">已选: 0</span>
+      </div>
+      <input type="hidden" name="keywords_en" id="keywords_en" value="{if isset($suppliers.keywords_en_mes)}{$suppliers.keywords_en_mes}{/if}" />
+    </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" class="button" value="{$lang.button_submit}" />
+      <input type="reset" class="button" value="{$lang.button_reset}" onclick="deselectAllKeywords('chinese'); deselectAllKeywords('english'); deselectAllCategories();" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+
+<style type="text/css">
+.selection-area {
+    border: 1px solid #ddd;
+    padding: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+}
+.selection-label {
+    display: inline-block;
+    margin: 5px 10px 5px 0;
+    padding: 5px 10px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.selection-label:hover {
+    background: #f0f0f0;
+    border-color: #ccc;
+}
+.selection-label input[type="checkbox"] {
+    margin-right: 5px;
+}
+.button-group {
+    margin-top: 10px;
+}
+.button {
+    padding: 5px 10px;
+    margin-right: 5px;
+    border: 1px solid #ddd;
+    background: #f5f5f5;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.button:hover {
+    background: #e0e0e0;
+}
+.selection-count {
+    margin-left: 10px;
+    color: #666;
+    font-size: 12px;
+}
+.no-data {
+    color: #999;
+    font-style: italic;
+}
+</script>
+
+{include file="pagefooter.htm"}

@@ -1,0 +1,143 @@
+<!-- index_store_blocks.lbi -->
+<style>
+/* ✅ 全屏：突破外層，淺米色帶拉滿視窗 */
+.index-2col-wrapper {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: clamp(16px, 1.5vw, 24px) 16px;
+  box-sizing: border-box;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: 'DM Sans', sans-serif;
+  background: #fffaf3;
+}
+@media (min-width: 768px) { .index-2col-wrapper { padding-left: 24px; padding-right: 24px; } }
+@media (min-width: 1024px) { .index-2col-wrapper { padding-left: 32px; padding-right: 32px; } }
+
+/* 內層：不限制寬度，內容隨全屏帶延伸，只靠外層 padding 留白 */
+.index-2col-inner {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* ✅ 兩欄等高：以右欄高度為準，左欄隨之拉齊（僅桌面兩欄時） */
+.index-2col-container {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 700px;
+}
+
+/* 左側欄位 */
+.index-2col-wrapper .col-left {
+  flex: 0 0 50%;
+  max-width: none;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+@media (min-width: 641px) {
+  /* 桌面兩欄：左欄填滿高度，門市區塊伸展與右欄底對齊 */
+  .index-2col-wrapper .col-left .size-vip-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .index-2col-wrapper .col-left .size-vip-section:last-child {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-2col-wrapper .col-left .size-vip-section:last-child .index-store-outer {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-2col-wrapper .col-left .size-vip-section:last-child .pc-viewport {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .index-2col-wrapper .col-left .size-vip-section:last-child #store-list-inner {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* 右側欄位：與左欄等高 */
+.index-2col-wrapper .col-right {
+  flex: 0 0 50%;
+  max-width: none;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+@media (min-width: 641px) {
+  .index-2col-wrapper .col-right .index-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+/* 卡片樣式 */
+.index-block {
+  background: #fffaf3;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+}
+
+/* ✅ 手機寬度才改為上下排 */
+@media (max-width: 640px) {
+  .index-2col-container {
+    flex-direction: column;
+    min-width: 100%;
+  }
+
+  .col-left,
+  .col-right {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+  }
+}
+</style>
+
+<div class="index-2col-wrapper">
+  <div class="index-2col-inner">
+  <div class="index-2col-container">
+
+    <!-- 左欄：尺碼計算＋VIP公告（不再外包一層卡片） -->
+    <div class="col-left">
+      <!--{include file="library/index_sizecal_vipnewsadv.lbi"}-->
+    </div>
+
+    <!-- 右欄：編輯精選 -->
+    <div class="col-right">
+      <div class="index-block">
+        <!--{include file="library/index_editors_pick.lbi"}-->
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+

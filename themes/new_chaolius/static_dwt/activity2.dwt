@@ -1,0 +1,380 @@
+<div class="activty-container">
+<!--{foreach from=$activity_show_all item=activity_show name=activity_showactivity_show}-->
+             <div class="box-ww33">
+                
+<div class="activity-box activity-border_radius">
+                  <div class="activity_titlebgimg">
+    <div class="activity_titleleft" title="{$activity_show.act_name}">{$activity_show.act_name}</div>
+    <div class="activity_titleright"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" ><button class="activity_morebutton">更多&gt;&gt;</button></a></div>
+</div>
+<div class="content">
+<!--{if $activity_show.favourable_logo}-->
+                    <div class="activity-box-banner"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" ><img src="https://www.qunmara.com/data/actlogo/{$activity_show.favourable_logo}"></a></div>
+					<!--{/if}--> 
+<!--{if $activity_show.time_online eq 1}--><div class="time"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="title">活動時間：{$activity_show.start_time}~{$activity_show.end_time}</a></div>		<!--{/if}-->			
+					
+<!--{if $activity_show.total eq 6}-->
+<div class="no-cover-2">
+   
+                                          <!--{foreach from=$activity_show.goods_list1 item=goods_list_img1 name=goods_list_imgs1}--> 
+                      <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img1.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-2">
+										    
+                                         <!--{foreach from=$activity_show.goods_list2 item=goods_list_img2 name=goods_list_imgs2}--> 
+                      <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                             
+
+</div>
+
+
+<div class="no-cover-2">
+										    
+                                          <!--{foreach from=$activity_show.goods_list3 item=goods_list_img3 name=goods_list_imgs3}--> 
+                      <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img3.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                          
+</div>
+<!--{/if}-->   
+<!--{if $activity_show.total eq 5}-->
+<div class="no-cover-2">
+   
+                                          <!--{foreach from=$activity_show.goods_list2 item=goods_list_img2 name=goods_list_imgs2}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img2.goods_thumb}')"></a>
+                                          <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-3">
+										    
+                                          <!--{foreach from=$activity_show.goods_list1 item=goods_list_img1 name=goods_list_imgs1}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img1.goods_thumb}')"></a>
+                                      <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+<!--{if $activity_show.total eq 4}-->
+<div class="no-cover-1">
+   
+                                          <!--{foreach from=$activity_show.goods_list2 item=goods_list_img2 name=goods_list_imgs2}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img2.goods_thumb}')"></a>
+                                          <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-3">
+										    
+                                         <!--{foreach from=$activity_show.goods_list1 item=goods_list_img1 name=goods_list_imgs1}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img1.goods_thumb}')"></a>
+                                      <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+<!--{if $activity_show.total eq 3}-->
+
+   
+                                       <div class="no-cover-1">
+ 
+<!--{foreach from=$activity_show.goods_list1 item=goods_list_img1 name=goods_list_imgs1}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img1.goods_thumb}')"></a>
+                                      <!--{/foreach}-->
+                                                                                
+</div>
+
+	
+<div class="no-cover-2">   
+    <!--{foreach from=$activity_show.goods_list2 item=goods_list_img2 name=goods_list_imgs2}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img2.goods_thumb}')"></a>
+                                          <!--{/foreach}-->
+</div>
+          
+
+<!--{/if}-->   
+<!--{if $activity_show.total eq 2}-->
+<div class="no-cover-1">
+   
+                                         <!--{foreach from=$activity_show.goods_list1 item=goods_list_img1 name=goods_list_imgs1}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img1.goods_thumb}')"></a>
+                                      <!--{/foreach}-->
+</div>
+										
+
+<div class="no-cover-1">
+										    
+                                          <!--{foreach from=$activity_show.goods_list2 item=goods_list_img2 name=goods_list_imgs2}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img2.goods_thumb}')"></a>
+                                          <!--{/foreach}-->
+
+</div>
+<!--{/if}-->   
+<!--{if $activity_show.total eq 1}-->
+<div class="no-cover-1">
+   
+                                           <!--{foreach from=$activity_show.goods_list2 item=goods_list_img2 name=goods_list_imgs2}-->   
+                                          <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list_img2.goods_thumb}')"></a>
+                                          <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+									  
+									  
+									  
+									  
+    </div>
+ </div>
+           </div>              
+<!--{/foreach}-->
+              <!--{if $promote_goods_list}-->
+        <div class="box-ww33" >
+                <div class="activity-box activity-border_radius">
+                  <div class="activity_titlebgimg">
+    <div class="activity_titleleft" title="限時促銷">限時促銷</div>
+    <div class="activity_titleright"><a href="./promote.php" ><button class="activity_morebutton">更多&gt;&gt;</button></a></div>
+</div>
+<div class="content">
+                    
+<div class="time"><a href="./promote.php" class="title">活動時間：{$promote_goods_listone.gmt_start_time}~{$promote_goods_listone.gmt_end_time}</a></div>
+                    
+<!--{if $total eq 6}-->
+<div class="no-cover-2">
+   
+                                         <!--{foreach from=$promote_goods_list1 item=promote_goods_list1}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list1.thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+<div class="no-cover-2">
+   
+                                         <!--{foreach from=$promote_goods_list2 item=promote_goods_list2}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list2.thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+<div class="no-cover-2">
+   
+                                         <!--{foreach from=$promote_goods_list3 item=promote_goods_list3}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list3.thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+
+<!--{/if}-->   
+<!--{if $total eq 5}-->
+<div class="no-cover-2">
+   
+                                         <!--{foreach from=$promote_goods_list2 item=promote_goods_list2}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list2.thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-3">
+										    
+                                          <!--{foreach from=$promote_goods_list1 item=promote_goods_list1}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list1.thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+<!--{if $total eq 4}-->
+<div class="no-cover-1">
+   
+                                         <!--{foreach from=$promote_goods_list2 item=promote_goods_list2}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list2.thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-3">
+										    
+                                          <!--{foreach from=$promote_goods_list1 item=promote_goods_list1}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list1.thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+<!--{if $total eq 3}-->
+
+   
+                                       <div class="no-cover-1">
+ 
+ <!--{foreach from=$promote_goods_list1 item=promote_goods_list1}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list1.thumb}')"></a>
+                     <!--{/foreach}-->                                                                                
+</div>
+
+	
+<div class="no-cover-2">   
+    <!--{foreach from=$promote_goods_list2 item=promote_goods_list2}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list2.thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+          
+
+<!--{/if}-->   
+<!--{if $total eq 2}-->
+<div class="no-cover-1">
+   
+                                          <!--{foreach from=$promote_goods_list1 item=promote_goods_list1}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list1.thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+										
+
+<div class="no-cover-1">
+										    
+                                          <!--{foreach from=$promote_goods_list2 item=promote_goods_list2}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list2.thumb}')"></a>
+                     <!--{/foreach}-->
+
+</div>
+<!--{/if}-->   
+<!--{if $total eq 1}-->
+<div class="no-cover-1">
+   
+                                          <!--{foreach from=$promote_goods_list2 item=promote_goods_list2}-->
+                      <a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$promote_goods_list2.thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+										 
+										 
+										 
+                                      </div>
+                </div>
+              </div>
+      
+      <!--{/if}-->
+      <!--{if $volume_goods_list}-->
+      <div class="box-ww33" >
+                <div class="activity-box activity-border_radius">
+                  <div class="activity_titlebgimg">
+    <div class="activity_titleleft" title="團購件數優惠">團購件數優惠</div>
+    <div class="activity_titleright"><a href="./volume.php" ><button class="activity_morebutton">更多&gt;&gt;</button></a></div>
+</div>
+<div class="content">
+                    
+
+                    
+                                       <!--{if $totals eq 6}-->
+<div class="no-cover-2">
+   
+                                         <!--{foreach from=$volume_goods_list1 item=volume_goods_list1}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list1.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+<div class="no-cover-2">
+   
+                                          <!--{foreach from=$volume_goods_list2 item=volume_goods_list2}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+<div class="no-cover-2">
+   
+                                          <!--{foreach from=$volume_goods_list3 item=volume_goods_list3}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list3.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+
+<!--{/if}-->   
+<!--{if $totals eq 5}-->
+<div class="no-cover-2">
+   
+                                         <!--{foreach from=$volume_goods_list2 item=volume_goods_list2}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-3">
+										    
+                                          <!--{foreach from=$volume_goods_list1 item=volume_goods_list1}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list1.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+<!--{if $totals eq 4}-->
+<div class="no-cover-1">
+   
+                                        <!--{foreach from=$volume_goods_list2 item=volume_goods_list2}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+                                         
+</div>
+										
+																				
+
+<div class="no-cover-3">
+										    
+                                       <!--{foreach from=$volume_goods_list1 item=volume_goods_list1}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list1.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+<!--{/if}-->   
+<!--{if $totals eq 3}-->
+
+   
+                                       <div class="no-cover-1">
+ 
+  <!--{foreach from=$volume_goods_list1 item=volume_goods_list1}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list1.goods_thumb}')"></a>
+                     <!--{/foreach}-->                                                                              
+</div>
+
+	
+<div class="no-cover-2">   
+     <!--{foreach from=$volume_goods_list2 item=volume_goods_list2}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+          
+
+<!--{/if}-->   
+<!--{if $totals eq 2}-->
+<div class="no-cover-1">
+   
+                                           <!--{foreach from=$volume_goods_list1 item=volume_goods_list1}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list1.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+										
+
+<div class="no-cover-1">
+										    
+                                          <!--{foreach from=$volume_goods_list2 item=volume_goods_list2}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+
+</div>
+<!--{/if}-->   
+<!--{if $totals eq 1}-->
+<div class="no-cover-1">
+   
+                                           <!--{foreach from=$volume_goods_list2 item=volume_goods_list2}-->
+                      <a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$volume_goods_list2.goods_thumb}')"></a>
+                     <!--{/foreach}-->
+</div>
+<!--{/if}-->    
+
+                                      </div>
+                                      
+                                      
+                                      
+                </div>
+              </div>   
+			  <!--{/if}-->            
+        </div>

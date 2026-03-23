@@ -1,0 +1,191 @@
+<!---限时活動-->
+<!--{foreach from=$activity_show_all item=activity_show name=name}-->
+<div class="activity_list">
+    <div class="ac_product_1">
+          <div class="activity-box">
+		                  <div class="content">
+                              <div class="activity_indextitle">
+		                             <div class="title">
+                                            <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="title">{$activity_show.act_name}</a>
+                                     </div>
+							
+	
+                               </div>
+		                    	<!--{if $activity_show.favourable_logo}-->
+                               <div class="no-cover mt1 mb_5"><img src="./../data/actlogo/{$activity_show.favourable_logo}"/></div>
+							    <!--{/if}-->
+                               	                    
+                               <div class="no-cover mt1 mb_5">
+							   <!--{foreach from=$activity_show.goods_list2 item=goods_list2 name=name1}-->
+											<a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods_list2.goods_thumb}')"></a>
+											<!--{/foreach}-->
+							   </div>
+   
+                               
+                               <div class="activity_products">
+							   
+							   <!--{foreach from=$activity_show.goods_list1 item=goods_list1 name=name1}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><img src="https://www.qunmara.com/{$goods_list1.goods_thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}">{$goods_list1.goods_name|escape:html}</a></h3></div>
+                                           <div class="mb_5">
+                                                <p class="goods-activity-title">{$activity_show.act_name}</p>
+												 <p class="goods-activity-price">{$goods_list1.shop_price} </p>
+												 <!-- {foreach from=$goods_list1.shop_price_c_z item=shop_price_c_z} -->
+										<p class="goods-price">混選{$shop_price_c_z.zk_s}件 {if $activity_show.act_type eq 8}第{$shop_price_c_z.zk_s}件{$shop_price_c_z.shop}起{else}每件{$shop_price_c_z.shop}起{/if}</p>
+										<!--{/foreach}--> 
+										<!-- {foreach from=$activity_show.total item=shop_price_c_total} -->
+			                            <p class="goods-price">混選{$shop_price_c_total.buy}件 每件{$shop_price_c_total.pj_price}起</p>
+			                            <!--{/foreach}-->
+                                                
+                                           </div>
+                                           <div><span><a class="goods-btn"  href="./activity_son.php?step=show_goods&id={$activity_show.act_id}">立即購買</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+                                 <!--{/foreach}-->
+                                 
+                                 
+                               </div>  
+                               
+                               <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><button class="guang mt_5 mb1">查看更多</button></a>
+		                    		                    
+                               
+		                   </div>
+
+
+
+
+		                </div>
+    </div>
+  
+</div>
+<!--{/foreach}-->
+<!---限时活動-->
+
+
+
+
+<!--{if $promote_goods_list}-->  
+
+<!---限时活動-->
+<div class="activity_list mt3">
+    <div class="ac_product_1">
+          <div class="activity-box">
+		                  <div class="content">
+                          
+                              <div class="activity_indextitle">
+		                             <div class="title">
+                                            <a href="./promote.php" class="title">限時促銷</a>
+                                     </div>
+                               </div>
+		                    	
+                              
+                               	                    
+                               <div class="no-cover mt1 mb_5">
+							   <!--{foreach from=$promote_goods_listone item=goods name=name}-->
+											<a href="./promote.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods.thumb}')"></a>
+											<!--{/foreach}-->
+							   </div>
+   
+                               
+                               <div class="activity_products">
+							   <!--{foreach from=$promote_goods_listtow item=goods2 name=name2}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods2.url}"><img src="https://www.qunmara.com/{$goods2.thumb}"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods2.url}">{$goods2.name}</a></h3></div>
+                                           <div class="mb_5">
+                                                <p class="goods-activity-title">限時促銷</p>
+                                                 <p class="goods-activity-price">{$goods2.shop_price}</p>
+                                                 <p class="goods-price">{$goods2.promote_price}起</p>
+                                           </div>
+                                           <div><span><a class="goods-btn"  href="{$goods2.url}">立即購買</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+                                 <!--{/foreach}-->
+                                 
+                                 
+                               </div>  
+                               
+                               <a href="./promote.php"><button class="guang mt_5 mb1">查看更多</button></a>
+		                    		                    
+                               
+		                   </div>
+
+
+
+
+		                </div>
+    </div>
+  
+</div>
+ 
+<!---限时活動-->
+ <!--{/if}-->
+ 
+ <!--{if $volume_goods_list}-->  
+<!---限时活動-->
+<div class="activity_list mt3">
+    <div class="ac_product_1">
+          <div class="activity-box">
+		                  <div class="content">
+                          
+                              <div class="activity_indextitle">
+		                             <div class="title">
+                                            <a href="./volume.php" class="title">團購件數優惠</a>
+                                     </div>
+                               </div>
+		                    	
+                              
+                               	                    
+                               <div class="no-cover mt1 mb_5">
+							   <!--{foreach from=$volume_goods_listone item=goods1 name=name1}-->
+											<a href="./volume.php" class="item cover" style="background-image:url('https://www.qunmara.com/{$goods1.goods_thumb}')"></a>
+								<!--{/foreach}-->
+							   </div>
+   
+                               
+                               <div class="activity_products">
+							   <!--{foreach from=$volume_goods_listtow item=goods2 name=name2}-->
+                                 <div class="witdth_50">
+                                   <div class="p_dis">
+                                    <a href="{$goods2.url}"><img src="https://www.qunmara.com/images/201803/thumb_img/1745_thumb_G_1521399739488.jpg"></a>
+                                    <div class="goods-name">
+							           	<div class="mb_5"><h3><a href="{$goods2.url}">{$goods2.goods_name}</a></h3></div>
+                                           <div class="mb_5">
+                                                <p class="goods-activity-title">團購件數優惠</p>
+												<p class="goods-activity-price">{$goods2.shop_price} </p>
+												<!--{foreach from=$goods2.volume_list item=volume key=volume_key}-->
+										<p class="goods-price">買{if $volume.attr}同款{$volume.attr}{/if} {$volume.num} 件，單價：{$volume.price}</p>
+										<!-- {/foreach} --> 
+                                                
+                                                 
+                                           </div>
+                                           <div><span><a class="goods-btn" href="{$goods2.url}">立即購買</a></span></div>
+							        </div>
+                                   </div>
+                                 </div>
+                                 <!--{/foreach}-->
+                                 
+                                 
+                               </div>  
+                               
+                               <a href="./volume.php"><button class="guang mt_5 mb1">查看更多</button></a>
+		                    		                    
+                               
+		                   </div>
+
+
+
+
+		                </div>
+    </div>
+  
+</div>
+<!---限时活動-->
+ <!--{/if}-->

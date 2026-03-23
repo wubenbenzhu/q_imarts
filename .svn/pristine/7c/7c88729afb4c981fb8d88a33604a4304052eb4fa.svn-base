@@ -1,0 +1,262 @@
+<!-- {if $fittings} -->
+<script type="text/javascript" charset="utf-8">
+  function fittings_to_flow(parentId)
+  {
+    var goods        = new Object();
+    var spec_arr     = new Array();
+    var number       = 1;
+    goods.goods_id = document.getElementById("f_goods_id").value;
+    goods.number   = number;
+    goods.parent   = parentId;
+	goods.type     = 1;
+   var str=document.getElementsByName("check_goods");
+   var objarray=str.length;
+   var j=0;
+	for (i=0;i<objarray;i++)
+	{
+	  if(str[i].checked == true)
+	  {
+		var sgoods = document.getElementsByName('s_' + str[i].value);
+		var sgoodsnum = sgoods.length;  
+	    if(sgoodsnum == 0)
+		{
+			spec_arr[j] = '';
+		}else
+		{
+			var spec_arr_c = new Array();
+			for(z=0;z<sgoodsnum;z++)
+			{
+				spec_arr_c[z] =  sgoods[z].value;
+			}
+			spec_arr[j] = spec_arr_c;
+		}
+	   j++;
+	  }
+	}
+	 goods.spec     = spec_arr;
+	 var spec_arr1     = new Array();
+	 var formBuy      = document.forms['ECS_FORMBUY'];
+	   // 检查是否有商品规格 
+  
+  
+  var sgoods = document.getElementsByName('s_' + parentId);
+
+		var sgoodsnum = sgoods.length;  
+		  
+	    if(sgoodsnum == 0)
+		{
+			spec_arr1 = '';
+		}else
+		{
+			var spec_arr_c = new Array();
+			for(z=0;z<sgoodsnum;z++)
+			{
+				spec_arr_c[z] =  sgoods[z].value;
+			}
+			spec_arr1 = spec_arr_c;
+		}
+  goods.parentspec = spec_arr1;
+  Ajax.call('flow.php?step=add_to_cart', 'goods=' + objToJSONString(goods), fittings_to_flow_response, 'POST', 'JSON');
+  }
+  function fittings_to_flow_response(result)
+  {
+    if (result.error > 0)
+    {
+      // 如果需要缺货登记，跳转
+      if (result.error == 2)
+      {
+        if (confirm(result.message))
+        {
+          location.href = 'user.php?act=add_booking&id=' + result.goods_id;
+        }
+      }
+      else if (result.error == 6)
+      {
+        openSpeDiv(result.message, result.goods_id, result.parent);
+      }
+      else
+      {
+        alert(result.message);
+      }
+    }
+    else
+    {
+      location.href = 'flow.php';
+    }
+  }
+  
+  function into_goods(){
+	var str=document.getElementsByName("check_goods");
+	var goods_price=document.getElementById("price").value;
+	var objarray=str.length;
+	var list=new Array();
+	var chestr="";
+	var price=0;
+	var shop_price=0;
+	var j=0;
+	for (i=0;i<objarray;i++)
+	{
+	  if(str[i].checked == true)
+	  {
+	   chestr+=str[i].value+",";
+	   list[j]=str[i].value;
+	   j++;
+	  
+	  }
+	}
+	
+	for (i=0;i<list.length;i++){
+	
+		var num1 = document.getElementById("price_"+list[i]).value;
+		var num2 = document.getElementById("shop_price_"+list[i]).value;
+		
+		price = price + parseFloat(num1);
+		shop_price = shop_price + parseFloat(num2);
+	}
+	document.getElementById("f_goods_id").value=chestr;
+	document.getElementById("pname").innerHTML=j;
+	document.getElementById("pprice").innerHTML=price;
+	document.getElementById("psaving").innerHTML=shop_price;
+  }
+  function changeP_p(b, c, v,t,d,lx) {
+	  var d = document.getElementById(c+"_s_" +lx).value;
+	  document.getElementById("jiushuxing_"+c+"_"+lx).value =d+'_'+lx;
+	   var spec_arr = new Array();
+	   var j = 0;
+	    var t = 1;
+	  var ss =document.getElementsByName("jiushuxing_"+c);
+	  for(var i = 0;i<ss.length;i++) 
+	{
+		spec_arr[j] = ss[i].value; 
+		 if(spec_arr[j] == "")
+			{
+				t = 0;
+			}
+			j++ ;
+	}
+if(t == 1)
+  {
+	   for(var i = 0;i<ss.length;i++) 
+	   {
+		   
+		}
+  }
+Ajax.call('goods.php', 'act=price_p&id=' + c + '&xuanze=' + d + '&mxuanze=' + spec_arr, changePriceResponse_p, 'GET', 'JSON');
+  }
+  /**
+ * 接收返回的信息
+ */
+function changePriceResponse_p(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+
+	if(res.message_pan==1)
+	{
+		
+	document.getElementById(res.id + '_h').innerHTML = res.message_t;
+	}
+	if(res.wuchan == 1)
+	{
+		
+		document.getElementById('c_' + res.id).checked = false;
+		document.getElementById('c_' + res.id).disabled = true;
+		into_goods();
+	}else
+	{
+		
+	}
+
+  }
+  
+}
+  </script>
+<!-- 修改 新增 -->
+						<div class="match-discount">
+							<div class="discount-title">
+								{$xpyh}
+							</div>
+							<div class="match-discount-container">
+								
+								<div class="match-box">
+									<div class="item">
+                                    <input type="checkbox"   checked="checked" disabled style="display:none">
+									<input type="hidden" name="price" id="price" value="{$goods.shop_price}" />
+										<div class="cover" style="background-image:url('/{$pictures.0.img_url}') ;">
+											
+											<div class="product-detail">
+												<div class="price">{$yhj}：<span><!-- {if $goods.min_price} -->{$goods.min_price}{$rise} <!--{else}-->{$goods.shop_price_formated}<!-- {/if} --></span></div>
+											</div>
+										</div>
+                                            <span id="{$goods.goods_id}_h">
+                                    <!-- {foreach from=$specification item=spec key=spec_key} -->
+                                    <div class="option">
+                                        <select name="s_{$goods.goods_id}" onChange="changeP_p('spec_{$spec_key}','{$goods.goods_id}','{$value.label}',this,{$value.id},{$spec_key})" id="{$goods.goods_id}_s_{$spec_key}">
+                                        <!-- {foreach from=$spec.values item=value key=key} -->
+                                        <!--{if $value.xianshi==1}--><option value="{$value.id}">{$value.label}</option> <!--{else}--><!--{/if}-->
+                                        <!--{/foreach}--></select>
+                                    </div>
+                                     <!-- {/foreach} -->
+                                     </span>
+                                     <!-- {foreach from=$specification item=spec key=spec_key} -->
+                                     <input type="hidden" name="jiushuxing_{$goods.goods_id}"  id="jiushuxing_{$goods.goods_id}_{$spec_key}" value="">
+                                      <!-- {/foreach} -->
+                                     <div class="label">{$bsp}</div>
+									</div>
+                                    <!--{foreach from=$fittings item=goods name=name}-->
+							<div class="item">
+								<div class="radio-box">
+									<input type="checkbox" checked="checked"  name="check_goods" id="c_{$goods.goods_id}" value="{$goods.goods_id}" onClick="into_goods();">
+									<input type="hidden" name="price_{$goods.goods_id}" id="price_{$goods.goods_id}" value="{$goods.fittings_price_value}" />
+                                    <input type="hidden" name="shop_price_{$goods.goods_id}" id="shop_price_{$goods.goods_id}" value="{$goods.shop_price_value}" />
+									<span class="choose">√</span>
+								</div>
+								<div class="cover" style="background-image:url('https://www.qunmara.com/{$goods.goods_thumb}') ;">
+									
+								</div>
+								
+								<span href="#" class="thumb" id="{$goods.goods_id}_h">
+								<!-- {foreach from=$goods.specification item=spec key=spec_key} -->
+								<div class="option">
+									<select name="s_{$goods.goods_id}" onChange="changeP_p('spec_{$spec_key}','{$goods.goods_id}','{$value.label}',this,{$value.id},{$spec_key})" id="{$goods.goods_id}_s_{$spec_key}">
+											<!-- {foreach from=$spec.values item=value key=key} -->
+												<!--{if $value.xianshi==1}-->
+													<option value="{$value.id}">{$value.label}</option> 
+												<!--{else}-->
+												
+												<!--{/if}-->
+											<!--{/foreach}-->
+									</select>
+									</div>  
+								<!--{/foreach}--></span>
+                                            <!-- {foreach from=$goods.specification item=spec key=spec_key} -->
+                                                        <input type="hidden" name="jiushuxing_{$goods.goods_id}"  id="jiushuxing_{$goods.goods_id}_{$spec_key}" value="">
+								                                                      
+								<!--{/foreach}-->
+                                <a href="./goods.php?id={$goods.goods_id}" target="_blank" class="btn btn-block">{$ckxq}</a>
+							</div>
+							<!-- {/foreach} -->
+									
+									
+
+								</div>
+                                
+                                
+                                <div class="match-info">
+									<p>{$yxz}：<span class="match-num" id="pname">{$f_goods.number}</span> {$jjjjjj}</p>
+									<p>{$yhj}：$<span class="main-color" id="pprice">{$f_goods.goods_price}</span></p>
+									<p>{$yjjjj}：$<span id="psaving">{$f_goods.shop_price}</span></p>
+                                    <input type="hidden" name="f_goods_id" id="f_goods_id" value="{$f_goods.goods_id}" />
+									<div class="btn btn-block" onClick="fittings_to_flow({$goods.goods_id})">{$jrgwc}</div>
+								</div>
+							</div>
+						</div>
+						<br />
+
+						<!-- end 修改  -->
+						
+<!-- {/if} -->

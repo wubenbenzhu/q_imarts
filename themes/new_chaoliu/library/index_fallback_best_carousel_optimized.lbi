@@ -1,0 +1,66 @@
+<!-- QUNMARA ✨ 精品推薦（圖片與外框同寬版） -->
+<link rel="stylesheet" href="/themes/new_chaoliu/css/swiper-bundle.css" />
+
+<div class="bg-[#fdf4eb] py-6 px-4 rounded-xl">
+  <div class="promo-block-title">{$lang.best_goods}</div>
+
+  <div class="swiper best-product-swiper">
+    <div class="swiper-wrapper">
+      <!--{foreach from=$best_goods|@array_slice:$best_offset:3 item=goods}-->
+      <div class="swiper-slide w-[85%] sm:w-[250px]">
+        <div class="promo-card--vip bg-[#fdf4eb] rounded-xl shadow-md overflow-hidden mx-auto font-sans flex flex-col max-w-[380px] transition duration-200">
+          
+          <!-- 圖片區：不受內距影響，100% 寬 -->
+          <a href="{$goods.url}" class="block" title="{$goods.name|escape}{if $goods.keywords} - {$goods.keywords}{/if}">
+            <img loading="lazy"
+              src="/{$goods.thumb}"
+              alt="{$goods.name|escape}{if $goods.keywords} - {$goods.keywords}{/if}"
+              loading="lazy"
+              class="w-full aspect-square object-cover transition duration-300 hover:scale-105 hover:shadow-lg"
+            />
+          </a>
+
+          <!-- 卡片內容區：VIP 價獨立置中，底排原價＋售價 -->
+          <div class="promo-card-body promo-card-body--vip">
+            <p class="promo-card-name truncate" title="{$goods.name|escape}">{$goods.name|truncate:12:"…"}</p>
+            <p class="promo-card-keyword truncate" title="{$goods.keywords|escape}">{$goods.keywords|truncate:14:"…"}</p>
+            <div class="promo-vip-block">{$lang.zdj}：<span class="promo-price-vip">{$goods.min_price}</span><span class="promo-price-store-strike">{$goods.shop_price}</span></div>
+            <div class="promo-price-row promo-price-row--bottom">
+              <span class="promo-price-original">{$lang.yj} {$goods.shop_price}</span>
+              <span class="promo-price-current">{$lang.zdj}：{$goods.min_price}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--{foreachelse}-->
+      <div class="swiper-slide w-[85%] sm:w-[250px]">
+        <div class="bg-white rounded-xl shadow-md p-4 text-center text-gray-500">{$lang.zwspzl}</div>
+      </div>
+      <!--{/foreach}-->
+    </div>
+    <div class="swiper-pagination mt-4"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  window.addEventListener('load', function () {
+    new Swiper('.best-product-swiper', {
+      slidesPerView: 'auto',
+      spaceBetween: 12,
+      loop: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      },
+      breakpoints: {
+        0: { slidesPerView: 'auto', freeMode: true },
+        768: { slidesPerView: 1, freeMode: false }
+      }
+    });
+  });
+</script>

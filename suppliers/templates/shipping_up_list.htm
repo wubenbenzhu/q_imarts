@@ -1,0 +1,63 @@
+<!-- $Id: shipping_area_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{if $full_page}
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js"}
+<!-- start shipping area list -->
+<form method="post" action="shipping_area.php" name="listForm" onsubmit="return confirm('{$lang.remove_confirm}')">
+<div class="list-div" id="listDiv">
+{/if}
+
+<table cellspacing='1' cellpadding='3' id='listTable'>
+  <tr>
+    <th>區域</th>
+    <th>服務站點名</th>
+    <th>地區</th>
+    <th>地點</th>
+    <th>點碼</th>
+    <th>服務時間</th>
+    <th>地址</th>
+    <th>操作</th>
+  </tr>
+
+  {foreach from=$list item=list}
+  <tr>
+    <td class="first-cell">
+      {$list.parent_name}
+    </td>
+    <td class="first-cell">
+      {$list.sf_name}
+    </td>
+    <td class="first-cell">{$list.name}</td>
+    <td class="first-cell">
+    {$list.region_name}
+    </td>
+    <td>{$list.code}</td>
+    <td>{$list.businesshours}</td>
+    <td >
+      {$list.address}
+    </td>
+    <td align="center">
+      <a href="javascript:;" onclick="listTable.remove({$list.id}, '您確實要把該商品放入回收站嗎？')" title="回收站"><img src="images/icon_trash.gif" width="16" height="16" border="0" /></a></td>
+  </tr>
+  {/foreach}
+</table>
+
+{if $full_page}
+</div>
+</form>
+<!-- end shipping area list -->
+{literal}
+<script language="JavaScript">
+<!--
+
+onload = function()
+{
+  // 开始检查订单
+  startCheckOrder();
+}
+
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}
+{/if}

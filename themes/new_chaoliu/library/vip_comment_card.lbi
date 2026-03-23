@@ -1,0 +1,53 @@
+<div class="bg-[#fffaf3] rounded-2xl shadow-md p-3 w-full max-w-full flex flex-col gap-2">
+  <!-- 商品圖片區 -->
+ <div class="overflow-hidden rounded-xl w-full mx-auto">
+  <a href="{$comment.url}" title="{$comment.goods_name|escape}{if $comment.keywords} - {$comment.keywords}{/if}" target="_blank" class="block">
+    <img src="/{$comment.img_url}" alt="{$comment.goods_name|escape}{if $comment.keywords} - {$comment.keywords}{/if}" class="vip-comment-card-image transition-transform duration-300 ease-in-out hover:scale-[1.05] rounded-xl w-full">
+  </a>
+</div>
+
+  <!-- 商品名稱 -->
+  <p class="text-[#5c3b2f] font-semibold text-sm text-center">{$comment.goods_name}</p>
+
+  <!-- 留言滾動區 -->
+  <div class="h-20 overflow-hidden relative">
+    <div class="flex flex-col transition-transform duration-500 vip-comment-card-quotes-inner comment-scroll-inner">
+      {foreach from=$comment.messages item=msg}
+      <div class="text-[14px] text-[#3e2f2c] py-1 text-center">「{$msg}」</div>
+      {/foreach}
+    </div>
+  </div>
+
+  <!-- 分享按鈕（與 index_new 同款：線框 → hover 填滿） -->
+  <a href="https://www.facebook.com/sharer/sharer.php?u={$comment.share_url}" target="_blank" rel="noopener"
+     class="vip-comment-card-share">{$lang.fxz} Facebook</a>
+</div>
+
+<style>
+  .vip-comment-card-share{
+    margin-top:14px;
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:999px;
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-align:center;
+    text-decoration:none !important;
+    border:2px solid #8d6b5a;
+    background:transparent;
+    color:#8d6b5a !important;
+    transition:color .22s ease, background .22s ease, box-shadow .22s ease, transform .2s ease;
+  }
+  .vip-comment-card-share:hover{
+    background:#8d6b5a;
+    color:#fff !important;
+    box-shadow:0 6px 20px rgba(141,107,90,0.35);
+    transform:translateY(-1px);
+  }
+  .vip-comment-card-share:active{ transform:translateY(0); }
+  @media (max-width:768px){
+    .vip-comment-card-share{ padding:10px 18px; font-size:13px; margin-top:10px; }
+  }
+</style>

@@ -1,0 +1,111 @@
+/*lider
+----------------------------------------------------------*/
+.slider {
+    padding: 0px;
+    height: auto;
+}
+
+.slide > * {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+}
+.slider .slide-prev {
+    cursor: pointer;
+    height: 52px;
+    width: 52px;
+    position: absolute;
+    font-size: 80px;
+    left: 0;
+    background: #fff;
+    color: #A9745A;
+    top: 50%;
+    margin-left: 20px;
+    margin-top: -24px;
+    background-color: rgb(255 255 255 / 0%);
+    padding: 0px;
+}
+.slider .slide-next {
+    cursor: pointer;
+    height: 52px;
+    width: 52px;
+    margin-right: 20px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: -24px;
+    background-color: rgb(255 255 255 / 0%);
+    padding: 0px;
+    color: #A9745A;
+    font-size: 80px;
+}
+.slider .slide-next:hover, .slider .slide-prev:hover {
+    background-color: rgb(255 255 255 / 0%);
+}
+.slider .slide-next img, .slider .slide-prev img {
+    position: relative;
+    top: 0;
+    left: 0;
+    max-height: 100%;
+    max-width: 100%;
+}
+.es-caption {
+    position: absolute;
+    bottom: 0;
+    text-align: center;
+    background-color: rgba(0,0,0,0.8);
+    color: #fff;
+    font-size: 14px;
+    padding: 16px;
+    margin: 10px;
+    width: auto;
+    left: 0;
+    right: 0;
+    border-radius: 6px;
+    -moz-border-radius: 6px;
+    -webkit-border-radius: 6px;
+    -khtml-border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+ul.es-pager {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 5px 0 0 0;
+    padding: 0;
+    line-height: 0px;
+    position: absolute;
+    bottom: 10px;
+}
+ul.es-pager li {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    height: 15px;
+    width: 15px;
+    border-radius: 50px;
+    margin-left: 8px;
+    background: #fff;
+    border: solid 1px #c6a18d;
+    background-repeat: no-repeat;
+    background-position: 0 -16px;
+    cursor: pointer;
+}
+ul.es-pager li:hover, ul.es-pager li.act {
+    background-position: 0 0;
+    background: #A9745A;
+    border: solid 1px #A9745A;
+    border-radius: 1rem;
+    margin-left: 5px;
+}
+ul.es-pager li.act {
+    cursor: default;
+}
+#sliderB img,#sliderC img,#sliderD img,#sliderE img{
+
+height: auto !important;
+}
+.slide-dragcontainer{
+    text-align: center;
+}
+.slide-wrapper img{height: 100%;width: auto;}

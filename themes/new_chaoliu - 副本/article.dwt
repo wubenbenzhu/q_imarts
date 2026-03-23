@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content=" width=device-width, initial-scale=1.0">
+<meta name="Keywords" content="{$keywords}" />
+<meta name="Description" content="{$description}" />
+
+
+<link  href="{$ecs_html_path}/images/icon.png" rel="icon" type="image/gif">  
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">  
+    
+  
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+   
+    
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<!--產品列表S-->
+<div class="mt2">
+          <div class="container1400"> 
+   
+                <!--產品內容 s-->
+                <div class="main-content">
+                         <!--左側欄目s-->
+                        <div class="sidebar">
+                           
+                             <h3 class="p_baseline"><span class="">{$wdxx}</span></h3>
+                             <ul class="ui-list p_top">
+							  <!-- {foreach from=$articles_list item=art name=name} -->
+                                 <li class="ui-list__item"><a href="{$art.url}" title="{$art.title}">{$art.title}</a></li>
+								  <!--{/foreach}-->
+                               
+                             </ul> 
+							 <!--{foreach from=$helps item=help}-->
+							 <h3 class="p_baseline"><span class="">{$help.cat_name}</span></h3>
+                             <ul class="ui-list p_top">
+							 <!-- {foreach from=$help.article item=item} --> 
+                                 <li class="ui-list__item"><a href="{$item.url}" title="{$item.short_title}">{$item.short_title}</a></li>
+								  <!-- {/foreach} -->
+                               
+                             </ul>
+							  <!--{/foreach}-->
+							 
+                            
+                       </div>
+                       <!--左側欄目e-->
+                       
+                       
+                        <!--右側產品s-->
+                        <!--右側產品s-->
+                        <div class="dashboard">    
+                            
+                          {$article.content}
+                          
+                           </div>  
+                        
+                       <!--右側產品e-->
+                       <!--右側產品e-->
+                       
+                 
+               </div>
+               <!--產品內容 s-->
+               
+               
+           </div>               
+</div>
+<!--產品列表E-->
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+
+<script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script>   
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>       
+
+</body>
+</html>

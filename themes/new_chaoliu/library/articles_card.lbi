@@ -1,0 +1,204 @@
+<style>
+.article-card {
+  background-color: #fffdf8;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+.article-card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+/*
+.article-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+*/
+
+.article-img {
+  width: 100%;
+  height: auto; /* ✅ 高度依比例 */
+  object-fit: cover; /* 你也可以改為 contain 看起來更一致 */
+  border-radius: 12px;
+  display: block;
+}
+
+
+
+
+.article-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #3a2d27;
+}
+.article-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.article-title a:hover {
+  text-decoration: underline;
+}
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #a86f52;
+}
+.article-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+}
+.article-keywords span {
+  background-color: #f2e4db;
+  color: #a86f52;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.article-keywords span a {
+  background-color: #f2e4db;
+  color: #a86f52;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.article-content {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6em;
+  max-height: calc(1.6em * 2);
+  overflow: hidden;
+  position: relative;
+}
+.article-content::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 1.6em;
+  width: 30%;
+  background: linear-gradient(to right, transparent, #fffdf8 80%);
+}
+
+/* ➕ 關聯產品區 */
+.related-products {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.related-product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px;
+}
+.related-product img {
+  width: 60px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.related-info {
+  flex: 1;
+}
+.related-info .name {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+.related-info .price {
+  font-size: 13px;
+  color: #a86f52;
+}
+.related-info .old-price {
+  font-size: 13px;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+</style>
+
+<div class="article-card" data-url="/{$article.url}" onclick="handleArticleClick(event)">
+  <!-- ✅ 主圖 -->
+  {if $article.image}
+    <img src="/{$article.image}" alt="{$article.title}" class="article-img" loading="lazy">
+  {/if}
+
+  <!-- ✅ 摘要 -->
+  <div class="article-content">
+    {$article.content|strip_tags|truncate:160:"..."}
+  </div>
+
+  <!-- ✅ 標題 -->
+  <div class="article-title">
+    <a href="/{$article.url}" title="{$article.title}">{$article.title}</a>
+  </div>
+
+  <!-- ✅ 作者與時間 -->
+  <div class="article-meta">
+    <span>{$article.name|default:"QUNMARA"}</span>
+    <span>{$article.add_time|date_format:"%Y-%m-%d"}</span>
+  </div>
+
+<!-- 顯示前 40 字 intro -->
+<p class="text-sm text-gray-700">{$article.intro}</p>
+
+<!-- 顯示 keywords -->
+{if $article.keywords_array}
+  <div class="mt-2 flex flex-wrap gap-2 text-xs text-[#a86f52]">
+    {foreach from=$article.keywords_array item=tag}
+      <span class="px-2 py-1 bg-[#f8f0eb] rounded-full">#{$tag|escape}</span>
+    {/foreach}
+  </div>
+{/if}
+
+
+  <!-- ✅ 關鍵字 -->
+  {if $article.keywords2}
+    <div class="article-keywords">
+	  {foreach from=$article.keywords2 item=keyword}
+       <span><a href="/{$keyword.url}" title="{$article.title}">
+        #{$keyword.keyword|escape}
+		</a></span>
+      {/foreach}
+    </div>
+  {/if}
+
+  <!-- ✅ 關聯產品 -->
+  {if $article.related_goods}
+    <div class="related-products">
+      {foreach from=$article.related_goods item=prod}
+      <div class="related-product">
+        <a href="/{$prod.url}" title="{$prod.goods_name}">
+          <img loading="lazy" src="/{$prod.thumb}" alt="{$prod.goods_name}" loading="lazy" />
+        </a>
+        <div class="related-info">
+          <div class="name">{$prod.goods_name}</div>
+          <div class="price">
+            {if $prod.promote_price > 0}
+              {$prod.promote_price}
+              <span class="old-price">{$prod.shop_price}</span>
+            {else}
+              {$prod.shop_price}
+            {/if}
+          </div>
+        </div>
+      </div>
+      {/foreach}
+    </div>
+  {/if}
+</div>
+
+

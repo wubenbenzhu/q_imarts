@@ -1,0 +1,46 @@
+<!-- {if $pager.page_count neq 1} -->
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!--翻頁 start-->
+<form name="selectPageForm" action="{$smarty.server.PHP_SELF}" method="get">
+
+<div class="pages"><div id="Pagination">
+<div class="page-nation"><ul><li class="page-pre"><a href="{$pager.page_prev}"><</a></li>
+<li>
+<!--{foreach from=$pager.page_number key=key item=item}-->
+      <!-- {if $pager.page eq $key} -->
+      <span class="pageindex">{$key}</span>
+       <!-- {else} -->
+       <span><a href="{$item}" style="color: #ccc;">{$key}</a></span>
+         <!-- {/if} -->
+    <!--{/foreach}-->
+<li class="page-next"><a href="{$pager.page_next}">></a></li>
+       </ul></div>
+	   <div class="searchPage">
+	   <!--{foreach from=$pager.search key=key item=item}-->
+      {if $key eq 'keywords'}
+          <input type="hidden" name="{$key}" value="{$item|escape:decode_url}" />
+        {else}
+          <input type="hidden" name="{$key}" value="{$item}" />
+      {/if}
+    <!--{/foreach}-->
+                                           <span class="page-sum">{$gggggg}<strong class="allPage">{$page_count}</strong>{$yyyyy}</span>
+                                           <span class="page-go">{$tzzzz}<input type="text" name="page" onkeydown="if(event.keyCode==13)selectPage(this)"  />{$yyyyy}</span>
+                                          <button type="submit" class="page-btn">GO</button> 
+                                    </div></div></div>
+</form>
+<script type="Text/Javascript" language="JavaScript">
+<!--
+{literal}
+function selectPage(sel)
+{
+
+  sel.form.submit();
+}
+{/literal}
+//-->
+function t()
+{
+alert();
+}
+</script>
+<!--{/if}-->

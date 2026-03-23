@@ -1,0 +1,57 @@
+<div class="new-product-list">
+        <div class="box">
+          <div class="box-w100">
+            <div class="index-title">
+              <a href="#" class="pull-right"><small style="display:none">查看更多</small></a>
+              <i class="iconfont icon-new"></i> 新品介紹
+            </div>
+          </div>
+          
+          <div class="swiper-container">
+            <div class="swiper-wrapper">
+                          <div class="box-w25">
+                <div class="product-box">
+                  <a href="goods.php?id=9" class="cover" style="background-image:url(images/201805/thumb_img/9_thumb_G_1526070146114.jpg)"></a>
+                  <div class="content">
+                    <a href="goods.php?id=9" class="title">撞色新潮流調整型內衣 32-42 B、C、D、E、F、G杯</a>
+                                                                                 <p class="activity-name"></p>
+                    <p class="original-price">MOP  $468</p>
+                    <p class="price">
+                    	                            MOP  $360                                               </p>
+                                       </div>
+                </div>
+              </div>
+                          <div class="box-w25">
+                <div class="product-box">
+                  <a href="goods.php?id=1797" class="cover" style="background-image:url(images/201804/thumb_img/1797_thumb_G_1523994205503.jpg)"></a>
+                  <div class="content">
+                    <a href="goods.php?id=1797" class="title">蕾絲性感美背前扣條紋少女內衣套裝</a>
+                                                            <p class="activity-name">滿1件</p>
+                    <p class="original-price">MOP  $168</p>
+                    <p class="price">MOP  $128 起</p>
+                                                                               </div>
+                </div>
+              </div>
+                          <div class="box-w25">
+                <div class="product-box">
+                  <a href="goods.php?id=1907" class="cover" style="background-image:url(images/201806/thumb_img/1907_thumb_G_1529964629047.jpg)"></a>
+                  <div class="content">
+                    <a href="goods.php?id=1907" class="title">Clearskincare C'ENSIL 25% VITA...</a>
+                                                                                 <p class="activity-name"></p>
+                    <p class="original-price">MOP  $1071</p>
+                    <p class="price">
+                    	                            MOP  $824                                               </p>
+                                       </div>
+                </div>
+              </div>
+             
+              
+            </div>
+            
+            <div class="prev-btn"><i class="iconfont icon-left"></i></div>
+            <div class="next-btn"><i class="iconfont icon-right"></i></div>
+          </div>
+          
+        </div>
+        
+      </div>

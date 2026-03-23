@@ -1,0 +1,78 @@
+{foreach from=$popup_ads item=ad}
+{* 先去除HTML标签并计算长度 *}
+{assign var="clean_ad_code" value=$ad.ad_code|strip_tags}
+{assign var="code_length" value=$clean_ad_code|count_characters}
+
+<div class="popup-ad" style="display:none;" data-adid="{$ad.ad_id}">
+  <div class="popup-content">
+    <span class="popup-close" onclick="this.parentNode.parentNode.style.display='none'">×</span>
+    {if $code_length < 5}
+      {if $ad.ad_type == 0} {* 图片广告 *}
+        <a href="{$ad.ad_link}" target="_blank" title="{$ad.ad_name}">
+          <img src="/data/afficheimg/{$ad.ad_code}" alt="{$ad.ad_name}" />
+        </a>
+      {elseif $ad.ad_type == 3} {* 文字广告 *}
+	{$lang.wzgg}
+        <a href="{$ad.ad_link}" class="popup-text-ad" target="_blank" title="{$ad.ad_name}">
+          {$ad.ad_code}
+        </a>
+      {elseif $ad.ad_type == 2} {* html *}
+	  html 
+        <a href="{$ad.ad_link}" class="popup-text-ad" target="_blank" title="{$ad.ad_name}">
+          {$ad.ad_code}
+        </a>
+      {/if}
+    {else}
+	
+      {$ad.ad_code nofilter} {* 复杂HTML/JS广告 *}
+    {/if}
+  </div>
+</div>
+{/foreach}
+
+<style>
+.popup-ad {
+  position: fixed;
+  z-index: 9999;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  padding: 16px;
+  max-width: 90%;
+}
+.popup-content {
+  position: relative;
+}
+.popup-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #333;
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+  font-size: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.popup-text-ad {
+  display: block;
+  color: #a86f52;
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var popups = document.querySelectorAll('.popup-ad');
+  popups.forEach(function(popup) {
+    popup.style.display = 'block';
+  });
+});
+</script>

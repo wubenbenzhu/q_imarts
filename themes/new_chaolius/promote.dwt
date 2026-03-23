@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">  
+    {insert_scripts files='json2.js,transport.js'}  
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+    <br>
+    <div class="inside-page">
+      
+      <div class="container clearfix"><!-- {if $ad_hd_ban} -->
+        <div class="banner-box page-banner">
+          <div class="swiper-container">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><a href="{$ad_hd_ban.ad_link}"><img src="{$ad_hd_ban.ad_code}"></a></div>
+            </div>
+          </div>
+        </div>
+        <br><!--{/if}-->
+        <div class="left-activity">
+        	<!-- 修改部分 -->
+          <div class="left-activity-content">
+            <div class="activity-list">
+              <div class="activity-list-content">
+               <!--{if $promote_goods_list}-->
+                <!-- activity-box -->
+                <a href="./promote.php" class="activity-box active">
+                  <div class="content">
+                    <div class="title">{$cx_title}</div>
+                    <div class="time">活動時間：{$promote_goods_listone.gmt_start_time}~{$promote_goods_listone.gmt_end_time}</div>
+                    <div class="no-cover">
+                     <!--{foreach from=$promote_goods_list item=promote_goods_list}-->
+                      <div class="item cover" style="background-image:url({$promote_goods_list.thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!-- cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/if}-->
+              <!--{foreach from=$activity_show item=activity_show name=activity_showactivity_show}-->
+                <a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="activity-box ">
+                  <div class="content">
+                    <div class="title">{$activity_show.act_name}</div>
+                    <!--{if $activity_show.time_online eq 1}--><div class="time">活動時間：{$activity_show.start_time}~{$activity_show.end_time}</div><!--{/if}-->
+                    <!--{if $activity_show.favourable_logo}-->
+                    <div><img src="./data/actlogo/{$activity_show.favourable_logo}"></div>
+                    <!--{else}-->
+                    <div class="no-cover">
+                     <!--{foreach from=$activity_show.goods_list item=goods_list_img name=goods_list_imgs}-->
+                      <div class="item cover" style="background-image:url({$goods_list_img.goods_thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!--{/if}-->
+                    <!-- no-cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/foreach}-->
+               <!--{if $volume_goods_list}-->
+                <!-- activity-box -->
+                <a href="./volume.php" class="activity-box">
+                  <div class="content">
+                    <div class="title">{$jsyh_title}</div>
+                   
+                   <div class="no-cover">
+                     <!--{foreach from=$volume_goods_list item=volume_goods_list}-->
+                      <div class="item cover" style="background-image:url({$volume_goods_list.goods_thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!-- cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/if}-->
+               <!--{if $package_goods_list}-->
+                <!-- activity-box -->
+                <a href="./package.php" class="activity-box">
+                  <div class="content">
+                    <div class="title">{$package_goods_list.act_name}</div>
+                    <div class="time">活動時間：{$package_goods_list.start_time}~{$package_goods_list.end_time}</div>
+                   <div class="no-cover">
+                      <!--{foreach from=$package_goods_list.goods_list item=package_goods_list}-->
+                      <div class="item cover" style="background-image:url({$package_goods_list.goods_thumb})"></div>
+                      <!--{/foreach}-->
+                    </div>
+                    <!-- cover -->
+                  </div>
+                  <!-- content -->
+                </a>
+                <!--{/if}-->
+              </div>
+            </div><!-- activity-list -->
+          </div>
+          <!-- end 修改部分 -->
+        </div>
+        <div class="right-side box-w75" id="right-activity">
+          <div class="right-content">
+            <div class="mod-main">
+              <h3 class="title">
+                <div>Buy More pay Less
+                  <small class="tips">{$cx_title}</small>
+                </div>
+              </h3>
+             
+              <div class="boxs">
+                <input type="hidden" id="page" value="{$page}">
+                <div class="mainsrp-itemlist order-activity">
+                  <div class="items {if $goods.online_sale_z eq 1}online {/if}">
+                  	<!-- {foreach from=$goods_list item=spec key=spec_key}  -->
+                    <div class="wrap">
+                      <div class="item">
+                        <div class="pic-box">
+                          <a class="pic"   href="goods.php?id={$spec.id}" >
+                            <img src="{$spec.goods_img}" alt="">
+                          </a>
+                        </div>
+                          
+                        <div class="items-info">
+                          <p><a class="name">{$spec.name}</a></p>
+                          <del>{$spec.shop_price}</del>
+                          <!-- {foreach from=$spec.user_rank item=user_rank}  -->    
+                          <div class="normal-text">{$user_rank.rank_name}:<span class="main-color"> {$user_rank.price} </span></div>
+                          <!--{/foreach}--> 
+                          <p class="price-highlight"><span><b>{$spec.promote_price}</b></span></p>
+                          <div class="normal-text">開始時間：{$spec.gmt_start_time|date_format:"%Y-%m-%d %H:%M:%S"}  </div>
+                          <div class="normal-text">結束時間：{$spec.gmt_end_time|date_format:"%Y-%m-%d %H:%M:%S"} </div>
+                          <div class="btn-box">
+                            <a href="goods.php?id={$spec.id}" class="btn">立即搶購</a>
+	                        </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- {/foreach} -->
+                  </div>
+
+                </div>
+                <!-- <div class="loading-bar">
+                  <div class="rect"></div>
+                  <div class="rect2"></div>
+                  <div class="rect3"></div>
+                  <div class="rect4"></div>
+                  <div class="rect5"></div>
+                </div> -->
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script>
+    $(document).ready(function() {  
+      //左欄判斷 
+      $(".left-activity").on("click",".activity-box",function() {
+        //當前活動要第一個顯示
+        $(".left-activity .activity-box").removeClass("active");
+        $(this).addClass("active");
+        $(".left-activity .activity-list-content").prepend($(this).clone());
+        $(this).remove();
+      });
+      
+      
+      
+      //轮播图
+      if($('.banner-box .swiper-slide').length>1){
+       	var banner = new Swiper('.banner-box .swiper-container', {
+			    speed: 400,
+			    autoHeight: true,
+			    slidesPerView: 'auto',
+			    centeredSlides: true,
+			    autoplay: {
+			      delay: 3000
+			    },
+			    loop: true,
+			    pagination: {
+			      el: '.swiper-pagination',
+			      type: 'custom',
+			    }
+			  });
+      }
+      
+    });
+    
+
+    function changeNum(obj, num) {
+      var input = $(obj).parent().siblings('input');
+      console.log(input.val());
+      if(num < 0) {
+        if(input.val() <= 1) {} else {
+          input.val(input.val() - 0 + num);
+        }
+      } else {
+        input.val(input.val() - 0 + num);
+      }
+    }
+
+    //0没页面追加，1有可以追加，2进行中
+    page_append = 1;
+
+    function show_goodsResponse(res)
+    {  
+      if(res.err_msg == 0)
+      {       
+        $(".mainsrp-itemlist .items").append(res.result);
+        
+        document.getElementById("page").value =  parseInt(document.getElementById("page").value) + 1;
+        page_append = 1;
+      } 
+      else 
+      {  
+        page_append = 0;
+      }
+    }
+
+    $(window).scroll(function(){
+
+      var scroll_height=$(window).scrollTop();
+      var footer_height = $('footer').height();
+      var body_height = $('body').height();
+      var screen_height = $(window).height();
+       
+      //如果检测不到是否到达底部请检查浏览器是否100%宽高(-200代表没到达底部就追加)
+      if(scroll_height > body_height-screen_height-footer_height &&  page_append == 1){
+
+        var page = document.getElementById('page').value;
+        page_append = 2; 
+
+        Ajax.call('promote.php', 'act=page_list&page='+page, show_goodsResponse, 'GET', 'JSON');     
+      }
+      
+    })
+  </script>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no">
+			
+		
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css">
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css">
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+		{insert_scripts files='./../js/common.js,../js/user.js,../js/transport.js'}
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper"  >
+			<div class="slideout-mask">
+				<div class="account-set">
+					<div class="title">系统信息</div>
+					<div class="content">
+						<p>{$message.content}</p>
+						<!-- {if $message.url_info} -->
+              <!--{foreach from=$message.url_info key=info item=url}-->
+              <p><a href="{$url}">{$info}</a></p>
+              <!--{/foreach}-->
+            <!--{/if}-->
+					</div>	
+					
+				</div>
+				{include file='foot.html'}
+				
+			</div>
+		</div>
+		
+	</body>
+
+	<script src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css">
+	<script src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			
+			
+			
+			
+			
+			
+			
+		})
+	</script>
+
+</html>

@@ -1,0 +1,21 @@
+{if $user_info}
+					 <!--???????? starts-->
+          <li class="monaka-menu-item monaka-submenu-right">
+            <a href="{$ecs_site_root}/user.php">{$grzx}<span class="monaka-menu-arrow"></span></a>
+              <ul>
+              <li class="monaka-menu-item"><a href="{$ecs_site_root}/user.php?act=profile"><span>{$lang.yhxxx}</span></a></li>
+              <li class="monaka-menu-item"><a href="{$ecs_site_root}/user.php?act=address_list"><span>{$lang.shdz}</span></a></li>
+			  <li class="monaka-menu-item"><a href="{$ecs_site_root}/user.php?act=message_list"><span>{$lang.wdly}</span></a></li>
+			  <li class="monaka-menu-item"><a href="{$ecs_site_root}/user.php?act=account_log"><span>{$lang.zjgl}</span></a></li>
+			  <li class="monaka-menu-item"><a href="{$ecs_site_root}/user.php?act=bonus">
+              <span>{$lang.xjjgl}</span></a></li> 
+			  <li class="monaka-menu-item"><a href="{$ecs_site_root}/user.php?act=logout"><span>{$lang.tc}</span></a></li>
+            </ul>
+          </li>
+          <!--???????? end-->
+					 
+					 
+            {else}
+			<a href="{$ecs_site_root}/user.php?act=login" class="header-login-register-btn"><span>{$lang.dlzc}</span></a>
+            {/if}
+

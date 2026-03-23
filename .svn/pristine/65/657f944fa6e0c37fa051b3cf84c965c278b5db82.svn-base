@@ -1,0 +1,211 @@
+<style>
+.category-section{
+  padding:8px 4px;
+  margin-top:8px;
+  width:100%;
+  overflow:hidden;
+  position:relative;
+}
+
+/* ================= PC ================= */
+@media (min-width:1029px){
+  .category-grid{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:10px;
+    max-width:1280px;
+    margin:0 auto;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-behavior:smooth;
+    justify-content:center;
+  }
+  .category-card{ width:140px; flex:0 0 auto; }
+
+  .category-nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,255,255,.9);
+    border:none;
+    font-size:22px;
+    padding:4px 10px;
+    cursor:pointer;
+    z-index:3;
+  }
+  .category-prev{ left:6px; }
+  .category-next{ right:6px; }
+
+  /* optional: hide scrollbar (webkit) */
+  .category-grid::-webkit-scrollbar{ height:0; }
+}
+
+/* ================= iPad ================= */
+@media (max-width:1028px) and (min-width:769px){
+  .category-grid{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:10px;
+  }
+  .category-card{
+    width:128px;
+    flex:0 0 auto;
+    scroll-snap-align:center;
+  }
+}
+
+/* ================= Mobile ================= */
+@media (max-width:768px){
+  .category-grid{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:10px;
+  }
+  .category-card{
+    width:100px;
+    flex:0 0 auto;
+    scroll-snap-align:center;
+  }
+}
+
+/* ================= Card ================= */
+.category-card{
+  text-align:center;
+  text-decoration:none;
+  color:inherit;
+  position:relative;
+}
+
+/* 圖 / 無圖共用框 */
+.category-media{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:12px;
+  overflow:hidden;
+  background:#f7ece8;
+  border:1px solid #e6dcd6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.category-card:hover .category-media{
+  transform:scale(1.04);
+  box-shadow:0 10px 22px rgba(0,0,0,.08);
+}
+
+/* 圖片 */
+.category-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* 無圖 placeholder（只顯示 icon） */
+.category-placeholder{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.category-placeholder .ph-icon{
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  border:1px solid #d9c6bd;
+  position:relative;
+}
+.category-placeholder .ph-icon:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:14px;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  background:#e9d5cc;
+}
+
+/* 分類名（永遠顯示） */
+.category-name{
+  margin-top:8px;
+  font-size:14px;
+  color:#2f2a28;
+}
+
+/* 數量 badge */
+.category-count{
+  position:absolute;
+  top:6px;
+  right:6px;
+  background:#f66;
+  color:#fff;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:10px;
+  line-height:1;
+  z-index:2;
+}
+</style>
+
+<section class="category-section">
+  <!-- PC 箭頭 -->
+  <button class="category-nav-btn category-prev" style="display:none;">←</button>
+  <button class="category-nav-btn category-next" style="display:none;">→</button>
+
+  <div class="category-grid">
+    <!--{foreach from=$subcategories item=cat}-->
+      <!-- ✅ 只有有產品先顯示 -->
+      <!--{if $cat.goods_count > 0}-->
+      <a href="/{$cat.url}" class="category-card"
+         title="{$cat.cat_name|escape}{if $cat.keywords} - {$cat.keywords}{/if}">
+
+        <div class="category-media">
+          <!--{if $cat.cat_thumb}-->
+            <img loading="lazy"
+                 src="/data/catlogo/{$cat.cat_thumb}"
+                 alt="{$cat.cat_name|escape}{if $cat.keywords} - {$cat.keywords}{/if}">
+          <!--{else}-->
+            <div class="category-placeholder"><div class="ph-icon"></div></div>
+          <!--{/if}-->
+        </div>
+
+        <div class="category-count">
+          {$lang.total} {$cat.goods_count} {$lang.k}
+        </div>
+
+        <div class="category-name">{$cat.cat_name}</div>
+      </a>
+      <!--{/if}-->
+    <!--{/foreach}-->
+  </div>
+</section>
+
+<!--{literal}-->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var grid = document.querySelector('.category-grid');
+  var prevBtn = document.querySelector('.category-prev');
+  var nextBtn = document.querySelector('.category-next');
+  if (!grid || !prevBtn || !nextBtn) return;
+
+  // PC 才顯示箭頭
+  if (window.innerWidth >= 1029) {
+    prevBtn.style.display = 'block';
+    nextBtn.style.display = 'block';
+
+    prevBtn.onclick = function(){ grid.scrollBy({ left:-320, behavior:'smooth' }); };
+    nextBtn.onclick = function(){ grid.scrollBy({ left: 320, behavior:'smooth' }); };
+  }
+});
+</script>
+<!--{/literal}-->

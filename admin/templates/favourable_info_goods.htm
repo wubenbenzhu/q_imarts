@@ -1,0 +1,505 @@
+<!-- $Id: favourable_info.htm 14361 2008-04-07 09:26:17Z zhuwenyuan $ -->
+{include file="pageheader.htm"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/../js/transport.js"></script>
+
+<div class="main-div">
+<form method="post" action="keywords_list.php" name="theForm" enctype="multipart/form-data" >
+<table cellspacing="1" cellpadding="3" width="100%">
+<!-- 修改：中文关键字多选区域 -->
+<!-- 新增：关键字分类选择行 -->
+<tr>
+    <td class="label">关键字分类</td>
+    <td>
+        <select name="keywords_type" id="keywords_type" onchange="changeKeywordsType(this.value)">
+            {foreach from=$keywords_types item=type}
+                <option value="{$type.id}" {if $type.id eq $current_kid}selected="selected"{/if}>
+                    {$type.type_mes}
+                </option>
+            {/foreach}
+        </select>
+        <span id="keywords_loading" style="display:none; color:#999; margin-left:10px;">加载中...</span>
+    </td>
+</tr>
+
+<!-- 全局控制行 -->
+<tr>
+    <td class="label">全局控制</td>
+    <td>
+        <button type="button" onclick="selectAllGlobal()" class="button">全选所有关键字</button>
+        <button type="button" onclick="deselectAllGlobal()" class="button">全不选所有关键字</button>
+    </td>
+</tr>
+
+<!-- 原有输入框保持不变 -->
+<tr>
+    <td class="label">{$lang.lab_keywords}</td>
+    <td>
+        <input type="text" name="keywords" id="keywords" value="{$goods.keywords|escape}" size="40" /> 
+        用逗号分隔，先勾選完。如果列表沒有勾選完在新增。新增提交后會重新統一
+    </td>
+</tr>
+<tr>
+    <td class="label">商品英文关键词</td>
+    <td>
+        <input type="text" name="keywords_en" id="keywords_en" value="{$goods.keywords_en|escape}" size="40" /> 
+        用逗号分隔，先勾選完。如果列表沒有勾選完在新增。新增提交后會重新統一
+    </td>
+</tr>
+
+<!-- 修改后：中文关键字选择区域（移除了内部按钮） -->
+<tr>
+    <td class="label">选择中文关键字</td>
+    <td>
+        <div id="chinese_keywords_selector" style="border: 1px solid #ddd; padding: 10px; max-height: 150px; overflow-y: auto;">
+            {if $keyword_pairs}
+                {foreach from=$keyword_pairs item=pair}
+                    {if !empty($pair.chinese)}
+                        <label style="display: inline-block; margin-right: 15px; margin-bottom: 8px;">
+                            <input type="checkbox" value="{$pair.chinese}" 
+                                   data-id="{$pair.id}"
+                                   name="keywords[]"
+                                   {if is_array($goods_keywords_arr) && in_array($pair.chinese, $goods_keywords_arr)}checked="checked"{/if}
+                                   class="keyword-checkbox" data-type="chinese" /> 
+                            {$pair.chinese}
+                        </label>
+                    {/if}
+                {/foreach}
+            {else}
+                <span style="color: #999;">暂无中文关键字可选</span>
+            {/if}
+        </div>
+    </td>
+</tr>
+
+<!-- 修改后：英文关键字选择区域（移除了内部按钮） -->
+<tr>
+    <td class="label">选择英文关键字</td>
+    <td>
+        <div id="english_keywords_selector" style="border: 1px solid #ddd; padding: 10px; max-height: 150px; overflow-y: auto;">
+            {if $keyword_pairs}
+                {foreach from=$keyword_pairs item=pair}
+                    {if !empty($pair.english)}
+                        <label style="display: inline-block; margin-right: 15px; margin-bottom: 8px;">
+                            <input type="checkbox" value="{$pair.english}" 
+                                   data-id="{$pair.id}"
+                                   name="keyword_en[]"
+                                   {if is_array($goods_keywords_en_arr) && in_array($pair.english, $goods_keywords_en_arr)}checked="checked"{/if}
+                                   class="keyword-checkbox" data-type="english" /> 
+                            {$pair.english}
+                        </label>
+                    {/if}
+                {/foreach}
+            {else}
+                <span style="color: #999;">暂无英文关键字可选</span>
+            {/if}
+        </div>
+    </td>
+</tr>
+  <tr>
+    <td class="label">選擇商品列表</td>
+    <td><select name="act_range" onchange="changeRange(this.value)" id="act_range">
+          <option value="0" selected="selected" {if $favourable.act_range eq 0}selected="selected"{/if}>全部商品</option>
+          <option value="1" {if $favourable.act_range eq 1}selected="selected"{/if}>以下分類</option>
+          <option value="2" {if $favourable.act_range eq 2}selected="selected"{/if}>以下品牌</option>
+          <option value="3" {if $favourable.act_range eq 3}selected="selected"{/if}>以下商品</option>
+        </select><span style="color:red">查找下列商品可以用瀏覽器搜索 “ctrl+f”</span><span id="zhankainew" {if $favourable.act_range eq 2||$favourable.act_range eq 1}style=""{else}style="display:none"{/if}><input type="checkbox" name="shankai" id="shankai" value="1"  />選擇品牌切換商品列表</span>
+      <div id="range-div">{foreach from=$act_range_ext item=item}<input name="act_range_ext[]" type="checkbox" value="{$item.id}" checked="checked" />({$item.goods_sn}){$item.name}
+      	
+       {/foreach}</div></td>
+       
+  </tr>
+  <tr id="range_search"{if $favourable.act_range eq 0} style="display:none"{/if}>
+    <td align="right">搜索並加入優惠範圍	
+  </td>
+    <td><input name="keyword" type="text" id="keyword">
+      <input name="search" type="button" id="search" value="{$lang.button_search}" class="button" onclick="searchItem()" />
+      <select name="result" id="result" size="5" style="width:100%" >
+      </select> <input type="button" name="add_range" value="+" class="button" onclick="addRange()" />
+      </a></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" class="button" value="{$lang.button_submit}" />
+      <input type="reset" class="button" value="{$lang.button_reset}" />
+      <input type="hidden" name="act" value="update_keywords" />
+       </td>
+  </tr>
+</table>
+</form>
+<div id="test_c" style="display:none">{$string_jiage}</div>
+</div>
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+
+{literal}
+<script language="JavaScript">
+<!--
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+//    changeRange(document.forms['theForm'].elements['act_range'].value);
+//    changeType(document.forms['theForm'].elements['act_type'].value);
+}
+
+// 防止循环同步的标志
+let isSyncing = false;
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    updateKeywordInputs();
+    updateSelectionCount();
+    
+    // 为所有关键字复选框绑定事件
+    var checkboxes = document.querySelectorAll('.keyword-checkbox');
+    checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+            // 同步勾选对应ID的关键字
+            syncCounterpartKeyword(this);
+            updateKeywordInputs();
+            updateSelectionCount();
+        });
+    });
+});
+
+// 根据分类切换关键字列表
+function changeKeywordsType(kid) {
+    if (!kid) return;
+    
+    // 显示加载中
+    document.getElementById('keywords_loading').style.display = 'inline';
+    
+    // 发送AJAX请求获取新的关键字列表
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'keywords_list.php?act=get_keywords_by_type', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            document.getElementById('keywords_loading').style.display = 'none';
+            
+            if (xhr.status === 200) {
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.error === 0) {
+                        // 更新关键字显示
+                        updateKeywordsDisplay(response.keyword_pairs);
+                    } else {
+                        alert('获取关键字失败: ' + response.message);
+                    }
+                } catch (e) {
+                    alert('解析响应数据失败');
+                }
+            } else {
+                alert('请求失败，状态码: ' + xhr.status);
+            }
+        }
+    };
+    
+    // 获取当前已选中的关键字，用于保持选中状态
+    var currentKeywords = document.getElementById('keywords').value;
+    var currentKeywordsEn = document.getElementById('keywords_en').value;
+    
+    xhr.send('kid=' + kid + '&current_keywords=' + encodeURIComponent(currentKeywords) + '&current_keywords_en=' + encodeURIComponent(currentKeywordsEn));
+}
+
+// 更新关键字显示
+function updateKeywordsDisplay(keyword_pairs) {
+    if (isSyncing) return;
+    isSyncing = true;
+    
+    // 获取当前输入框的值，用于保持选中状态
+    var currentKeywords = document.getElementById('keywords').value.split(',').map(k => k.trim()).filter(k => k !== '');
+    var currentKeywordsEn = document.getElementById('keywords_en').value.split(',').map(k => k.trim()).filter(k => k !== '');
+    
+    // 生成中文关键字HTML
+    var chineseHtml = '';
+    if (keyword_pairs && keyword_pairs.length > 0) {
+        keyword_pairs.forEach(function(pair) {
+            if (pair.chinese) {
+                var isChecked = currentKeywords.includes(pair.chinese) ? 'checked="checked"' : '';
+                chineseHtml += '<label style="display: inline-block; margin-right: 15px; margin-bottom: 8px;">';
+                chineseHtml += '<input type="checkbox" value="' + pair.chinese + '" data-id="' + pair.id + '" ' + isChecked + ' class="keyword-checkbox" data-type="chinese" /> ';
+                chineseHtml += pair.chinese;
+                chineseHtml += '</label>';
+            }
+        });
+    } else {
+        chineseHtml = '<span style="color: #999;">暂无中文关键字可选</span>';
+    }
+    
+    // 生成英文关键字HTML
+    var englishHtml = '';
+    if (keyword_pairs && keyword_pairs.length > 0) {
+        keyword_pairs.forEach(function(pair) {
+            if (pair.english) {
+                var isChecked = currentKeywordsEn.includes(pair.english) ? 'checked="checked"' : '';
+                englishHtml += '<label style="display: inline-block; margin-right: 15px; margin-bottom: 8px;">';
+                englishHtml += '<input type="checkbox" value="' + pair.english + '" data-id="' + pair.id + '" ' + isChecked + ' class="keyword-checkbox" data-type="english" /> ';
+                englishHtml += pair.english;
+                englishHtml += '</label>';
+            }
+        });
+    } else {
+        englishHtml = '<span style="color: #999;">暂无英文关键字可选</span>';
+    }
+    
+    // 更新DOM
+    document.getElementById('chinese_keywords_selector').innerHTML = chineseHtml;
+    document.getElementById('english_keywords_selector').innerHTML = englishHtml;
+    
+    // 重新绑定事件
+    var checkboxes = document.querySelectorAll('.keyword-checkbox');
+    checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+            syncCounterpartKeyword(this);
+            updateKeywordInputs();
+            updateSelectionCount();
+        });
+    });
+    
+    // 更新输入框和计数
+    updateKeywordInputs();
+    updateSelectionCount();
+    
+    isSyncing = false;
+}
+
+// 根据ID同步勾选对应关键字
+function syncCounterpartKeyword(checkbox) {
+    if (isSyncing) return;
+    isSyncing = true;
+    
+    var id = checkbox.getAttribute('data-id');
+    var type = checkbox.getAttribute('data-type');
+    var isChecked = checkbox.checked;
+    
+    if (!id) {
+        isSyncing = false;
+        return;
+    }
+    
+    // 查找对应ID的另一种语言的关键字复选框
+    var counterpartType = (type === 'chinese') ? 'english' : 'chinese';
+    var counterpartCheckbox = document.querySelector('.keyword-checkbox[data-id="' + id + '"][data-type="' + counterpartType + '"]');
+    
+    if (counterpartCheckbox) {
+        counterpartCheckbox.checked = isChecked;
+    }
+    
+    isSyncing = false;
+}
+
+// 更新关键字输入框的值
+function updateKeywordInputs() {
+    if (isSyncing) return;
+    isSyncing = true;
+    
+    // 处理中文关键字
+    var chineseCheckboxes = document.querySelectorAll('.keyword-checkbox[data-type="chinese"]:checked');
+    var chineseKeywords = Array.from(chineseCheckboxes).map(function(checkbox) {
+        return checkbox.value;
+    });
+    document.getElementById('keywords').value = chineseKeywords.join(',');
+    
+    // 处理英文关键字
+    var englishCheckboxes = document.querySelectorAll('.keyword-checkbox[data-type="english"]:checked');
+    var englishKeywords = Array.from(englishCheckboxes).map(function(checkbox) {
+        return checkbox.value;
+    });
+    document.getElementById('keywords_en').value = englishKeywords.join(',');
+    
+    isSyncing = false;
+}
+
+// 全局全选功能
+function selectAllGlobal() {
+    if (isSyncing) return;
+    isSyncing = true;
+    
+    var allCheckboxes = document.querySelectorAll('.keyword-checkbox');
+    allCheckboxes.forEach(function(checkbox) {
+        checkbox.checked = true;
+    });
+    
+    updateKeywordInputs();
+    updateSelectionCount();
+    isSyncing = false;
+}
+
+// 全局全不选功能
+function deselectAllGlobal() {
+    if (isSyncing) return;
+    isSyncing = true;
+    
+    var allCheckboxes = document.querySelectorAll('.keyword-checkbox');
+    allCheckboxes.forEach(function(checkbox) {
+        checkbox.checked = false;
+    });
+    
+    updateKeywordInputs();
+    updateSelectionCount();
+    isSyncing = false;
+}
+
+// 更新选中数量显示
+function updateSelectionCount() {
+    var chineseCount = document.querySelectorAll('.keyword-checkbox[data-type="chinese"]:checked').length;
+    var englishCount = document.querySelectorAll('.keyword-checkbox[data-type="english"]:checked').length;
+    
+    // 可以在这里添加计数显示逻辑，如果需要的话
+    console.log('中文已选: ' + chineseCount + ', 英文已选: ' + englishCount);
+}
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+    validator = new Validator("theForm");
+    validator.required('act_name', act_name_not_null);
+    validator.isNumber('min_amount', min_amount_not_number, true);
+    validator.isNumber('max_amount', max_amount_not_number, true);
+    validator.isNumber('act_type_ext', act_type_ext_not_number, true);
+    validator.islt('start_time', 'end_time', start_lt_end);
+    if (document.forms['theForm'].elements['max_amount'].value > 0)
+    {
+      validator.gt('max_amount', 'min_amount', amount_invalid);
+    }
+    return validator.passed();
+}
+
+function searchItem()
+{
+  var filter = new Object;
+  filter.keyword  = document.forms['theForm'].elements['keyword'].value;
+  filter.act_range = document.forms['theForm'].elements['act_range'].value;
+  if (filter.act_range == 0)
+  {
+    alert(all_need_not_search);
+    return;
+  }
+
+  Ajax.call('favourable.php?is_ajax=1&act=search&pan=1', filter, searchResponse, 'GET', 'JSON');
+}
+
+function searchResponse(result)
+{
+  if (result.error == '1' && result.message != '')
+  {
+    alert(result.message);
+	return;
+  }
+
+  var sel = document.forms['theForm'].elements['result'];
+
+  sel.length = 0;
+
+  /* 创建 options */
+  var goods = result.content;
+  if (goods)
+  {
+    for (i = 0; i < goods.length; i++)
+    {
+      var opt = document.createElement("OPTION");
+      opt.value = goods[i].id;
+      if(goods[i].goods_sn)
+     {
+    	 opt.text  = '('+goods[i].goods_sn+')'+goods[i].name;  
+     }else
+     {
+    	 opt.text  = goods[i].name;
+     }
+      
+      sel.options.add(opt);
+    }
+  }
+
+  return;
+}
+
+/**
+ * 改变优惠范围
+ * @param int rangeId
+ */
+function changeRange(rangeId)
+{
+  document.getElementById('range-div').innerHTML = '';
+  document.getElementById('result').length = 0;
+  var row = document.getElementById('range_search');
+  if (rangeId <= 0)
+  {
+    row.style.display = 'none';
+  }
+  else
+  {
+    row.style.display = '';
+  }
+}
+
+function addRange()
+{
+  var selRange = document.forms['theForm'].elements['act_range'];
+  if(selRange.value == 2)
+  {
+	  document.getElementById('zhankainew').style.display='none';
+  }else
+  {
+	  document.getElementById('zhankainew').style.display='none';
+  }		  
+  if (selRange.value == 0)
+  {
+    alert(all_need_not_search);
+    return;
+  }
+  var selResult = document.getElementById('result');
+  if (selResult.value == 0)
+  {
+    alert(pls_search);
+    return;
+  }
+  var id = selResult.options[selResult.selectedIndex].value;
+  var name = selResult.options[selResult.selectedIndex].text;
+
+  // 检查是否已经存在
+  var exists = false;
+  var eles = document.forms['theForm'].elements;
+  for (var i = 0; i < eles.length; i++)
+  {
+    if (eles[i].type=="checkbox" && eles[i].name.substr(0, 13) == 'act_range_ext')
+    {
+      if (eles[i].value == id)
+      {
+        exists = true;
+        alert(range_exists);
+        break;
+      }
+    }
+  }
+
+  // 创建checkbox
+  if (!exists)
+  {
+	var t = document.getElementById('act_range').value;
+	if(t==3)
+	{
+		var html = '<input name="act_range_ext[]" type="checkbox" value="' + id + '" checked="checked" />' + name + '<br />';
+	    document.getElementById('range-div').innerHTML += html;
+	}else
+	{
+		var html = '<input name="act_range_ext[]" type="checkbox" value="' + id + '" checked="checked" />' + name + ' <br />';
+	    document.getElementById('range-div').innerHTML += html;
+	}
+    
+  }
+}
+
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

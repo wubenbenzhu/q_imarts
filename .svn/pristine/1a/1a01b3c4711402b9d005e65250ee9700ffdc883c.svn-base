@@ -1,0 +1,208 @@
+<div class="max-w-[1280px] mx-auto px-4">
+  <aside class="w-full bg-white rounded-xl shadow p-6 mb-6">
+
+    <!-- 精選編輯 -->
+    <div class="mb-6">
+      <button class="w-full flex justify-between items-center text-xl font-bold text-[#5a2e1f] mb-4" onclick="toggleSection('editorsList')">
+        🌟{$lang.jxbj}
+        <span class="text-lg" id="editorsArrow">▼</span>
+      </button>
+      <div id="editorsList" class="space-y-4">
+        <!--{foreach from=$editors item=editor}-->
+		 <!--{if $editor.name && $editor.name != ''}-->
+        <div class="editor-row flex items-center gap-4" data-name="{$editor.name|escape}">
+          <a href="#" class="relative group" onclick="openEditorModal('{$editor.uid}')">
+            <img src="/{$editor.avatar}" alt="{$editor.name}" class="w-12 h-12 rounded-full border border-[#ccc] hover:ring-2 hover:ring-[#a86f52]">
+          </a>
+          <div class="flex flex-col flex-1">
+            <a href="#" onclick="loadEditorArticles('{$editor.uid}')" class="text-sm font-semibold text-[#5a2e1f] hover:underline">
+              {$editor.name}
+            </a>
+            <div class="flex gap-2 mt-1">
+              <button onclick="openEditorModal('{$editor.uid}')" class="text-xs text-[#a86f52] hover:underline">{$lang.ckjj}</button>
+              <button onclick="loadEditorArticlesAll('{$editor.uid}', '{$editor.name|escape}')" class="text-xs text-[#a86f52] hover:underline">{$lang.ckqb}</button>
+            </div>
+          </div>
+        </div>
+		<!--{/if}-->
+        <!--{/foreach}-->
+      </div>
+    </div>
+
+    <!-- 關鍵字 -->
+    <div>
+      <button class="w-full flex justify-between items-center text-base font-bold text-[#5a2e1f] mb-3" onclick="toggleSection('editorTags')">
+        # {$lang.keywords}
+        <span class="text-lg" id="tagsArrow">▼</span>
+      </button>
+      <div id="editorTags" class="flex flex-wrap gap-2 text-sm">
+        <!--{foreach from=$editor_tags item=tag}-->
+        <a href="{if $tag.article_id eq 'all'}/article_cat.php?keywords={$tag.keywords}{else}/{$tag.url}{/if}" class="bg-[#f3e5dc] text-[#7a4e36] px-3 py-1 rounded-full hover:bg-[#e9d2c3]">
+          #{$tag.keywords}
+        </a>
+        <!--{/foreach}-->
+      </div>
+    </div>
+
+{if $article_keywords}
+  <div class="keywords-block">
+    <h3 class="text-[#a86f52] font-bold mb-2">{$lang.keywords}</h3>
+    <div class="flex flex-wrap gap-2">
+      {foreach from=$article_keywords item=kw}
+        <a href="/search.php?keyword={$kw|escape}" class="px-2 py-1 rounded-full text-sm bg-[#f6eae4] hover:bg-[#e5c6b7] text-[#a86f52]">{$kw}</a>
+      {/foreach}
+    </div>
+  </div>
+{/if}
+
+
+    <!-- 文章類別（非系統） -->
+    <div class="mt-6">
+      <button class="w-full flex justify-between items-center text-base font-bold text-[#5a2e1f] mb-3" onclick="toggleSection('editorCategories')">
+        📂 {$lang.wzlb}
+        <span class="text-lg" id="categoriesArrow">▲</span>
+      </button>
+     <div id="editorCategories" class="flex flex-col gap-2 text-sm">
+        
+		
+		<!--下拉展示內容 start-->
+  {foreach from=$editor_categories item=cat}
+                                               <div class="xialabox">
+
+    <details class="menu pb_10" open>
+        {if $cat.children && count($cat.children) > 0}<summary  >{else}<summary class="summary-close">{/if}
+           <div>
+            <span>
+                <a href="{$cat.url}">
+                    {if $lang_s == 'en' && $cat.name_en}{$cat.name_en}{else}{$cat.name}{/if}
+                </a>
+            </span>  
+           </div>
+        </summary>
+        
+        {if $cat.children && count($cat.children) > 0}
+            {foreach from=$cat.children item=child}
+            <div class="xiala_text">
+              <div>
+                <span class="">
+                    <a href="{$child.url}">
+                        {if $lang_s == 'en' && $child.name_en}{$child.name_en}{else}{$child.name}{/if}
+                    </a>
+                </span>
+              </div>
+            </div>
+            {/foreach}
+        
+        {/if}
+    </details>
+
+</div> 
+{/foreach}
+<!--下拉展示內容 end-->
+		
+      </div>
+      
+      
+      
+      
+
+
+
+    </div>
+
+
+
+
+  
+                                       
+                                       
+                                       
+  </aside>
+</div>
+
+
+
+<!-- JS 區 -->
+<script>
+function handleArticleClick(e) {
+  if (e.target.closest('.related-product') || e.target.tagName === 'A') return;
+  const url = e.currentTarget.getAttribute('data-url');
+  if (url) window.location.href = url;
+}
+function openEditorModal(id) {
+  
+  document.getElementById('editorModal').classList.remove('hidden');
+  document.getElementById('editorModalContent').innerHTML = '<p class="text-center text-sm text-gray-400">{$lang.please_waiting}</p>';
+  fetch('/article.php?act=art_user_show&id=' + id)
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('editorModalContent').innerHTML = html;
+    });
+}
+
+function closeEditorModal() {
+  document.getElementById('editorModal').classList.add('hidden');
+}
+
+function loadEditorArticles(editorId) {
+  console.log('🔸 載入作者推薦文章：', editorId);
+}
+
+function loadEditorArticlesAll(editorId, editorName) {
+  const target = document.getElementById('editorsArticlesWaterfall');
+  if (target) {
+    target.innerHTML = `<p class="text-center text-gray-400 text-sm">正在載入 ${editorName} 的文章...</p>`;
+    fetch('/article.php?act=editor_articles_all&id=' + editorId)
+      .then(res => res.text())
+      .then(html => {
+	  
+        target.innerHTML = html;
+       // 更新 class
+        target.className = 'columns-2 sm:columns-2 md:columns-2 lg:columns-3 gap-2 space-y-2';
+      });
+  } else {
+    alert('❗ 請確認已在 article_editors_waterfall.lbi 中設置 id="editorsArticlesWaterfall"');
+  }
+}
+
+// 區塊切換
+function toggleSection(id) {
+  const section = document.getElementById(id);
+  const arrowMap = {
+    'editorsList': 'editorsArrow',
+    'editorTags': 'tagsArrow',
+    'editorCategories': 'categoriesArrow'
+  };
+  const arrow = document.getElementById(arrowMap[id]);
+
+  if (section.classList.contains('hidden')) {
+    section.classList.remove('hidden');
+    arrow.textContent = '▼';
+  } else {
+    section.classList.add('hidden');
+    arrow.textContent = '▲';
+  }
+}
+
+// 預設展開與去除重複作者
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('editorsList')?.classList.remove('hidden');
+  document.getElementById('editorTags')?.classList.remove('hidden');
+  document.getElementById('editorsArrow').textContent = '▼';
+  document.getElementById('tagsArrow').textContent = '▼';
+
+  document.getElementById('editorCategories')?.classList.remove('hidden');
+  document.getElementById('categoriesArrow').textContent = '▼';
+
+  const seen = new Set();
+  const editorRows = document.querySelectorAll('.editor-row');
+  editorRows.forEach(row => {
+    const name = row.getAttribute('data-name');
+     if (!name || name.trim() === '' || seen.has(name)) {
+      row.remove();
+    } else {
+      seen.add(name);
+    }
+  });
+});
+</script>

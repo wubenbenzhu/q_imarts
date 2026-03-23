@@ -1,0 +1,33 @@
+<!-- 📄 library/articles_keywords.lbi -->
+{if $keywords}
+<div class="keywords">
+  <span class="label">{$lang.keywords}：</span>
+  {foreach from=$keywords|explode:"," item=kw}
+    <a href="{if $kw.link_id == 'all'}{$ecs_site_root}/article_cat.php?keywords={$kw.keyword|urlencode}{else}{$ecs_site_root}/article.php?id={$kw.link_id}{/if}" class="tag">{$kw.keyword|escape}</a>
+  {/foreach}
+</div>
+{/if}
+
+<style>
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+}
+.keywords .label {
+  font-weight: 600;
+}
+.keywords .tag {
+  background: #f5f5f5;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  text-decoration: none;
+  color: #333;
+}
+.keywords .tag:hover {
+  background: #e2e2e2;
+}
+</style>

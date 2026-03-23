@@ -1,0 +1,59 @@
+{if $full_page}
+{include file="pageheader.htm"}
+{/if}
+
+{if $garment_goods_sql_upgrade_hint}
+<div style="color:#c00;padding:10px;margin-bottom:10px;background:#fff5f5;border:1px solid #fcc;">
+  {$garment_goods_sql_upgrade_hint}
+</div>
+{/if}
+
+<div style="margin:8px 0;">
+  <a href="garment_size_guide.php?act=list" class="action-link">&laquo; {$lang.garment_size_guide_list}</a>
+</div>
+
+<form name="searchForm" action="garment_size_guide.php" method="get" style="margin:10px 0;">
+  <input type="hidden" name="act" value="list_goods" />
+  <input type="text" name="keyword" value="{$filter.keyword|escape}" size="36" placeholder="{$lang.garment_size_guide_goods_search_ph}" />
+  <input type="submit" value="{$lang.button_search}" class="button" />
+</form>
+
+<div class="main-div">
+  <table cellspacing="1" cellpadding="3" width="100%">
+    <tr>
+      <th>{$lang.garment_size_guide_goods_col_id}</th>
+      <th>{$lang.garment_size_guide_goods_col_name}</th>
+      <th>{$lang.garment_size_guide_goods_col_sn}</th>
+      <th>{$lang.garment_size_guide_col_type_name}</th>
+      <th>{$lang.garment_size_guide_goods_col_override}</th>
+      <th>{$lang.handler}</th>
+    </tr>
+    {foreach from=$goods_rows item=row}
+    <tr align="center">
+      <td>{$row.goods_id}</td>
+      <td align="left">{$row.goods_name|escape}</td>
+      <td>{$row.goods_sn|escape}</td>
+      <td>{if $row.type_name}{$row.type_name|escape}{else}-{/if}</td>
+      <td>{if $row.ov_at}<span style="color:green">{$lang.yes}</span>{else}<span style="color:#999">{$lang.no}</span>{/if}</td>
+      <td>
+        <a href="garment_size_guide.php?act=edit_goods&goods_id={$row.goods_id}">{$lang.edit}</a>
+      </td>
+    </tr>
+    {foreachelse}
+    <tr><td colspan="6">{$lang.no_records}</td></tr>
+    {/foreach}
+  </table>
+</div>
+
+{if $record_count > 0}
+<div style="margin:12px 0;">
+  共 {$record_count} 條 · 頁：
+  {foreach from=$page_list item=p}
+    {if $p == $filter.page} <strong>{$p}</strong>{else} <a href="garment_size_guide.php?act=list_goods&page={$p}&keyword={$filter.keyword|escape:'url'}">{$p}</a>{/if}
+  {/foreach}
+</div>
+{/if}
+
+{if $full_page}
+{include file="pagefooter.htm"}
+{/if}

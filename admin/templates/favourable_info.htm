@@ -1,0 +1,1912 @@
+<!-- $Id: favourable_info.htm 14361 2008-04-07 09:26:17Z zhuwenyuan $ -->
+{include file="pageheader.htm"}
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/../js/transport.js"></script>
+<div class="main-div">
+<form method="post" action="favourable.php" name="theForm" enctype="multipart/form-data" onSubmit="return validate()">
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">{$lang.label_act_name}</td>
+    <td><input name="act_name" type="text" id="act_name" value="{$favourable.act_name}" size="40" /></td>
+  </tr>
+  <tr>
+    <td class="label">英文名稱:</td>
+    <td><input name="act_name_en" type="text" id="act_name_en" value="{$favourable.act_name_en}" size="40" /></td>
+  </tr>
+  <tr>
+            <td class="label">關鍵詞</td>
+            <td><input type="text" name="keywords" value="{$favourable.keywords|escape}" size="40" /> {$lang.notice_keywords}</td>
+          </tr>
+		  <tr>
+            <td class="label">英文關鍵詞</td>
+            <td><input type="text" name="keywords_en" value="{$favourable.keywords_en|escape}" size="40" /> {$lang.notice_keywords}</td>
+          </tr>
+  <tr>
+   <tr>
+      <td class="label">首頁廣告圖片：</td>
+      <td>
+    <input type="file" name="favourable_logo" id="logo" size="45">  圖片尺寸：300*100
+    {if $favourable.favourable_logo}
+    <img src="../data/actlogo/{$favourable.favourable_logo}"  style="
+    width: 300px;
+    height: 100px;
+"/>  
+    <input type="hidden" name="favourable_logo_img" value="{$favourable.favourable_logo}" > 
+	<input type="hidden" name="favourable_logo_img_webp" value="{$favourable.favourable_logo_webp}" > 
+    {if $edit_copy eq 1}{else} 刪除圖片：<input  type="radio" name="is_favourable_logo_img" value="1"  />是{/if}
+   {else} {/if}
+    </td>
+    <tr >
+        <td class="label"><a href="javascript:showNotice('noticeFilterAttr');" title="{$lang.form_notice}"><img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.notice_style}"></a>{$lang.filter_attr}:</td>
+        <td>
+          <script type="text/javascript">
+          var arr = new Array();
+          var sel_filter_attr = "{$lang.sel_filter_attr}";
+          {foreach from=$attr_list item=val key=att_cat_id}
+            arr[{$att_cat_id}] = new Array();
+            {foreach from=$val item=item key=i}
+              {foreach from=$item item=attr_val key=attr_id}
+                arr[{$att_cat_id}][{$i}] = ["{$attr_val}", {$attr_id}];
+              {/foreach}
+            {/foreach}
+          {/foreach}
+
+          function changeCat(obj)
+          {
+            var key = obj.value;
+            var sel = window.ActiveXObject ? obj.parentNode.childNodes[4] : obj.parentNode.childNodes[5];
+            sel.length = 0;
+            sel.options[0] = new Option(sel_filter_attr, 0);
+            if (arr[key] == undefined)
+            {
+              return;
+            }
+            for (var i= 0; i < arr[key].length ;i++ )
+            {
+              sel.options[i+1] = new Option(arr[key][i][0], arr[key][i][1]);
+            }
+
+          }
+
+          </script>
+
+         
+          <table width="100%" id="tbody-attr" align="center">
+            {if $attr_cat_id eq 0}
+            <tr>
+              <td>   
+                   <a href="javascript:;" onclick="addFilterAttr(this)">[+]</a> 
+                   <select onChange="changeCat(this)"><option value="0">{$lang.sel_goods_type}</option>{$goods_type_list}</select>&nbsp;&nbsp;
+                   <select name="filter_attr[]"><option value="0">{$lang.sel_filter_attr}</option></select><br />                   
+              </td>
+            </tr> 
+            {/if}           
+            {foreach from=$filter_attr_list item=filter_attr name="filter_attr_tab"}
+            <tr>
+              <td>
+                 {if $smarty.foreach.filter_attr_tab.iteration eq 1}
+                   <a href="javascript:;" onclick="addFilterAttr(this)">[+]</a>
+                 {else}
+                   <a href="javascript:;" onclick="removeFilterAttr(this)">[-]&nbsp;</a>
+                 {/if}
+                 <select onChange="changeCat(this)"><option value="0">{$lang.sel_goods_type}</option>{$filter_attr.goods_type_list}</select>&nbsp;&nbsp;
+                 <select name="filter_attr[]"><option value="0">{$lang.sel_filter_attr}</option>{html_options options=$filter_attr.option selected=$filter_attr.filter_attr}</select><br />
+              </td>
+            </tr>
+            {/foreach}
+          </table>
+
+          <span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="noticeFilterAttr">{$lang.filter_attr_notic}</span>
+        </td>
+      </tr>
+   </tr>
+      <tr>
+      <td class="label">廣告banner圖片：</td>
+      <td>
+    <input type="file" name="favourable_banner" id="favourable_banner" size="45">  圖片尺寸：974*450
+    {if $favourable.favourable_banner}
+    <img src="../data/actlogo/{$favourable.favourable_banner}"  style="
+    width: 300px;
+    height: 100px;
+"/>  
+    <input type="hidden" name="favourable_banner_img" value="{$favourable.favourable_banner}" > 
+	<input type="hidden" name="favourable_banner_img_webp" value="{$favourable.favourable_banner_webp}" >
+ {if $edit_copy eq 1}   {else}  刪除圖片：<input  type="radio" name="is_favourable_banner_img" value="1"  />是{/if}
+  
+    {else}{/if}
+    </td>
+   </tr>
+   <tr>
+      <td class="label">框框效果圖片：</td>
+      <td>
+    <input type="file" name="xiaoguo_image" id="xiaoguo_image" size="45">  圖片尺寸：600*600
+    {if $favourable.xiaoguo_image}
+    <img src="../data/actlogo/{$favourable.xiaoguo_image}"  style="
+    width: 300px;
+    height: 100px;
+"/>  
+    <input type="hidden" name="xiaoguo_image_img" value="{$favourable.xiaoguo_image}" > 
+	<input type="hidden" name="xiaoguo_image_img_webp" value="{$favourable.xiaoguo_image_webp}" > 
+   {if $edit_copy eq 1}{else}刪除圖片：<input  type="radio" name="is_xiaoguo_image" value="1"  />是{/if}
+  
+   {else}{/if}
+    </td>
+   </tr>
+   <tr>
+   <td class="label">活動說明：</td>
+   <td><textarea name="favourable_note" cols="40" rows="5" >{$favourable.favourable_note}</textarea></td>
+   </tr>
+   <tr>
+   <td class="label">英文說明：</td>
+   <td><textarea name="favourable_note_en" cols="40" rows="5" >{$favourable.favourable_note_en}</textarea></td>
+   </tr>
+	<tr>
+   <td class="label">設置綫上或者線下：</td>
+   <td>
+    <input type="radio" name="is_online" value="0" {if $favourable.is_online eq 0}checked="checked" {/if}/> 綫上線下同時進行
+   <input  type="radio" name="is_online" value="1" {if $favourable.is_online eq 1}checked="checked" {/if} />只是線下
+    <input type="radio" name="is_online" value="2" {if $favourable.is_online eq 2}checked="checked" {/if}/> 只是綫上
+   </td>
+   </tr>
+   <tr>
+   <td class="label">商品是否包郵：</td>
+   <td>
+   <input  type="radio" name="is_baoyou" value="1" {if $favourable.is_baoyou eq 1}checked="checked" {/if} />是
+   <input type="radio" name="is_baoyou" value="0" {if $favourable.is_baoyou eq 0}checked="checked" {/if}/> 否
+   </td>
+   </tr>
+   <tr>
+   <td class="label">商品是否代收貨款：</td>
+   <td>
+   <input  type="radio" name="is_daishou" value="1" {if $favourable.is_daishou eq 1}checked="checked" {/if} />是
+   <input type="radio" name="is_daishou" value="0" {if $favourable.is_daishou eq 0}checked="checked" {/if}/> 否
+   </td>
+   </tr>
+   <tr>
+   <td class="label">支持到店取貨區域：</td>
+   <td>
+   <input type="checkbox" name="area_onlinex[]" value="1" {if $favourable.mop eq 1} checked="checked"{/if} /> 澳門
+   <input  type="checkbox" name="area_onlinex[]" value="4" {if $favourable.hk eq 1} checked="checked" {/if} />香港
+   </td>
+   </tr>
+   <tr>
+   <td class="label">活動是否推送：</td>
+   <td>
+   <input  type="radio" name="is_push" value="1" {if $favourable.is_push eq 1}checked="checked" {/if} />是
+   <input type="radio" name="is_push" value="0" {if $favourable.is_push eq 0}checked="checked" {/if}/> 否
+   </td>
+   </tr>
+  <tr>
+    <td class="label">{$lang.label_start_time}</td>
+    <td><input name="start_time" type="text" id="start_time" value="{$favourable.start_time}" readonly="readonly" />
+        <input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('start_time', '%Y-%m-%d %H:%M', '24', false, 'selbtn1');" value="{$lang.btn_select}" class="button" /></td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.label_end_time}</td>
+    <td><input name="end_time" type="text" id="end_time" value="{$favourable.end_time}" readonly="readonly" />
+        <input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('end_time', '%Y-%m-%d %H:%M', '24', false, 'selbtn2');" value="{$lang.btn_select}" class="button" /></td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.label_user_rank}</td>
+    <td>{foreach from=$user_rank_list item=user_rank}<input type="checkbox" name="user_rank[]" value="{$user_rank.rank_id}" {if $user_rank.checked}checked="true"{/if} />{$user_rank.rank_name} {/foreach}
+     全選<input id="user_rank_q" name="user_rank_q" type="checkbox" onclick="handlePromote2(this.checked);">
+    
+    </td>
+  </tr>
+  
+   <tr>
+  	<td class="label">參與地區：</td>
+    <td>
+    	{foreach from=$area_list item=area}
+        <input type="checkbox" name="areaid[]" id="areaid_check" value="{$area.area_exchange_rate_id}" {if $area.is_checkbox eq 1}checked="checked"{/if} />{$area.area_name}
+        {/foreach}
+        全選<input id="qxareaid" name="qxareaid" type="checkbox" onclick="handlePromote1(this.checked);">
+    </td>
+  </tr> 
+  <tr>
+    <td class="label">{$lang.label_act_range}</td>
+    <td><select name="act_range" onchange="changeRange(this.value)" id="act_range">
+          <option value="0" selected="selected" {if $favourable.act_range eq 0}selected="selected"{/if}>{$lang.far_all}</option>
+          <option value="1" {if $favourable.act_range eq 1}selected="selected"{/if}>{$lang.far_category}</option>
+          <option value="2" {if $favourable.act_range eq 2}selected="selected"{/if}>{$lang.far_brand}</option>
+          <option value="3" {if $favourable.act_range eq 3}selected="selected"{/if}>{$lang.far_goods}</option>
+        </select><span style="color:red">查找下列商品可以用瀏覽器搜索 “ctrl+f”</span><span id="zhankainew" {if $favourable.act_range eq 2||$favourable.act_range eq 1}style=""{else}style="display:none"{/if}><input type="checkbox" name="shankai" id="shankai" value="1"  />選擇品牌切換商品列表</span>
+      <div id="range-div">{foreach from=$act_range_ext item=item}<input name="act_range_ext[]" type="checkbox" value="{$item.id}" checked="checked" />({$item.goods_sn}){$item.name}
+      	{if $favourable.act_range eq 3}<input name="order_by[]" type="text" size="3"{if $item.act_range_ext_order_by} value="{$item.act_range_ext_order_by}" {else}value="0"{/if} >{/if}
+       {/foreach}</div></td>
+       
+  </tr>
+  <tr id="range_search"{if $favourable.act_range eq 0} style="display:none"{/if}>
+    <td align="right">{$lang.label_search_and_add}</td>
+    <td><input name="keyword" type="text" id="keyword">
+      <input name="search" type="button" id="search" value="{$lang.button_search}" class="button" onclick="searchItem()" />
+      <select name="result" id="result" size="5" style="width:100%" >
+      </select> <input type="button" name="add_range" value="+" class="button" onclick="addRange()" />
+      </a></td>
+  </tr>
+  <tr>
+  <td class="label">上列商品退出其他正在進行活動：</td>
+  <td><input type="button" name="spt" id="spt" value="商品退出其他活動" class="button" onclick="spt_goods()"> 全部商品<input id="all_one" name="all_one" type="checkbox" value="1"/>  謹慎點擊。點擊後耐心等（）退出其他活動</td>
+  </tr>
+
+  <tr >
+  <td class="label">上列商品去除參與其他活動的產品</td>
+  <td><input type="button" name="spts" id="spts" value="商品过滤掉参与活动" class="button" onclick="spt_goodss()"> 全部商品<input id="all_tow" name="all_tow" type="checkbox" value="1"/> 謹慎點擊。點擊後耐心等（）過濾掉參與活動留下沒有參與活動的商品</td>
+  </tr>
+ <tr>
+ <td class="label">上列商品設置為一次性銷售商品</td>
+  <td><input type="button" name="spts_sale" id="spts_sale" value="設置為一次性銷售商品" class="button" onclick="spt_goodss_sale()"> 全部商品<input id="all_three" name="all_three" type="checkbox" value="1"/> 謹慎點擊。點擊後耐心等（）</td>
+ </tr>
+  <tr id="min_amounts" {if $favourable.act_type > 2&& $favourable.act_type neq 7} style="display:none"{/if}>
+    <td class="label">{$lang.label_min_amount}</td>
+    <td><input name="min_amount" type="text" id="min_amount" value="{$favourable.min_amount}" onchange="change_mes(this.value)"></td>
+  </tr>
+  <tr id="max_amounts" {if $favourable.act_type > 2&& $favourable.act_type neq 7} style="display:none"{/if}>
+    <td class="label">{$lang.label_max_amount}</td>
+    <td><input name="max_amount" type="text" id="max_amount" value="{$favourable.max_amount}">
+    {$lang.notice_max_amount}</td>
+  </tr>
+  
+  <tr>
+    <td class="label"><a href="javascript:showNotice('NoticeActType');" title="{$lang.form_notice}">
+        <img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.label_act_type}</td>
+    <td><select name="act_type" id="act_type" onchange="changeType(this.value)">
+      <option value="0" {if $favourable.act_type eq 0}selected="selected"{/if}>{$lang.fat_goods}</option>
+      <option value="1" {if $favourable.act_type eq 1}selected="selected"{/if}>{$lang.fat_price}</option>
+      <option value="2" {if $favourable.act_type eq 2}selected="selected"{/if}>{$lang.fat_discount}</option>
+      <option value="3" {if $favourable.act_type eq 3}selected="selected"{/if}>買几送几設置</option>
+      <option value="4" {if $favourable.act_type eq 4}selected="selected"{/if}>買几打折設置</option>
+      <option value="5" {if $favourable.act_type eq 5}selected="selected"{/if}>買几總價格几設置</option>
+	  <option value="8" {if $favourable.act_type eq 8}selected="selected"{/if}>指定買到單件商品折扣設置（比方：買第二件5折扣,必须按1，2，3，4，5顺序）</option>
+      <option value="6" {if $favourable.act_type eq 6}selected="selected"{/if} style="display:none">遞加商品遞加折扣</option>
+      <option value="7" {if $favourable.act_type eq 7}selected="selected"{/if} style="display:none">買滿商品指定價格</option>
+      </select>
+      <span id="act_type7" {if $favourable.act_type eq 7}style="display:none"{/if}>
+	  
+	  <span id="cxs" {if $favourable.act_type eq 8}style="display:''"{/if}><span style="color:red">最後一件時，是否重新算活動：</span><input type="radio" name="is_recalculate" {if $favourable.is_recalculate eq 1}checked="checked" {/if} value="1">是
+   <input type="radio" name="is_recalculate" value="0" {if $favourable.is_recalculate eq 0}checked="checked" {/if}> 否</span>
+	  <span id="bcxs" {if $favourable.act_type eq 8}style="display:none"{/if}><input name="act_type_ext" type="text" id="act_type_ext" value="{$favourable.act_type_ext}" size="10" />買几設置不用填寫</span></span>
+      <br />
+      <span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="NoticeActType">{if $favourable.act_type eq 7}{else}{$lang.notice_act_type}{/if}</span>
+      <div id="gift-div" style="width:60%">
+      <table id="gift-table">
+      {if ($favourable.gift &&  $favourable.act_type eq 0)||($favourable.gift &&  $favourable.act_type eq 3)}
+        <tr align="center"><td><strong>{$lang.js_languages.gift}</strong></td><td><strong><!-- {$lang.js_languages.price}--></strong><strong>訂單下限金額               送出總件數</strong> </td></tr>
+        {foreach from=$favourable.gift item=goods key=key}
+        <tr><td><input type="checkbox" name="gift_id[{$key}]" value="{$goods.id}" checked="checked" />{$goods.name}</td>
+        <td align="right"><input name="gift_price[{$key}]" type="hidden" value="{$goods.price}" size="10" style="text-align:right" />
+        <input name="gift_name[{$key}]" type="hidden" value="{$goods.name}" />
+      <input name="gift_minprice[{$key}]" type="text" value="{$goods.gift_minprice}" size="10" style="text-align:right"/>
+       <input name="gift_num[{$key}]" type="text" value="{$goods.gift_num}" size="10" style="text-align:right"/></td>
+        </tr>
+        {/foreach}
+      {/if}
+      </table>
+    </div>
+    
+    <div id="gift-div2" style="width:100%">
+      <table id="gift-table2">
+      {if $favourable.gift && $favourable.act_type eq 7}
+        <tr align="center"><td><strong>指定價格商品</strong></td><td><strong><!-- {$lang.js_languages.price}--></strong> </td></tr>
+        {foreach from=$favourable.gift item=goods key=key}
+        <tr><td><input type="checkbox" name="gift_id2[{$key}]" value="{$goods.id}" checked="checked" />{$goods.name}</td>
+        <td align="right">價格：
+        {foreach from=$goods.price item=area}
+        {$area.area_name}<input name="{$area.area_exchange_rate_id}gift_price2[{$key}]"  value="{$area.price}" size="10" style="text-align:right" />
+        {/foreach}
+        <input name="gift_name2[{$key}]" type="hidden" value="{$goods.name}" /></td></tr>
+        {/foreach}
+      {/if}
+      </table>
+    </div>
+    
+    </td>
+  </tr>
+    <tr id="mmzkzsz" {if $favourable.act_type neq 2 && $favourable.act_type neq 1}style="display:none"{/if}>
+  	<td align="right">VIP是否折上折</td>
+  	<td>
+   <input  type="radio" name="vip_zsz" value="1" {if $favourable.vip_zsz eq 1}checked="checked" {/if} />是
+   <input type="radio" name="vip_zsz" value="0" {if $favourable.vip_zsz eq 0}checked="checked" {/if}/> 否
+   </td>
+  </tr>
+  
+  
+  <tr id="mmj" {if $favourable.act_type neq 1} style="display:none"{/if}>
+  <td align="right">多個訂單滿減免：</td>
+  <td>
+   <table width="100%" id="mmj_tbody-volume" align="center">
+   {if $favourable.act_type eq 1}
+   {foreach from=$favourable.buys item=bors key=k name="bors_tab"}
+  <tr>
+     <td>
+      {if $smarty.foreach.bors_tab.iteration eq 1}
+          <a href="javascript:;" onclick="addVolumePrice_mmj(this)">[+]</a>
+      {else}
+           <a href="javascript:;" onclick="removeVolumePrice_mmj(this)">[-]</a>
+      {/if}
+      	滿：<input type="text" name="buy_mmj[]" id="buy_mmj" onchange="buymmj(this.value)" value="{$bors.buy}"/> 免<input type="text" onchange="songmmj(this.value)" name="song_mmj[]" id="song_mmj" value="{$bors.song}"/> 
+     </td>
+  </tr>
+  {/foreach}
+   {/if}
+ {if $favourable.act_type neq 1 && $favourable.buys eq null}
+  <tr>
+     <td>
+     <a href="javascript:;" onclick="addVolumePrice_mmj(this)">[+]</a>
+     	滿：<input type="text" name="buy_mmj[]" id="buy_mmj" onchange="buymmj(this.value)" value="0"/> 免<input type="text" onchange="songmmj(this.value)" name="song_mmj[]" id="song_mmj" value="0"/> 
+     </td>
+  </tr>
+  {/if}
+   </table>
+  </td>  
+  </tr>
+
+  <tr id="mmzk" {if $favourable.act_type neq 2}style="display:none"{/if}>
+   <td align="right">多個訂單滿折扣：</td>
+   <td>
+   <table width="100%" id="mmzk_tbody-volume" align="center">
+   {if $favourable.act_type eq 2}
+   {foreach from=$favourable.buys item=bors key=k name="bors_tab"}
+  <tr>
+     <td>
+      {if $smarty.foreach.bors_tab.iteration eq 1}
+          <a href="javascript:;" onclick="addVolumePrice_mmzk(this)">[+]</a>
+      {else}
+           <a href="javascript:;" onclick="removeVolumePrice_mmzk(this)">[-]</a>
+      {/if}
+     
+       滿：<input type="text" name="buy_mmzk[]" id="buy_mmzk" onchange="buymmzk(this.value)" value="{$bors.buy}"/> 折扣<input type="text" onchange="songmmzk(this.value)" name="song_mmzk[]" id="song_mmzk" value="{$bors.song}"/>   
+     </td>
+  </tr>
+  {/foreach}
+  {/if}
+  {if $favourable.act_type neq 2 && $favourable.buys eq null}
+  <tr>
+     <td>
+       <a href="javascript:;" onclick="addVolumePrice_mmzk(this)">[+]</a>
+        滿：<input type="text" name="buy_mmzk[]" id="buy_mmzk" onchange="buymmzk(this.value)" value="0"/> 折扣<input type="text" onchange="songmmzk(this.value)" name="song_mmzk[]" id="song_mmzk" value="0"/>   
+     </td>
+  </tr>
+  {/if}
+  
+   </table>
+   </td>
+  </tr>
+  
+  <tr id="mdss" {if $favourable.act_type neq 3} style="display:none"{/if}>
+  <td align="right">買几送几設置：</td>
+  <td>
+  <table width="100%" id="p_tbody-volume" align="center">
+  {foreach from=$favourable.buy item=bors key=k name="bors_tab"}
+  <tr>
+     <td>
+      
+    
+      {if $smarty.foreach.bors_tab.iteration eq 1}
+          <a href="javascript:;" onclick="addVolumePrice_p(this)">[+]</a>
+      {else}
+           <a href="javascript:;" onclick="removeVolumePrice_p(this)">[-]</a>
+      {/if}
+     
+       買：<input type="text" name="buy[]" id="buy" value="{$bors.buy}"/> 送<input type="text" name="song[]" id="song" value="{$bors.song}"/> 列子：如果沒設置贈品 買3送1 需設置買數量為4 贈送數量為1 就是買4件其中有件免費 <span style="color:red">買1送1設置2：1</span>
+
+       
+     </td>
+  </tr>
+  {/foreach}
+  </table>
+  </td>
+  </tr>
+  
+  
+  
+ <tr id="mdssf" {if $favourable.act_type neq 4} style="display:none"{/if}>
+  <td align="right">買几折扣几設置：</td>
+  <td>
+  <table width="100%" id="p_tbody-volumef" align="center">
+  {foreach from=$favourable.buys item=borss key=k name="bors_tabs"}
+  <tr>
+     <td>
+     {if $smarty.foreach.bors_tabs.iteration eq 1}
+     <a href="javascript:;" onclick="addVolumePrice_pf(this)">[+]</a>
+     {else}
+           <a href="javascript:;" onclick="removeVolumePrice_pf(this)">[-]</a>
+      {/if}
+       買：<input type="text" name="buys[]" id="buys" value="{$borss.buy}"/> 折扣<input type="text" name="songs[]" id="songs" value="{$borss.song}"/>  列子：9.5為9.5折
+     </td>
+  </tr>
+  {/foreach} 
+
+  </table>
+  </td>
+  </tr>
+  
+ <tr id="mdssf_djzd" {if $favourable.act_type neq 8} style="display:none"{/if}>
+  <td align="right">指定哪一件折扣：</td>
+  <td>
+  <table width="100%" id="p_tbody-volumef_djzd" align="center">
+  {foreach from=$favourable.buys item=borss key=k name="bors_tabs"}
+  <tr>
+     <td>
+     {if $smarty.foreach.bors_tabs.iteration eq 1}
+     <a href="javascript:;" onclick="addVolumePrice_pf_djzd(this)">[+]</a>
+     {else}
+           <a href="javascript:;" onclick="removeVolumePrice_pf_djzd(this)">[-]</a>
+      {/if}
+       第<input type="text" name="buys_djzd[]" id="buys" value="{$borss.buy}"/>件  折扣<input type="text" name="songs_djzd[]" id="songs" value="{$borss.song}"/>  列子：9.5為9.5折
+     </td>
+  </tr>
+  {/foreach} 
+
+  </table>
+  </td>
+  </tr>
+  
+ <tr id="mdssf_dj" {if $favourable.act_type neq 6} style="display:none"{/if}>
+  <td align="right">遞加商品遞加折扣：</td>
+  <td>
+  <table width="100%" id="p_tbody-volumef_dj" align="center">
+  {foreach from=$favourable.buys_dj item=borss key=k name="bors_tabs"}
+  <tr>
+     <td>
+     {if $smarty.foreach.bors_tabs.iteration eq 1}
+     <a href="javascript:;" onclick="addVolumePrice_pf_dj(this)">[+]</a>
+     {else}
+           <a href="javascript:;" onclick="removeVolumePrice_pf_dj(this)">[-]</a>
+      {/if}
+       第<input type="text" name="buys_dj[]" id="buys" value="{$borss.buy}"/>件  折扣<input type="text" name="songs_dj[]" id="songs" value="{$borss.song}"/>  列子：9.5為9.5折
+     </td>
+  </tr>
+  {/foreach} 
+
+  </table>
+  </td>
+  </tr>
+
+
+<tr id="mdssfz" {if $favourable.act_type neq 5} style="display:none"{/if}>
+  <td align="right">買几總幾個幾：</td>
+  <td>
+  <table width="100%" id="p_tbody-volumefz" align="center">
+  {foreach from=$favourable.buyss item=borss key=k name="bors_tabs"}
+  <tr>
+     <td>
+     {if $smarty.foreach.bors_tabs.iteration eq 1}
+     <a href="javascript:;" onclick="addVolumePrice_pfz(this)">[+]</a>
+     {else}
+           <a href="javascript:;" onclick="removeVolumePrice_pfz(this)">[-]</a>
+      {/if}
+       買：<input type="text" name="buyss[]" id="buyss" value="{$borss.buy}"/>件 
+       總價格: {if $rate }{foreach from=$rate item=rate_list }{$rate_list.area_name}<input type="hidden" value="{$rate_list.area_exchange_rate_id}" name="rate_id[]"/>
+      <input type="text" name="songss[]" id="songss" value=""/>{/foreach}
+       {else}
+       	{foreach from=$borss.song item=zsong}
+       		{$zsong.area_name}<input type="hidden" value="{$zsong.rate_id}" name="rate_id[]"/>
+      <input type="text" name="songss[]" id="songss" value="{$zsong.song}"/>
+       	{/foreach}
+       {/if}
+     </td>
+  </tr>
+  {/foreach} 
+  </table>
+  </td>
+  </tr>
+
+
+  
+  <tr id="type_search"{if $favourable.act_type neq 0 && $favourable.act_type neq 3 } style="display:none"{/if}>
+    <td align="right">{$lang.label_search_and_add_gift}</td>
+    <td><input name="keyword1" type="text" id="keyword1" />
+      <input name="search1" type="button" id="search1" value="{$lang.button_search}" class="button" onclick="searchItem1()" />
+        <select name="result1" id="result1">
+                </select>
+        <input name="add_gift" type="button" class="button" id="add_gift" onclick="addGift()" value="+" />
+      </a></td>
+  </tr>
+  
+    <tr id="type_search2"{if $favourable.act_type neq 7 } style="display:none"{/if}>
+    <td align="right">搜索并加入指定價格商品</td>
+    <td><input name="keyword2" type="text" id="keyword2" />
+      <input name="search2" type="button" id="search2" value="{$lang.button_search}" class="button" onclick="searchItem2()" />
+        <select name="result2" id="result2">
+                </select>
+        <input name="add_gift2" type="button" class="button" id="add_gift2" onclick="addGift2()" value="+" />
+      </a></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" class="button" value="{$lang.button_submit}" />
+      <input type="reset" class="button" value="{$lang.button_reset}" />
+      <input type="hidden" name="act" value="{$form_action}" />
+      <input type="hidden" name="id" id="act_id" value="{$favourable.act_id}" />    </td>
+  </tr>
+</table>
+</form>
+<div id="test_c" style="display:none">{$string_jiage}</div>
+</div>
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+{literal}
+<script language="JavaScript">
+<!--
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+//    changeRange(document.forms['theForm'].elements['act_range'].value);
+//    changeType(document.forms['theForm'].elements['act_type'].value);
+}
+
+function change_mes(value)
+{
+	
+	x=document.getElementsByName("buy_mmzk[]");
+	x[0].value=value;
+	y=document.getElementsByName('buy_mmj[]');
+	y[0].value=value;
+	
+}
+
+function buymmzk(value)
+{
+	x=document.getElementsByName("buy_mmzk[]");
+	document.getElementById('min_amount').value=x[0].value;
+	y=document.getElementsByName('buy_mmj[]');
+	y[0].value = x[0].value;
+	
+	for (i = 0; i < x.length; i++) 
+	{
+		var zyg = new Number(x[i].value);
+		if(i==0)
+		{
+			
+		}else
+		{
+			var syg = new Number(x[i-1].value);
+			if(zyg<=syg)
+			{
+				alert('下一級一定要比上一級大');
+			}
+		}
+	}
+}
+
+function songmmzk(value)
+{
+	x=document.getElementsByName("song_mmzk[]");
+	for (i = 0; i < x.length; i++) 
+	{
+		var zyg = new Number(x[i].value);
+		if(i==0)
+		{
+			
+		}else
+		{
+			var syg = new Number(x[i-1].value);
+			if(zyg>=syg)
+			{
+				alert('下一級一定要比上一級小');
+			}
+		}
+	}
+}
+
+function buymmj(value)
+{
+	x=document.getElementsByName("buy_mmj[]");
+	document.getElementById('min_amount').value=x[0].value;
+	y=document.getElementsByName('buy_mmzk[]');
+	y[0].value = x[0].value;
+	for (i = 0; i < x.length; i++) 
+	{
+		var zyg = new Number(x[i].value);
+		if(i==0)
+		{
+			
+		}else
+		{
+			var syg = new Number(x[i-1].value);
+			if(zyg<=syg)
+			{
+				alert('下一級一定要比上一級大');
+			}
+		}
+	}
+}
+function songmmj(value)
+{
+	x=document.getElementsByName("song_mmj[]");
+	for (i = 0; i < x.length; i++) 
+	{
+		var zyg = new Number(x[i].value);
+		if(i==0)
+		{
+			
+		}else
+		{
+			var syg = new Number(x[i-1].value);
+			if(zyg<=syg)
+			{
+				alert('下一級一定要比上一級大');
+			}
+		}
+	}
+}
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+    validator = new Validator("theForm");
+    validator.required('act_name', act_name_not_null);
+    validator.isNumber('min_amount', min_amount_not_number, true);
+    validator.isNumber('max_amount', max_amount_not_number, true);
+    validator.isNumber('act_type_ext', act_type_ext_not_number, true);
+    validator.islt('start_time', 'end_time', start_lt_end);
+    if (document.forms['theForm'].elements['max_amount'].value > 0)
+    {
+      validator.gt('max_amount', 'min_amount', amount_invalid);
+    }
+	/*var len = document.forms["theForm"].areaid_check.length; 
+	  var checked = false; 
+	
+	  for (i = 0; i < len; i++) 
+	  { 
+		  if (document.forms["theForm"].areaid_check[i].checked == true) 
+		  { 
+			  checked = true; 
+			  break; 
+		  } 
+	  } 
+	  if (!checked) 
+	  { 
+		  alert("請選店鋪");
+		  return false; 
+	  }*/
+
+    return validator.passed();
+}
+
+function searchItem()
+{
+  var filter = new Object;
+  filter.keyword  = document.forms['theForm'].elements['keyword'].value;
+  filter.act_range = document.forms['theForm'].elements['act_range'].value;
+  if (filter.act_range == 0)
+  {
+    alert(all_need_not_search);
+    return;
+  }
+
+  Ajax.call('favourable.php?is_ajax=1&act=search&pan=1', filter, searchResponse, 'GET', 'JSON');
+}
+
+function searchResponse(result)
+{
+  if (result.error == '1' && result.message != '')
+  {
+    alert(result.message);
+	return;
+  }
+
+  var sel = document.forms['theForm'].elements['result'];
+
+  sel.length = 0;
+
+  /* 创建 options */
+  var goods = result.content;
+  if (goods)
+  {
+    for (i = 0; i < goods.length; i++)
+    {
+      var opt = document.createElement("OPTION");
+      opt.value = goods[i].id;
+      if(goods[i].goods_sn)
+     {
+    	 opt.text  = '('+goods[i].goods_sn+')'+goods[i].name;  
+     }else
+     {
+    	 opt.text  = goods[i].name;
+     }
+      
+      sel.options.add(opt);
+    }
+  }
+
+  return;
+}
+
+/**
+ * 改变优惠范围
+ * @param int rangeId
+ */
+function changeRange(rangeId)
+{
+  document.getElementById('range-div').innerHTML = '';
+  document.getElementById('result').length = 0;
+  var row = document.getElementById('range_search');
+  if (rangeId <= 0)
+  {
+    row.style.display = 'none';
+  }
+  else
+  {
+    row.style.display = '';
+  }
+}
+
+function addRange()
+{
+  var selRange = document.forms['theForm'].elements['act_range'];
+  if(selRange.value == 2)
+  {
+	  document.getElementById('zhankainew').style.display='none';
+  }else
+  {
+	  document.getElementById('zhankainew').style.display='none';
+  }		  
+  if (selRange.value == 0)
+  {
+    alert(all_need_not_search);
+    return;
+  }
+  var selResult = document.getElementById('result');
+  if (selResult.value == 0)
+  {
+    alert(pls_search);
+    return;
+  }
+  var id = selResult.options[selResult.selectedIndex].value;
+  var name = selResult.options[selResult.selectedIndex].text;
+
+  // 检查是否已经存在
+  var exists = false;
+  var eles = document.forms['theForm'].elements;
+  for (var i = 0; i < eles.length; i++)
+  {
+    if (eles[i].type=="checkbox" && eles[i].name.substr(0, 13) == 'act_range_ext')
+    {
+      if (eles[i].value == id)
+      {
+        exists = true;
+        alert(range_exists);
+        break;
+      }
+    }
+  }
+
+  // 创建checkbox
+  if (!exists)
+  {
+	var t = document.getElementById('act_range').value;
+	if(t==3)
+	{
+		var html = '<input name="act_range_ext[]" type="checkbox" value="' + id + '" checked="checked" />' + name + '<input name="order_by[]" type="text" value="0" size="3"><br />';
+	    document.getElementById('range-div').innerHTML += html;
+	}else
+	{
+		var html = '<input name="act_range_ext[]" type="checkbox" value="' + id + '" checked="checked" />' + name + ' <br />';
+	    document.getElementById('range-div').innerHTML += html;
+	}
+    
+  }
+}
+
+/**
+ * 搜索赠品
+ */
+function searchItem1()
+{
+  if (document.forms['theForm'].elements['act_type'].value == 1)
+  {
+    alert(price_need_not_search);
+    return;
+  }
+  var filter = new Object;
+  filter.keyword  = document.forms['theForm'].elements['keyword1'].value;
+  filter.act_range = 3;
+  Ajax.call('favourable.php?is_ajax=1&act=search&pan=0', filter, searchResponse1, 'GET', 'JSON');
+}
+
+function searchResponse1(result)
+{
+  if (result.error == '1' && result.message != '')
+  {
+    alert(result.message);
+	return;
+  }
+
+  var sel = document.forms['theForm'].elements['result1'];
+
+  sel.length = 0;
+
+  /* 创建 options */
+  var goods = result.content;
+  if (goods)
+  {
+    for (i = 0; i < goods.length; i++)
+    {
+      var opt = document.createElement("OPTION");
+      opt.value = goods[i].id;
+      opt.text  = goods[i].name;
+      sel.options.add(opt);
+    }
+  }
+
+  return;
+}
+
+
+function searchItem2()
+{
+  if (document.forms['theForm'].elements['act_type'].value == 1)
+  {
+    alert(price_need_not_search);
+    return;
+  }
+  var filter = new Object;
+  filter.keyword  = document.forms['theForm'].elements['keyword2'].value;
+  filter.act_range = 3;
+  Ajax.call('favourable.php?is_ajax=1&act=search&pan=0', filter, searchResponse2, 'GET', 'JSON');
+}
+function spt_goods()
+{
+	var filter = new Object;
+	  
+	  filter.act_range = document.forms['theForm'].elements['act_range'].value;
+	  
+	  if(filter.act_range==3)
+	  {
+		  //商品
+		  obj = document.getElementsByName("act_range_ext[]");
+
+		    check_val = [];
+
+		    for(k in obj){
+
+		        if(obj[k].checked)
+
+		            check_val.push(obj[k].value);
+
+		    }
+		    var obj = document.getElementsByName("all_one");
+	        var a = 0;
+	        for (var i = 0; i < obj.length; i++) {
+	            if (obj[i].checked)
+	            	check_val=1;
+	        }
+	        var act_id = document.getElementById('act_id').value;
+		    Ajax.call('favourable.php?is_ajax=1&act=sptgoods&goodslist='+check_val+'&id='+act_id, filter, sptResponse2, 'GET', 'JSON');
+	  }else
+	  {
+		  alert('商品選項才能操作！');
+	  }
+}
+function spt_goodss_sale()
+{
+	var filter = new Object;
+	  
+	  filter.act_range = document.forms['theForm'].elements['act_range'].value;
+	  
+	  if(filter.act_range==3)
+	  {
+		  //商品
+		  obj = document.getElementsByName("act_range_ext[]");
+
+		    check_val = [];
+
+		    for(k in obj){
+
+		        if(obj[k].checked)
+
+		            check_val.push(obj[k].value);
+
+		    }
+		    var obj = document.getElementsByName("all_three");
+	        var a = 0;
+	        for (var i = 0; i < obj.length; i++) {
+	            if (obj[i].checked)
+	            	check_val=1;
+	        }
+	        var act_id = document.getElementById('act_id').value;
+		    Ajax.call('favourable.php?is_ajax=1&act=sptgoods_sale&goodslist='+check_val+'&id='+act_id, filter, sptResponse4, 'GET', 'JSON');
+	  }else
+	  {
+		  alert('商品選項才能操作！');
+	  }
+}
+function sptResponse4(result)
+{
+	alert('全部商品已設置成一次性銷售');
+	return;
+}
+function sptResponse2(result)
+{
+	alert('已退出活動');
+	return;
+}
+function spt_goodss()
+{
+	var filter = new Object;
+	  
+	  filter.act_range = document.forms['theForm'].elements['act_range'].value;
+	  
+	  if(filter.act_range==3)
+	  {
+		  //商品
+		  obj = document.getElementsByName("act_range_ext[]");
+		  id = document.getElementById('act_id').value;
+		    check_val = [];
+
+		    for(k in obj){
+
+		        if(obj[k].checked)
+
+		            check_val.push(obj[k].value);
+
+		    }
+		    var obj = document.getElementsByName("all_tow");
+	        var a = 0;
+	        for (var i = 0; i < obj.length; i++) {
+	            if (obj[i].checked)
+	            	check_val=1;
+	        }
+	        
+		    Ajax.call('favourable.php?is_ajax=1&act=sptgoodss&goodslist='+check_val+'&id='+id, filter, sptResponse3, 'GET', 'JSON');
+	  }else
+	  {
+		  alert('商品選項才能操作！');
+	  }
+}
+function sptResponse3(result)
+{
+	
+	document.getElementById('range-div').innerHTML  = result.content.mes;
+	alert('已過濾商品');
+	return;
+}
+
+function searchResponse2(result)
+{
+  if (result.error == '1' && result.message != '')
+  {
+    alert(result.message);
+	return;
+  }
+
+  var sel = document.forms['theForm'].elements['result2'];
+
+  sel.length = 0;
+
+  /* 创建 options */
+  var goods = result.content;
+  if (goods)
+  {
+    for (i = 0; i < goods.length; i++)
+    {
+      var opt = document.createElement("OPTION");
+      opt.value = goods[i].id;
+      opt.text  = goods[i].name;
+      sel.options.add(opt);
+    }
+  }
+
+  return;
+}
+
+
+function addGift()
+{
+  var selType = document.forms['theForm'].elements['act_type'];
+  if (selType.value == 1)
+  {
+    alert(price_need_not_search);
+    return;
+  }
+  var selResult = document.getElementById('result1');
+  if (selResult.value == 0)
+  {
+    alert(pls_search);
+    return;
+  }
+  var id = selResult.options[selResult.selectedIndex].value;
+  var name = selResult.options[selResult.selectedIndex].text;
+
+  // 检查是否已经存在
+  var exists = false;
+  var eles = document.forms['theForm'].elements;
+  var num_gift = 0;
+  for (var i = 0; i < eles.length; i++)
+  {
+    if (eles[i].type=="checkbox" && eles[i].name.substr(0, 7) == 'gift_id')
+    {
+      if (eles[i].value == id)
+      {
+        
+      }
+    }
+    
+  }
+  var num_gift_id = document.getElementsByName('gift_id');
+  for (var i = 0; i < num_gift_id.length; i++)
+  {
+	  num_gift = i;
+  }
+  num_gift = num_gift+2;
+
+  // 创建checkbox
+  if (!exists)
+  {
+    var table = document.getElementById('gift-table');
+    if (table.rows.length == 0)
+    {
+        var row = table.insertRow(-1);
+        var cell = row.insertCell(-1);
+        cell.align = 'center';
+        cell.innerHTML = '<strong>' + gift + '</strong>';
+        var cell = row.insertCell(-1);
+        cell.align = 'center';
+        cell.innerHTML = '<strong>'  + '訂單下限金額  件數 </strong>';
+    }
+    var row = table.insertRow(-1);
+    var cell = row.insertCell(-1);
+    cell.innerHTML = '<input name="gift_id['+id+']" type="checkbox" value="' + id + '" checked="checked" />' + name;
+    var cell = row.insertCell(-1);
+    cell.align = 'right';
+    cell.innerHTML = '<input name="gift_price['+id+']" type="hidden" value="0" size="10" style="text-align:right" />' +
+                     '<input name="gift_name['+id+']" type="hidden" value="' + name + '" />'+
+                     '<input name="gift_minprice['+id+']" type="text" value="0" size="10" style="text-align:right"/> '+
+       ' <input name="gift_num['+id+']" type="text" value="1" size="10" style="text-align:right"/>';
+  }
+}
+
+function addGift2()
+{
+  var selType = document.forms['theForm'].elements['act_type'];
+  if (selType.value == 1)
+  {
+    alert(price_need_not_search);
+    return;
+  }
+  var selResult = document.getElementById('result2');
+  if (selResult.value == 0)
+  {
+    alert(pls_search);
+    return;
+  }
+  var id = selResult.options[selResult.selectedIndex].value;
+  var name = selResult.options[selResult.selectedIndex].text;
+
+  // 检查是否已经存在
+  var exists = false;
+  var eles = document.forms['theForm'].elements;
+  for (var i = 0; i < eles.length; i++)
+  {
+    if (eles[i].type=="checkbox" && eles[i].name.substr(0, 7) == 'gift_id2')
+    {
+      if (eles[i].value == id)
+      {
+        exists = true;
+        alert(range_exists);
+        break;
+      }
+    }
+  }
+
+  // 创建checkbox
+  if (!exists)
+  {
+	
+    var table = document.getElementById('gift-table2');
+    if (table.rows.length == 0)
+    {
+        var row = table.insertRow(-1);
+        var cell = row.insertCell(-1);
+        cell.align = 'center';
+        cell.innerHTML = '<strong>指定價格商品：'  + '</strong>';
+        var cell = row.insertCell(-1);
+        cell.align = 'center';
+       // cell.innerHTML = '<strong>' + price + '</strong>';
+    }
+    var row = table.insertRow(-1);
+    var cell = row.insertCell(-1);
+    cell.innerHTML = '<input name="gift_id2[]" type="checkbox" value="' + id + '" checked="checked" />' + name;
+    var cell = row.insertCell(-1);
+    cell.align = 'right';
+    var mes = document.getElementById('test_c').innerHTML;
+
+    cell.innerHTML = '價格：' +mes+
+                     '<input name="gift_name2[]" type="hidden" value="' + name + '" />';
+  }
+}
+
+
+
+
+function changeType(typeId)
+{
+
+  document.getElementById('result1').length = 0;
+  var gif_div = document.getElementById('gift-div');
+  var gif_div2 = document.getElementById('gift-div2');
+  var row = document.getElementById('type_search');
+  var mmzkzsz = document.getElementById('mmzkzsz');
+  var mdss = document.getElementById('mdss');
+  var mdssf = document.getElementById('mdssf');
+  var mdssfz = document.getElementById('mdssfz');
+  var min_amounts = document.getElementById('min_amounts');
+  var max_amounts = document.getElementById('max_amounts');
+  var mdssf_dj = document.getElementById('mdssf_dj');
+  var type_search2 = document.getElementById('type_search2');
+  var act_type7 = document.getElementById('act_type7');
+  var NoticeActType = document.getElementById('NoticeActType');
+  var mmzk = document.getElementById('mmzk');
+  var mmj = document.getElementById('mmj');
+  var cxs = document.getElementById('cxs');
+  var bcxs = document.getElementById('bcxs');
+  
+  if (typeId <= 0)
+  {
+	gif_div.style.display='';
+	gif_div2.style.display='none';
+    row.style.display = '';
+    mdss.style.display = 'none';
+    mdssf.style.display = 'none';
+	min_amounts.style.display = '';
+	max_amounts.style.display = '';
+	mdssfz.style.display = 'none';
+	mdssf_dj.style.display = 'none';
+	type_search2.style.display = 'none'
+	act_type7.style.display='';
+	NoticeActType.style.display='';
+	mmzk.style.display='none';
+	  mmj.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+	
+  }else if(typeId == 1)
+  {
+	  mmj.style.display='';
+	  gif_div.style.display='none';
+		gif_div2.style.display='none';
+		type_search2.style.display = 'none'
+	    row.style.display = 'none';
+	    mdss.style.display = 'none';
+	    mdssf.style.display = 'none';
+	    mdssfz.style.display = 'none';
+	    mdssf_dj.style.display = 'none';
+		min_amounts.style.display = '';
+		max_amounts.style.display = '';	
+		act_type7.style.display='';
+		NoticeActType.style.display='';
+	  mmzk.style.display='none';
+	  mmzkzsz.style.display='';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }else if(typeId ==2)
+ {
+	  mmzk.style.display='';
+	  mmzkzsz.style.display='';
+	  gif_div.style.display='none';
+		gif_div2.style.display='none';
+		type_search2.style.display = 'none'
+	    row.style.display = 'none';
+	    mdss.style.display = 'none';
+	    mdssf.style.display = 'none';
+	    mdssfz.style.display = 'none';
+	    mdssf_dj.style.display = 'none';
+		min_amounts.style.display = '';
+		max_amounts.style.display = '';	
+		act_type7.style.display='';
+		NoticeActType.style.display='';
+	  mmj.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+ }
+  else if(typeId ==3)
+  {
+	  gif_div.style.display = '';
+	  mmzk.style.display='none';
+	  mmj.style.display='none';
+	 
+	  gif_div2.style.display='none';
+	  row.style.display = '';
+	  mdss.style.display = '';
+	  mdssf.style.display = 'none';
+	  min_amounts.style.display = 'none';
+	  max_amounts.style.display = 'none';
+	  mdssfz.style.display = 'none';
+	  mdssf_dj.style.display = 'none';
+	  type_search2.style.display = 'none'
+	  act_type7.style.display='';
+	  NoticeActType.style.display='';
+	  mmzkzsz.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }
+  else if(typeId ==4)
+  {
+	  mmzk.style.display='none';
+	  mmj.style.display='none';
+	  gif_div.style.display='none';
+	  gif_div2.style.display='none';
+	  row.style.display = 'none';
+	  mdss.style.display = 'none';
+	  mdssf.style.display = '';
+	  min_amounts.style.display = 'none';
+	  max_amounts.style.display = 'none';
+	  mdssfz.style.display = 'none';
+	  mdssf_dj.style.display = 'none';
+	  type_search2.style.display = 'none'
+	  act_type7.style.display='';
+	  NoticeActType.style.display='';
+	  mmzkzsz.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }else if(typeId == 5)
+  {
+	  mmzk.style.display='none';
+	  mmj.style.display='none';
+	  gif_div.style.display='none';
+	  gif_div2.style.display='none';
+	  row.style.display = 'none';
+	  mdss.style.display = 'none';
+	  mdssf.style.display = 'none';
+	  mdssfz.style.display = '';
+	  min_amounts.style.display = 'none';
+	  max_amounts.style.display = 'none';
+	  mdssf_dj.style.display = 'none';
+	  type_search2.style.display = 'none'
+	  act_type7.style.display='';
+	  NoticeActType.style.display='';
+	  mmzkzsz.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }else if(typeId == 6)
+  {
+	  mmzk.style.display='none';
+	  mmj.style.display='none';
+	  gif_div.style.display='none';
+	  gif_div2.style.display='none';
+	  type_search2.style.display = 'none'
+	  row.style.display = 'none';
+	  mdss.style.display = 'none';
+	  mdssf.style.display = 'none';
+	  mdssfz.style.display = 'none';
+	  min_amounts.style.display = 'none';
+	  max_amounts.style.display = 'none';
+	  mdssf_dj.style.display = '';
+	  act_type7.style.display='';
+	  NoticeActType.style.display='';
+	  mmzkzsz.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }else if(typeId == 7)
+  {
+	  mmzk.style.display='none';
+	  mmj.style.display='none';
+	  gif_div.style.display='none';
+	  gif_div2.style.display='';
+	  row.style.display = 'none';
+	  mdss.style.display = 'none';
+	  mdssf.style.display = 'none';
+	  mdssfz.style.display = 'none';
+	  min_amounts.style.display = '';
+	  max_amounts.style.display = '';
+	  mdssf_dj.style.display = 'none';
+	  type_search2.style.display = ''
+	  act_type7.style.display='none';
+	  NoticeActType.style.display='none';
+	  mmzkzsz.style.display='none';
+	  mdssf_djzd.style.display = 'none';
+	  bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }else if(typeId == 8)
+  {
+	  mmzk.style.display='none';
+	  mmj.style.display='none';
+	  gif_div.style.display='none';
+	  gif_div2.style.display='none';
+	  type_search2.style.display = 'none'
+	  row.style.display = 'none';
+	  mdss.style.display = 'none';
+	  mdssf.style.display = 'none';
+	  mdssfz.style.display = 'none';
+	  min_amounts.style.display = 'none';
+	  max_amounts.style.display = 'none';
+	  mdssf_dj.style.display = 'none';
+	  mdssf_djzd.style.display = '';
+	  act_type7.style.display='';
+	  NoticeActType.style.display='';
+	  mmzkzsz.style.display='none';
+	  bcxs.style.display = 'none';
+	  cxs.style.display = '';
+  }
+  
+  else
+  {
+	mmzk.style.display='none';
+	mmj.style.display='none';
+	gif_div.style.display='none';
+	gif_div2.style.display='none';
+	type_search2.style.display = 'none'
+    row.style.display = 'none';
+    mdss.style.display = 'none';
+    mdssf.style.display = 'none';
+    mdssfz.style.display = 'none';
+    mdssf_dj.style.display = 'none';
+	mdssf_djzd.style.display = 'none';
+	min_amounts.style.display = '';
+	max_amounts.style.display = '';	
+	act_type7.style.display='';
+	NoticeActType.style.display='';
+	mmzkzsz.style.display='none';
+	bcxs.style.display = '';
+	  cxs.style.display = 'none';
+  }
+}
+function handlePromote1(checked)
+	  {
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('areaid[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('areaid[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+	  }
+	  
+
+function addVolumePrice_mmj(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('mmj_tbody-volume');
+
+  var validator  = new Validator('theForm');
+  checkVolumeData_mmj("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_mmj)(.*)(\[)(\+)/i, "$1removeVolumePrice_mmj$3$4-");
+
+  var number_list = document.getElementsByName("buy_mmj[]");
+  var price_list  = document.getElementsByName("song_mmj[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+
+function removeVolumePrice_mmj(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('mmj_tbody-volume');
+
+  tbl.deleteRow(row);
+}
+function checkVolumeData_mmj(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buy_mmj[]");
+  var volumePri = document.getElementsByName("song_mmj[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg('請輸入訂單數');
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg('請輸入免金額數');
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_null);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_number);
+      priErrNum++;
+    }
+  }
+}
+
+
+
+function addVolumePrice_mmzk(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('mmzk_tbody-volume');
+
+  var validator  = new Validator('theForm');
+  checkVolumeData_mmzk("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_mmzk)(.*)(\[)(\+)/i, "$1removeVolumePrice_mmzk$3$4-");
+
+  var number_list = document.getElementsByName("buy_mmzk[]");
+  var price_list  = document.getElementsByName("song_mmzk[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+
+function removeVolumePrice_mmzk(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('mmzk_tbody-volume');
+
+  tbl.deleteRow(row);
+}
+function checkVolumeData_mmzk(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buy_mmzk[]");
+  var volumePri = document.getElementsByName("song_mmzk[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg('請輸入訂單數');
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg('請輸入折扣');
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_null);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_number);
+      priErrNum++;
+    }
+  }
+}
+
+
+
+function addVolumePrice_p(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('p_tbody-volume');
+
+  var validator  = new Validator('theForm');
+  checkVolumeData_p("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_p)(.*)(\[)(\+)/i, "$1removeVolumePrice_p$3$4-");
+
+  var number_list = document.getElementsByName("buy[]");
+  var price_list  = document.getElementsByName("song[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+
+function removeVolumePrice_p(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('p_tbody-volume');
+
+  tbl.deleteRow(row);
+}
+function checkVolumeData_p(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buy[]");
+  var volumePri = document.getElementsByName("song[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_num_not_null);
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg(volume_num_not_number);
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_null);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_number);
+      priErrNum++;
+    }
+  }
+}
+
+
+function removeVolumePrice_pfz(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('p_tbody-volumefz');
+
+  tbl.deleteRow(row);
+}
+function addVolumePrice_pfz(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('p_tbody-volumefz');
+
+  var validator  = new Validator('theForm');
+  checkVolumeData_pfz("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_pfz)(.*)(\[)(\+)/i, "$1removeVolumePrice_pfz$3$4-");
+
+  var number_list = document.getElementsByName("buyss[]");
+  var price_list  = document.getElementsByName("songss[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+ 
+}
+function checkVolumeData_pfz(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buyss[]");
+  var volumePri = document.getElementsByName("songss[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  /*for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_num_not_null);
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg(volume_num_not_number);
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_nullf);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_numberf);
+      priErrNum++;
+    }
+  }*/
+ 
+  
+}
+function removeVolumePrice_pf(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('p_tbody-volumef');
+
+  tbl.deleteRow(row);
+}
+
+function addVolumePrice_pf(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('p_tbody-volumef');
+
+  var validator  = new Validator('theForm');
+  checkVolumeData_pf("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_pf)(.*)(\[)(\+)/i, "$1removeVolumePrice_pf$3$4-");
+
+  var number_list = document.getElementsByName("buys[]");
+  var price_list  = document.getElementsByName("songs[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+function checkVolumeData_pf(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buys[]");
+  var volumePri = document.getElementsByName("songs[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_num_not_null);
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg(volume_num_not_number);
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_nullf);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_numberf);
+      priErrNum++;
+    }
+  }
+}
+
+
+function removeVolumePrice_pf_dj(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('p_tbody-volumef_dj');
+
+  tbl.deleteRow(row);
+}
+function removeVolumePrice_pf_djzd(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('p_tbody-volumef_djzd');
+
+  tbl.deleteRow(row);
+}
+function addVolumePrice_pf_dj(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('p_tbody-volumef_dj');
+ 
+  var validator  = new Validator('theForm');
+  
+  checkVolumeData_pf_dj("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+  
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_pf_dj)(.*)(\[)(\+)/i, "$1removeVolumePrice_pf_dj$3$4-");
+  
+  var number_list = document.getElementsByName("buys_dj[]");
+  var price_list  = document.getElementsByName("songs_dj[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+
+function addVolumePrice_pf_djzd(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('p_tbody-volumef_djzd');
+ 
+  var validator  = new Validator('theForm');
+  
+  checkVolumeData_pf_djzd("0",validator);
+  if (!validator.passed())
+  {
+    return false;
+  }
+  
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice_pf_djzd)(.*)(\[)(\+)/i, "$1removeVolumePrice_pf_djzd$3$4-");
+  
+  var number_list = document.getElementsByName("buys_djzd[]");
+  var price_list  = document.getElementsByName("songs_djzd[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+function checkVolumeData_pf_djzd(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buys_djzd[]");
+  var volumePri = document.getElementsByName("songs_djzd[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_num_not_null);
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg(volume_num_not_number);
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_nullf);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_numberf);
+      priErrNum++;
+    }
+  }
+}
+function checkVolumeData_pf_dj(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("buys_dj[]");
+  var volumePri = document.getElementsByName("songs_dj[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_num_not_null);
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg(volume_num_not_number);
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_nullf);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_numberf);
+      priErrNum++;
+    }
+  }
+}
+function handlePromote2(checked)
+{
+    if(checked)
+  	  {
+  	  var ids = document.getElementsByName('user_rank[]');      
+  	    for (var i = 0; i < ids.length; i++)       
+  	    {             
+  	            ids[i].checked = true;      
+  	    }  
+  	  }else
+  	  {
+  		  var ids = document.getElementsByName('user_rank[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = false;      
+	    	    } 
+  	  }
+}
+/**
+ * 新增一个筛选属性
+ */
+function addFilterAttr(obj)
+{
+  var src = obj.parentNode.parentNode;
+  var tbl = document.getElementById('tbody-attr');
+
+  var validator  = new Validator('theForm');
+  var filterAttr = document.getElementsByName("filter_attr[]");
+
+  if (filterAttr[filterAttr.length-1].selectedIndex == 0)
+  {
+    validator.addErrorMsg(filter_attr_not_selected);
+  }
+  
+  for (i = 0; i < filterAttr.length; i++)
+  {
+    for (j = i + 1; j <filterAttr.length; j++)
+    {
+      if (filterAttr.item(i).value == filterAttr.item(j).value)
+      {
+        validator.addErrorMsg(filter_attr_not_repeated);
+      } 
+    } 
+  }
+
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addFilterAttr)(.*)(\[)(\+)/i, "$1removeFilterAttr$3$4-");
+  filterAttr[filterAttr.length-1].selectedIndex = 0;
+}
+
+/**
+ * 删除一个筛选属性
+ */
+function removeFilterAttr(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('tbody-attr');
+
+  tbl.deleteRow(row);
+}
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

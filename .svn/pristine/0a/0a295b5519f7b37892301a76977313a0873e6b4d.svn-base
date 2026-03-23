@@ -1,0 +1,47 @@
+<!-- banner 輪播區：大橫幅、左右箭頭、底部圓點，高度依廣告位設定，不足 400px 時用 520px -->
+<style>
+.banner-box { width: 100%; position: relative; overflow: hidden; background: #f5f0ed; }
+.banner-box .slider { width: 100%; height: {$banner_height|default:520}px; overflow: hidden; min-height: 400px; }
+.banner-box .slider .slide-wrapper,
+.banner-box .slider .slide-container,
+.banner-box .slider .slide-dragcontainer { height: 100% !important; box-sizing: border-box; }
+.banner-box .slider .slide { height: 100% !important; min-height: 100%; }
+.banner-box .slider .slide a,
+.banner-box .slider .slide > a { display: block !important; height: 100% !important; }
+.banner-box .slider img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
+</style>
+<div class="banner-box" data-banner-height="{$banner_height|default:520}">
+  <div id="sliderA" class="slider">
+    <!--{foreach from=$ad_hds item=index}-->
+    <a href="{$index.ad_link}"><img src="{$index.ad_code}" alt="{$index.ad_name}"></a>
+    <!--{/foreach}-->
+  </div>
+</div>
+<script src="{$ecs_html_path}/js/jquery-1.9.1.js"></script>
+<script src="{$ecs_html_path}/js/carousel.js"></script>
+<script>
+  $(function () {
+    var slideCount = $("#sliderA").children("a").length;
+    if (slideCount > 0) {
+      var bannerH = parseInt($(".banner-box").data("banner-height"), 10) || 520;
+      var sliderOpts = {
+        width: 1920,
+        height: bannerH,
+        autoSize: true,
+        prevnextNav: slideCount > 1,
+        pagerNav: slideCount > 1,
+        repeat: slideCount > 1
+      };
+      $("#sliderA").excoloSlider(sliderOpts);
+      // 強制輪播與每張 slide 使用廣告位高度，避免外掛依比例壓細高度造成下方大塊留白
+      function forceBannerHeight() {
+        var h = parseInt($(".banner-box").data("banner-height"), 10) || 520;
+        $("#sliderA").css("height", h + "px");
+        $("#sliderA .slide-wrapper, #sliderA .slide-container").css("height", h + "px");
+        $("#sliderA .slide").css("height", h + "px");
+      }
+      setTimeout(forceBannerHeight, 100);
+      $(window).on("resize", function () { setTimeout(forceBannerHeight, 60); });
+    }
+  });
+</script>

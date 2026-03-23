@@ -1,0 +1,220 @@
+<!-- 📏 index_size_calc.lbi：內衣／內褲尺碼計算模組 -->
+<div class="size-tabs-wrapper">
+  <!-- TAB 切換 -->
+  <div class="tab-header">
+    <button class="tab-btn active" data-tab="bra-tab">👙 {$lang.ny}</button>
+    <button class="tab-btn" data-tab="panty-tab">🩲 {$lang.nk}</button>
+  </div>
+
+  <!-- 內衣頁面 -->
+  <div id="bra-tab" class="tab-pane active">
+    <div class="input-row-horizontal">
+      <div class="input-group">
+        <label for="underbust">{$lang.xsw}：</label>
+        <input type="number" id="underbust" placeholder="cm" min="65" max="110">
+        <span class="unit">cm</span>
+      </div>
+      <div class="input-group">
+        <label for="bust">{$lang.sxw}：</label>
+        <input type="number" id="bust" placeholder="cm" min="70">
+        <span class="unit">cm</span>
+      </div>
+      <button class="calc-btn" id="calc-bra">{$lang.js}</button>
+    </div>
+    <div id="bra-size-result" class="result-box"></div>
+  </div>
+
+  <!-- 內褲頁面 -->
+  <div id="panty-tab" class="tab-pane" style="display:none">
+    <div class="input-row-horizontal">
+      <div class="input-group">
+        <label for="waist">{$lang.yw}：</label>
+        <input type="number" id="waist" placeholder="cm" min="30">
+        <span class="unit">cm</span>
+      </div>
+      <div class="input-group">
+        <label for="hip">{$lang.tw}：</label>
+        <input type="number" id="hip" placeholder="cm" min="50">
+        <span class="unit">cm</span>
+      </div>
+      <button class="calc-btn" id="calc-panty">{$lang.js}</button>
+    </div>
+    <div id="panty-size-result" class="result-box"></div>
+  </div>
+</div>
+
+<style>
+.size-tabs-wrapper {
+  max-width: 640px;
+  margin: 0px auto;
+  background: #fffaf3;
+  border-radius: 16px;
+  padding: 12px;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.tab-header {
+  display: flex;
+  border-bottom: 1px solid #e4d8cc;
+  margin-bottom: 8px;
+}
+.tab-header button {
+  flex: 1;
+  background: none;
+  border: none;
+  padding:8px;
+  font-weight: bold;
+  color: #a86f52;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+}
+.tab-header button.active {
+  border-bottom-color: #a86f52;
+  color: #734831;
+}
+.input-row-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.input-group label {
+  white-space: nowrap;
+  color: #333;
+}
+.input-group input {
+  width: 60px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: right;
+}
+.input-group .unit {
+  min-width: 20px;
+  text-align: left;
+}
+.calc-btn {
+  background: #a86f52;
+  color: white;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  height: 36px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.calc-btn:hover {
+  background: #935d44;
+}
+.result-box {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: #3a2d27;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .input-group .unit {
+    display: none;
+  }
+}
+
+</style>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-pane').forEach(pane => {
+      pane.style.display = pane.id === tab ? 'block' : 'none';
+    });
+  });
+});
+
+// 內衣計算邏輯
+document.getElementById('calc-bra').addEventListener('click', () => {
+  const underbustVal = parseFloat(document.getElementById('underbust').value);
+  const bustVal = parseFloat(document.getElementById('bust').value);
+  const result = document.getElementById('bra-size-result');
+  if (!underbustVal || !bustVal || bustVal - underbustVal < 5) {
+    result.textContent = '{$lang.qrsyxd}';
+    return;
+  }
+  if (underbustVal < 65) {
+    result.textContent = '{$lang.wmnyxw}';
+    return;
+  }
+  if (underbustVal > 110) {
+    result.textContent = '{$lang.wmnyxwb}';
+    return;
+  }
+  if (bustVal - underbustVal > 33) {
+    result.textContent = '{$lang.sxxwcy}';
+    return;
+  }
+  const diff = bustVal - underbustVal;
+  const cupMap = [
+    { min: 5, max: 7.5, cup: 'AA' },
+    { min: 7.5, max: 10, cup: 'A' },
+    { min: 10, max: 12.5, cup: 'B' },
+    { min: 12.5, max: 15, cup: 'C' },
+    { min: 15, max: 17.5, cup: 'D' },
+    { min: 17.5, max: 20, cup: 'E' },
+    { min: 20, max: 22.5, cup: 'F' },
+    { min: 22.5, max: 25, cup: 'G' },
+    { min: 25, max: 30, cup: 'H' },
+    { min: 30, max: 35, cup: 'I' }
+  ];
+  const cup = cupMap.find(c => diff >= c.min && diff < c.max)?.cup || '?';
+  let band = '?';
+  if (underbustVal >= 65 && underbustVal < 70) band = '65';
+  else if (underbustVal < 75) band = '70';
+  else if (underbustVal < 80) band = '75';
+  else if (underbustVal < 85) band = '80';
+  else if (underbustVal < 90) band = '85';
+  else if (underbustVal < 95) band = '90';
+  else if (underbustVal < 100) band = '95';
+  else if (underbustVal < 105) band = '100';
+  else if (underbustVal < 110) band = '105';
+  else band = '110';
+  result.textContent = `{$lang.jycc}：${band}${cup}`;
+});
+
+// 內褲計算邏輯
+document.getElementById('calc-panty').addEventListener('click', () => {
+  const waistVal = parseFloat(document.getElementById('waist').value);
+  const hipVal = parseFloat(document.getElementById('hip').value);
+  const result = document.getElementById('panty-size-result');
+  if (!waistVal || !hipVal || waistVal < 30 || hipVal < 50) {
+    result.textContent = '{$lang.qsryxdyw}';
+    return;
+  }
+  let size = '{$lang.wzs}';
+  if (waistVal <= 66 && hipVal <= 90) size = 'S';
+  else if (waistVal <= 74 && hipVal <= 96) size = 'M';
+  else if (waistVal <= 80 && hipVal <= 104) size = 'L';
+  else if (waistVal <= 86 && hipVal <= 110) size = 'XL';
+  else if (waistVal <= 92 && hipVal <= 116) size = 'XXL';
+  else if (waistVal <= 98 && hipVal <= 122) size = 'XXXL';
+  else if (waistVal <= 104 && hipVal <= 128) size = 'XXXXL';
+  else if (waistVal <= 110 && hipVal <= 134) size = 'XXXXXL';
+  else size = 'XXXXXXL';
+  result.textContent = `{$lang.jycc}：${size}`;
+});
+</script>

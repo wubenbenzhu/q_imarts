@@ -1,0 +1,109 @@
+<!-- $Id: goods_list.htm 16529 2009-08-12 05:38:57Z wangleisvn $ -->
+
+{if $full_page}
+
+{include file="pageheader.htm"}
+{insert_scripts files="../js/utils.js,listtable.js"}
+{insert_scripts files="validator.js"}
+<!-- 添加 -->
+<div class="list-div" style="margin-bottom: 5px; margin-top: 10px;" id="listDiv">
+
+{/if}
+
+<form method="post" action="goods.php" name="addForm" id="addForm" >
+<input type="hidden" name="goods_id" value="{$goods_id}" />
+<input type="hidden" name="act" value="info_order_num" />
+  <table width="100%" cellpadding="3" cellspacing="1" id="table_list">
+    <tr>
+      <th colspan="20" scope="col">{$goods_name}&nbsp;&nbsp;&nbsp;&nbsp;{$goods_sn}</th>
+    </tr>
+    <tr>
+      <td class="label_2">店铺</td>
+      <td class="label_2">{$lang.goods_sn}</td>
+      <td class="label_2">{$lang.goods_number}</td>
+      <td class="label_2">&nbsp;</td>
+    </tr>
+
+    {foreach from=$info_list item=info}
+    <tr>
+      <td scope="col"><div align="center">
+          {foreach from=$info.areaname item=areaname}
+          	{$areaname}&nbsp;&nbsp;
+          {/foreach}
+      </div></td>
+      <td class="td_1">{$info.product_sn|default:$lang.n_a}</td>
+      <td class="td_1">
+        {foreach from=$info.num item=num key=areaid}
+      	{foreach from=$info.d_id item=d_id key=id}
+        	{if $areaid eq $id}
+        		<span onclick="listTable.edit(this, 'edit_order_num', {$d_id})">{$num}</span>&nbsp;&nbsp;
+      		{/if}
+        {/foreach}
+      {/foreach}
+      </td>
+      <td></td>
+    </tr>
+    {/foreach}
+
+  </table>
+</form>
+
+{if $full_page}
+
+</div>
+<!-- end 添加货品 -->
+
+<script type="text/javascript">
+
+{foreach from=$filter item=item key=key}
+listTable.filter.{$key} = '{$item}';
+{/foreach}
+
+listTable.query = 'product_query';
+
+var _attr = new Array;
+{foreach from=$attribute item=attribute_value key=attribute_key}
+_attr[{$attribute_key}] = '{$attribute_value.attr_id}';
+{/foreach}
+
+{literal}
+onload = function()
+{
+  startCheckOrder(); // 开始检查订单
+}
+function  checkgood_sn()
+{
+    var validator = new Validator('addForm');
+    var volumePri = document.getElementsByName("product_sn[]");
+	var check_sn='';
+    for (i = 0 ; i < volumePri.length ; i ++)
+    {
+        if(volumePri.item(i).value == "")
+        {
+        }
+		else
+		{
+		    check_sn=check_sn+'||'+volumePri.item(i).value;
+		}
+    }
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+			      document.forms['addForm'].submit();
+		       }
+		   }
+           Ajax.call('goods.php?is_ajax=1&act=check_products_goods_sn', "goods_sn=" + check_sn, callback, "GET", "JSON");
+
+}
+
+
+{/literal}
+</script>
+{include file="pagefooter.htm"}
+
+{/if}

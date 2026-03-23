@@ -1,0 +1,21 @@
+<div class="product-card">
+  <div class="product-image-container">
+    <a href="{$goods.url}"><img loading="lazy" src="/{$goods.thumb}" alt="{$goods.goods_name}"></a>
+    {if $goods.number==0}<div class="sold-out-label">{$ussww}</div>{/if}
+  </div>
+  <div class="product-info">
+    <p class="product-name"><a href="{$goods.url}">{$goods.goods_name}</a></p>
+    <p class="product-desc"><a href="{$goods.url}">{$goods.goods_brief}</a></p>
+    <div class="product-price-info">
+      {if $goods.min_price}
+        <span class="original-price">{$goods.shop_price}</span>
+        <span class="sale-price">{$goods.min_price_format}{$rise}</span>
+      {else}
+        <span class="original-price">{$goods.market_price}</span>
+        <span class="sale-price">
+          {if $goods.promote_price neq ""} {$goods.promote_price} {else} {$goods.shop_price} {/if}
+        </span>
+      {/if}
+    </div>
+  </div>
+</div>

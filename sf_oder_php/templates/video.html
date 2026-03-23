@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title></title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper" >
+			<div class="slideout-mask">
+					<div class="product-sort">
+						<div class="item active" dataId="#container-video1">YouTube 頻道</div>
+						<div class="item" dataId="#container-video2">Facebook頻道</div>
+					</div>
+					<div class="page-video-list" id="container-video1" style="display:block;">
+						<div class="box">
+							<!-- YouTube  -->
+							<!--{foreach from=$wlad_type1 item=wlad_value1 }--> 
+							<div class="box-w100">
+								<div class="video-box">
+									<div class="video">
+										{$wlad_value1.ad_code}
+									</div>
+									<div class="title">{$wlad_value1.ad_name}</div>
+								</div>
+							</div>
+							<!--{/foreach}--> 
+							<!-- end YouTube  -->
+						</div>	
+					</div>
+
+					<div class="page-video-list" id="container-video2" style="display:none;">
+						<div class="box">
+							<!-- facebook  -->
+							<!--{foreach from=$wlad_type0 item=wlad_value0 }--> 
+							<div class="box-w50">
+								<div class="video-box">
+									<div class="video square">
+										{$wlad_value0.ad_code}
+									</div>
+									<div class="title">{$wlad_value0.ad_name}</div>
+								</div>
+							</div>
+							<!--{/foreach}--> 
+							<!-- end facebook  -->
+						</div>
+					</div>
+					
+					<br />
+				{include file='foot.html'}				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			
+			
+			$(document).on('touchend','.product-sort .item',function(){
+			    if(!$(this).hasClass('active')){
+			      	$('.product-sort .item').removeClass('active');
+			      	$(this).addClass('active');
+                    
+                    $('#container-video1').css('display','none'); 
+                    $('#container-video2').css('display','none'); 
+                   // $('.page-video-list').hide();
+			      	var target_container = $(this).attr('dataId'); 
+			      	//console.log(target_container);
+			        $(target_container).css('display','block'); 
+
+			    }
+			})
+			
+			
+			
+			
+		})
+	</script>
+
+</html>

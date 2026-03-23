@@ -1,0 +1,62 @@
+<!-- 📦 category.lbi -->
+<div class="max-w-[1280px] mx-auto px-2">
+
+  <!-- 🔍 快速篩選條（橫向） -->
+  {include file="library/category_filter.lbi"}
+
+  <!--{if $subcategories && count($subcategories) > 0}-->
+  <!--#include file="library/category_subcard.lbi"-->
+<!--{/if}-->
+
+  <div class="grid gap-0 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" id="product-grid">
+    <!-- 初始載入的產品 -->
+    <!--{if !$smarty.get.ajax}-->
+      <!--{foreach from=$goods_list item=goods}-->
+        {include file="library/goods_card.lbi"}
+      <!--{/foreach}-->
+    <!--{/if}-->
+  </div>
+
+<!-- 🔁 Lazy Load 載入指示區塊 -->
+<div id="load-more-trigger" style="height: 40px;"></div>
+
+</div>
+
+<script>
+let currentPage = 1;
+let isLoading = false;
+let maxPageReached = false;
+
+const observer = new IntersectionObserver(async (entries) => {
+  const entry = entries[0];
+  if (entry.isIntersecting && !isLoading && !maxPageReached) {
+    isLoading = true;
+    currentPage++;
+
+    const url = `category.php?act=page_list&page=${currentPage}`;
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (data.err_msg === 0 && data.result.trim() !== '') {
+        document.getElementById('product-grid').insertAdjacentHTML('beforeend', data.result);
+      } else {
+        maxPageReached = true; // 已無更多商品
+      }
+    } catch (e) {
+      console.error('載入錯誤', e);
+    } finally {
+      isLoading = false;
+    }
+  }
+}, {
+  root: null,
+  rootMargin: '0px',
+  threshold: 1.0
+});
+
+// 監聽底部觸發區
+observer.observe(document.getElementById('load-more-trigger'));
+</script>
+
+

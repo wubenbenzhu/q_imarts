@@ -1,0 +1,183 @@
+{include file="pageheader.htm"}
+<div class="main-div">
+  <form action="attribute_shuru.php"  method="post" enctype="multipart/form-data" name="theForm" onsubmit="return validate();">
+  <table width="100%" id="general-table">
+      <tr>
+        <td class="label">{$lang.label_attr_name}</td>
+        <td>
+          <input type='text' name='attr_name' value="{$attr.attr_name}" size='30' />
+          {$lang.require_field}
+        </td>
+      </tr>
+      <tr>
+      	<td class="label">屬性英文名稱：</td>
+      	<td>
+          <input type='text' name='attr_name_en' value="{$attr.attr_name_en}" size='60' />
+          {$lang.require_field}
+        </td>
+      </tr>
+      <tr>
+        <td class="label">{$lang.label_cat_id}</td>
+        <td>
+          <select name="cat_id" onchange="onChangeGoodsType(this.value)">
+          <option value="0">{$lang.select_please}</option>
+            {$goods_type_list}
+          </select> {$lang.require_field}
+        </td>
+      </tr>
+      
+      <tr>
+  <td class="label">是否收費:</td>
+  <td>
+  	<select name="is_charge" id="is_charge">
+  		<option {if $attr.is_charge eq 1 }selected{/if} value="1">收費</option>
+  		<option {if $attr.is_charge eq 0 }selected{/if} value="0">不收費</option>
+  	</select>
+  </td>
+  </tr>
+      
+	  
+	  
+      
+      
+      <tr>
+        <td class="label">{$lang.label_attr_values}</td>
+        <td>
+          {foreach from=$attr_bj item=attr}
+		  <input value="{$attr.bid}" name="attr_values[]" type="checkbox"{if $attr.checkout} checked{/if}>{$attr.bj_name}
+		  {/foreach}
+        </td>
+      </tr>
+      
+	  <tr>
+      <td class="label">圖片</td>
+      <td><input type="file" name="attr_image" id="banner" size="45">
+    <br />
+    {if $attr.attr_image}
+    <img src="../data/catlogo/banner/{$attr.attr_image}" />  <input type="radio" name="b_img" value="{$attr.attr_image}"/> 刪除
+    {/if}</td>
+      </tr>
+	  <tr>
+      <td class="label">英文圖片</td>
+      <td><input type="file" name="attr_image_en" id="banner" size="45">
+    <br />
+    {if $attr.attr_image_en}
+    <img src="../data/catlogo/banner/{$attr.attr_image_en}" />  <input type="radio" name="b_img_en" value="{$attr.attr_image_en}"/> 刪除
+    {/if}</td>
+      </tr>
+      <tr>
+        <td colspan="2">
+        <div class="button-div">
+          <input type="submit" value="{$lang.button_submit}" class="button"/>
+          <input type="reset" value="{$lang.button_reset}" class="button" />
+        </div>
+        </td>
+      </tr>
+      </table>
+    <input type="hidden" name="act" value="{$form_act}" />
+    <input type="hidden" name="attr_id" value="{$attr.attr_id}" />
+  </form>
+</div>
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+{literal}
+<script language="JavaScript">
+<!--
+onload = function()
+{
+{/literal}
+  radioClicked({$attr.attr_input_type});
+  onChangeGoodsType({$attr.cat_id});
+  // 开始检查订单
+  startCheckOrder();
+{literal}
+}
+
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+  var ele = document.forms['theForm'].elements;
+  var msg = '';
+
+  if (Utils.trim(ele['attr_name'].value) == '')
+  {
+    msg += name_not_null + '\n';
+  }
+
+  if (ele['cat_id'].value == 0)
+  {
+    msg += cat_id_not_null + '\n';
+  }
+
+  if (ele['attr_input_type'][1].checked && Utils.trim(ele['attr_values'].value) == '')
+  {
+    msg += values_not_null + '\n';
+  }
+
+  if (msg.length > 0)
+  {
+    alert(msg);
+    return false;
+  }
+  else
+  {
+    return true;
+  }
+}
+
+/**
+ * 点击类型按钮时切换选项的禁用状态
+ */
+function radioClicked(n)
+{
+  document.forms['theForm'].elements["attr_values"].disabled = n > 0 ? false : true;
+}
+
+/**
+ * 改变商品类型的处理函数
+ */
+function onChangeGoodsType(catId)
+{
+  Ajax.call('attribute_shuru.php?act=get_attr_groups&cat_id=' + catId, '', changeGoodsTypeResponse, 'GET', 'JSON');
+}
+
+function changeGoodsTypeResponse(res)
+{
+  if (res.error == 0)
+  {
+    var row = document.getElementById('attrGroups');
+    if (res.content.length == 0) {
+      row.style.display = 'none';
+    } else {
+      row.style.display = document.all ? 'block' : 'table-row';
+
+      var sel = document.forms['theForm'].elements['attr_group'];
+
+      sel.length = 0;
+
+      for (var i = 0; i < res.content.length; i++)
+      {
+        var opt = document.createElement('OPTION');
+        opt.value = i;
+        opt.text = res.content[i];
+        sel.options.add(opt);
+        if (i == '{$attr.attr_group}')
+        {
+          opt.selected=true;
+        }
+      }
+    }
+  }
+
+  if (res.message)
+  {
+    alert(res.message);
+  }
+}
+
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}

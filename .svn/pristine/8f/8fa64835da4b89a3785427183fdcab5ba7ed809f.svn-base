@@ -1,0 +1,116 @@
+<script>
+function tt() {
+    const selectElement = document.getElementById("ddtz");
+    window.location.href = selectElement.value;
+}
+</script>
+<div class="setting-block"> 
+  <!-- 订单记录模块 电脑版-->
+  <section id="orders" class="orders_PC"> 
+    <!--訂單目錄-->
+    <div class="dashboard-header">
+      <div class="user-profile">
+        <div class="hot_product_title">
+          <h2 class="user-title" style="text-align:left;"><span class="">{$ddjlll}</span></h2>
+        </div>
+      </div>
+      <select  class="select_zijin" id="ddtz" onChange="tt()" >
+        <option value="user.php?act=order_list&type=order_list" {if $action_type eq 'order_list'}selected="selected"{/if}>{$sydddd}<b>{$record_count}</b></option>
+        <option value="user.php?act=order_list&type=await_pay_long" {if $action_type eq 'await_pay_long'}selected="selected"{/if}>{$dfkkk}<b>{$record_count_pay}</b></option>
+        <option value="user.php?act=order_list&type=await_ship" {if $action_type eq 'await_ship'}selected="selected"{/if}>{$dfkkkf}<b>{$record_count_ship}</b></option>
+        <option value="user.php?act=order_list&type=await_shipped" {if $action_type eq 'await_shipped'}selected="selected"{/if}>{$dfkshf}<b>{$record_count_shipped}</b></option>
+        <option value="user.php?act=order_list&type=await_shipped_x" {if $action_type eq 'await_shipped_x'}selected="selected"{/if}>{$xxdgmjl}<b>{$record_count_shipped_x}</b></option>
+        <option value="user.php?act=order_list&type=fuwu_order" {if $action_type eq 'fuwu_order'}selected="selected"{/if}>{$fwdd}<b>{$record_count_fuwu_order}</b></option>
+      </select>
+    </div>
+    <!--訂單目錄--> 
+    
+    <!-- 订单记录模块 電腦版  s-->
+    <div class="hot_product_title">
+      <h2 class="user-title"><span class="">{if $action_type eq 'order_list'}{$sydddd}({$record_count}){/if}
+	  {if $action_type eq 'await_pay_long'}{$dfkkk}({$record_count_pay}){/if}{if $action_type eq 'await_ship'}{$dfkkkf}({$record_count_ship}){/if}
+	  {if $action_type eq 'await_shipped'}{$dfkshf}({$record_count_shipped}){/if}{if $action_type eq 'await_shipped_x'}{$xxdgmjl}({$record_count_shipped_x}){/if}
+	  {if $action_type eq 'fuwu_order'}{$fwdd}({$record_count_fuwu_order}){/if}
+	  </span></h2>
+    </div>
+    <table class="order-table">
+      <tr>
+		<th>{$ddhhh}</th>
+        <th>{$sll}</th>
+        <th>{$ddjel}</th>
+        <th>{$xdshj}</th>
+        <th>{$zttt}</th>
+        {if $action_type eq 'fuwu_order'}
+        <th>{$syyew}</th>
+         {/if}
+        <th>{if $action_type eq 'await_shipped_x'}{$ngdxdd}{else}{$czzzz}{/if}</th>
+        <!-- 未评论商品列标题 -->
+        <th>{$lang.goods_comment}</th>
+      </tr>
+	  <!--{foreach from=$orders item=item}-->
+      <tr>
+         <td><a href="user.php?act=order_detail&order_id={$item.order_id}" >{$item.order_sn}</a></td>
+         <td>{$item.order_num}</td>
+         <td><!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--></td>
+         <td>{$item.order_time}</td>
+         <td><div class="">{$item.order_status}</div></td>
+         {if $action_type eq 'fuwu_order'}
+         <td>{if $item.is_fuwu }{$wyys}{else}{$ywyys}{/if}</td>
+          {/if}
+        <td>{if $action_type eq 'await_shipped_x'}{$item.referer}{else}{$item.handler}{/if}</td>
+        <!-- 评论列：仅已收货订单显示内容，未收货为空 -->
+        <td>
+            {if $item.shipping_status eq 2} <!-- 仅已收货订单显示 -->
+                {if $item.has_uncomment_goods eq 1}
+                    <!-- 核心修改：移除 text-decoration:underline，改为 none -->
+                    <a href="{$item.uncomment_goods_url}"  style="color:#eb1414;text-decoration:none;">{$lang.qpl}</a>
+                {else}
+                    <span style="color:#999;">{$lang.ypl}</span>
+                {/if}
+            {/if}
+        </td>
+      </tr>
+	  <!--{/foreach}-->
+    </table>
+  </section>
+  <!-- 订单记录模块 電腦版  e--> 
+  
+  <!-- 订单记录模块 手机版 s-->
+  <section id="orders" class="orders_APP">
+    <div class="user-order-list">
+      <div class="title"> {if $action_type eq 'order_list'}{$sydddd}({$record_count}){/if}
+	  {if $action_type eq 'await_pay_long'}{$dfkkk}({$record_count_pay}){/if}{if $action_type eq 'await_ship'}{$dfkkkf}({$record_count_ship}){/if}
+	  {if $action_type eq 'await_shipped'}{$dfkshf}({$record_count_shipped}){/if}{if $action_type eq 'await_shipped_x'}{$xxdgmjl}({$record_count_shipped_x}){/if}
+	  {if $action_type eq 'fuwu_order'}{$fwdd}({$record_count_fuwu_order}){/if} </div>
+	  <!--{foreach from=$orders item=item}-->
+      <div class="user-order-box">
+        <div class="item">{$ddhhh}：<a href="user.php?act=order_detail&order_id={$item.order_id}"  style="color:#eb1414;">{$item.order_sn}</a></div>
+        <div class="item">{$ddjel}：<!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--> <span class="pull-right">{$sll}：{$item.order_num}</span></div>
+        <div class="item">{$xdshj}:{$item.order_time}</div>
+        <div class="item">{$zttt}:{$item.order_status}</div>
+		{if $action_type eq 'fuwu_order'}<div class="item">{$syyew}:{if $item.is_fuwu }{$wyys}{else}{$ywyys}{/if}</div>{/if}
+        <div class="item">{if $action_type eq 'await_shipped_x'}{$ngdxdd}{else}{$czzzz}{/if}:<span style="color:red">{if $action_type eq 'await_shipped_x'}{$item.referer}{else}{$item.handler}{/if}</span></div>
+        <!-- 手机版评论模块：仅已收货订单显示 -->
+        {if $item.shipping_status eq 2}
+        <div class="item">
+            {$lang.goods_comment}：
+            {if $item.has_uncomment_goods eq 1}
+                <!-- 核心修改：移除 text-decoration:underline，改为 none -->
+                <a href="{$item.uncomment_goods_url}"  style="color:#eb1414;text-decoration:none;">{$lang.qpl}</a>
+            {else}
+                <span style="color:#999;">{$lang.ypl}</span>
+            {/if}
+        </div>
+        {/if}
+      </div>
+	  <!--{/foreach}-->
+    </div>
+  </section>
+  <!-- 订单记录模块 手机版 e--> 
+</div>
+</div>
+</div>
+</div>
+<!--購物車結算E-->
+</div>
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>

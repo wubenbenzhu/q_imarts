@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {* 包含腳本文件 *}
+    {insert_scripts files='common.js,transport.js,user.js'}
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+    <br>
+    <div class="inside-page">
+      <div class="container clearfix">
+        
+        <div class="right-side box-w85">
+
+
+
+<div class="right-content">
+            <div class="breadcrumbs">
+              <span>訂單詳情</span>
+            </div>
+            <div class="mod-main">
+              <div class="title title-add"> 訂單概況</div>
+              <div class="boxs">
+                <div class="oreder-detail">
+                  <div class="detail-info-list">
+                    <div class="list-row">
+                      <div>订单号：</div>
+                      <div>{$order.order_sn}  <a href="user.php?act=message_list&order_id={$order.order_id}" class="a-link">[發送/查看商家留言]</a></div>
+                    </div>
+                    <p class="ui-tips-nor">
+                      <span>狀態：{$order.order_status}{$order.pay_status}{$order.shipping_status}</span>
+                    </p>
+                    <div class="list-row">
+                      <div>下單時間：</div>
+                      <div>{$order.add_time}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>付款時間：</div>
+                      <div>{$order.pay_time}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>發貨時間：</div>
+                      <div>{$order.shipping_time}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>收貨地址：</div>
+                      <div>{$order.shipping_name}   {$order.code}   {$order.address}</div>
+                    </div>
+                    <div class="list-row">
+                    <div>快遞單號</div>
+                    <div>{$order.invoice_no}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>留言備註：</div>
+                      <div>{$order.postscript}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mod-main">
+              <div class="title title-add"> 商品清單</div>
+              <div class="boxs">
+                <div class="oreder-detail">
+                  <div class="detail-goods-list">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>商品</th>
+                          <th>詳情</th>
+                          <th>屬性</th>
+                          <th>單價</th>
+                          <th>數量</th>
+                          <th>優惠</th>
+                          <th>商品總價</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      <!-- {foreach from=$goods_list item=goods} -->
+                        <tr>
+                          <td><img src="{$goods.img}" alt=""></td>
+                          <td style="width:12rem"><!-- {if $goods.goods_id gt 0 && $goods.extension_code neq 'package_buy'} 商品 -->
+                <a href="goods.php?id={$goods.goods_id}" target="_blank" class="f6">{$goods.goods_name}</a>
+                <!-- {if $goods.parent_id > 0} -->
+                <span style="color:#FF0000">（{$lang.accessories}）</span>
+                <!-- {elseif $goods.is_gift} -->
+                <span style="color:#FF0000">（{$lang.largess}）</span>
+                <!-- {/if} -->
+              <!-- {elseif $goods.goods_id gt 0 && $goods.extension_code eq 'package_buy'} -->
+                <a href="javascript:void(0)" onclick="setSuitShow({$goods.goods_id})" class="f6">{$goods.goods_name}<span style="color:#FF0000;">（礼包）</span></a>
+                <div id="suit_{$goods.goods_id}" style="display:none">
+                    <!-- {foreach from=$goods.package_goods_list item=package_goods_list} -->
+                      <a href="goods.php?id={$package_goods_list.goods_id}" target="_blank" class="f6">{$package_goods_list.goods_name}</a><br />
+                    <!-- {/foreach} -->
+                </div>
+              <!-- {/if} --></td>
+                          <td>{$goods.goods_attr|nl2br}</td>
+                          <td>{$goods.goods_price}</td>
+                          <td>{$goods.goods_number}</td>
+                          <td>{$goods.frwu_num}</td>
+                          <td>{$goods.subtotal}</td>
+                        </tr>
+                        <!-- {/foreach} -->
+                      </tbody>
+                    </table>
+                    <ul class="m-total-pay">
+                      <li>
+                        <span class="category">商品總價：</span>
+                        <span class="txt">
+            <!--{if $order.dl_pd eq 1}-->{$order.dl_goods_total}+{$order.fdl_goods_total}<!--{else}-->{$order.formated_goods_amount}<!--{/if}-->
+              <!-- {if $order.discount gt 0} 折扣 -->
+              - {$lang.discount}: {$order.formated_discount}
+              <!-- {/if} -->
+              <!-- {if $order.tax gt 0} -->
+              + {$lang.tax}: {$order.formated_tax}
+              <!-- {/if} -->
+              <!-- {if $order.shipping_fee > 0} -->
+              + {$lang.shipping_fee}: {$order.formated_shipping_fee}
+              <!-- {/if} -->
+              <!-- {if $order.insure_fee > 0} -->
+              + {$lang.insure_fee}: {$order.formated_insure_fee}
+              <!-- {/if} -->
+              <!-- {if $order.pay_fee > 0} -->
+              + {$lang.pay_fee}: {$order.formated_pay_fee}
+              <!-- {/if} -->
+              <!-- {if $order.pack_fee > 0} -->
+              + {$lang.pack_fee}: {$order.formated_pack_fee}
+              <!-- {/if} -->
+              <!-- {if $order.card_fee > 0} -->
+              + {$lang.card_fee}: {$order.formated_card_fee}
+              <!-- {/if} -->
+              <!-- {if $order.money_paid > 0} -->
+              - {$lang.order_money_paid}: {$order.formated_money_paid}
+              <!-- {/if} -->
+              <!-- {if $order.surplus > 0} -->
+              - {$lang.use_surplus}: {$order.formated_surplus}
+              <!-- {/if} -->
+              <!-- {if $order.dl_surplus > 0} -->
+              - 使用加盟金: {$order.formated_dl_surplus}
+              <!-- {/if} -->
+              <!-- {if $order.dlfc_surplus > 0} -->
+              - 使用獎金: {$order.dlfc_surplus_format}
+              <!-- {/if} -->
+              <!-- {if $order.integral_money > 0} -->
+              - {$lang.use_integral}: {$order.formated_integral_money}
+              <!-- {/if} -->
+              <!-- {if $order.bonus > 0} -->
+              - {$lang.use_bonus}: {$order.formated_bonus}
+              <!-- {/if} -->
+              </span>
+                      </li>      
+                      <li>
+                        <span class="category">應付款金額：</span>
+                        <span class="txt"><!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}-->
+            <!-- {if $order.extension_code eq "group_buy"} --><br />
+            {$lang.notice_gb_order_amount}<!-- {/if} --></span>
+                      </li>
+                    
+                      <li>
+                        <span class="category">所選支付方式: <em class="keynote">{$order.pay_name}</em>。應付款金額:</span>
+                        <span class="txt"><b> <!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}-->{$order.pay_desc}</b></span>
+                      </li>
+                      
+                    
+                      <li class="m-pay-box">
+                      <!-- {if $allow_edit_surplus} 如果可以编辑使用余额数 -->
+                      <form action="user.php" method="post" name="formFee" id="formFee">{$lang.use_more_surplus}:
+            <input name="surplus" type="text" size="8" value="0" style="border:1px solid #ccc;"/>{$max_surplus}
+            <input type="submit" name="Submit" class="btn" value="提交" />
+      		<input type="hidden" name="act" value="act_edit_surplus" />
+      		<input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+      		</form>
+            <br/>
+            <!--{/if}-->
+             <!-- {if $allow_edit_surplus_dl} 如果可以编辑使用余额数 -->
+            <form action="user.php" method="post" name="formFee" id="formFee">追加使用加盟金餘額::
+            <input name="surplus_dl" type="text" size="8" value="0" style="border:1px solid #ccc;"/>（您的加盟金餘額：{$max_surplus_dl}）
+            <input type="submit" name="Submit"  class="btn" value="提交" />
+      		<input type="hidden" name="act" value="act_edit_surplus_dl" />
+      		<input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+      		</form>
+            <br/>
+            <!--{/if}-->
+             <!-- {if $allow_edit_surplus_dlfc} 如果可以编辑使用余额数 -->
+             <form action="user.php" method="post" name="formFee" id="formFee">追加使用獎金餘額::
+            <input name="surplus_dlfc" type="text" size="8" value="0" style="border:1px solid #ccc;"/>（您的獎金餘額：{$max_surplus_dlfc}）
+            <input type="submit" name="Submit" class="btn" value="提交" />
+      		<input type="hidden" name="act" value="act_edit_surplus_dlfc" />
+      		<input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+      		</form>
+              <br/>
+            <!--{/if}-->
+                        <span class="category">改用其他在線支付方式:</span>
+                     
+                        <!--{if $payment_list}-->
+              <form name="payment" method="post" action="reg.php">
+           
+              <select name="pay_id">
+                <!--{foreach from=$payment_list item=payment}-->
+                <option value="{$payment.pay_id}">
+                {$payment.pay_name}({$lang.pay_fee}:{$payment.format_pay_fee})
+                </option>
+                <!--{/foreach}-->
+              </select>
+              <input type="hidden" name="act" value="act_edit_payment" />
+              <input type="hidden" name="order_id" value="{$order.order_id}" />
+              <input type="submit" name="Submit" class="btn" value="提交" />
+              </form>
+              <!--{/if}-->
+                        {if $order.order_amount gt 0}{$order.pay_online}{/if}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+    <br>
+    <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script src="{$ecs_html_path}/js/zoom/jquery.zoom.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      // 左侧菜单伸缩
+      $('.side-btm dt').click(function(){
+        $(this).parent('.side-btm').toggleClass('closed');        
+        $(this).siblings('dd').stop(true).slideToggle(100);
+      })
+
+      // 订单tab
+      $(".order-tab-panel a").click(function () {
+        var index = $(this).index();
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".order-tab-content:eq(" + index + ")").show().siblings(".order-tab-content").hide();
+      });
+      
+      // 資金管理tab
+      $(".deposit-tab-panel a").click(function () {
+        var index = $(this).index();
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".deposit-tab-content:eq(" + index + ")").show().siblings(".deposit-tab-content").hide();
+      });
+    })
+
+    //显示隐藏修改地址
+    function editAddress(sn){
+      $(".addressClass").hide();
+      $("#address_"+sn).show();
+    }
+    
+    //新增地址
+    $(".btn-add-address").click(function () {
+      $(".addressClass").hide();
+      $("#address").show();
+      $("html, body").animate({
+        scrollTop: $(this).offset().top + "px"
+      }, 800);
+    });
+
+  </script>
+
+</html>

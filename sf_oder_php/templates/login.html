@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title>{$page_title}</title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+		{insert_scripts files='../js/common.js,../js/user.js,../js/transport.js'}
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper"  >
+			<div class="slideout-mask">
+			<form name="formLogin" action="user.php" method="post" onSubmit="return userLogin()">
+				
+				
+				<div class="account-set login">
+					<div class="title">用戶登錄 </div>
+					<div class="content">
+						<div class="input-content">
+							<div class="name">用戶名</div>
+							<div class="input"><input type="text" name="username" placeholder="填寫用戶名或郵箱或電話" /></div>
+						</div>
+						
+						<div class="input-content">
+							<div class="name">
+								密碼 
+							</div>
+							<div class="input"><input type="password" name="password" placeholder="請輸入密碼" /></div>
+						</div>	
+						<div style="padding-left: 2.5rem;"> 
+							<div>
+								<input type="checkbox" value="1" name="remember" id="remember">  
+	                  			<label for="remember">記住密碼&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+	                  			<a href="user.php?act=qpassword_name"  style="    color: #888;" >短信找密碼</a>
+                                <a href="user.php?act=get_password" class="pull-right" >郵件找密碼</a> 
+                  			</div>
+						</div>
+              			<br />
+						<div class="text-center">
+							<input type="hidden" name="act" value="act_login" />
+			                <input type="hidden" name="back_act" value="{$back_act}" />
+			                <input type="submit" name="submit" class="btn btn-md" value="登錄">
+						</div>
+						<br />
+						<div class="text-center">
+							沒用戶賬號請 <a href="./user.php?act=register" class="main-color">註冊賬號</a>
+						</div>
+						<br />
+						<hr />
+						<br />
+						<div class="text-center" style="display:none">
+							<a href="{$facebookurl}"><img src="./images/btnFBLogin.gif"/></a>
+						</div>
+						
+					</div>	
+				</div>
+			</form>
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+			
+			
+			
+			
+			
+			
+			
+		})
+	</script>
+
+</html>

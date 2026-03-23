@@ -1,0 +1,218 @@
+<!-- 📄 library/articles_detail.lbi 模組化後完整版 -->
+{include file="library/articles_jsonld.lbi"}
+<meta name="description" content="{$article.brief|truncate:150|escape}" />
+
+<div class="article-wrapper" id="editorsArticlesWaterfall">
+  <!-- 文章標題 -->
+  {include file="library/articles_title.lbi"}
+
+  <!-- 拼貼圖片模式 -->
+  {if $article.is_square_collage && $article.images}
+    {include file="library/articles_collage.lbi" collageData=$collageData plain_text=$article.content }
+  
+{else}
+  <!-- 文章內容（960px container） -->
+  <div class="article-content-wrapper">
+    <div class="article-content">
+      {$article.content}
+    </div>
+  </div>
+<!-- 样式隔离核心代码 -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 1. 找到需要隔离的内容容器
+  const contentContainer = document.querySelector('.article-content');
+  
+  if (!contentContainer) return;
+  
+  // 2. 创建Shadow Host容器
+  const shadowHost = document.createElement('div');
+  shadowHost.id = 'article-shadow-host';
+  
+  // 3. 替换原有内容容器
+  contentContainer.parentNode.replaceChild(shadowHost, contentContainer);
+  
+  // 4. 创建Shadow DOM
+  const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
+  
+  // 5. 创建样式元素
+  const style = document.createElement('style');
+  style.textContent = `
+    /* ========== 核心样式修复 ========== */
+    :host {
+      all: initial;
+      display: block;
+      font-family: "Microsoft YaHei", sans-serif !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: #333;
+    }
+    
+    /* 保留UEditor段落样式 */
+    p {
+      margin: 1em 0 !important;
+      padding: 0 !important;
+      font-size: inherit !important;
+      line-height: inherit !important;
+    }
+    
+    /* 标题样式修复 */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: bold !important;
+      margin: 1em 0 0.5em !important;
+      line-height: 1.3 !important;
+    }
+    h1 { font-size: 1.5em !important; }
+    h2 { font-size: 1.25em !important; }
+    h3 { font-size: 1.125em !important; }
+    
+    /* 表格样式 */
+    table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      margin: 10px 0 !important;
+    }
+    table, th, td {
+      border: 1px solid #ddd !important;
+      padding: 8px !important;
+    }
+    
+    /* 图片样式 */
+    img {
+      max-width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      margin: 5px auto !important;
+    }
+    
+    /* 列表样式 */
+    ul, ol {
+      margin-left: 25px !important;
+      padding-left: 0 !important;
+    }
+    li {
+      margin: 4px 0 !important;
+    }
+    
+    /* 响应式表格 */
+    @media (max-width: 768px) {
+      table {
+        display: block !important;
+        overflow-x: auto !important;
+      }
+    }
+  `;
+  
+  // 6. 创建内容容器
+  const contentWrapper = document.createElement('div');
+  contentWrapper.className = 'article-content';
+  contentWrapper.innerHTML = contentContainer.innerHTML;
+  
+  // 7. 添加到Shadow DOM
+  shadowRoot.appendChild(style);
+  shadowRoot.appendChild(contentWrapper);
+});
+</script>
+{/if}
+  <!-- 上一篇 / 下一篇 -->
+  {include file="library/articles_nav.lbi" prev=$prev_article next=$next_article}
+
+  <!-- 關鍵字標籤 -->
+  {include file="library/articles_keywords.lbi" keywords=$article.keywords}
+
+  <!-- 分享按鈕 / 按讚 -->
+  {include file="library/articles_share_like.lbi" article_id=$article.article_id total_uses=$article.total_uses}
+
+  <!-- 留言區塊 -->
+  {include file="library/articles_comments.lbi" comments=$comment_listall article_id=$article.article_id }
+
+  <!-- 相關推薦產品 -->
+  {if $article.related_goods}
+  <div class="related-products">
+    <h2>相關推薦產品</h2>
+    <div class="product-list grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3">
+      {foreach from=$article.related_goods item=goods}
+	  
+        {include file="library/goods_card.lbi" goods=$goods}
+      {/foreach}
+    </div>
+  </div>
+  {/if}
+</div>
+
+<style>
+.article-wrapper {
+  max-width: 1080px;
+  margin: auto;
+  padding: 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.article-content-wrapper {
+  max-width: 960px;
+  margin: 0 auto 2rem auto;
+}
+
+.article-content {
+  line-height: 1.8;
+  word-wrap: break-word;
+}
+
+.article-content img {
+  max-width: 90%;
+  margin: 1.5rem auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+}
+
+@media (max-width: 1024px) {
+  .article-content img {
+    max-width: 100%;
+  }
+}
+</style>
+
+<script>
+function shareToFacebook(e) {
+  e.preventDefault();
+  const url = encodeURIComponent(window.location.href);
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, 'fbShare', 'height=600,width=800');
+}
+
+function sendZan(article_id) {
+  fetch(`/article.php?act=zan&id=${article_id}`).then(res => res.json()).then(data => {
+    document.getElementById('zan-count').innerText = data.total;
+  });
+}
+
+function postComment(article_id, parent_id, three_id) {
+  const content = document.getElementById('comment-content').value.trim();
+  if (!content) return alert("請輸入留言內容");
+  fetch(`/article.php?act=huifu&id=${article_id}&nei=${encodeURIComponent(content)}&parent=${parent_id}&three_id=${three_id}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.err_msg == 1) alert('請先登入再留言');
+      else 
+	  {
+	  alert('留言成功');
+	  location.reload();
+	  }
+	  
+    });
+}
+
+const lazyImages = document.querySelectorAll('img.lazy-img');
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;
+      img.classList.remove('blur-sm');
+      obs.unobserve(img);
+    }
+  });
+});
+lazyImages.forEach(img => observer.observe(img));
+</script>

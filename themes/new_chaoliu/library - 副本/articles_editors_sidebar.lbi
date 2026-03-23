@@ -1,0 +1,61 @@
+<!-- articles_editors_sidebar.lbi -->
+<aside class="w-full bg-white rounded-xl shadow p-6 mb-6">
+  <!-- 編輯列表 -->
+  <div class="mb-6">
+    <h3 class="text-xl font-bold text-[#5a2e1f] mb-4">🌟 {$lang.jxbj}</h3>
+    <!--{foreach from=$editors item=editor}-->
+    <div class="flex items-center gap-4 mb-4">
+      <a href="/#" class="relative group" onclick="openEditorModal('{$editor.id}')">
+        <img src="/{$editor.avatar}" alt="{$editor.name}" class="w-12 h-12 rounded-full border border-[#ccc] hover:ring-2 hover:ring-[#a86f52]">
+      </a>
+      <div class="flex flex-col">
+        <a href="/#" onclick="loadEditorArticles('{$editor.id}')" class="text-sm font-semibold text-[#5a2e1f] hover:underline">
+          {$editor.name}
+        </a>
+        <button onclick="openEditorModal('{$editor.id}')" class="text-xs text-[#a86f52] hover:underline">{$lang.ckjj}</button>
+      </div>
+    </div>
+    <!--{/foreach}-->
+  </div>
+
+  <!-- 關鍵字區塊 -->
+  <div>
+    <h4 class="text-base font-bold text-[#5a2e1f] mb-3"># {$lang.keywords}</h4>
+    <div class="flex flex-wrap gap-2 text-sm">
+      <!--{foreach from=$editor_tags item=tag}-->
+      <a href="/search.php?keyword={$tag}" class="bg-[#f3e5dc] text-[#7a4e36] px-3 py-1 rounded-full hover:bg-[#e9d2c3]">
+        #{$tag}
+      </a>
+      <!--{/foreach}-->
+    </div>
+  </div>
+</aside>
+
+<!-- 作者浮窗模組 -->
+<div id="editorModal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white rounded-xl shadow-lg w-11/12 max-w-md p-6 relative">
+    <button onclick="closeEditorModal()" class="absolute top-2 right-3 text-[#888] text-xl font-bold">×</button>
+    <div id="editorModalContent">
+      <!-- AJAX 載入作者資訊 -->
+    </div>
+  </div>
+</div>
+
+<script>
+function openEditorModal(id) {
+  document.getElementById('editorModal').classList.remove('hidden');
+  document.getElementById('editorModalContent').innerHTML = '<p class="text-center text-sm text-gray-400">{$lang.please_waiting}</p>';
+  fetch('article.php?act=art_show&id=' + id)
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('editorModalContent').innerHTML = html;
+    });
+}
+function closeEditorModal() {
+  document.getElementById('editorModal').classList.add('hidden');
+}
+function loadEditorArticles(editorId) {
+  // 實作載入該作者文章功能（可配合 Ajax 切換右邊瀑布流內容）
+  console.log('載入作者文章：', editorId);
+}
+</script>

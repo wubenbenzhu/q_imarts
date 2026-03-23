@@ -1,0 +1,8 @@
+<script type="text/javascript">
+	var FBkeywords = document.getElementById('keyfacebook').value;
+	var facebook_string = document.getElementById('facebook_string').value;
+	if(FBkeywords!=''&&facebook_string!='')
+	fbq('track', 'Search', {eventID: eventID,search_string:encodeURIComponent(FBkeywords),content_ids:facebook_string,content_type:'product'});
+
+</script>
+  

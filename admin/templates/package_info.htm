@@ -1,0 +1,302 @@
+<!-- $Id $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+<div class="main-div">
+<form enctype="multipart/form-data" method="post" action="package.php" name="theForm" onsubmit="return validate()">
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label">{$lang.package_name}</td>
+    <td><input type="text" name="package_name" maxlength="60" size="40" value="{$package.package_name}" />{$lang.require_field}</td>
+  </tr>
+  <tr>
+    <td class="label">英文名称</td>
+    <td><input type="text" name="package_name_en" maxlength="160" size="40" value="{$package.package_name_en}" />{$lang.require_field}</td>
+  </tr>
+  <tr>
+  	<td class="label"><a href="javascript:showNotice('noticepackagecode');" title="{$lang.form_notice}"><img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>條形碼</td>
+    <td><input type="text" name="package_code" maxlength="60" size="20" value="{$package.package_code}" /> <span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="noticepackagecode">請填寫13位數字，不填則自動生成</span></td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.start_time}</td>
+    <td>
+      <input type="text" name="start_time" maxlength="60" size="40" value="{$package.start_time}" readonly="readonly" id="start_time_id" />
+      <input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('start_time_id', '%Y-%m-%d %H:%M', '24', false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>
+      {$lang.require_field}
+    </td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.end_time}</td>
+    <td>
+      <input type="text" name="end_time" maxlength="60" size="40" value="{$package.end_time}"  readonly="readonly" id ="end_time_id" />
+      <input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('end_time_id', '%Y-%m-%d %H:%M', '24', false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>
+      {$lang.require_field}</td>
+  </tr>
+  <tr>
+            <td class="label">關鍵詞</td>
+            <td><input type="text" name="keywords" value="{$package.keywords|escape}" size="40" /> {$lang.notice_keywords}</td>
+          </tr>
+		  <tr>
+            <td class="label">英文關鍵詞</td>
+            <td><input type="text" name="keywords_en" value="{$package.keywords_en|escape}" size="40" /> {$lang.notice_keywords}</td>
+          </tr>
+  <tr>
+  <tr>
+      <td class="label">廣告图片</td>
+      <td><input type="file" name="cat_logo" id="logo" size="45">
+ 
+    {if $package.cat_logo}<br/>
+    <img src="../data/catlogo/{$package.cat_logo}"  style="height:200px"/>  <input type="radio" name="logo_t" value="{$package.cat_logo}"/>
+	<input type="hidden" name="logo_t_webp" value="{$package.cat_logo_webp}"/> 刪除
+    {/if}</td>
+      </tr>
+	  
+    <td class="label"><a href="javascript:showNotice('noticepackagePrice');" title="{$lang.form_notice}"><img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.package_price}</td>
+    <td><input type="text" name="package_price" maxlength="60" size="20" value="{$package.package_price}" />{$lang.require_field}<br /><span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="noticepackagePrice">{$lang.notice_package_price}</span></td>
+  </tr>
+  <tr>
+  <td class="label">服務禮包</td>
+  <td><input id="fuwul" name="fuwul" type="checkbox" value="{$package.fuwul}" {if $package.fuwul ==1} checked="true"{/if} />是</td>
+  </tr>
+  <tr>
+  	<td class="label">online地区显示</td>
+    <td>
+    	{foreach from=$area_list item=area}
+        <input type="checkbox" name="areaid[]" id="areaid_check" value="{$area.area_exchange_rate_id}" {if $area.is_checkbox eq 1}checked="checked"{/if} />{$area.area_name}
+        {/foreach}
+        全選<input id="qxareaid" name="qxareaid" type="checkbox" onclick="handlePromote1(this.checked);">
+    </td>
+  </tr> 
+  <tr>
+    <td class="label">{$lang.desc}</td>
+    <td><textarea  name="desc" cols="60" rows="4">{$package.act_desc}</textarea></td>
+  </tr>
+  <tr>
+    <td class="label">英文描述</td>
+    <td><textarea  name="desc_en" cols="60" rows="4">{$package.act_desc_en}</textarea></td>
+  </tr>
+  <!-- 商品搜索 -->
+  <tr>
+    <td class="label">
+      {$lang.search_goods} 
+    </td>
+    <td>
+      <select name="cat_id"><option value="0">{$lang.all_category}</caption>{$cat_list}</select>
+      <select name="brand_id"><option value="0">{$lang.all_brand}</caption>{html_options options=$brand_list}</select>
+      <input type="text" name="keyword" />
+      <select name="goods_type"><option value="1">商品</option><option value="2">货品</option></select>
+      <input id="fuwu" name="fuwu" type="checkbox" value="0" onclick="check()" />服務類產品
+      <input type="button" value="{$lang.button_search}" onclick="javascript:searchGoods();" class="button" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <table id="groupgoods-table" align="center" style="width:70%;">
+        <!-- 商品列表 -->
+        <tr>
+          <th>{$lang.all_goods} （列表只会出现编辑过显示地区的商品，采集回来商品需要经过一次提交。）</th>
+          <th>{$lang.handler}</th>
+          <th>{$lang.package_goods} （前端页面最多支持5个商品或货品组合）</th>
+        </tr>
+        <tr>
+          <td width="42%">
+            <select name="source_select" size="15" style="width:100%" onchange="this.form.elements['number'].value = 1" ondblclick="sz.addItem(false, 'add_package_goods', this.form.elements['id'].value, this.form.elements['number'].value)">
+            </select>
+          </td>
+          <td align="center">
+            <p>{$lang.goods_number}<br /><input name="number" type="text" size="6" value="1" /></p>
+            <p><input type="button" value=">>" onclick="sz.addItem(true, 'add_package_goods', this.form.elements['id'].value, this.form.elements['number'].value)" class="button" /></p>
+            <p><input type="button" value=">" onclick="sz.addItem(false, 'add_package_goods', this.form.elements['id'].value, this.form.elements['number'].value)" class="button" /></p>
+            <p><input type="button" value="<" onclick="sz.dropItem(false, 'drop_package_goods', this.form.elements['id'].value)" class="button" /></p>
+            <p><input type="button" value="<<" onclick="sz.dropItem(true, 'drop_package_goods', this.form.elements['id'].value)" class="button" /></p>
+          </td>
+         
+          <td width="42%">
+            <select  id="target_select" name="target_select" size="15" style="width:100%" multiple ondblclick="sz.dropItem(false, 'drop_package_goods', this.form.elements['id'].value)">
+              {foreach from=$package_goods_list item=package_goods}
+              <option value="{$package_goods.g_p}">{$package_goods.goods_name}</option>
+              {/foreach}
+            </select>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="2" align="center">
+      <input type="submit" value="{$lang.button_submit}" class="button" />
+      <input type="reset" value="{$lang.button_reset}" class="button" />
+      <input type="hidden" name="act" value="{$form_action}" />
+      <input type="hidden" name="id" value="{$package.id}" />
+    </td>
+  </tr>
+</table>
+</form>
+</div>
+<script language="JavaScript">
+<!--
+{literal}
+document.forms['theForm'].elements['package_name'].focus();
+var elements = document.forms['theForm'].elements;
+var sz = new SelectZone(2, elements['source_select'], elements['target_select'], elements['number']);
+onload = function()
+{
+    // 开始检查订单
+    startCheckOrder();
+}
+
+/**
+ * 检查表单输入的数据
+ */
+function validate()
+{
+    validator = new Validator("theForm");
+    validator.required("package_name",  no_name);
+    //validator.isNullOption("goods_id", no_goods_id);
+    validator.isTime("start_time", invalid_starttime, true);
+    validator.isTime("end_time", invalid_endtime, true);
+    validator.gt("end_time", "start_time", invalid_gt);
+    validator.isNumber("package_price", invalid_package_price, true);
+
+    if (document.forms['theForm'].elements['act'] == "insert")
+    {
+        validator.required("password", no_password);
+    }
+	/*var len = document.forms["theForm"].areaid_check.length; 
+	 var checked = false; 
+	
+	  for (i = 0; i < len; i++) 
+	  { 
+		  if (document.forms["theForm"].areaid_check[i].checked == true) 
+		  { 
+			  checked = true; 
+			  break; 
+		  } 
+	  } 
+	  if (!checked) 
+	  { 
+		  alert("請選店鋪");
+		  return false; 
+	  }*/
+     
+	  if(document.getElementById("target_select").options.length<=0 )
+	  {
+		  alert("请选择礼包货品");
+		  return false;
+	  }
+    return validator.passed();
+}
+
+function searchGoods()
+{
+    var filter = new Object;
+    filter.keyword    = document.forms['theForm'].elements['keyword'].value;
+    filter.cat_id     = document.forms['theForm'].elements['cat_id'].value;
+    filter.brand_id   = document.forms['theForm'].elements['brand_id'].value;
+    filter.goods_type = document.forms['theForm'].elements['goods_type'].value;
+    filter.fuwu = document.forms['theForm'].elements['fuwu'].value;
+
+    Ajax.call('package.php?is_ajax=1&act=search_goods', filter, searchGoodsResponse, 'GET', 'JSON')
+}
+
+function searchGoodsResponse(result)
+{
+  var frm = document.forms['theForm'];
+  var sel = frm.elements['source_select'];
+
+  if (result.error == 0)
+  {
+    /* 清除 options */
+    sel.length = 0;
+
+    /* 创建 options */
+    var goods = result.content;
+    if (goods)
+    {
+        for (i = 0; i < goods.length; i++)
+        {
+            /* 货品 options */
+            if (goods[i].products.length > 0)
+            {
+              for (var j = 0; goods[i].products[j]; j++)
+              {
+                var opt = document.createElement("OPTION");
+                opt.value = goods[i].value + '_' + goods[i].products[j].product_id;
+                opt.text  = goods[i].text + '[' + goods[i].products[j].goods_attr_str + ']';
+                sel.options.add(opt);
+              }
+            }
+            else
+            {
+              var opt = document.createElement("OPTION");
+              opt.value = goods[i].value;
+              opt.text  = goods[i].text;
+              sel.options.add(opt);
+            }
+        }
+    }
+    else
+    {
+        var opt = document.createElement("OPTION");
+        opt.value = 0;
+        opt.text  = search_is_null;
+        sel.options.add(opt);
+    }
+  }
+
+  if (result.message.length > 0)
+  {
+    alert(result.message);
+  }
+}
+function check(){
+	  var checkbox = document.getElementById('fuwu');//
+	  
+	  if(checkbox.checked){
+		  document.getElementById('fuwu').value=1;
+	    //选中了
+	  }else{
+	     //没选中
+		  document.getElementById('fuwu').value=0;
+	  }
+	}
+function handlePromote1(checked)
+	  {
+	      if(checked)
+	    	  {
+	    	  var ids = document.getElementsByName('areaid[]');      
+	    	    for (var i = 0; i < ids.length; i++)       
+	    	    {             
+	    	            ids[i].checked = true;      
+	    	    }  
+	    	  }else
+	    	  {
+	    		  var ids = document.getElementsByName('areaid[]');      
+		    	    for (var i = 0; i < ids.length; i++)       
+		    	    {             
+		    	            ids[i].checked = false;      
+		    	    } 
+	    	  }
+}
+
+/* 关联商品函数 */
+//function searchGoods_list(szObject, catId, brandId, keyword)
+//{
+//  var filters = new Object;
+//
+//  filters.cat_id = elements[catId].value;
+//  filters.brand_id = elements[brandId].value;
+//  filters.keyword = Utils.trim(elements[keyword].value);
+//
+//  szObject.loadOptions('get_goods_list', filters);
+//}
+//-->
+{/literal}
+</script>
+{include file="pagefooter.htm"}

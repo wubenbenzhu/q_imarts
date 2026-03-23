@@ -1,0 +1,116 @@
+.page-video-sort{
+    .item{
+        display: inline-block;
+        padding: .5rem 1rem;
+        border:1px solid $main-bg;
+        color:$main-bg;
+        cursor: pointer;
+        min-width: 6rem;
+        text-align: center;
+        margin-right: .5rem;
+        &:hover{
+            background: rgba(255,255,255,.8);
+        }
+        &.active{
+            background: $main-bg;
+            color: $main-bg-text;
+        }
+    }
+}
+
+.page-video-box{
+    border: 1px solid #ddd;
+    background: #fff;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    position: relative;
+    .video{
+        float: left;
+        width: 500px;
+        height: 280px;
+        position: relative;
+    }
+    iframe{
+        width: 100%;
+        height: 100%;
+    }
+    
+    .content{
+        padding: 1rem 1.25rem 2rem;
+        overflow: hidden;
+    }
+    .time{
+        margin-bottom: .5rem;
+    }
+    .icon-time{
+        color: $main-text-color;
+        font-size: .8rem;
+        margin-right: .3rem;
+    }
+    .title{
+        font-size: .8rem;
+        color: $main-text-color;
+        display: block;
+        margin-bottom: .75rem;
+        padding-bottom: .75rem;
+        border-bottom: 1px dashed #ddd;
+        font-weight: bold;
+    }
+    .description{
+        max-height: 6rem;
+        min-height: 3rem;
+        line-height: 1rem;
+        overflow: auto;
+        margin-bottom: .75rem;
+    }
+    .read-more a{
+        color: #888;
+        &:hover{
+            color: $main-text-color;
+        }
+    }
+    .tag{
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        line-height: 1rem;
+        padding: .5rem;
+        background: #ddd;
+        color: #fff;
+        .icon-play{
+            font-size: 1.5rem;
+            vertical-align: middle;
+        }
+        
+    }
+    &:hover .tag{
+        background: $main-bg;
+        color: $main-bg-text;
+    }
+    
+}
+.page-video-list {
+    display: none;
+    &.active{
+        display: block;
+    }
+    .box{
+        
+        margin: 0 -.5rem;
+        .page-video-box{
+            .video{
+                width: 100%;
+                height: 310px;
+            }
+            .content{
+                padding: .8rem .8rem 2rem;
+            }
+            .description{
+                max-height: 3rem;
+                min-height: 3rem;
+            }
+        } 
+    }
+    
+    
+}

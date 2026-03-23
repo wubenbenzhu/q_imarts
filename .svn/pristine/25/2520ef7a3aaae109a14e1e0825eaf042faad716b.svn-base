@@ -1,0 +1,283 @@
+<style>
+/* ✅ 屏寬全屏：任何屏寬都佔滿視窗，突破外層容器 */
+.category-layout-wrap{
+  width:100vw;
+  max-width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  box-sizing:border-box;
+  padding-left:0;
+  padding-right:0;
+}
+.category-layout-wrap .category-section{
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+  background:#fff;
+  padding:clamp(16px, 1.5vw, 24px) 16px;
+  margin-top:clamp(16px, 1.2vw, 24px);
+  margin-left:0;
+  margin-right:0;
+}
+@media (min-width:768px){ .category-layout-wrap .category-section{ padding-left:24px; padding-right:24px; } }
+@media (min-width:1024px){ .category-layout-wrap .category-section{ padding-left:32px; padding-right:32px; } }
+
+/* section / viewport / grid 全部全屏寬，唔設 max-width */
+.category-section .category-viewport{
+  position:relative;
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+}
+.category-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(12px, 1vw, 20px);
+  justify-content:center;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+/* viewport 內 grid：PC 時才橫向捲動 + scrollbar（見下方 media） */
+@media (min-width: 1029px){
+  .category-section .category-viewport .category-grid{
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    justify-content:flex-start;
+  }
+  .category-section .category-viewport .category-grid::-webkit-scrollbar{
+    height:8px;
+  }
+  .category-section .category-viewport .category-grid::-webkit-scrollbar-track{
+    background:#f0ebe8;
+    border-radius:4px;
+  }
+  .category-section .category-viewport .category-grid::-webkit-scrollbar-thumb{
+    background:#c8b8a8;
+    border-radius:4px;
+  }
+}
+.category-nav-btn{
+  display:none;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:clamp(40px, 3.5vw, 52px);
+  height:clamp(40px, 3.5vw, 52px);
+  border-radius:50%;
+  border:1px solid #e6d6cd;
+  background:rgba(255,250,247,.95);
+  box-shadow:0 2px 12px rgba(0,0,0,.08);
+  color:#a86f52;
+  font-size:clamp(18px, 1.2vw + 14px, 24px);
+  cursor:pointer;
+  z-index:5;
+  align-items:center;
+  justify-content:center;
+  transition:opacity .2s, background .2s;
+}
+.category-nav-btn:hover{
+  background:rgba(255,245,238,.98);
+  box-shadow:0 4px 16px rgba(0,0,0,.1);
+}
+.category-nav-btn:disabled{
+  opacity:0.35;
+  cursor:not-allowed;
+}
+.category-nav-prev{ left:clamp(8px, 1vw, 16px); }
+.category-nav-next{ right:clamp(8px, 1vw, 16px); }
+
+/* ✅ 通用卡 */
+.category-card{
+  text-align:center;
+  position:relative;
+  transition:all .3s ease;
+  text-decoration:none;
+}
+.category-card:hover{transform:translateY(-4px);}
+.category-card:hover img{transform:scale(1.05);}
+
+.category-card img{
+  object-fit:cover;
+  border-radius:14px;
+  transition:transform .35s ease;
+  margin:0 auto;
+  display:block;
+}
+
+.category-name{
+  margin-top:clamp(8px, 0.6vw, 12px);
+  font-size:clamp(12px, 0.5vw + 11px, 18px);
+  color:#3a3a3a;
+  font-weight:500;
+}
+
+.category-count{
+  position:absolute;
+  top:clamp(6px, 0.5vw, 10px);
+  right:clamp(6px, 0.5vw, 10px);
+  background:linear-gradient(135deg,#e2a18b,#c88b6e);
+  color:#fff;
+  font-size:clamp(10px, 0.4vw + 9px, 14px);
+  padding:clamp(3px, 0.3vw, 5px) clamp(6px, 0.5vw, 10px);
+  border-radius:999px;
+  line-height:1;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+/* =========================
+   ✅ PC：一行排列、全屏增大、橫向捲動 + 箭頭
+   ========================= */
+@media (min-width: 1029px){
+  .category-section .category-viewport{
+    overflow:hidden;
+  }
+  .category-section .category-viewport .category-grid{
+    flex-wrap:nowrap;
+    scroll-snap-type:x proximity;
+    padding-bottom:12px;
+  }
+  .category-section .category-viewport .category-card{
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    width:clamp(200px, 15vw, 280px);
+  }
+  .category-section .category-viewport .category-card img{
+    width:100%;
+    aspect-ratio:1/1;
+  }
+  .category-nav-btn{
+    display:flex;
+  }
+}
+
+/* =========================
+   ✅ iPad：不變（橫向滑動 + 168）
+   ========================= */
+@media (max-width: 1028px) and (min-width: 769px){
+  .category-grid{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:8px;
+  }
+  .category-grid::-webkit-scrollbar{display:none;}
+
+  .category-card{flex:0 0 auto; scroll-snap-align:start;}
+  .category-card img{width:168px; height:168px;}
+}
+
+/* =========================
+   ✅ Mobile：不變（橫向滑動 + 120）
+   ========================= */
+@media (max-width: 768px){
+  .category-grid{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:8px;
+  }
+  .category-grid::-webkit-scrollbar{display:none;}
+
+  .category-card{flex:0 0 auto; scroll-snap-align:start;}
+  .category-card img{width:120px; height:120px;}
+}
+</style>
+
+
+<div class="category-layout-wrap">
+<section class="category-section">
+  <div class="category-viewport">
+    <button type="button" class="category-nav-btn category-nav-prev" aria-label="上一組">‹</button>
+    <button type="button" class="category-nav-btn category-nav-next" aria-label="下一組">›</button>
+    <div class="category-grid" id="category-grid">
+
+    <!-- 主分類列表（商品數量大於 0 才顯示） -->
+    <!--{foreach from=$categories item=cat}-->
+    <!--{if $cat.goods_num gt 0}-->
+
+      <a href="/{$cat.url}"
+         class="category-card"
+         title="{$cat.name}{if $cat.keywords} - {$cat.keywords}{/if}">
+        
+        <img class="category-image"
+             src="./{$cat.cat_image}"
+             alt="{$cat.name}{if $cat.keywords} - {$cat.keywords}{/if}"
+             loading="lazy"
+             decoding="async" />
+
+        <!-- 如有商品數量就顯示角標，僅顯示數字 -->
+        <div class="category-count">
+          {$cat.goods_num}
+        </div>
+
+        <div class="category-name">{$cat.name}</div>
+      </a>
+    <!--{/if}-->
+
+      <!-- 次級分類列表（僅顯示商品數量大於 0 的次分類） -->
+      <!--{if $cat.cat_id}-->
+        <!--{foreach from=$cat.cat_id item=subcat}-->
+        <!--{if $subcat.goods_count gt 0}-->
+          <a href="/{$subcat.url}"
+             class="category-card"
+             title="{$subcat.name}">
+            
+            <img class="category-image"
+                 src="./data/catlogo/{$subcat.cat_thumb}"
+                 alt="{$subcat.name}"
+                 loading="lazy"
+                 decoding="async" />
+
+            <div class="category-count">
+              {$subcat.goods_count}
+            </div>
+
+            <div class="category-name">{$subcat.name}</div>
+          </a>
+        <!--{/if}-->
+        <!--{/foreach}-->
+      <!--{/if}-->
+
+    <!--{/foreach}-->
+
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  var viewport = document.querySelector('.category-section .category-viewport');
+  var grid = document.getElementById('category-grid');
+  var prevBtn = document.querySelector('.category-nav-prev');
+  var nextBtn = document.querySelector('.category-nav-next');
+  if (!viewport || !grid || !prevBtn || !nextBtn) return;
+  function updateArrows(){
+    var canScrollLeft = grid.scrollLeft > 2;
+    var canScrollRight = grid.scrollLeft < grid.scrollWidth - grid.clientWidth - 2;
+    prevBtn.disabled = !canScrollLeft;
+    nextBtn.disabled = !canScrollRight;
+  }
+  function scrollBy(direction){
+    var step = grid.clientWidth * 0.6 || 300;
+    grid.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+  prevBtn.addEventListener('click', function(){ scrollBy(-1); });
+  nextBtn.addEventListener('click', function(){ scrollBy(1); });
+  grid.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+})();
+</script>
+
+
+

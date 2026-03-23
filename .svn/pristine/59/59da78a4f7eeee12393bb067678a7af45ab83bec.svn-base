@@ -1,0 +1,179 @@
+Array
+(
+    [MerchantID] => 3082036
+    [MerchantTradeNo] => no20180723163630
+    [LogisticsSubType] => UNIMART
+    [CVSStoreID] => 127826
+    [CVSStoreName] => 文林門市
+    [CVSAddress] => 台北市士林區大北路14號16號1樓
+    [CVSTelephone] => 
+    [ExtraData] => 測試額外資訊
+)
+Array
+(
+    [AllPayLogisticsID] => 127638
+    [BookingNote] => 
+    [CheckMacValue] => C014784269414E054EB1F2608512A12A
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 1500
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803114114
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0933222111
+    [ReceiverEmail] => test_emjhdAJr@test.com.tw
+    [ReceiverName] => 測試收件者
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 11:41:13
+)
+Array
+(
+    [AllPayLogisticsID] => 127639
+    [BookingNote] => 
+    [CheckMacValue] => BB8E7247EDEA524262F4B0666ABF2389
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 1500
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803115758
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0933222111
+    [ReceiverEmail] => test_emjhdAJr@test.com.tw
+    [ReceiverName] => 測試收件者
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 11:57:58
+)
+Array
+(
+    [AllPayLogisticsID] => 127640
+    [BookingNote] => 
+    [CheckMacValue] => 6AC4F6CC82F45B2F4918CBBA22E28E6B
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 1500
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803115821
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0933222111
+    [ReceiverEmail] => test_emjhdAJr@test.com.tw
+    [ReceiverName] => 測試收件者
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 11:58:21
+)
+Array
+(
+    [AllPayLogisticsID] => 127641
+    [BookingNote] => 
+    [CheckMacValue] => DF7DCD56FE2818A6EE51111CF9D448A1
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 1500
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803120204
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0933222111
+    [ReceiverEmail] => test_emjhdAJr@test.com.tw
+    [ReceiverName] => 測試收件者
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 12:02:04
+)
+Array
+(
+    [AllPayLogisticsID] => 127642
+    [BookingNote] => 
+    [CheckMacValue] => 783AED5BF1B52065DEDDF6DBCCC87302
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 200
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803120544
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0987654321
+    [ReceiverEmail] => 
+    [ReceiverName] => 是打切切
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 12:05:43
+)
+Array
+(
+    [AllPayLogisticsID] => 127643
+    [BookingNote] => 
+    [CheckMacValue] => 1378DBD5477F78115E5BA22EFA1E8BF7
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 200
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803120757
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0987654321
+    [ReceiverEmail] => 
+    [ReceiverName] => 是打切切
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 12:07:57
+)
+Array
+(
+    [AllPayLogisticsID] => 127644
+    [BookingNote] => 
+    [CheckMacValue] => FB1192DC0CE6BE48392493DF442A5468
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 200
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803121539
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0987654321
+    [ReceiverEmail] => 
+    [ReceiverName] => 去去去
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 12:15:39
+)
+Array
+(
+    [AllPayLogisticsID] => 127645
+    [BookingNote] => 
+    [CheckMacValue] => 06559B74B3379670F2CD2E87D30C1E46
+    [CVSPaymentNo] => 
+    [CVSValidationNo] => 
+    [GoodsAmount] => 200
+    [LogisticsSubType] => FAMI
+    [LogisticsType] => CVS
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => no20180803121959
+    [ReceiverAddress] => 
+    [ReceiverCellPhone] => 0987654321
+    [ReceiverEmail] => 
+    [ReceiverName] => 去去去
+    [ReceiverPhone] => 
+    [RtnCode] => 300
+    [RtnMsg] => 訂單處理中(已收到訂單資料)
+    [UpdateStatusDate] => 2018/08/03 12:19:59
+)

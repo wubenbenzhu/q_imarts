@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+<meta name="viewport" content="width=1360">
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+<link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/iconfont.css">
+<link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/{$css_type}">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+
+
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+
+  </head>
+
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<div class="product_page">
+          <div class="container1400"> 
+               
+                
+                <div class="p_box mt4">
+                       
+                       <div> 
+                         <!--左側欄目s-->
+                        <div class="pf witdth_25">
+                             <h3 class="p_baseline"><span class="">{$wdzh}</span></h3>
+                            <ul class="ui-list p_top">
+                                 <li class="ui-list__item"><a  href="./user.php">{$hyyyye}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=profile">{$yhxx}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=address_list">{$shdz}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=message_list">{$wdly}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=order_list&type=order_list">{$lang.label_order}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=account_detail">{$zjgl}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=bonus">{$xjjgl}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=collection_list">{$scjjj}</a></li>
+                                 <li class="ui-list__item"><a href="/user.php?act=refund_list">{$lang.product_services}</a></li>
+                             </ul>
+                       </div>
+					   
+					   
+					   
+					   
+					   
+                       <!--左側欄目e-->
+					   
+          
+          <!--{if $action eq 'profile'}-->
+          <!--右側產品s-->
+		  				
+                        <div class="pf witdth_75">  
+                        
+                            <!--產品標題 s-->
+                           <div class="hot_product_title mb2">
+                                 <h3 class="p_baseline"style="text-align:left;"><span class="">{$lang.profile}</span></h3>
+                           </div>
+                            <!--產品標題e-->
+                                            
+                        <div class="personal_title mb1">
+                               <div class="witdth_75"><span class="add_address_title">{$lang.profile}({$wbtxm})</span></div>
+                         </div>
+
+
+                        <div class="address_pf witdth_100">
+            <form name="formEdit" action="user.php" method="post" enctype="multipart/form-data" onSubmit="return userEdit()"> 
+           <div class="input_container mb1">
+             
+             
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$csrq}：</span></h3>
+                {html_select_dates field_order=YMD prefix=birthday start_year=-60 end_year=+1 display_days=true month_format=%m day_value_format=%02d time=$profile.birthday}
+                                
+                
+            </div>
+
+            <div class="input_container50 mb1_5">
+                 <h3 class="login_h3"><span>{$xbbb}：</span></h3>
+                  <input type="radio" name="sex" value="0" {if $profile.sex==0}checked="checked"{/if} />
+                      {$lang.secrecy}&nbsp;&nbsp;
+                      <input type="radio" name="sex" value="1" {if $profile.sex==1}checked="checked"{/if} />
+                      {$lang.male}&nbsp;&nbsp;
+                      <input type="radio" name="sex" value="2" {if $profile.sex==2}checked="checked"{/if} />
+                      {$lang.female}&nbsp;&nbsp;
+             </div>
+             
+             
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$lang.email}：</span></h3>
+				<input class="login_input" name="email" type="text" value="{$profile.email}" />
+            </div>
+            
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$tjrrr}：</span></h3>
+				  <!--{if $parent}-->{$parent}<!--{else}--><input class="address_input" type="text" name="parent_name" >
+                 <span>{$tyhmb}</span><!--{/if}-->
+            </div>
+            {foreach from=$extend_info_list item=field}
+                    <div class="input_container50  mb1_5">
+                      <h3 class="login_h3"><span>{$field.reg_field_name}：</span></h3>
+                      <input name="extend_field{$field.id}" type="text" class="login_input" value="{$field.content}"/>
+                      <em class="keynote"><!-- {if $field.is_need} --> *<!-- {/if} --></em>
+                    </div>
+               
+            {/foreach}
+            
+           </div>
+           
+
+           <div class="personal_denglu mb3">
+		    <input name="act" type="hidden" value="act_edit_profile" />
+                      <button type="submit" class="section_btn cart_button_sty">{$qrxg}</button>
+		   </div>
+           
+            
+           </form>
+            
+             </div>
+             
+             
+             
+             <form name="formPassword" action="user.php" method="post" onSubmit="return editPassword()" >
+              <div class="personal_title mb1">
+                   <div class="witdth_75"><span class="add_address_title">{$xgmm}</span></div>
+              </div>
+              
+              
+              <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$lang.old_password}：</span></h3>
+				 <input name="old_password" type="password" class="login_input" />
+              </div>
+              
+              <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$lang.new_password}：</span></h3>
+				 <input name="new_password" type="password" class="login_input" />
+              </div>
+              
+              <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$lang.confirm_password}：</span></h3>
+				 <input name="comfirm_password" type="password" class="login_input" />
+              </div> 
+            
+             <div class="personal_denglu mb1">
+			  <input name="act" type="hidden" value="act_edit_password" />
+                      <button type="submit" class="section_btn cart_button_sty">{$lang.confirm_edit}</button>
+			</div>
+                       
+             
+             </form>
+             
+             
+             
+                   
+                   
+                        </div>
+                       <!--右側產品e-->
+                       
+                      </div> 
+                 
+               </div>
+               
+               
+               
+               
+               
+               
+
+               
+           </div>               
+</div>
+
+
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+          <!--{/if}-->
+
+          <!--{if $action eq 'address_list'} -->
+          {* 包含腳本文件 *}
+          {insert_scripts files='utils.js,transport.js,region2.js,shopping_flow.js'}
+          <script type="text/javascript">
+            region.isAdmin = false;
+            {foreach from=$lang.flow_js item=item key=key}
+            var {$key} = "{$item}";
+            {/foreach}
+            {literal}
+            onload = function() {
+              if (!document.all)
+              {
+               
+              }
+            }
+            {/literal}
+			</script>
+			 <script type="text/javascript">
+function dzxz()
+		{
+		
+			var shdz = document.getElementById("shdz");
+			var indexs = shdz.selectedIndex;  //選中項的索引
+		    var z = shdz.options[indexs].value;
+				
+			if(z==1)//順豐
+			{
+				document.getElementById('sfzqd').style.display = '';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('zqdp').style.display = 'none';
+			}else if(z==2)//自己地址
+			{
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = '';
+				document.getElementById('sfqt').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('zqdp').style.display = 'none';
+			}else if(z==3)
+			{
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('sfqt').style.display = '';
+				document.getElementById('sfqtss').style.display = '';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('zqdp').style.display = 'none';
+			}else if(z==4)
+			{
+				document.getElementById('zqdp').style.display = '';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+			}
+			else
+			{
+				document.getElementById('zqdp').style.display = 'none';
+				document.getElementById('sfqtss').style.display = 'none';
+				document.getElementById('sfzqd').style.display = 'none';
+				document.getElementById('xxdz').style.display = 'none';
+				document.getElementById('sfqt').style.display = 'none';
+			}
+		}
+		function sf_find()
+	{
+		var se_sf = document.getElementById('se_sf').value;
+		Ajax.call('flow.php', 'step=select_sf&se_sf='+se_sf, show_sf, 'GET', 'JSON');  
+	}
+	function show_sf(res)
+	{
+		document.getElementById('fds').innerHTML = res.mess;
+		
+	}
+	    //顯示隱藏修改地址
+    function editAddress(sn){
+      $(".address_pf").hide();
+      $("#aaddress_"+sn).show();
+    }
+          </script>
+               <!--右側產品s-->
+                 <div class="pf witdth_75">                      
+                            
+                <div class="content">
+                   <div class="hot_product_title mb2">
+                    <h3 class="p_baseline"  style="text-align:left;"><span class="">{$shdzgl}</span></h3>
+                </div>
+                  <div class="personal_title mb1 mt1">
+                    <div class="witdth_75"><span class="add_address_title">{$qtxnxwsh} {$wbtxm}</span></div>
+                   <!-- {if $countAddress < 5 } --> <div class="witdth_25 add_dress_btn_float"><a class="add_dress_btn" href="javascript:void(0);">{$lang.add_address}+</a></div><!-- {/if} -->
+                </div>
+              <div class="address-list mt2">
+                  <!-- {foreach from=$consignee_list item=consignee key=sn} -->
+                  <!-- {if $consignee.consignee } -->
+
+                  <!-- {if $consignee.address_id eq $defaultAdress } -->             
+                <div class="address-info-default selected">
+                  <a class="u-set-address-default">{$yxzdz}</a>
+				    <div class="u-contact">
+                    <p class="u-name">{$consignee.consignee|escape}</p>
+                    <p class="u-address u-address-type-home">{$consignee.address|escape}</p>
+                  </div>
+                  <p class="u-mobile">{$consignee.tel|escape}</p>
+                  <div class="u-address-button">
+                    <a onclick="editAddress({$sn});"; class="u-address-a edit">{$xgggl}</a>
+                  </div>
+                </div>
+				  <!--{else}-->
+				  <div class="address-info-default selected">
+                  <a class="address-default" href="/user.php?act=set_default_address&address_id={$consignee.address_id}">{$swmrdz}</a>
+				   <div class="u-contact">
+                    <p class="u-name">{$consignee.consignee|escape}</p>  
+                    <p class="u-address u-address-type-home">{$consignee.address|escape}</p>
+                  </div>
+                  <p class="u-mobile">{$consignee.tel|escape}</p><br>
+                  
+                  <div class="u-address-button1">
+                    <a onclick="editAddress({$sn});"; class="xiugai" >{$xgggl}</a>
+                    <a onclick="if (confirm('{$lang.confirm_drop_address}'))location.href='user.php?act=drop_consignee&id={$consignee.address_id}'" class="shanchu">{$scssss}</a>
+                  </div>
+                </div>
+				   <!-- {/if} -->  
+                
+                	<!-- {/if} -->
+                  <!-- {/foreach} -->
+                
+                 
+                
+                <!-- {foreach from=$consignee_list item=consignee key=sn} -->
+				
+                <form action="user.php" method="post" name="theForm" onsubmit="return checkConsignee(this)">
+                <div class="address_pf witdth_100 mt1" <!-- {if $consignee.consignee } --> id="aaddress_{$sn}" style="display:none"<!--{else}-->id="aaddress"<!-- {/if} -->>
+
+                
+          
+             
+           <div class="input_container mb2 mt1">
+             
+             
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$shrxm}：</span></h3>
+                <input name="consignee" type="text" class="login_input" id="consignee_{$sn}" value="{$consignee.consignee|escape}" />
+            </div>
+
+            <div class="input_container50 mb2">
+                 <h3 class="login_h3"><span>{$sjjl}：</span></h3>
+				 <select class="select_address" id="dqcontent" name="dqcontent" >
+                   <option value="852" {if $consignee.dqcontent eq 852}selected{/if}>香港區/Hong Kong Region</option>
+                   <option value="853" {if $consignee.dqcontent eq 853}selected{/if}>澳門區/Macau Region</option>
+                    <option value="86" {if $consignee.dqcontent eq 86}selected{/if}>中國大陸/Chinese Mainland</option>
+                   </select> <input name="tel" type="text" class="address_input  id="tel_{$sn}" value="{$consignee.tel|escape}" onblur="check_tel_order(this.value);" />
+                 <span>{$rgpsd}</span>
+             </div>
+             
+             
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$yzbm}：</span></h3>
+				<input name="zipcode" type="text" class="login_input"  id="zipcode_{$sn}" value="{$consignee.zipcode|escape}" />
+            </div>
+            
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$dzyjdz}：</span></h3>
+				 <input name="email" type="text" class="address_input"  id="email_{$sn}" value="{if $consignee.email }{$consignee.email|escape} {else}{$email}{/if}" />
+                 <span>{$ddxxjg}</span>
+            </div>
+            
+            <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$psqy}：</span></h3>
+				  
+				 <input type="hidden" name="online_sale_z" value="{$online_sale_z}" id="online_sale_z"/>
+				 <input type="hidden" name="area_rate_id_t" value="{$area_rate_id_t}" id="area_rate_id_t"/>
+                    <input type="hidden" name="provinces_type" value="0" id="provinces_type"/>
+                    <input type="hidden" name="citiess_type" value="0" id="citiess_type"/>
+                    <input type="hidden" name="districts_type" value="0" id="districts_type"/>
+				
+				<select name="country" class="select_address" id="selCountries_{$sn}" onchange="region.changed(this, 1, 'selProvinces_{$sn}')">
+                      <option value="0">{$lang.please_select}{$name_of_region[0]}</option>
+                      <!-- {foreach from=$country_list item=country} -->
+                     
+                      <option value="{$country.region_id}" {if $consignee.country eq $country.region_id}selected{/if} {if $area eq $country.region_id}selected{/if}>{$country.region_name}</option>
+                     
+                      <!-- {/foreach} -->
+                    </select>
+                    <select name="province" class="select_address" id="selProvinces_{$sn}" onchange="region.changed(this, 2, 'selCities_{$sn}')">
+                    <option value="0">{$lang.please_select}{$name_of_region[1]}</option>
+                    <!-- {foreach from=$province_list.$sn item=province} -->
+                    <option value="{$province.region_id}" {if $consignee.province eq $province.region_id}selected{/if}>{$province.region_name}</option>
+                    <!-- {/foreach} -->
+                  </select>
+                  <select name="city" class="select_address" id="selCities_{$sn}" onchange="region.changed(this, 3, 'selDistricts_{$sn}')">
+                    <option value="0">{$lang.please_select}{$name_of_region[2]}</option>
+                    <!-- {foreach from=$city_list.$sn item=city} -->
+                    <option value="{$city.region_id}" {if $consignee.city eq $city.region_id}selected{/if}>{$city.region_name}</option>
+                    <!-- {/foreach} -->
+                  </select>
+                  <select name="district" class="select_address" id="selDistricts_{$sn}" {if !$district_list.$sn}style="display:none"{/if}>
+                    <option value="0">{$lang.please_select}{$name_of_region[3]}</option>
+                    <!-- {foreach from=$district_list.$sn item=district} -->
+                    <option value="{$district.region_id}" {if $consignee.district eq $district.region_id}selected{/if}>{$district.region_name}</option>
+                    <!-- {/foreach} -->
+                  </select>
+				
+            </div>
+            
+            
+            
+             <div class="input_container50  mb1_5">
+                 <h3 class="login_h3"><span>{$shdzxz}： {$consignee.address_type}</span></h3>
+				 <select  class="select_address1" name="shdz" id="shdz" onChange="dzxz()">
+                    	<option value="2" selected>{$zjdz}{$dq_rate eq}</option>
+                    	
+                    </select>
+            </div>
+            
+           
+            <div class="input_container50  mb1_5" id="xxdz" >
+                 <h3 class="login_h3"><span>{$xxdz}：</span></h3>
+                
+				 <input name="address" type="text" class="login_input"  id="address_{$sn}" value="{$consignee.address|escape}" />
+            </div>
+            
+            <div class="input_container50  mb1_5" {if $address_type neq 1}style="display:none"{/if} id="sfzqd">
+                 <h3 class="login_h3"><span>{$sfz}：</span></h3>
+                    <span id="ds">{$ds}</span>
+            </div>
+			
+			<div class="input_container50  mb1_5" {if $address_type neq 3}style="display:none"{/if}  id="sfqtss">
+                 <h3 class="login_h3"><span></span></h3>
+                    {$zqdmhc}：<input type="text" class="u-input" name="se_sf" id="se_sf" />
+                 <button type="button" class="btn" onClick="sf_find()" id="ttt" name="tttt">{$czsss}</button>
+            </div>
+			
+			<div class="input_container50  mb1_5" {if $address_type neq 3}style="display:none"{/if}  id="sfqt">
+                 <h3 class="login_h3"><span>{$sfzqd}：</span></h3>
+                    <span id="fds">{$fds}</span>
+            </div>
+			
+			<div class="input_container50  mb1_5" {if $address_type neq 4}style="display:none"{/if}  id="zqdp">
+                 <h3 class="login_h3"><span>{$qhdp}：</span></h3>
+                   <span id="zqct"><select name="areaname" class="select_address" id="areaname" >
+                  
+                    <!-- {foreach from=$arealist item=area} -->
+                    <option value="{$area.areaid}" >{$area.areaname}</option>
+                    <!-- {/foreach} -->
+                  </select></span>
+            </div>
+            
+           </div>
+           
+ <!-- {if $consignee.consignee } -->
+           <div class="personal_denglu mb1"><button class="section_btn cart_button_sty" type="submit">{$qrxg}</button></div>
+		    <!-- {else} -->
+           <div class="personal_denglu mb1"><button class="section_btn cart_button_sty"  type="submit">{$xzshdz}</button></div>
+             <!-- {/if} -->
+           <input type="hidden" name="act" value="act_edit_address" />
+                    <input name="address_id" type="hidden" value="{$consignee.address_id}" />
+            
+             </div>
+			 </form>
+              <!-- {/foreach} -->
+             
+             
+  
+              
+                 </div>
+                        </div>
+                       <!--右側產品e-->
+                       
+                      </div> 
+                 
+               </div>
+               
+               </div>
+               
+               
+               
+               
+
+               
+           </div>               
+</div>
+<!--購物車結算E-->
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+          <!--{/if}-->
+          
+          <!--#訂單列表界面 start-->
+          <!-- {if $action eq 'order_list'} -->
+		  
+          <!--右側產品s-->
+                        <div class="pf witdth_75">     
+                        
+                           <!--產品標題 s-->
+                           <div class="hot_product_title mb2">
+                                 <h3 class="p_baseline"style="text-align:left;"><span class="">{$ddgll}</span></h3>
+                           </div>
+                            <!--產品標題e-->                  
+                    
+                                <table width="100%">
+                      <tr class="settlement_title">
+                          <td {if $action_type eq 'order_list'}style="background:#000; color:#fff;"{/if}><a href="user.php?act=order_list&type=order_list"  {if $action_type neq 'order_list'}style="color: #000; text-decoration:none;"{else}style="background:#000; color:#fff;text-decoration:none;"{/if} >{$sydddd}<b>{$record_count}</b></a> 	</td>
+                          <td {if $action_type eq 'await_pay_long'}style="background:#000; color:#fff;"{/if}> <a href="user.php?act=order_list&type=await_pay_long" {if $action_type neq 'await_pay_long'} style="color: #000; text-decoration:none;" {else}style="background:#000; color:#fff;text-decoration:none;"{/if} >{$dfkkk}<b>{$record_count_pay}</b></a> </td>
+                          <td {if $action_type eq 'await_ship'}style="background:#000; color:#fff;"{/if}><a href="user.php?act=order_list&type=await_ship" {if $action_type neq 'await_ship'} style="color: #000; text-decoration:none;"{else}style="background:#000; color:#fff;text-decoration:none;" {/if} >{$dfkkkf}<b>{$record_count_ship}</b></a> </td>
+                          <td {if $action_type eq 'await_shipped'}style="background:#000; color:#fff;"{/if}><a href="user.php?act=order_list&type=await_shipped" {if $action_type neq 'await_shipped'} style="color: #000; text-decoration:none;"{else}style="background:#000; color:#fff;text-decoration:none;" {/if} >{$dfkshf}<b>{$record_count_shipped}</b></a></td>
+						   <td {if $action_type eq 'await_shipped_x'}style="background:#000; color:#fff;"{/if}><a href="user.php?act=order_list&type=await_shipped_x"  {if $action_type neq 'await_shipped_x'} style="color: #000; text-decoration:none;" {else}style="background:#000; color:#fff;text-decoration:none;" {/if} >{$xxdgmjl}<b>{$record_count_shipped_x}</b></a></td>
+                          <td {if $action_type eq 'fuwu_order'}style="background:#000; color:#fff;"{/if}><a href="user.php?act=order_list&type=fuwu_order"  {if $action_type neq 'fuwu_order'} style="color: #000; text-decoration:none;"  {else}style="background:#000; color:#fff;text-decoration:none;"{/if}  >{$fwdd}<b>{$record_count_fuwu_order}</b></a></td>
+                       </tr>
+                       
+                       <tr class="settlement_title2" style="border-bottom:solid 2px #000;">
+                          <td>{$lang.order_number}</td>
+                          <td>{$lang.gb_ladder_amount}</td>
+                          <td>{$ddjel}</td>
+                          <td>{$lang.order_addtime}</td>
+                          <td>{$lang.detail_order_status}</td>
+                          {if $action_type eq 'fuwu_order'}
+                            <td>{$syyew}</td>
+                            {/if}
+                            <td>{if $action_type eq 'await_shipped_x'}{$ngdxdd}{else}{$lang.handle}{/if}</td>
+                       </tr>
+                       
+
+                      <tr class="settlement_title2">
+                          <!--{foreach from=$orders item=item}-->
+                            <tr>
+                              <td><a href="user.php?act=order_detail&order_id={$item.order_id}" target="_blank">{$item.order_sn}</a></td>
+                              <td style="text-align: center;">{$item.order_num}</td>
+                              <td><!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--></td>
+                              <td>{$item.order_time}</td>
+                              <td style="text-align: center;">{$item.order_status}</td>
+                              {if $action_type eq 'fuwu_order'}
+                              <td style="text-align: center;">{if $item.is_fuwu }未用{else}已用{/if}</td>
+                              {/if}
+                              <td style="text-align: center;">{if $action_type eq 'await_shipped_x'}{$item.referer}{else}{$item.handler}{/if}</td>
+                            </tr>
+                           <!--{/foreach}-->
+                      </tr>
+
+
+                 </table>
+                        </div>
+                       <!--右側產品e-->
+                       
+                      </div> 
+                 
+               </div>
+               
+               
+               
+               
+               
+               
+
+               
+           </div>               
+</div>
+<!--購物車結算E-->
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+
+          <!--{/if}-->
+
+<!--{if $action eq "order_detail"  }-->
+<div class="right-content">
+            <div class="breadcrumbs">
+              <span>{$lang.order_detail}</span>
+            </div>
+            <div class="mod-main">
+              <div class="title title-add"> {$ddgk}</div>
+              <div class="boxs">
+                <div class="oreder-detail">
+                  <div class="detail-info-list">
+                    <div class="list-row">
+                      <div>{$lang.detail_order_sn}：</div>
+                      <div>{$order.order_sn}  <a href="user.php?act=message_list&order_id={$order.order_id}" class="a-link">[{$lang.business_message}]</a></div>
+                    </div>
+                    <p class="ui-tips-nor">
+                      <span>{$lang.au_bid_status}：{$order.order_status}{$order.pay_status}{$order.shipping_status}</span>
+                    </p>
+                    <div class="list-row">
+                      <div>{$lang.order_addtime}：</div>
+                      <div>{$order.add_time}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>{$fksjj}：</div>
+                      <div>{$order.pay_time}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>{$lang.shipping_date}：</div>
+                      <div>{$order.shipping_time}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>{$lang.label_address}：</div>
+                      <div>{$order.shipping_name}   {$order.code}   {$order.address}</div>
+                    </div>
+                    <div class="list-row">
+                    <div>{$kddh}：</div>
+                    <div>{$order.invoice_no} {$order.shipping_sf_mes}</div>
+                    </div>
+                    <div class="list-row">
+                      <div>{$lybz}：</div>
+                      <div>{$order.postscript}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mod-main">
+              <div class="title title-add"> {$spqd}</div>
+              <div class="boxs">
+                <div class="oreder-detail">
+                  <div class="detail-goods-list">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>{$spps}</th>
+                          <th>{$xqqs}</th>
+                          <th>{$lang.goods_attr}</th>
+                          <th>{$djjj}</th>
+                          <th>{$lang.gb_ladder_amount}</th>
+                          <th>{$yhhs}</th>
+                          <th>{$lang.amount}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      <!-- {foreach from=$goods_list item=goods} -->
+                        <tr>
+                          <td><img src="{$goods.img}" alt=""></td>
+                          <td style="width:12rem"><!-- {if $goods.goods_id gt 0 && $goods.extension_code neq 'package_buy'} 商品 -->
+                <a href="goods.php?id={$goods.goods_id}" target="_blank" class="f6">{$goods.goods_name}</a>
+                <!-- {if $goods.parent_id > 0} -->
+                <span style="color:#FF0000">（{$lang.accessories}）</span>
+                <!-- {elseif $goods.is_gift} -->
+                <span style="color:#FF0000">（{$lang.largess}）</span>
+                <!-- {/if} -->
+              <!-- {elseif $goods.goods_id gt 0 && $goods.extension_code eq 'package_buy'} -->
+                <a href="javascript:void(0)" onclick="setSuitShow({$goods.goods_id})" class="f6">{$goods.goods_name}<span style="color:#FF0000;">{$lang.package_promotion}</span></a>
+                <div id="suit_{$goods.goods_id}" style="display:none">
+                    <!-- {foreach from=$goods.package_goods_list item=package_goods_list} -->
+                      <a href="goods.php?id={$package_goods_list.goods_id}" target="_blank" class="f6">{$package_goods_list.goods_name}</a><br />
+                    <!-- {/foreach} -->
+                </div>
+              <!-- {/if} --></td>
+                          <td>{$goods.goods_attr|nl2br}
+						  {$goods.goods_attr_shuru}
+						  </td>
+                          <td>{$goods.goods_price}</td>
+                          <td>{$goods.goods_number}</td>
+                          <td>{$goods.frwu_num}</td>
+                          <td>{$goods.subtotal}</td>
+                        </tr>
+                        <!-- {/foreach} -->
+                      </tbody>
+                    </table>
+                    <ul class="m-total-pay">
+                      <li>
+                        <span class="category">{$lang.amount}：</span>
+                        <span class="txt">
+            <!--{if $order.dl_pd eq 1}-->{$order.dl_goods_total}+{$order.fdl_goods_total}<!--{else}-->{$order.formated_goods_amount}<!--{/if}-->
+              <!-- {if $order.discount gt 0} 折扣 -->
+              - {$lang.discount}: {$order.formated_discount}
+              <!-- {/if} -->
+              <!-- {if $order.tax gt 0} -->
+              + {$lang.tax}: {$order.formated_tax}
+              <!-- {/if} -->
+              <!-- {if $order.shipping_fee > 0} -->
+              + {$lang.shipping_fee}: {$order.formated_shipping_fee}
+              <!-- {/if} -->
+              <!-- {if $order.insure_fee > 0} -->
+              + {$lang.insure_fee}: {$order.formated_insure_fee}
+              <!-- {/if} -->
+              <!-- {if $order.pay_fee > 0} -->
+              + {$lang.pay_fee}: {$order.formated_pay_fee}
+              <!-- {/if} -->
+              <!-- {if $order.pack_fee > 0} -->
+              + {$lang.pack_fee}: {$order.formated_pack_fee}
+              <!-- {/if} -->
+              <!-- {if $order.card_fee > 0} -->
+              + {$lang.card_fee}: {$order.formated_card_fee}
+              <!-- {/if} -->
+              <!-- {if $order.money_paid > 0} -->
+              - {$lang.order_money_paid}: {$order.formated_money_paid}
+              <!-- {/if} -->
+              <!-- {if $order.surplus > 0} -->
+              - {$lang.use_surplus}: {$order.formated_surplus}
+              <!-- {/if} -->
+              <!-- {if $order.dl_surplus > 0} -->
+              - {$syjmj}: {$order.formated_dl_surplus}
+              <!-- {/if} -->
+              <!-- {if $order.dlfc_surplus > 0} -->
+              - {$syjjs}: {$order.dlfc_surplus_format}
+              <!-- {/if} -->
+              <!-- {if $order.integral_money > 0} -->
+              - {$lang.use_integral}: {$order.formated_integral_money}
+              <!-- {/if} -->
+              <!-- {if $order.bonus > 0} -->
+              - {$lang.use_bonus}: {$order.formated_bonus}
+              <!-- {/if} -->
+              </span>
+                      </li>      
+                      <li>
+                        <span class="category">{$lang.total_fee}：</span>
+                        <span class="txt"><!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}-->
+            <!-- {if $order.extension_code eq "group_buy"} --><br />
+            {$lang.notice_gb_order_amount}<!-- {/if} --></span>
+                      </li>
+                    
+                      <li>
+                        <span class="category">{$lang.select_payment}: <em class="keynote">{$order.pay_name}</em>。{$lang.total_fee}:</span>
+                        <span class="txt"><b> <!--{if $order.dl_pd eq 1}-->{$order.dl_surplus_no}+{$order.fdl_surplus_no}<!--{else}-->{$order.formated_order_amount}<!--{/if}-->{$order.pay_desc}</b></span>
+                      </li>
+                      
+                    
+                      <li class="m-pay-box">
+                      <!-- {if $allow_edit_surplus} 如果可以編輯使用余額數 -->
+                      <form action="user.php" method="post" name="formFee" id="formFee">{$lang.use_more_surplus}:
+            <input name="surplus" type="text" size="8" value="0" style="border:1px solid #ccc;"/>{$max_surplus}
+            <input type="submit" name="Submit" class="btn" value="提交" />
+      		<input type="hidden" name="act" value="act_edit_surplus" />
+      		<input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+      		</form>
+            <br/>
+            <!--{/if}-->
+             <!-- {if $allow_edit_surplus_dl} 如果可以編輯使用余額數 -->
+            <form action="user.php" method="post" name="formFee" id="formFee">{$zjsyjmj}:
+            <input name="surplus_dl" type="text" size="8" value="0" style="border:1px solid #ccc;"/>（{$ndjmjym}：{$max_surplus_dl}）
+            <input type="submit" name="Submit"  class="btn" value="提交" />
+      		<input type="hidden" name="act" value="act_edit_surplus_dl" />
+      		<input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+      		</form>
+            <br/>
+            <!--{/if}-->
+             <!-- {if $allow_edit_surplus_dlfc} 如果可以編輯使用余額數 -->
+             <form action="user.php" method="post" name="formFee" id="formFee">{$zjsyje}:
+            <input name="surplus_dlfc" type="text" size="8" value="0" style="border:1px solid #ccc;"/>（{$ndjjye}：{$max_surplus_dlfc}）
+            <input type="submit" name="Submit" class="btn" value="提交" />
+      		<input type="hidden" name="act" value="act_edit_surplus_dlfc" />
+      		<input type="hidden" name="order_id" value="{$smarty.get.order_id}" />
+      		</form>
+              <br/>
+            <!--{/if}-->
+                        <span class="category">{$lang.change_payment}:</span>
+                     
+                        <!--{if $payment_list}-->
+              <form name="payment" method="post" action="user.php">
+           
+              <select name="pay_id">
+                <!--{foreach from=$payment_list item=payment}-->
+                <option value="{$payment.pay_id}">
+                {$payment.pay_name}({$lang.pay_fee}:{$payment.format_pay_fee})
+                </option>
+                <!--{/foreach}-->
+              </select>
+              <input type="hidden" name="act" value="act_edit_payment" />
+              <input type="hidden" name="order_id" value="{$order.order_id}" />
+              <input type="submit" name="Submit" class="btn" value="{$tjse}" />
+              </form>
+              <!--{/if}-->
+                        {if $order.order_amount gt 0}{$order.pay_online}{/if}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+		  
+<!--{/if}-->
+
+
+
+          <!--#會員余額 start-->
+          <!--{if $action eq "account_raply" || $action eq "account_log" || $action eq "account_deposit" || $action eq "account_detail" || $action eq "act_account"|| $action eq "dlfc_log"} -->
+         <!--右側產品s-->
+                        <div class="pf witdth_75">   
+                        
+                            <!--產品標題 s-->
+                           <div class="hot_product_title mb2">
+                                 <h3 class="p_baseline"style="text-align:left;"><span class="">{$lang.label_user_surplus}</span></h3>
+                           </div>
+                            <!--產品標題e--> 
+                        
+                              
+                              
+                              
+<div id="menu">
+<!--代碼部分begin-->
+<div id="menu">
+<!--tag標題-->
+    <div>
+    <ul id="nav_tag">
+        <li><a href="user.php?act=account_deposit" {if $action eq "account_deposit"}class="selected"{/if} >{$czcwdl}</a></li>
+        <li><a href="user.php?act=account_raply" {if $action eq "account_raply"}class="selected"{/if}>{$jjtx}</a></li>
+        <li><a href="user.php?act=account_detail" {if $action eq "account_detail"}class="selected"{/if}>{$lang.add_surplus_log}</a></li>
+        <li><a href="user.php?act=account_log" {if $action eq "account_log"}class="selected"{/if}>{$lang.view_application}</a></li>
+        <li><a href="user.php?act=dlfc_log" {if $action eq "dlfc_log"}class="selected"{/if}>{$ckjjyf}</a></li>  
+    </ul>
+    </div>
+<!--二級菜單-->
+    <div id="menu_con">
+	<!-- {if $action eq "account_deposit"} -->
+        <div class="tag" style="display:block">
+             <div class="u-form">
+                      <form name="formSurplus" method="post" action="user.php" onSubmit="return submitSurplus()">
+                        <div class="u-form-row">
+                          <label class="label-title">{$lang.deposit_money}:</label>
+                          <input type="text" name="amount"  class="address_input" value="{$order.amount|escape}" />
+                        </div>
+                        <div class="u-form-row">
+                          <label class="label-title">{$czlx}：</label>
+                          <label class="inline-item"><input type="radio" name="dl_type" value="0"  checked="checked"/>{$dlcz}</label>
+                          <label class="inline-item"><input type="radio" name="dl_type" value="1" />{$yecz}</label>
+                        </div>
+                        <div class="u-form-row">
+                          <label class="label-title">{$lang.process_notic}:</label>
+                          <textarea class="u-input long" name="user_note" rows="3">{$order.user_note|escape}</textarea>
+                        </div>
+                        <div class="u-form-row">
+                          <label class="label-title">{$lang.payment}:</label>
+                        </div>
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>{$lang.pay_name}</th>
+                              <th>{$lang.pay_desc}</th>
+                              <th>{$lang.pay_fee}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <!-- {foreach from=$payment item=list} -->
+                            <tr>
+                              <td><label><input type="radio" name="payment_id" value="{$list.pay_id}" />{$list.pay_name}</label></td>
+                              <td>{$list.pay_desc}</td>
+                              <td align="center">{$list.pay_fee}</td>
+                            </tr>
+                            <!-- {/foreach} -->
+                          </tbody>
+                        </table>
+                        <div class="u-submit-btn">
+                          <input type="hidden" name="surplus_type" value="0" />
+                          <input type="hidden" name="rec_id" value="{$order.id}" />
+                          <input type="hidden" name="act" value="act_account" />
+                          <input type="submit" class="section_btn cart_button_sty" name="submit" value="{$lang.submit_request}" />
+                          
+                        </div>
+                        </form>
+                      </div>
+         </div> 
+		 <!-- {/if} -->
+		  <!-- {if $action eq "account_raply"} -->
+        <div class="tag" style="display:block">
+           <div class="u-form">
+                        <form name="formSurplus" method="post" action="user.php" onSubmit="return submitSurplus()">
+                        <div class="u-form-row">
+                          <label class="label-title"> {$lang.repay_money}:</label>
+                          <input type="text" name="amount" value="{$order.amount|escape}" class="address_input" />
+                        </div>
+                        <div class="u-form-row">
+                          <label class="label-title"> {$lang.process_notic}:</label>
+                          <textarea name="user_note" class="u-input long" rows="3">{$order.user_note|escape}</textarea>
+                        </div>
+                        <div class="u-submit-btn">
+                          <input type="hidden" name="surplus_type" value="1" />
+                          <input type="hidden" name="act" value="act_account" />
+                          <input type="submit" name="submit"  class="section_btn cart_button_sty" value="{$lang.submit_request}" />
+                         
+                        </div>
+                        </form>
+                      </div>
+         </div> 
+		 <!-- {/if} -->
+        <div class="tag"  style="display:none">
+            內容3
+        </div>
+        <div class="tag"  style="display:none">
+            內容4
+        </div>
+        <div class="tag"  style="display:none">
+            內容5
+        </div> 
+</div>
+</div>
+</div>
+<script>
+var tabs=function(){
+    function tag(name,elem){
+        return (elem||document).getElementsByTagName(name);
+    }
+    //獲得相應ID的元素
+    function id(name){
+        return document.getElementById(name);
+    }
+    function first(elem){
+        elem=elem.firstChild;
+        return elem&&elem.nodeType==1? elem:next(elem);
+    }
+    function next(elem){
+        do{
+            elem=elem.nextSibling;  
+        }while(
+            elem&&elem.nodeType!=1  
+        )
+        return elem;
+    }
+    return {
+        set:function(elemId,tabId){
+            var elem=tag("li",id(elemId));
+            var tabs=tag("div",id(tabId));
+            var listNum=elem.length;
+            var tabNum=tabs.length;
+            for(var i=0;i<listNum;i++){
+                    elem[i].onclick=(function(i){
+                        return function(){
+                            for(var j=0;j<tabNum;j++){
+                                if(i==j){
+                                    tabs[j].style.display="block";
+                                    //alert(elem[j].firstChild);
+                                    elem[j].firstChild.className="selected";
+                                }
+                                else{
+                                    tabs[j].style.display="none";
+                                    elem[j].firstChild.className="";
+                                }
+                            }
+                        }
+                    })(i)
+            }
+        }
+    }
+}();
+tabs.set("nav_tag","menu_con");//執行
+</script>
+<!--代碼部分end-->
+
+                   
+                        </div>
+                       <!--右側產品e-->
+                       
+                      </div> 
+                 
+               </div>
+               
+               
+               
+               
+               
+               
+
+               
+           </div>               
+</div>
+<!--購物車結算E-->
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+          <!-- {/if} -->
+
+          <!-- {if $action eq 'bonus'} 用戶的紅包列表 start-->
+          <!--右側產品s-->
+                        <div class="pf witdth_75">    
+                        
+                                <div class="hot_product_title mb2">
+                                   <h3 class="p_baseline"style="text-align:left;"><span>{$wdxjj}</span></h3>
+                                </div>  
+                                                
+                       <table width="100%">
+                       
+                       <tr class="settlement_title2" style="border-bottom:solid 2px #000;">
+                          <td>{$xjjsh}</td>
+                          <td>{$xjjmc}</td>
+                          <td>{$xjjje}</td>
+                          <td>{$lang.min_goods_amount}</td>
+                          <td>{$lang.bonus_end_date}</td>
+                          <td>{$xjjzt}</td>
+                       </tr>
+                       
+ <!-- {if $bonus} -->
+                        <!--{foreach from=$bonus item=item}-->
+                      <tr class="settlement_title2">
+                          <td>{$item.bonus_sn|default:N/A}</td>
+                          <td>{$item.type_name}</td>
+                          <td>{$item.type_money}</td>
+                          <td>{$item.min_goods_amount}</td>
+                          <td>{$item.use_enddate}</td>
+                          <td>{$item.status}</td>
+                      </tr>
+ <!--{/foreach}-->
+                        <!-- {else} -->
+						<tr  class="settlement_title2">
+                          <td colspan="6" >{$lang.user_bonus_empty}</td>
+                        </tr>
+						 <!-- {/if} -->
+
+                 </table>
+                        </div>
+                       <!--右側產品e-->
+                       
+                      </div> 
+                 
+               </div>
+               
+               
+               
+               
+               
+               
+
+               
+           </div>               
+</div>
+<!--購物車結算E-->
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+          <!-- {/if} -->
+
+          <!--#售後界面 start-->
+          <!--{if $action eq 'refund_list' || $action eq "refund_goods" || $action eq "refund"}-->
+          <!--右側產品s-->
+                        <div class="pf witdth_75">     
+                        
+                           <!--產品標題 s-->
+                           <div class="hot_product_title mb2">
+                                 <h3 class="p_baseline"style="text-align:left;"><span class="">售後服務</span></h3>
+                           </div>
+                            <!--產品標題e-->      
+                        
+                        <div class=" mb2">
+                        <form action="user.php?act=refund_goods" method="post">
+                        <span class="category">訂單號：</span>
+                        <input type="text" class="order_input" name="order_sn" value="">
+                        <input type="submit" value="搜索" class="sousuo_btn">
+                        <span class="category">（確認收貨後3天內申請）</span>
+                         </form>
+                         </div>
+				 
+				 <!-- {if $action eq "refund_list"} -->
+                    <table width="100%">
+                     
+                        <tr class="settlement_title2" style="border-bottom:solid 2px #000;">
+                          <th>訂單號</th>
+                          <th>商品名</th>
+                          <th>原因</th>
+                          <th>回應</th>
+                          <th>狀態</th>
+                        </tr>
+                      
+                    
+                        <!--{foreach from=$list item=ref key=key} -->
+                        <tr class="settlement_title2">
+                          <td>{$ref.order_sn}</td>
+                          <td>{$ref.goods_name}</td>
+                          <td>{$ref.refund_reason}</td>
+                          <td>{$ref.refund_pic1}</td>
+                          <td>
+                          {if $ref.refund_status eq 2}<span style="color:red">申請換貨</span>{/if}
+                          {if $ref.refund_status eq 3}<span style="color:red">拒絕</span>{/if}
+                          {if $ref.refund_status eq 20}<span style="color:red">同意換貨</span>{/if}
+                          {if $ref.refund_status eq 22}<span style="color:red">已生成新訂單</span>{/if} 
+                          </td>
+                        </tr>
+                        <!--{/foreach} -->
+                     
+                    </table>
+                    <!--{/if}-->
+					
+					<!-- {if $action eq "refund_goods"} -->
+                    <table width="100%">
+                      
+                        <span style="float:left;margin:40px 0px 15px 30px;">訂單號：{$order.order_sn} 狀態：{$order.order_status_v}</span>
+                        <tr class="settlement_title2" style="border-bottom:solid 2px #000;">
+                          <th>商品名</th>
+                          <th>數量</th>
+                          <th>價格</th>
+                          <th>屬性</th>
+                          <th>操作</th>
+                          <th>
+                        </tr>
+                    
+                      
+                        <!--{foreach from=$goods_list item=goods key=key} -->
+                        <tr class="settlement_title2">
+                          <td>{$goods.goods_name}</td>
+                          <td>{$goods.goods_number}</td>
+                          <td>{$goods.goods_price}</td>
+                          <td>{$goods.goods_attr}</td>
+                          <td>
+                          {if $goods.refund_status eq 0}<a href="user.php?act=refund&rec_id={$goods.rec_id}">申請退換貨</a>{/if}
+                          {if $goods.refund_status eq 2}<span>申請換貨</span>{/if}
+                          {if $goods.refund_status eq 3}<span>拒絕</span>{/if}
+                          {if $goods.refund_status eq 20}<span>同意換貨</span>{/if}
+                          {if $goods.refund_status eq 22}<span>已生成新訂單</span>{/if} 
+                          </td>
+                        </tr>
+                        <!--{/foreach} -->
+                      
+                    </table>
+                    <!--{/if}-->
+				  <!-- {if $action eq "refund"} -->
+                   
+                    <!--{/if}-->
+                        </div>
+                       <!--右側產品e-->
+                       
+                      </div> 
+                 
+               </div>
+               
+               
+               
+               
+               
+               
+
+               
+           </div>               
+</div>
+<!--購物車結算E-->
+
+
+
+
+
+
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+          <!-- {/if} -->
+
+        </div>
+      </div>
+    </div>
+    <br>
+    <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+ <script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script>
+      
+<script>
+    $(function(){
+        $('ul.nav li.nav-item').hover(function(){
+            $(this).children('div.subMenu').stop().slideToggle(0);
+        })
+    })
+	
+	$(function() {
+	$('.course_item,.course_item1').mouseenter(function() {
+		$(this).find('.course_item_name').hide();
+		$(this).find('.course_item_modal').addClass('active')
+	}).mouseleave(function() {
+		$(this).find('.course_item_name').show();
+		$(this).find('.course_item_modal').removeClass('active')
+	})
+})
+</script>
+
+</body>
+</html>

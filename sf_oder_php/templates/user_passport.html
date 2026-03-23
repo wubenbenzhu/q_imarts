@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="format-detection" content="telephone=no" />
+			
+		<!-- 响应式或手机页面 -->
+		<title>{$page_title}</title>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/main.css" />
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/font/iconfont.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="{$ecs_mobile_path}/css/owl.carousel.css" />
+		<script type="text/javascript" src="{$ecs_mobile_path}/js/owl.carousel.js"></script>
+		{insert_scripts files='../js/user.js'}
+	</head>
+
+	<body>
+		{include file='head.html'}
+		
+		<div class="main-wrapper" >
+			<div class="slideout-mask">
+		    <!--*找回密码界面 -->
+            <!--{if $action eq 'get_password'} -->
+            {insert_scripts files='utils.js'}
+            <script type="text/javascript">
+            {foreach from=$lang.password_js item=item key=key}
+            var {$key} = "{$item}";
+            {/foreach}
+            </script>
+			<form action="user.php" method="post" name="getPassword" onSubmit="return submitPwdInfo();">
+				<div class="account-set">
+					<div class="title">{$lang.username_and_email}</div>
+					
+					<div class="content">
+						<div class="name">{$lang.username}</div>
+						<div class="input">
+							<input type="text" name="user_name"/>
+						</div>
+						
+						<div class="name">{$lang.email}</div>
+						<div class="input">
+							<input name="email" type="text" />
+						</div>
+						
+						<br />
+						<div class="text-center">
+							
+							<input type="hidden" name="act" value="send_pwd_email" />
+			                <input type="submit" name="submit" class="btn" value="{$lang.submit}">
+			                <input name="button" type="button" onClick="history.back()" value="{$lang.back_page_up}" />
+						</div>
+						<br />
+					</div>	
+					
+				</div>
+			</form>
+			<!--{/if}-->
+
+			 <!--*找回密码界面 -->
+            <!--{if $action eq 'qpassword_name'} -->
+            {insert_scripts files='json2.js,transport.js'}
+			<form action="user.php" method="post">
+				<div class="account-set">
+					<div class="title">通過電話短信找回密碼</div>
+					
+					<div class="content">
+                   	 <div class="name">手機國家號</div>
+						<div class="input">
+							<select name="code" id="code" style="
+    border: 1px solid #ddd;
+    background-color: white;
+    width: 100%;
+    font-size: .75rem;
+    padding: .5rem;
+">
+                    <option value="853" selected="">853(澳門)</option>
+                    <option value="852">852(香港)</option>
+                    <option value="86">86(中國)</option>
+                    </select>
+						</div>
+						
+						<br />
+						<div class="name">電話：</div>
+						<div class="input">
+							<input type="text" name="mobile" id="mobile" onChange="check_user1();"/>
+						</div>
+						
+						<br />
+                        <div style="display:none" id="mes_code">
+                        <div class="name"><input id="zphone" type="button" class="pull-right btn"  value=" 按此獲取手機驗證碼 " onClick="get_mobile_code1({$send_code});" ></div>
+						<div class="input">
+							<input size="13" type="text" id="mobile_code" name="mobile_code" placeholder="輸入驗證碼" onChange="check_code1()">
+						</div>
+						
+						<br />
+                         <div>
+                        <div class="name" style="display:none" id="mes_m">該號碼沒有註冊用戶！</div>
+						<div class="input">
+							
+						</div>
+						
+						<br />
+                        </div>
+						<div class="text-center">
+							
+							<input type="hidden" name="act" value="get_password" />
+			                <input type="submit" name="submit" id="submit_t" class="btn btn-md" value="{$lang.submit}" disabled style="color:#CCC">
+						</div>
+						<br />
+					</div>	
+					
+				</div>
+                </div>
+			</form>
+            <script type="text/javascript">
+		  
+function check_user1()
+	{
+	
+		var code = document.getElementById("code").value;
+		var mobile = document.getElementById("mobile").value;
+		if(code == ''||code.length==0)
+		{
+			alert('請輸入區號');
+			
+		}else if(mobile == '手機號碼' || mobile.length==0)
+		{
+			alert('請輸入手機號碼');
+				
+		}else
+		{
+			
+			Ajax.call('./user.php', 'act=chuange_mobile_pass&mobile=' + mobile + '&code='+ code, changeUserResponse1, 'GET', 'JSON');
+		}
+	}
+	function check_code1()
+	{
+		var mobile_code = document.getElementById("mobile_code").value;
+		if( mobile_code.length==0)
+		{
+			alert('請輸入驗證碼');
+				
+		}else
+		{
+			Ajax.call('./user.php', 'act=chuange_mobile_code&mobile_code=' + mobile_code , changeUserCodeResponse1, 'GET', 'JSON');
+		}
+	}
+	function changeUserCodeResponse1(res)
+	{
+	
+		if(res.qty)
+		{
+			document.getElementById('submit_t').disabled = '';
+			document.getElementById('submit_t').style.color = '';
+		}else
+		{
+			alert('驗證碼錯誤');
+		}
+	}
+	function changeUserResponse1(res)
+{
+
+	if(res.qty)
+	{
+		document.getElementById('mes_code').style.display = '';
+		document.getElementById('mes_m').style.display='none';
+		
+	}else
+	{
+		document.getElementById('mes_code').style.display = 'none';
+		document.getElementById('mes_m').style.display='';
+	}
+}
+
+
+function get_mobile_code1(send_code1){
+	
+		var mobile = document.getElementById("mobile").value;
+		if(mobile == '手機號碼')
+		{
+			alert('請填寫手機號碼');
+			return false;
+		}
+		
+        $.post('./sms.php', {mobile:jQuery.trim($('#mobile').val()),code:jQuery.trim($('#code').val()),send_code:send_code1}, function(msg) {
+            alert(jQuery.trim(unescape(msg)));
+			if(msg=='提交成功'){
+			
+				RemainTime();
+			}
+        });
+	}
+	
+var iTime = 59;
+	var Account;
+	function RemainTime(){
+		document.getElementById('zphone').disabled = true;
+		var iSecond,sSecond="",sTime="";
+		if (iTime >= 0){
+			iSecond = parseInt(iTime%60);
+			iMinute = parseInt(iTime/60)
+			if (iSecond >= 0){
+				if(iMinute>0){
+					sSecond = iMinute + "分" + iSecond + "秒";
+				}else{
+					sSecond = iSecond + "秒";
+				}
+			}
+			sTime=sSecond;
+			if(iTime==0){
+				clearTimeout(Account);
+				sTime='獲取手機驗證碼';
+				iTime = 59;
+				document.getElementById('zphone').disabled = false;
+			}else{
+				Account = setTimeout("RemainTime()",1000);
+				iTime=iTime-1;
+			}
+		}else{
+			sTime='沒有倒計時';
+		}
+		document.getElementById('zphone').value = sTime;
+	}
+		   </script>
+			<!--{/if}-->
+			<!-- {if $action eq 'reset_password'} -->
+    <script type="text/javascript">
+    {foreach from=$lang.password_js item=item key=key}
+      var {$key} = "{$item}";
+    {/foreach}
+    </script>
+
+    <form action="user.php" method="post" name="getPassword2" onSubmit="return submitPwd()">
+      <br />
+      <table width="80%" border="0" align="center">
+        <tr>
+          <td>{$lang.new_password}</td>
+          <td><input name="new_password" type="password" size="25" class="inputBg" /></td>
+        </tr>
+        <tr>
+          <td>{$lang.confirm_password}:</td>
+          <td><input name="confirm_password" type="password" size="25"  class="inputBg"/></td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center">
+            <input type="hidden" name="act" value="act_edit_password" />
+            <input type="hidden" name="uid" value="{$uid}" />
+            <input type="hidden" name="code" value="{$code}" />
+            <input type="submit" name="submit" value="{$lang.confirm_submit}" />
+          </td>
+        </tr>
+      </table>
+      <br />
+    </form>
+
+<!--{/if}-->
+				{include file='foot.html'}
+				
+			</div><!-- slideout-mask -->
+		</div><!-- main-wrapper -->
+		
+	</body>
+
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/main.js"></script>
+	<link rel="stylesheet" href="{$ecs_mobile_path}/js/swiper/swiper.min.css" />
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/swiper/swiper.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/slideout.min.js"></script>
+	<script type="text/javascript" src="{$ecs_mobile_path}/js/select-box.js"></script>
+	
+	
+	<script>
+		$(document).ready(function() {
+
+		})
+		
+	</script>
+
+</html>

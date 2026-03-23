@@ -1,0 +1,145 @@
+{if $full_page}{include file="pageheader.htm"}{/if}
+
+<div class="main-div">
+  <h3 style="margin-top:0;">{$lang.goods_type_convert_preview}</h3>
+  <p>{$lang.goods_type_convert_preview_intro}</p>
+  <table cellspacing="1" cellpadding="4" width="100%" class="tableForm" style="margin-bottom:16px;">
+    <tr><td width="20%"><strong>{$lang.goods_type_convert_goods_name}</strong></td><td>{$goods.goods_name|escape}</td></tr>
+    <tr><td><strong>{$lang.goods_type_convert_current_type}</strong></td><td>{$source_type_name|escape}</td></tr>
+    <tr><td><strong>{$lang.goods_type_convert_target_type}</strong></td><td>{$target_name|escape} (cat_id={$target_cat_id})</td></tr>
+  </table>
+
+  <h4>{$lang.goods_type_convert_map_title}</h4>
+  <table cellspacing="1" cellpadding="4" width="100%" class="tableForm">
+    <tr>
+      <th>{$lang.goods_type_convert_col_old_id}</th>
+      <th>{$lang.goods_type_convert_col_attr}</th>
+      <th>{$lang.goods_type_convert_col_old_val}</th>
+      <th>{$lang.goods_type_convert_col_target_attr}</th>
+      <th>{$lang.goods_type_convert_col_new_val}</th>
+    </tr>
+    {foreach from=$display_map item=dm}
+    <tr>
+      <td>{$dm.old_id}</td>
+      <td>{$dm.old_name|escape}</td>
+      <td>{$dm.old_val|escape}</td>
+      <td>{$dm.new_attr_id}</td>
+      <td>{$dm.new_val|escape}</td>
+    </tr>
+    {/foreach}
+  </table>
+
+  <h4 style="margin-top:20px;">{$lang.goods_type_convert_preview_products}</h4>
+  {if $preview.products_count eq 0}
+  <p style="color:#a60;margin:0 0 8px 0;">{$lang.goods_type_convert_preview_no_products}</p>
+  {/if}
+  <p style="color:#666;font-size:12px;">{$lang.goods_type_convert_barcode_note}</p>
+  <table cellspacing="1" cellpadding="4" width="100%" class="tableForm">
+    <tr>
+      <th>product_id</th>
+      <th>product_sn</th>
+      <th>product_sn_code</th>
+      <th>goods_attr (old)</th>
+      <th>goods_attr (new preview)</th>
+    </tr>
+    {assign var="prev_product_sn" value=""}
+    {assign var="prev_product_sn_code" value=""}
+    {assign var="prev_goods_attr_old" value=""}
+    {foreach from=$preview.products item=pr}
+    <tr>
+      <td>{$pr.product_id}</td>
+      <td>
+        {if $pr.product_sn ne $prev_product_sn}
+          {$pr.product_sn|escape}
+          {assign var="prev_product_sn" value=$pr.product_sn}
+        {/if}
+      </td>
+      <td>
+        {if $pr.product_sn_code ne $prev_product_sn_code}
+          {$pr.product_sn_code|escape}
+          {assign var="prev_product_sn_code" value=$pr.product_sn_code}
+        {/if}
+      </td>
+      <td style="word-break:break-all;">
+        {if $pr.goods_attr_old ne $prev_goods_attr_old}
+          {$pr.goods_attr_old|escape}
+          {assign var="prev_goods_attr_old" value=$pr.goods_attr_old}
+        {/if}
+      </td>
+      <td style="word-break:break-all; text-align:center;">{$pr.goods_attr_new_hint}</td>
+    </tr>
+    {foreachelse}
+    <tr><td colspan="5">{$lang.no_records}</td></tr>
+    {/foreach}
+  </table>
+
+  <h4 style="margin-top:16px;">{$lang.goods_type_convert_preview_price_area}</h4>
+  <p>{$lang.goods_type_convert_price_area_count}: {$preview.price_area_count}</p>
+  {if $preview.price_area_sample}
+  <table cellspacing="1" cellpadding="4" width="100%" class="tableForm">
+    <tr><th>id</th><th>hd_id (old)</th><th>note</th></tr>
+    {assign var="prev_hd_id" value=""}
+    {foreach from=$preview.price_area_sample item=pa}
+    <tr>
+      <td>{$pa.id}</td>
+      <td>
+        {if $pa.hd_id ne $prev_hd_id}
+          {$pa.hd_id}
+          {assign var="prev_hd_id" value=$pa.hd_id}
+        {/if}
+      </td>
+      <td style="text-align:center;">{$pa.hd_id_new_hint}</td>
+    </tr>
+    {/foreach}
+  </table>
+  {/if}
+
+  {if $preview.underwear_type_note}
+  <p style="color:#a60;margin-top:12px;">{$lang.goods_type_convert_underwear_note}</p>
+  {/if}
+  {if $cart_note_text}
+  <p style="color:#06c;margin-top:8px;">{$cart_note_text}</p>
+  {/if}
+
+  <!-- 新增：显示其他表的预览数据 -->
+  {if $preview.other_tables}
+  <h4 style="margin-top:20px;">其他表數據預覽</h4>
+  {foreach from=$preview.other_tables key=table_name item=table_info}
+    <h5 style="margin-top:12px;">{$table_info.name} {if $table_info.count eq 0}(無數據){/if}</h5>
+    {if $table_info.count gt 0}
+    <table cellspacing="1" cellpadding="4" width="100%" class="tableForm">
+      <tr>
+        {foreach from=$table_info.data[0] key=field item=value}
+        <th>{$field}</th>
+        {/foreach}
+      </tr>
+      {foreach from=$table_info.data item=row}
+      <tr>
+        {foreach from=$row key=field item=value}
+        <td style="word-break:break-all;">{$value|escape}</td>
+        {/foreach}
+      </tr>
+      {/foreach}
+    </table>
+    {else}
+    <p style="color:#999;font-size:12px;margin:4px 0 8px 0;">該表中沒有此商品的數據</p>
+    {/if}
+  {/foreach}
+  {/if}
+
+  <form action="{$form_action}" method="post" style="margin-top:24px;">
+    <input type="hidden" name="goods_id" value="{$goods.goods_id}" />
+    <input type="hidden" name="target_cat_id" value="{$target_cat_id}" />
+    {foreach from=$apply_hidden item=h}
+    <input type="hidden" name="map[{$h.oid}][attr_id]" value="{$h.attr_id}" />
+    <input type="hidden" name="map[{$h.oid}][attr_value]" value="{$h.attr_value|escape}" />
+    <input type="hidden" name="map[{$h.oid}][attr_value_en]" value="{$h.attr_value_en|escape}" />
+    {/foreach}
+    <p>
+      <input type="submit" value="{$lang.goods_type_convert_btn_apply}" class="button" onclick="return confirm('{$confirm_apply_js}');" />
+      <a href="goods_type_convert.php?act=edit&amp;goods_id={$goods.goods_id}&amp;target_cat_id={$target_cat_id}" style="margin-left:12px;">{$lang.back}</a>
+    </p>
+  </form>
+</div>
+
+{if $full_page}{include file="pagefooter.htm"}{/if}

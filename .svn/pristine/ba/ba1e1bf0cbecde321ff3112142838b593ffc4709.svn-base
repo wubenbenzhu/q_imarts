@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+      <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=1360">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+    {* 包含腳本文件 *}
+    {insert_scripts files='common.js,transport.js,user.js'}
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+    <br>
+    <div class="cart-container">
+    <div class="inside-page">
+      <div class="container clearfix">
+       
+        <div class="right-side box-w85">
+
+          <div class="setting-block1"> 
+  <!-- 订单记录模块 电脑版-->
+  <section id="orders" class="orders_PC"> 
+    <!--訂單目錄-->
+    <div class="dashboard-header">
+      <div class="user-profile">
+        <div class="hot_product_title">
+         
+        </div>
+      </div>
+     
+    </div>
+    <!--訂單目錄--> 
+    
+    <!-- 订单记录模块 電腦版  s-->
+    <div class="hot_product_title">
+     
+	  {if $action_type eq 'await_pay_long'}{$dfkkk}({$record_count_pay}){/if}{if $action_type eq 'await_ship'}{$dfkkkf}({$record_count_ship}){/if}
+	  {if $action_type eq 'await_shipped'}{$dfkshf}({$record_count_shipped}){/if}{if $action_type eq 'await_shipped_x'}{$xxdgmjl}({$record_count_shipped_x}){/if}
+	  {if $action_type eq 'fuwu_order'}{$fwdd}({$record_count_fuwu_order}){/if}
+	  </span></h2>
+    </div>
+    <table class="order-table">
+      <tr>
+		<th>{$ddhhh}</th>
+        <th>{$sll}</th>
+        <th>{$ddjel}</th>
+        <th>{$xdshj}</th>
+        <th>{$zttt}</th>
+        {if $action_type eq 'fuwu_order'}
+        <th>{$syyew}</th>
+         {/if}
+        <th>{if $action_type eq 'await_shipped_x'}{$ngdxdd}{else}{$czzzz}{/if}</th>
+      </tr>
+	  <!--{foreach from=$orders item=item}-->
+      <tr>
+         <td><a href="reg.php?act=order_detail&&order_id={$item.order_id}" target="_blank">{$item.order_sn}</a></td>
+         <td>{$item.order_num}</td>
+         <td><!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--></td>
+         <td>{$item.order_time}</td>
+         <td><div class="">{$item.order_status}</div></td>
+         {if $action_type eq 'fuwu_order'}
+         <td>{if $item.is_fuwu }{$wyys}{else}{$ywyys}{/if}</td>
+          {/if}
+        <td>{if $action_type eq 'await_shipped_x'}{$item.referer}{else}{$item.handler}{/if}<a href="reg.php?act=order_detail&&order_id={$item.order_id}" target="_blank">繼續付款</a></td>
+        </tr>
+	  <!--{/foreach}-->
+    </table>
+  </section>
+  <!-- 订单记录模块 電腦版  e--> 
+  
+  <!-- 订单记录模块 手机版 s-->
+  <section id="orders" class="orders_APP">
+    <div class="user-order-list">
+     
+	  {if $action_type eq 'await_pay_long'}{$dfkkk}({$record_count_pay}){/if}{if $action_type eq 'await_ship'}{$dfkkkf}({$record_count_ship}){/if}
+	  {if $action_type eq 'await_shipped'}{$dfkshf}({$record_count_shipped}){/if}{if $action_type eq 'await_shipped_x'}{$xxdgmjl}({$record_count_shipped_x}){/if}
+	  {if $action_type eq 'fuwu_order'}{$fwdd}({$record_count_fuwu_order}){/if} </div>
+	  <!--{foreach from=$orders item=item}-->
+      <div class="user-order-box">
+        <div class="item">{$ddhhh}：<a href="reg.php?act=order_detail&order_id={$item.order_id}" target="_blank" style="color:#eb1414;">{$item.order_sn}</a></div>
+        <div class="item">{$ddjel}：<!--{if $item.pd_dl eq 1}-->{$item.dl_total}+{$item.fdl_total}<!--{else}-->{$item.total_fee}<!--{/if}--> <span class="pull-right">{$sll}：{$item.order_num}</span></div>
+        <div class="item">{$xdshj}:{$item.order_time}</div>
+        <div class="item">{$zttt}:{$item.order_status}</div>
+		{if $action_type eq 'fuwu_order'}<div class="item">{$syyew}:{if $item.is_fuwu }{$wyys}{else}{$ywyys}{/if}</div>{/if}
+        <!--  -->
+        <div class="item">{if $action_type eq 'await_shipped_x'}{$ngdxdd}{else}{$czzzz}{/if}:<span style="color:red">{if $action_type eq 'await_shipped_x'}{$item.referer}{else}{$item.handler}{/if}</span><a href="reg.php?act=order_detail&&order_id={$item.order_id}" target="_blank">繼續付款</a></div>
+        <!--  --> 
+      </div>
+      <!---->
+	  <!--{/foreach}-->
+      
+    </div>
+  </section>
+  <!-- 订单记录模块 手机版 e--> 
+  
+  
+</div>
+         
+
+         
+
+          
+
+          
+       </div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+  <script src="{$ecs_html_path}/js/zoom/jquery.zoom.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      // 左侧菜单伸缩
+      $('.side-btm dt').click(function(){
+        $(this).parent('.side-btm').toggleClass('closed');        
+        $(this).siblings('dd').stop(true).slideToggle(100);
+      })
+
+      // 订单tab
+      $(".order-tab-panel a").click(function () {
+        var index = $(this).index();
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".order-tab-content:eq(" + index + ")").show().siblings(".order-tab-content").hide();
+      });
+      
+      // 資金管理tab
+      $(".deposit-tab-panel a").click(function () {
+        var index = $(this).index();
+        $(this).addClass("active").siblings().removeClass("active");
+        $(".deposit-tab-content:eq(" + index + ")").show().siblings(".deposit-tab-content").hide();
+      });
+    })
+
+    //显示隐藏修改地址
+    function editAddress(sn){
+      $(".addressClass").hide();
+      $("#address_"+sn).show();
+    }
+    
+    //新增地址
+    $(".btn-add-address").click(function () {
+      $(".addressClass").hide();
+      $("#address").show();
+      $("html, body").animate({
+        scrollTop: $(this).offset().top + "px"
+      }, 800);
+    });
+
+  </script>
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+</html>

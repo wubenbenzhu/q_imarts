@@ -1,0 +1,139 @@
+<!-- Global Site Tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-124175918-1"></script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-124175918-1');
+</script>
+<header>
+<a href="https://api.whatsapp.com/send?phone=85268189133" target="_blank" class="iconfont icon-whatsapp one-to-one"></a>
+    <div class="container">
+      <div class="header">
+        <div class="logo">
+          <a href="index.php"><img src="{$ecs_tw_path}/img/logo2.png"></a>
+        </div>
+        <div class="header-nav">
+          <ul>
+            <li>
+              <a href="#">商品分類
+                <i class="iconfont icon-down"></i>
+              </a>
+              <div class="toggle-nav">
+                <ul>
+                  <li style="display:none">
+                    <a  href="#">全站商品</a>
+                  </li>
+                  <!-- {foreach name=nav_middle_list from=$navigator_list.middle item=nav} -->
+                  <?php $this->assign('cat_one', check_child_nav($GLOBALS['smarty']->_var['nav']['cid']));?>
+                  <?php $this->assign('cat_goods', check_cat_goods($GLOBALS['smarty']->_var['nav']['cid']));?>
+                  <!--{if $cat_one && $cat_goods}-->
+                  <li>
+                  <?php $this->assign('catchild', get_child_tree_nav($GLOBALS['smarty']->_var['nav']['cid']));?>
+                  
+                    {if $catchild}<a href="#">{$nav.name}</a>{else}<a href="./category.php?id={$nav.cid}">{$nav.name}</a>{/if}
+                    <!--{if $catchild}-->
+                    <i class="iconfont icon-right"></i>
+                    <ul class="category-level2 category-menu">
+                      <!--{foreach from=$catchild item=cat name=cat}-->
+                      <?php $this->assign('c_cat_goods', check_cat_goods($GLOBALS['smarty']->_var['cat']['id']));?>
+                      {if $c_cat_goods}
+                      <li>
+						
+                        {if $cat.cat_id}<a href="#">{$cat.name}</a>{else}<a href="./category.php?id={$cat.id}">{$cat.name}</a>{/if}
+                        <!--{if $cat.cat_id}-->
+                        <i class="iconfont icon-right"></i>
+                        <ul class="category-level3 category-menu">
+                          <!--{foreach from=$cat.cat_id item=cat_id name=cat_id}-->
+                          <?php $this->assign('cc_cat_goods', check_cat_goods($GLOBALS['smarty']->_var['cat_id']['id']));?>
+                          {if $cc_cat_goods}
+                          <li>
+                            <a href="{$cat_id.url}">{$cat_id.name}</a>
+                          </li>
+                          {/if}
+                          <!-- {/foreach} -->
+                        </ul>
+                        <!--{/if}-->
+                      </li>
+                      {/if}
+                      <!-- {/foreach} -->
+                    </ul>
+                    {/if}
+                  </li>
+                  <!--{/if}-->
+                  <!-- {/foreach} -->
+                 
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="">活動優惠</a>
+              <div class="dropmenu activity-dropdmenu">
+            <!--{if $package_pan eq 0}-->
+            <div class="sort-bar">
+            	<div class="title">
+                  <a href="package.php">熱銷組合</a>
+              	</div>
+             </div>
+             <!--{/if}--> 
+            <!--{if $promote_pan eq 0}--> 
+            <div class="sort-bar">
+            	<div class="title">
+                  <a href="promote.php">限時速銷</a>
+              	</div>
+             </div>
+             <!--{/if}--> 
+            <!--{if $volume_pan eq 0}-->
+            <div class="sort-bar">
+            	<div class="title">
+                  <a href="volume.php">件數優惠</a>
+              	</div>
+             </div>
+             <!--{/if}--> 
+            <!--{if $group_pan > 0}-->
+            <div class="sort-bar">
+            	<div class="title">
+                  <a href="group_buy.php">團購</a>
+              	</div>
+             </div>
+             <!--{/if}-->
+            <!--{foreach from=$activity_show_all item=activity_lists}-->
+              <div class="sort-bar">
+            	<div class="title">
+                  <a href="activity_son.php?step=show_goods&id={$activity_lists.act_id}">{$activity_lists.act_name}</a>
+              	</div>
+             </div>
+             <!--{/foreach}-->
+            </div>
+            </li>
+            <li>
+              <a href="./article.php?id=615">內衣教學</a>
+            </li>
+          </ul>
+        </div>
+        <div class="shop-info">
+          
+          <ul class="nav">
+            <li>
+              {insert name='member_info'}  
+            </li>
+            {insert name='cart_info'}
+            
+            <li class="search">
+              <form id="searchForm" name="searchForm" method="get" action="search.php" onsubmit="return checkSearchText(this);"> 
+                <input type="text" name="keywords" id="keyword" class="search-input" placeholder="妳想要的寶貝" />
+               <button type="submit"  onclick="this.form.submit()" style="color:#fff"><i class="iconfont icon-search"></i></button>
+              </form>
+              
+            </li>
+
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+
+
+  </header>

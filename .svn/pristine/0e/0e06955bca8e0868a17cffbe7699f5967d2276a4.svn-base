@@ -1,0 +1,173 @@
+<!-- $Id: group_buy_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/colorselector.js"></script>
+
+
+
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+<div class="form-div">
+  <form action="javascript:searchGroupBuy()" name="searchForm">
+    <img src="images/icon_search.gif" width="26" height="22" border="0" alt="SEARCH" />
+    {$lang.goods_name} <input type="text" name="keyword" size="30" />
+    <input type="submit" value="{$lang.button_search}" class="button" />
+  </form>
+</div>
+
+<form method="post" action="group_buy.php?act=batch_drop" name="listForm" onsubmit="return confirmSubmit(this);">
+<!-- start group_buy list -->
+<div class="list-div" id="listDiv">
+{/if}
+
+  <table cellpadding="3" cellspacing="1">
+    <tr>
+      <th>
+        <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" />
+        <a href="javascript:listTable.sort('act_id'); ">{$lang.record_id}</a>{$sort_act_id}
+      </th>
+      <th><a href="javascript:listTable.sort('goods_name'); ">{$lang.goods_name}</a>{$sort_goods_name}</th>
+      <th>{$lang.current_status}</a></th>
+      <!-- <th><a href="javascript:listTable.sort('start_time'); ">{$lang.start_date}</a>{$sort_start_time}</th> -->
+      <th><a href="javascript:listTable.sort('end_time'); ">{$lang.end_date}</a>{$sort_end_time}</th>
+      <th><a href="javascript:listTable.sort('deposit'); ">{$lang.deposit}</a>{$sort_deposit}</th>
+      <th><a href="javascript:listTable.sort('restrict_amount'); ">{$lang.restrict_amount}</a>{$sort_restrict_amount}</th>
+      <!-- <th><a href="javascript:listTable.sort('gift_integral'); ">{$lang.gift_integral}</a>{$sort_gift_integral}</th> -->
+      <th>{$lang.valid_goods}</a></th>
+      <th>{$lang.valid_order}</a></th>
+      <th>{$lang.current_price}</a></th>
+      <th>{$lang.handler}</th>
+    </tr>
+
+    {foreach from=$group_buy_list item=group_buy}
+    <tr>
+      <td><input value="{$group_buy.act_id}" name="checkboxes[]" type="checkbox">{$group_buy.act_id}</td>
+      <td>{$group_buy.goods_name|escape:html}</td>
+      <td>{$group_buy.cur_status}</td>
+      <!-- <td align="right">{$group_buy.start_time}</td> -->
+      <td align="right">{$group_buy.end_time}</td>
+      <td align="right"><span onclick="listTable.edit(this, 'edit_deposit', {$group_buy.act_id})">{$group_buy.deposit}</span></td>
+      <td align="right"><span onclick="listTable.edit(this, 'edit_restrict_amount', {$group_buy.act_id})">{$group_buy.restrict_amount}</span></td>
+      <!-- <td align="right">{$group_buy.gift_integral}</td> -->
+      <td align="right">{$group_buy.valid_goods}</td>
+      <td align="right">{$group_buy.valid_order}</td>
+      <td align="right">{$group_buy.cur_price}</td>
+      <td align="center">
+        <a href="order.php?act=list&amp;group_buy_id={$group_buy.act_id}"><img src="images/icon_view.gif" title="{$lang.view_order}" border="0" height="16" width="16" /></a>
+        <a href="group_buy.php?act=edit&amp;id={$group_buy.act_id}" title="{$lang.edit}"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+        <a href="javascript:;" onclick="listTable.remove({$group_buy.act_id},'{$lang.drop_confirm}')" title="{$lang.remove}"><img src="images/icon_drop.gif" border="0" height="16" width="16" /></a>
+      </td>
+    </tr>
+    {foreachelse}
+    <tr><td class="no-records" colspan="10">{$lang.no_records}</td></tr>
+    {/foreach}
+  </table>
+
+  <table cellpadding="4" cellspacing="0">
+    <tr>
+      <td><select name="type" id="selAction"  onchange="changeAction()" >
+        <option value="">請選擇...</option>
+      	<option value="drop">删除</option>
+      	<!--  <option value="edit">批量修改</option>-->
+      </select>
+         <input name="price_edit" type="text" value="統壹價格修改" onfocus="if(value=='統壹價格修改') {value=''}" onblur="if (value=='') {value='統壹價格修改'}" style="display:none;"  />
+ <span id="date" style="display:none;" >
+ <select name="leixing" id="leixing" style="display:none">
+ <option value="1">指定</option>
+ <option value="2">百分比</option>
+  <option value="3">增加指定金额</option>
+    <option value="4">減少指定金额</option>
+ </select>
+ 時間：<input name="start_date" type="text" id="start_date" size="12" value='' readonly="readonly" /><input name="selbtn1" type="button" id="selbtn1" onclick="return showCalendar('start_date', '%Y-%m-%d', false, false, 'selbtn1');" value="{$lang.btn_select}" class="button"/>- <input name="end_date" type="text" id="end_date" size="12" value='' readonly="readonly" /><input name="selbtn2" type="button" id="selbtn2" onclick="return showCalendar('end_date', '%Y-%m-%d', false, false, 'selbtn2');" value="{$lang.btn_select}" class="button"/> </span>
+   
+  <select name="target_cat" style="display:none">
+    <option value="0">{$lang.select_please}</option>{$cat_list}
+  </select>
+      <input type="submit" name="drop" id="btnSubmit" value="确定" class="button" disabled="true" /></td>
+      <td align="right">{include file="page.htm"}</td>
+    </tr>
+  </table>
+
+{if $full_page}
+</div>
+<!-- end group_buy list -->
+</form>
+
+<script type="text/javascript" language="JavaScript">
+<!--
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+    document.forms['searchForm'].elements['keyword'].focus();
+
+    startCheckOrder();
+  }
+
+  /**
+   * 搜索团购活动
+   */
+  function searchGroupBuy()
+  {
+
+    var keyword = Utils.trim(document.forms['searchForm'].elements['keyword'].value);
+    listTable.filter['areaid'] = document.forms['searchForm'].elements['areaid'].value;
+    listTable.filter['keyword'] = keyword;
+    listTable.filter['page'] = 1;
+    listTable.loadList("group_buy_list");
+  }
+  {/literal}
+//-->
+
+
+function confirmSubmit(frm,ext)
+{
+	 if (frm.elements['type'].value == 'drop')
+     {
+         return confirm(batch_drop_confirm);
+     } else if (frm.elements['type'].value == 'edit')
+     {
+         if(isNaN(frm.elements['price_edit'].value)){
+			 alert('请输入数字');
+			 return false;
+		 }else if(frm.elements['end_date'].value==''){
+			 alert('请选择结束时间');
+			 return false;
+		 }else{
+			 return true;
+		 }
+     }  else if (frm.elements['type'].value == '')
+     {
+         return false;
+     }
+     else
+     {
+         return true;
+     }
+}
+function changeAction()
+{
+    var frm = document.forms['listForm'];
+	
+	  //折扣二级显示
+	   frm.elements['price_edit'].style.display = frm.elements['type'].value == 'edit' ? '' : 'none';
+			document.getElementById('date').style.display=frm.elements['type'].value == 'edit' ? '' : 'none';	
+			document.getElementById('leixing').style.display=frm.elements['type'].value == 'edit' ? '' : 'none';	
+			
+}
+</script>
+
+{include file="pagefooter.htm"}
+{/if}

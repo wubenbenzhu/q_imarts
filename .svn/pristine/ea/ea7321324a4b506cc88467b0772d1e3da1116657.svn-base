@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+{include file="head.dwt"}
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+<link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+<link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+<link rel="icon" type="image/gif" href="{$ecs_html_path}/images/icon.png">
+{insert_scripts files='json2.js,common.js,transport.js'}
+<script src="https://cdn.tailwindcss.com"></script>
+<body >
+<!-- articles_editors_waterfall.dwt -->
+<!-- pageheader -->
+{include file="library/page_header.lbi"}
+
+<!-- Breadcrumb -->
+{include file="library/breadcrumb.lbi"}
+
+ <!-- waterfall-->
+ {include file="library/articles_editors_waterfall.lbi"}
+
+<!-- pagefooter -->
+{include file="library/page_footer.lbi"}
+
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+111111111111111111111Array
+(
+    [CustomField1] => twjl
+    [CustomField2] => 40748
+    [CustomField3] => 
+    [CustomField4] => 
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => Test1531212862
+    [PaymentDate] => 2018/07/10 16:55:27
+    [PaymentType] => Credit_CreditCard
+    [PaymentTypeChargeFee] => 1
+    [RtnCode] => 1
+    [RtnMsg] => 交易成功
+    [SimulatePaid] => 0
+    [StoreID] => 
+    [TradeAmt] => 1361
+    [TradeDate] => 2018/07/10 16:54:21
+    [TradeNo] => 1807101654216042
+    [CheckMacValue] => 3AF3CD87844BD7D8BBFE3B1E61F0FABA8D92C44C8242D32E28E49631F9030E7F
+)
+Array
+(
+    [CustomField1] => twjl
+    [CustomField2] => 40748
+    [CustomField3] => 
+    [CustomField4] => 
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => Test1531213022
+    [PaymentDate] => 2018/07/10 16:58:03
+    [PaymentType] => Credit_CreditCard
+    [PaymentTypeChargeFee] => 1
+    [RtnCode] => 1
+    [RtnMsg] => 交易成功
+    [SimulatePaid] => 0
+    [StoreID] => 
+    [TradeAmt] => 1361
+    [TradeDate] => 2018/07/10 16:57:02
+    [TradeNo] => 1807101657026044
+    [CheckMacValue] => 0A7851FAA66EC8CD857CDE8C5D17992A1C371FF8685175B85A7E550B05B0CFE7
+)
+111111111111111111111Array
+(
+    [CustomField1] => twjl
+    [CustomField2] => 40748
+    [CustomField3] => 
+    [CustomField4] => 
+    [MerchantID] => 2000132
+    [MerchantTradeNo] => Test1531213183
+    [PaymentDate] => 2018/07/10 17:00:52
+    [PaymentType] => Credit_CreditCard
+    [PaymentTypeChargeFee] => 1
+    [RtnCode] => 1
+    [RtnMsg] => 交易成功
+    [SimulatePaid] => 0
+    [StoreID] => 
+    [TradeAmt] => 1361
+    [TradeDate] => 2018/07/10 16:59:43
+    [TradeNo] => 1807101659436045
+    [CheckMacValue] => F4187847E85DAF5ADA2347EF1192E6A606250F6543EEA82D02AE472F5CD1231F
+)

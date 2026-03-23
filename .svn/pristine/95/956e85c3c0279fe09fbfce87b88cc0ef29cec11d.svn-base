@@ -1,0 +1,6 @@
+<!-- 單張廣告區 -->
+<!--{foreach from=$ad_hdss item=index}-->
+<section class="guanggao">
+  <a href="{$index.ad_link}" title="{$index.ad_name}"><img src="/{$index.ad_code}" alt="{$index.ad_name}" /></a>
+</section>
+<!--{/foreach}-->

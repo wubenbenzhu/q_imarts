@@ -1,0 +1,72 @@
+<!-- $Id: agency_list.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+
+{if $full_page}
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+
+<form method="post" action="" name="listForm" onsubmit="return confirm(batch_drop_confirm);">
+<div class="list-div" id="listDiv">
+{/if}
+
+  <table cellpadding="3" cellspacing="1">
+    <tr>
+      <th> 
+          ID </th>
+      <th>关键字分类</th>
+      <th>操作</th>
+    </tr>
+    <!-- 关键词列表循环 -->
+    {if $keywords}
+    {foreach from=$keywords item=kw}
+    <tr>
+      <td align="center">{$kw.id}</td>
+      <td class="keyword-cell">
+      <span class="badge-hot">{$kw.type_mes}</span>
+       
+      </td>
+	  
+      <td align="center" class="keyword-action">
+	  <a href="keywords_type.php?act=edit&id={$kw.id}" title="编辑"><img src="images/icon_edit.gif" border="0" height="16" width="16" /></a>
+        <a href="keywords_type.php?act=remove&id={$kw.id}" onclick="return confirm('确定要删除此关键词吗？')">删除</a>
+      </td>
+    </tr>
+    {/foreach}
+    {else}
+    <tr><td colspan="5" align="center" style="padding:20px;">没有找到搜索关键词记录</td></tr>
+    {/if}
+  </table>
+<table id="page-table" cellspacing="0">
+  <tr>
+   
+    <td align="right" nowrap="true">
+    {include file="page.htm"}
+    </td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+</form>
+
+<script type="text/javascript" language="javascript">
+  <!--
+  listTable.recordCount = {$record_count};
+  listTable.pageCount = {$page_count};
+
+  {foreach from=$filter item=item key=key}
+  listTable.filter.{$key} = '{$item}';
+  {/foreach}
+
+  {literal}
+  onload = function()
+  {
+      // 开始检查订单
+      startCheckOrder();
+  }
+  {/literal}
+  //-->
+</script>
+{include file="pagefooter.htm"}
+{/if}

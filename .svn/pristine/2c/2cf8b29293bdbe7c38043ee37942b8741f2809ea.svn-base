@@ -1,0 +1,92 @@
+
+<!---------------------------------------------------------------------------------->
+ <div class="history">
+              <br />
+              <div class="box-w100">
+                <h3 class="history-title">
+               
+                 <span class="active" data-id="history-container2">全站排行</span>
+                  <span class="active" data-id="history-container3">最近瀏覽商品</span>
+                </h3>
+              </div>
+              <br/>
+              
+              <div class="history-container active  history-container2">
+             
+               <!-- {foreach from=$top_goods item=goods1 name=name}-->
+              {if $smarty.foreach.name.first}
+                     	<div class="box-w100 nogap">
+            {else}
+                    	{if $smarty.foreach.name.iteration %5 eq 1}
+                        	<div class="box-w100 nogap">
+                        {/if}
+             {/if}
+              	<!-- 修改部分 添加原价显示,活动名称 -->
+                <div class="box-w20">
+                  <div class="product-box">
+                    <a href="{$goods.url}" class="cover" style="background-image: url('http://www.qunmara.com/{$goods1.goods_thumb}');"></a>
+                    <div class="content">
+                      <a href="{$goods1.url}" class="title">{$goods1.short_name} </a>
+                
+                      <p class="original-price">{$goods1.market_price2}</p>
+                      <p class="price"><b class="num">{$goods1.rate_price_format}{$goods1.min_price}</b></p>
+                    
+                    </div>
+                  </div><!-- product-box -->
+                </div><!-- box-w20 -->
+                <!-- end 修改部分  -->
+					{if $smarty.foreach.name.last}
+                      	</div>
+                    {else}
+                      	{if $smarty.foreach.name.iteration %5 eq 0}
+                        	</div>
+                        {/if}
+                    {/if}
+              <!-- box-w100  -->
+              <!-- {/foreach} -->
+              </div>
+              <div class="history-container  history-container3">
+              <!-- {foreach from=$list item=goods name=name}-->
+              {if $smarty.foreach.name.first}
+                     	<div class="box-w100 nogap">
+            {else}
+                    	{if $smarty.foreach.name.iteration %5 eq 1}
+                        	<div class="box-w100 nogap">
+                        {/if}
+             {/if}
+              	<!-- 修改部分 添加原价显示,活动名称 -->
+                <div class="box-w20">
+                  <div class="product-box">
+                    <a href="{$goods.url}" class="cover" style="background-image: url('http://www.qunmara.com/{$goods.goods_thumb}');"></a>
+                    <div class="content">
+                      <a href="{$goods.url}" class="title">{$goods.goods_name} </a>
+                      <!-- {if $goods.promotion_type} -->
+                      <p class="activity-name">{$goods.promotion_type.act_name}</p>
+                      <p class="original-price">{$goods.market_price}</p>
+                      <p class="price"><b class="num">{$goods.promotion_type.act_price} 起</b></p>
+                      <!--{/if}-->
+                      <!-- {if $goods.shop_price_mes} -->
+                      <p class="activity-name">{$goods.shop_price_mes}</p>
+                      <p class="original-price">{$goods.market_price}</p>
+                      <p class="price"><b class="num">{$goods.shop_price_mes_price} 起</b></p>
+                      <!--{/if}-->
+                       <!-- {if $goods.promotion_type ||$goods.shop_price_mes} -->
+                     <!-- {else}-->
+                      <p class="original-price">{$goods.market_price}</p>
+                      <p class="price"><b class="num">{$goods.shop_price}</b></p>
+                      <!--{/if}-->
+                    </div>
+                  </div><!-- product-box -->
+                </div><!-- box-w20 -->
+                <!-- end 修改部分  -->
+					{if $smarty.foreach.name.last}
+                      	</div>
+                    {else}
+                      	{if $smarty.foreach.name.iteration %5 eq 0}
+                        	</div>
+                        {/if}
+                    {/if}
+              <!-- box-w100  -->
+              <!-- {/foreach} -->
+            </div>
+            </div><!-- history -->

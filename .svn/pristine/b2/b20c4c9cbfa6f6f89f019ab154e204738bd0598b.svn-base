@@ -1,0 +1,134 @@
+<header class="boxshadow">
+
+  <div class="logo_container"><a href="index.php"><img width="280" height="auto" src="{$ecs_html_path}/images/LOGO1.png"/></a></div>
+  
+  <div class="head_top"><!--head_top开始--> 
+
+        <div class="logo">
+                <a href="index.php"><img width="70" height="auto" src="{$ecs_html_path}/images/LOGO2.png"alt=""></a>
+          </div>
+  </div>
+<div class="loginBox_container">
+<div class="loginBox_in">
+
+                <div class="clearance_width"></div> 
+
+                 {insert name='rate_info' id = 'select'}
+                <div class="need_box">
+                    {insert name='member_info'}  
+                </div>
+                
+        </div>
+</div>   
+
+
+	
+<div class="search_container">
+<div class="search1">
+<form id="search-form" name="searchForm" method="post" action="search.php" onsubmit="return checkSearchText(this);">
+				<input type="text" name="keywords" id="keyword"  placeholder="{$qsrssnr}..." class="site-search__textbox">
+                <div class="sousuo_button1"><button type="submit">{$sstj}</button></div></form>
+                <button class="close_button" ><span class="iconfont icon-close"></span></button>
+				
+</div>
+</div>
+
+
+
+
+  
+  
+         
+<!---菜单导航条 S-->    
+  <div class="head_container">     
+    <div class="nav-bar">    
+        <nav id="nav">
+            
+            <ul class="nav">
+                <li class="nav-item"><a href="index.php" title="{$shouye}" >{$shouye}</a></li>
+               <!--{if $yh_name_show}--> <li class="nav-item">
+                     <a href="#" title="{$jjhd}">{$yh_name}</a>
+                      <!-- 二级菜单 S-->
+                    <div class="subMenu">
+                     <div class="menu_bar">
+                      <div class="mune_content">
+                      <div class="dropdown-nav__list-gc100">
+					  <!--{if $package_pan eq 0}-->
+                       <div class="dropdown-nav__list-gcauto  dropdown--section-title"><a href="package.php" title="{$rxhd}">{$rxhd}</a></div>
+					   <!--{/if}--> 
+					   <!--{if $promote_pan eq 0}--> 
+                       <div class="dropdown-nav__list-gcauto  dropdown--section-title"><a href="promote.php" title="{$cx_title}">{$cx_title}</a></div>
+					   <!--{/if}--> 
+					   <!--{if $volume_pan  > 0}-->
+                       <div class="dropdown-nav__list-gcauto  dropdown--section-title" style="display:none"><a href="volume.php" title="{$jsyh_title}">{$jsyh_title}</a></div> 
+					   <!--{/if}--> 
+					   <!--{if $group_pan > 0}-->
+                       <div class="dropdown-nav__list-gcauto  dropdown--section-title"><a href="group_buy.php" title="{$tg}">{$tg}</a></div>
+					   <!--{/if}-->
+					    <!--{foreach from=$activity_show_all item=activity_lists}-->
+                       <div class="dropdown-nav__list-gcauto dropdown--section-title"><a href="activity_son.php?step=show_goods&id={$activity_lists.act_id}" title="{$activity_lists.act_name}">{$activity_lists.act_name}</a></div>
+					   <!--{/foreach}-->
+                       
+                       </div>
+    
+                     </div>
+                        
+                    </div>
+                    <!-- 二级菜单 E-->
+</li><!--{/if}-->
+                <!-- {foreach name=nav_middle_list from=$navigator_list.middle item=nav name=nav} -->
+                <li class="nav-item">
+                     <a href="./category.php?id={$nav.cid}" title="{$nav.name}">{$nav.name}</a>
+                      <!-- 二级菜单 S-->
+                    <div class="subMenu">
+                     <div class="menu_bar">
+                      <div class="mune_content">
+					   <?php $this->assign('catchild', get_child_tree_nav($GLOBALS['smarty']->_var['nav']['cid'],$GLOBALS['smarty']->_var['lang_s']));?>
+                  <!--{if $catchild}-->
+				  <!--{foreach from=$catchild item=cat name=cat}-->
+				  <div class="dropdown-nav__list-gc14">
+                       <div class="dropdown--section-title--underline dropdown--section-title"><a href="./category.php?id={$cat.id}" style="    color: #8b8a8a;" title="{$cat.name}">{$cat.name}</a></div>
+					   <!--{if $cat.cat_id}-->
+                       <ul class="ui-list">
+					   <!--{foreach from=$cat.cat_id item=cat_id name=cat_id}-->
+                    	<li class="ui-list__item"><a href="{$cat_id.url}" title="{$cat_id.name}">{$cat_id.name}</a></li>
+                    <!--{/foreach}-->  
+                         </ul>
+						 <!--{/if}-->
+                       </div>
+					    <!--{/foreach}-->  
+						<!--{else}-->
+						 
+                     <div class="mune_content">
+                       <div class="dropdown-nav__list-gc100 ">
+                       
+                       
+                       <div class="dropdown--section-title--underline dropdown--section-title"></div>
+                       <ul class="ui-list">
+                             <li class="ui-list__item"><a href="product.html">{$zwtjnr}</a></li>
+                         </ul>
+                       </div>
+						  
+				   <!--{/if}-->
+                        
+                       
+                     </div>
+                        
+                    </div>
+                    <!-- 二级菜单 E-->
+                </li>
+                
+                 <!--{/foreach}-->  
+            </ul>
+        </nav>
+    </div>
+  </div>
+  
+  
+
+
+
+      
+  
+  
+</header>

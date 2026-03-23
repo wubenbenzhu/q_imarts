@@ -1,0 +1,656 @@
+<!-- Activity promo card v2：Carousel + Badge + 價格 + Promo Tooltip（最終版，單一卡片） -->
+
+{* 圖片數量 *}
+{assign var="total_imgs" value=0}
+{if $goods.goods_thumb}{assign var="total_imgs" value=1}{/if}
+{if $goods.gallery}{assign var="total_imgs" value=$total_imgs+$goods.gallery|@count}{/if}
+{if $total_imgs == 0}{assign var="total_imgs" value=1}{/if}
+
+{* 活動類型 badge 文案 *}
+{assign var="badge_label" value="優惠活動"}
+{if $val.act_type eq 0}{assign var="badge_label" value="贈品"}{/if}
+{if $val.act_type eq 2}{assign var="badge_label" value="件數優惠"}{/if}
+{if $val.act_type eq 3}{assign var="badge_label" value="優惠活動"}{/if}
+{if $val.act_type eq 4}{assign var="badge_label" value="折扣"}{/if}
+{if $val.act_type eq 5}{assign var="badge_label" value="折扣"}{/if}
+{if $val.act_type eq 8}{assign var="badge_label" value="件數優惠"}{/if}
+
+{* 價格：主價 = min_price_format / promote_price / shop_price，本店價 = shop_price（原價） *}
+{assign var="price_main" value=""}
+{assign var="price_base" value=$goods.shop_price}
+
+{if $goods.min_price_format}
+  {assign var="price_main" value=$goods.min_price_format}
+{elseif $goods.promote_price}
+  {assign var="price_main" value=$goods.promote_price}
+{else}
+  {assign var="price_main" value=$goods.shop_price}
+{/if}
+
+{assign var="show_base_price" value=false}
+{if $price_base && $price_main && $price_main ne $price_base}
+  {assign var="show_base_price" value=true}
+{/if}
+
+<div class="promo-product-card nc-promo-card" data-goods-id="{$goods.goods_id}">
+
+  <div class="nc-media">
+    <div class="nc-badge">{$badge_label}</div>
+    <div class="nc-counter" data-total="{$total_imgs}">1/{$total_imgs}</div>
+
+    <div class="nc-track">
+      {if $goods.goods_thumb}
+        <div class="nc-slide">
+          <img src="/{$goods.goods_thumb}"
+               alt="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}"
+               loading="lazy"
+               onerror="this.style.display='none';this.parentNode&&this.parentNode.classList.add('nc-slide--ph')" />
+        </div>
+      {else}
+        <div class="nc-slide nc-slide--ph"></div>
+      {/if}
+
+      {if $goods.gallery}
+        {foreach from=$goods.gallery item=gimg}
+          <div class="nc-slide">
+            <img src="{$gimg}"
+                 alt="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}"
+                 loading="lazy"
+                 onerror="this.style.display='none';this.parentNode&&this.parentNode.classList.add('nc-slide--ph')" />
+          </div>
+        {/foreach}
+      {/if}
+    </div>
+
+    <div class="nc-nav">
+      <button class="nc-btn-nav nc-btn-prev" type="button" aria-label="上一張">
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(63,42,35,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button class="nc-btn-nav nc-btn-next" type="button" aria-label="下一張">
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(63,42,35,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="nc-dots"></div>
+  </div>
+
+  <div class="nc-body">
+    <a class="nc-detail-link" href="/{$goods.url}"
+       title="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}">
+      <p class="nc-name">{$goods.goods_name|escape:html}</p>
+      <div class="nc-price">
+        <span class="nc-now">
+          {$price_main}{if $goods.min_price_format && $val.act_type eq 3} 起{/if}
+        </span>
+        {if $show_base_price}
+          <span class="nc-was">{$price_base}</span>
+        {/if}
+      </div>
+    </a>
+
+    <div class="nc-promo-row">
+      <div class="nc-promo-pill">
+        {if $badge_label eq '件數優惠'}
+          低至 {$price_main} / 件
+        {elseif $badge_label eq '折扣'}
+          限時優惠中
+        {elseif $badge_label eq '贈品'}
+          買就送贈品
+        {else}
+          優惠進行中
+        {/if}
+      </div>
+
+      <button class="nc-promo-i" type="button" aria-expanded="false">
+        <span>i</span>
+        <span class="nc-sr">查看優惠詳情</span>
+        <div class="nc-tip">
+          <p class="nc-tip-title">優惠說明</p>
+          <ul class="nc-tip-list">
+            {if $badge_label eq '件數優惠'}
+              <li>此商品參與件數優惠，實際價格視選購件數而定。</li>
+              <li>具體件數及價格，請參考活動頁或結帳頁。</li>
+            {elseif $badge_label eq '折扣'}
+              <li>此商品享有限時折扣，結帳時自動套用。</li>
+              <li>實際折扣與期限以活動頁公告為準。</li>
+            {elseif $badge_label eq '贈品'}
+              <li>購買本商品可得指定贈品。</li>
+              <li>贈品數量有限，送完即止。</li>
+            {else}
+              <li>此商品參與優惠活動，詳情請參考活動頁面。</li>
+            {/if}
+          </ul>
+        </div>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<style>
+.promo-product-card.nc-promo-card{
+  background:#fffaf8;
+  border:1px solid rgba(141,107,90,.14);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 14px 34px rgba(63,42,35,.12);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  color:#3f2a23;
+}
+
+.nc-media{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  background:#fff;
+  overflow:hidden;
+}
+
+.nc-track{
+  height:100%;
+  display:flex;
+  transition:transform .32s ease;
+  will-change:transform;
+  touch-action:pan-y;
+}
+
+.nc-slide{
+  min-width:100%;
+  height:100%;
+}
+
+.nc-slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.nc-slide--ph{
+  background:#e8e2dc;
+}
+
+.nc-badge{
+  position:absolute;
+  left:12px;
+  top:12px;
+  padding:7px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.4px;
+  color:#fff;
+  background:linear-gradient(135deg, rgba(200,139,110,.98), rgba(168,111,82,.98));
+  box-shadow:0 10px 20px rgba(63,42,35,.16);
+  z-index:5;
+  pointer-events:none;
+  display:none;
+}
+
+.nc-counter{
+  position:absolute;
+  right:12px;
+  top:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  color:#fff;
+  background:rgba(63,42,35,.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index:5;
+  pointer-events:none;
+  display:none;
+}
+
+.nc-nav{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+}
+
+.nc-btn-nav{
+  pointer-events:auto;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.6);
+  background:rgba(255,255,255,.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 22px rgba(0,0,0,.12);
+  transition:opacity .15s ease, transform .12s ease;
+  opacity:0;
+}
+
+.nc-btn-prev{ left:10px; }
+.nc-btn-next{ right:10px; }
+
+.nc-btn-nav:active{
+  transform:translateY(-50%) scale(.98);
+}
+
+.nc-btn-nav svg{
+  width:18px;
+  height:18px;
+}
+
+@media (hover:hover){
+  .nc-promo-card:hover .nc-btn-nav{
+    opacity:1;
+  }
+}
+
+/* 一般 touch 裝置仍可顯示箭咀（大尺寸平板 / 觸控電腦） */
+.nc-is-touch .nc-btn-nav{
+  opacity:.92;
+}
+
+/* 手機 + iPad：同時滿足 touch + 螢幕寬度 <= 1024px 時，完全隱藏箭咀，只保留手指滑動 */
+@media (max-width:1024px){
+  .nc-is-touch .nc-btn-nav{
+    display:none;
+    opacity:0;
+    pointer-events:none;
+  }
+}
+
+.nc-dots{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:10px;
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  z-index:5;
+  pointer-events:none;
+  display:none;
+}
+
+.nc-dot{
+  width:6px;
+  height:6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(63,42,35,.14);
+  box-shadow:0 8px 16px rgba(0,0,0,.10);
+}
+
+.nc-dot.is-active{
+  width:18px;
+  background:rgba(255,255,255,.92);
+}
+
+.nc-body{
+  padding:14px 14px 16px;
+}
+
+.nc-detail-link{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+}
+
+.nc-name{
+  font-size:14px;
+  font-weight:900;
+  line-height:1.35;
+  margin:0 0 10px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:38px;
+}
+
+.nc-price{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  max-width:100%;
+  overflow:visible;
+}
+
+.nc-now{
+  font-size:clamp(14px, 4vw, 18px);
+  font-weight:900;
+  letter-spacing:.2px;
+  color:#d84343;
+}
+
+.nc-was{
+  font-size:clamp(9px, 3vw, 11px);
+  color:rgba(138,108,96,.85);
+  text-decoration:line-through;
+}
+
+.nc-promo-row{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(141,107,90,.10);
+  display:none;
+}
+
+.nc-promo-pill{
+  flex:1;
+  background:rgba(200,139,110,.10);
+  border:1px solid rgba(200,139,110,.22);
+  color:rgba(63,42,35,.95);
+  border-radius:999px;
+  padding:8px 10px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.nc-promo-i{
+  position:relative;
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  border:1px solid rgba(141,107,90,.18);
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex:0 0 auto;
+  box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.nc-promo-i > span:first-child{
+  font-weight:900;
+  color:rgba(138,108,96,.95);
+  font-size:13px;
+  transform:translateY(-.5px);
+}
+
+.nc-tip{
+  position:absolute;
+  right:0;
+  bottom:44px;
+  width:min(320px, calc(100vw - 48px));
+  background:rgba(63,42,35,.86);
+  color:#fff;
+  border-radius:14px;
+  padding:10px 12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);
+  opacity:0;
+  transform:translateY(6px);
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+  z-index:10;
+}
+
+.nc-tip:after{
+  content:"";
+  position:absolute;
+  right:12px;
+  bottom:-8px;
+  border-width:8px 8px 0 8px;
+  border-style:solid;
+  border-color:rgba(63,42,35,.86) transparent transparent transparent;
+}
+
+.nc-tip-title{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.3px;
+  margin:0 0 6px;
+  opacity:.92;
+}
+
+.nc-tip-list{
+  margin:0;
+  padding:0 0 0 16px;
+}
+
+.nc-tip-list li{
+  font-size:12px;
+  line-height:1.45;
+  margin:4px 0;
+}
+
+.nc-promo-i.is-open .nc-tip{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.nc-sr{
+  position:absolute;
+  left:-9999px;
+  top:auto;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+}
+</style>
+
+<script>
+(function(){
+  function initCard(card){
+    var media = card.querySelector('.nc-media');
+    if (!media) return;
+
+    var track = media.querySelector('.nc-track');
+    if (!track) return;
+
+    var slides = track.querySelectorAll('.nc-slide');
+    var total = slides.length || 1;
+
+    var counter = media.querySelector('.nc-counter');
+    if (counter){
+      if (total > 1){
+        counter.style.display = 'block';
+        counter.textContent = '1/' + total;
+      }else{
+        counter.style.display = 'none';
+      }
+    }
+
+    var dotsWrap = media.querySelector('.nc-dots');
+    var dots = [];
+    if (dotsWrap){
+      if (total > 1){
+        dotsWrap.innerHTML = '';
+        dotsWrap.style.display = 'flex';
+        for (var i=0; i<total; i++){
+          (function(idx){
+            var d = document.createElement('div');
+            d.className = 'nc-dot' + (idx === 0 ? ' is-active' : '');
+            d.addEventListener('click', function(e){
+              e.preventDefault();
+              e.stopPropagation();
+              go(idx);
+            });
+            dotsWrap.appendChild(d);
+            dots.push(d);
+          })(i);
+        }
+      }else{
+        dotsWrap.style.display = 'none';
+      }
+    }
+
+    var idx = 0;
+    function update(){
+      track.style.transform = 'translateX(' + (-100 * idx) + '%)';
+      if (counter && total > 1){
+        counter.textContent = (idx+1) + '/' + total;
+      }
+      dots.forEach(function(d, i){
+        d.classList.toggle('is-active', i === idx);
+      });
+    }
+
+    function go(n){
+      if (total <= 1) return;
+      idx = (n + total) % total;
+      update();
+    }
+
+    var prevBtn = media.querySelector('.nc-btn-prev');
+    var nextBtn = media.querySelector('.nc-btn-next');
+
+    if (prevBtn){
+      prevBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        go(idx - 1);
+      });
+    }
+
+    if (nextBtn){
+      nextBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        go(idx + 1);
+      });
+    }
+
+    // swipe
+    (function(){
+      var startX = 0;
+      var deltaX = 0;
+      var isDragging = false;
+
+      function onStart(e){
+        isDragging = true;
+        startX = e.touches ? e.touches[0].clientX : e.clientX;
+        deltaX = 0;
+      }
+
+      function onMove(e){
+        if (!isDragging) return;
+        var x = e.touches ? e.touches[0].clientX : e.clientX;
+        deltaX = x - startX;
+      }
+
+      function onEnd(){
+        if (!isDragging) return;
+        isDragging = false;
+        if (Math.abs(deltaX) > 40){
+          if (deltaX < 0) go(idx + 1);
+          else go(idx - 1);
+        }
+      }
+
+      track.addEventListener('touchstart', onStart, {passive:true});
+      track.addEventListener('touchmove', onMove, {passive:true});
+      track.addEventListener('touchend', onEnd);
+
+      track.addEventListener('mousedown', function(e){
+        e.preventDefault();
+        onStart(e);
+        function move(ev){ onMove(ev); }
+        function up(ev){
+          document.removeEventListener('mousemove', move);
+          document.removeEventListener('mouseup', up);
+          onEnd(ev);
+        }
+        document.addEventListener('mousemove', move);
+        document.addEventListener('mouseup', up);
+      });
+    })();
+
+    // 手機價錢：如超出卡片寬度，自動縮放一行顯示
+    (function(){
+      if (window.innerWidth > 768) return; // 只在手機 / 細平板處理
+
+      var priceRow = card.querySelector('.nc-price');
+      if (!priceRow) return;
+
+      function fitPrice(){
+        // 重置
+        priceRow.style.transform = '';
+        priceRow.style.transformOrigin = 'left center';
+
+        var cardWidth = card.clientWidth || 0;
+        if (!cardWidth) return;
+
+        // 左右 padding 約 14px + 一點 buffer
+        var available = cardWidth - 32;
+        var need = priceRow.scrollWidth;
+
+        if (need > available && available > 0){
+          var scale = available / need;
+          if (scale < 0.6) scale = 0.6;  // 不要太細
+          if (scale < 0.999){
+            priceRow.style.transform = 'scale(' + scale + ')';
+          }
+        }
+      }
+
+      // 初始化及 resize 時調整
+      fitPrice();
+      window.addEventListener('resize', function(){
+        if (window.innerWidth <= 768){
+          fitPrice();
+        }else{
+          priceRow.style.transform = '';
+        }
+      });
+    })();
+
+    // Tooltip
+    var promoBtn = card.querySelector('.nc-promo-i');
+    if (promoBtn){
+      promoBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = !promoBtn.classList.contains('is-open');
+        promoBtn.classList.toggle('is-open', open);
+        promoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    update();
+  }
+
+  function initAll(){
+    var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if (isTouch){
+      document.documentElement.classList.add('nc-is-touch');
+    }
+    document.querySelectorAll('.promo-product-card.nc-promo-card').forEach(initCard);
+
+    document.addEventListener('click', function(e){
+      var opens = document.querySelectorAll('.nc-promo-i.is-open');
+      opens.forEach(function(btn){
+        if (!btn.contains(e.target)){
+          btn.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initAll);
+  }else{
+    initAll();
+  }
+})();
+</script>
+

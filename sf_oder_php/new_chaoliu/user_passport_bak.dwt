@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_html_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_html_path}/css/font/iconfont.css">    
+    <script src="{$ecs_html_path}/js/jquery.min.js"></script>
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+      <div class="container"> 
+        <br>
+        <div class="gap login-reg-box">
+          <div class="cover">
+            <a href="#"><img src="{$ecs_html_path}/img/product/top.jpg"></a>
+          </div>
+          <!--*找回密码界面 -->
+          <!--{if $action eq 'get_password'} -->
+          {insert_scripts files='utils.js'}
+          <script type="text/javascript">
+          {foreach from=$lang.password_js item=item key=key}
+            var {$key} = "{$item}";
+          {/foreach}
+          </script>
+          <div class="content">
+            <br>
+            <form action="user.php" method="post" name="getPassword" onsubmit="return submitPwdInfo();">
+            <table>
+              <tr>
+                <td colspan="2"><h3>{$lang.username_and_email}</h3></td>
+              </tr>
+              <tr>
+                <td>{$lang.username}</td>
+                <td>
+                  <div class="input">
+                    <input name="user_name" type="text">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>{$lang.email}</td>
+                <td>
+                  <div class="input">
+                    <input name="email" type="text">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input type="hidden" name="act" value="send_pwd_email" />
+                  <input type="submit" name="submit" value="{$lang.submit}" class="btn btn-md" />
+                  
+                  <span class="pull-right" style="padding-top:.6rem">
+                    <input name="button" type="button" onclick="history.back()" value="{$lang.back_page_up}" />
+                  </span> 
+                </td>
+              </tr>
+            </table>
+            </form>
+            <br>
+          </div>
+          <!--{/if}-->
+
+          <!--*通过问题找回密码的确认找回账号界面 -->
+          <!--{if $action eq 'qpassword_name'} -->
+          <div class="content">
+            <br>
+            <form action="user.php" method="post">
+            <table>
+              <tr>
+                <td colspan="2"><h3>{$lang.get_question_username}</h3></td>
+              </tr>
+              <tr>
+                <td>{$lang.username}</td>
+                <td>
+                  <div class="input">
+                    <input name="user_name" type="text">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input type="hidden" name="act" value="get_passwd_question" />
+                  <input type="submit" name="submit" value="{$lang.submit}" class="btn btn-md" />
+                  
+                  <span class="pull-right" style="padding-top:.6rem">
+                    <input name="button" type="button" onclick="history.back()" value="{$lang.back_page_up}" />
+                  </span> 
+                </td>
+              </tr>
+            </table>
+            </form>
+            <br>
+          </div>
+          <!--{/if}-->
+
+        </div>
+      </div>
+    <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+  </body>
+
+</html>

@@ -1,0 +1,114 @@
+{if $full_page}{include file="pageheader.htm"}{/if}
+
+<div class="page-header" style="margin:10px 0 15px 0;">
+  <h3>{$lang.goods_type_convert_list}</h3>
+  <a href="goods_type_convert.php?act=edit" class="btn btn-primary" style="float:right;margin-top:-30px;">
+    <i class="icon-plus"></i> {$lang.goods_type_convert_title}
+  </a>
+</div>
+
+<form name="gtcLogSearch" action="goods_type_convert.php" method="get" class="form-inline" style="margin:15px 0;padding:12px;background:#f5f5f5;border-radius:4px;">
+  <input type="hidden" name="act" value="list" />
+  <div class="form-group">
+    <input type="text" name="keyword" value="{$filter.keyword|escape}" size="32" placeholder="{$lang.goods_type_convert_list_search_ph}" class="form-control" />
+  </div>
+  <div class="form-group" style="margin-left:10px;">
+    <select name="restored" class="form-control">
+      <option value="" {if $filter.restored eq ''}selected="selected"{/if}>{$lang.goods_type_convert_list_filter_all}</option>
+      <option value="0" {if $filter.restored eq '0'}selected="selected"{/if}>{$lang.goods_type_convert_list_filter_pending}</option>
+      <option value="1" {if $filter.restored eq '1'}selected="selected"{/if}>{$lang.goods_type_convert_list_filter_restored}</option>
+    </select>
+  </div>
+  <input type="submit" value="{$lang.button_search}" class="btn btn-default" style="margin-left:10px;" />
+</form>
+
+<div class="main-div" style="border-radius:4px;">
+  <div class="panel panel-default">
+    <div class="panel-body" style="padding:10px;">
+      <p style="color:#666;font-size:12px;margin:0 0 10px 0;">{$lang.goods_type_convert_list_intro}</p>
+      <table cellspacing="0" cellpadding="6" width="100%" class="table table-bordered table-hover">
+        <thead>
+          <tr class="info">
+            <th style="width:60px;">log_id</th>
+            <th style="width:80px;">{$lang.goods_type_convert_goods_id}</th>
+            <th>{$lang.goods_type_convert_goods_name}</th>
+            <th style="width:120px;">{$lang.goods_type_convert_list_col_sn}</th>
+            <th style="width:200px;">{$lang.goods_type_convert_list_col_conversion}</th>
+            <th style="width:150px;">{$lang.goods_type_convert_list_col_current_type}</th>
+            <th style="width:100px;">{$lang.goods_type_convert_list_col_backup}</th>
+            <th style="width:120px;">{$lang.goods_type_convert_list_col_time}</th>
+            <th style="width:100px;">{$lang.handler}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {foreach from=$log_rows item=row}
+          <tr>
+            <td align="center">{$row.log_id}</td>
+            <td align="center">{$row.goods_id}</td>
+            <td>
+              {if $row.goods_name}{$row.goods_name|escape}{else}<span style="color:#999">—</span>{/if}
+              {if $row.is_delete eq 1}<span class="label label-danger" style="margin-left:5px;">{$lang.goods_type_convert_list_deleted}</span>{/if}
+            </td>
+            <td align="center">{if $row.goods_sn}{$row.goods_sn|escape}{else}—{/if}</td>
+            <td align="center" style="font-size:12px;">
+              <div>{if $row.source_cat_name}{$row.source_cat_name|escape}{else}cat {$row.source_cat_id}{/if}</div>
+              <div style="color:#666;">↓</div>
+              <div>{if $row.target_cat_name}{$row.target_cat_name|escape}{else}cat {$row.target_cat_id}{/if}</div>
+              <div style="color:#999;font-size:10px;">({$row.source_cat_id}→{$row.target_cat_id})</div>
+            </td>
+            <td align="center" style="font-size:12px;">
+              {if $row.current_type_name}{$row.current_type_name|escape}{elseif $row.goods_current_type ne ''}cat_id={$row.goods_current_type}{else}—{/if}
+            </td>
+            <td align="center">
+              {if $row.restored eq 1}
+              <span class="label label-success">{$lang.goods_type_convert_list_restored_yes}</span>
+              {else}
+              <span class="label label-warning">{$lang.goods_type_convert_list_restored_no}</span>
+              {/if}
+            </td>
+            <td align="center" style="font-size:12px;">{$row.created_at_fmt}</td>
+            <td align="center">
+              {if $row.goods_id}
+              <div>
+                <a href="goods.php?act=edit&amp;goods_id={$row.goods_id}" class="btn btn-xs btn-info">{$lang.edit}</a>
+              </div>
+              <div style="margin-top:3px;">
+                <a href="goods_type_convert.php?act=edit&amp;goods_id={$row.goods_id}" class="btn btn-xs btn-primary">
+                  {$lang.goods_type_convert_list_link_convert}
+                </a>
+              </div>
+              {else}
+              —
+              {/if}
+            </td>
+          </tr>
+          {foreachelse}
+          <tr>
+            <td colspan="9" align="center" style="padding:20px;">{$lang.no_records}</td>
+          </tr>
+          {/foreach}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{if $record_count > 0}
+<div class="pagination" style="margin:15px 0;">
+  <div style="float:left;margin-top:5px;">{$gtc_list_pager_note}</div>
+  <div style="float:right;">
+    <ul class="pagination">
+      {foreach from=$page_list item=p}
+        {if $p == $filter.page}
+        <li class="active"><a href="#">{$p}</a></li>
+        {else}
+        <li><a href="goods_type_convert.php?act=list&amp;page={$p}&amp;keyword={$filter.keyword|escape:'url'}&amp;restored={$filter.restored|escape:'url'}">{$p}</a></li>
+        {/if}
+      {/foreach}
+    </ul>
+  </div>
+  <div style="clear:both;"></div>
+</div>
+{/if}
+
+{if $full_page}{include file="pagefooter.htm"}{/if}

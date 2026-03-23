@@ -1,0 +1,180 @@
+{if $full_page}
+<!-- $Id: users_list.htm 17053 2010-03-15 06:50:26Z sxc_shop $ -->
+{include file="pageheader.htm"}
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+
+<div class="form-div">
+  <form action="javascript:searchUser()" name="searchForm">
+    <img src="images/icon_search.gif" width="26" height="22" border="0" alt="SEARCH" />
+   &nbsp;名稱 &nbsp;<input type="text" name="keyword" />&nbsp;手機 &nbsp;<input type="text" name="tel" />&nbsp;郵箱 &nbsp;<input type="text" name="email" /> 
+  <input type="hidden" name='mid' value='{$uid}'/>
+  <input type="submit" value="{$lang.button_search}" />
+  </form>
+</div>
+
+<form method="POST" action="" name="listForm" onsubmit="return confirm_bath()">
+
+<!-- start users list -->
+<div class="list-div" id="listDiv">
+{/if}
+<!--用户列表部分-->
+<table cellpadding="3" cellspacing="1">
+  <tr>
+    <th>
+      <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox">
+      <a href="javascript:listTable.sort('mid'); ">{$lang.record_id}</a>{$sort_user_id}
+    </th>
+    <th>名字</th>
+    <th>郵箱</th>
+    
+    <th>电话</th>
+    <th>状态</th>
+    <th>背长</th>
+    <th>肩寬</th>
+    <th>胸圍</th>
+    <th>腰圍</th>
+	<th>臀圍</th>
+	<th>領深</th>
+	<th>手臂根圍</th>
+	<th>腰長</th>
+	<th>肘長</th>
+	<th>袖長</th>
+	<th>身高</th>
+	<th>股上</th>
+	<th>膝長</th>
+	<th>褲長</th>
+	<th>前腰长</th>
+	<th>后腰长</th>
+	<th>胸宽</th>
+	<th>胸距</th>
+	<th>胸高</th>
+	<th>背宽</th>
+	<th>臀高</th>
+	<th>前夹圈</th>
+	<th>后夹圈</th>
+	<th>袖口</th>
+	<th>前领圈</th>
+	<th>后领圈</th>
+	<th>领长</th>
+	<th>裤头</th>
+	<th>裤脚</th>
+	<th>裙长</th>
+	<th>裙头</th>
+	<th>裙脚</th>
+    <th>{$lang.handler}</th>
+  <tr>
+  {foreach from=$user_list item=user}
+  <tr>
+    <td><input type="checkbox" name="checkboxes[]" value="{$user.mid}" notice="{if $user.user_money ne 0}1{else}0{/if}"/>{$user.mid}</td>
+    <td class="first-cell">{$user.mes_name|escape}</td>
+    <td><span onclick="listTable.edit(this, 'edit_email', {$user.mid})">{$user.email}</span></td>
+    
+    <td>{$user.code}  {$user.phone}</td>
+    <td>{if $user.state eq 1}正常{else}刪除{/if}</td>
+    <td>{$user.beichang}</td>
+    <td>{$user.jiankuan}</td>
+    <td>{$user.xiongwei}</td>
+    <td>{$user.yaowei}</td>
+	<td>{$user.tunwei}</td>
+	<td>{$user.lingshen}</td>
+	<td>{$user.shoubigenwei}</td>
+	<td>{$user.yaochang}</td>
+	<td>{$user.xiuchang}</td>
+	<td>{$user.height}</td>
+	<td>{$user.gushang}</td>
+	<td>{$user.xichang}</td>
+	<td>{$user.kuchang}</td>
+	<td>{$user.qianyaochang}</td>
+	<td>{$user.houyaochang}</td>
+	<td>{$user.xiongkuan}</td>
+	<td>{$user.xiongju}</td>
+	<td>{$user.xionggao}</td>
+	<td>{$user.beikuan}</td>
+	<td>{$user.tungao}</td>
+	<td>{$user.qianjiaquan}</td>
+	<td>{$user.houjiaquan}</td>
+	<td>{$user.xiukou}</td>
+	<td>{$user.qianlingquan}</td>
+	<td>{$user.houlingquan}</td>
+	<td>{$user.lingchang}</td>
+	<td>{$user.kutou}</td>
+	<td>{$user.kujiao}</td>
+	<td>{$user.qunchang}</td>
+	<td>{$user.quntou}</td>
+	<td>{$user.qunjiao}</td>
+    <td align="center">{$user.reg_time}</td>
+    <td align="center">
+	<a href="javascript:confirm_redirect('{if $user.user_money ne 0}{$lang.still_accounts}{/if}{$lang.remove_confirm}', 'users.php?act=remove&id={$user.user_id}')" title="{$lang.remove}"><img src="images/icon_drop.gif" border="0" height="16" width="16" /></a>
+    </td>
+  </tr>
+  {foreachelse}
+  <tr><td class="no-records" colspan="38">{$lang.no_records}</td></tr>
+  {/foreach}
+  <tr>
+      <td colspan="2">
+      <input type="hidden" name="act" value="batch_remove" />
+      <input type="submit" id="btnSubmit" value="刪除會員" disabled="true" class="button" /></td>
+      <td align="right" nowrap="true" colspan="38">
+      {include file="page.htm"}
+      </td>
+  </tr>
+</table>
+
+{if $full_page}
+</div>
+<!-- end users list -->
+</form>
+<script type="text/javascript" language="JavaScript">
+<!--
+listTable.recordCount = {$record_count};
+listTable.pageCount = {$page_count};
+
+{foreach from=$filter item=item key=key}
+listTable.filter.{$key} = '{$item}';
+{/foreach}
+
+{literal}
+onload = function()
+{
+    document.forms['searchForm'].elements['keyword'].focus();
+    // 开始检查订单
+    startCheckOrder();
+}
+
+/**
+ * 搜索用户
+ */
+function searchUser()
+{
+	
+	listTable.filter['tels'] = Utils.trim(document.forms['searchForm'].elements['tel'].value);	
+	listTable.filter['keywords'] = Utils.trim(document.forms['searchForm'].elements['keyword'].value);
+	listTable.filter['mid'] = Utils.trim(document.forms['searchForm'].elements['mid'].value);	
+	listTable.filter['page'] = 1;
+	
+    listTable.loadList();
+}
+
+function confirm_bath()
+{
+  userItems = document.getElementsByName('checkboxes[]');
+
+  cfm = '{$lang.list_remove_confirm}';
+
+  for (i=0; userItems[i]; i++)
+  {
+    if (userItems[i].checked && userItems[i].notice == 1)
+    {
+      cfm = '{$lang.list_still_accounts}' + '{$lang.list_remove_confirm}';
+      break;
+    }
+  }
+
+  return confirm(cfm);
+}
+//-->
+</script>
+{/literal}
+{include file="pagefooter.htm"}
+{/if}

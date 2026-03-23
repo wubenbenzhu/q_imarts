@@ -1,0 +1,1 @@
+<?php echo "当前日志路径：" . ini_get('error_log'); ?>  

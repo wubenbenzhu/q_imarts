@@ -1,0 +1,7 @@
+<script type="text/javascript">
+fbq('track', 'ViewContent', {eventID: eventID,content_ids: ['{$goods_id}'],       
+  content_type: 'product',       
+  currency: '{$FBcurrency}',               
+  value: {$FBvalue}, });	
+</script>
+  

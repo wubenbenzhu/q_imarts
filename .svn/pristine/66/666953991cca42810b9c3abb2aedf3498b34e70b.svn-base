@@ -1,0 +1,221 @@
+<!-- index_editors_pick.lbi：編輯精選（高級版） -->
+<style>
+.editors-pick-wrapper {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  font-family: 'DM Sans', sans-serif;
+  background-color: transparent;
+  border-radius: 0;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+/* 左側主要卡片 */
+.left-featured {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.featured-image-wrapper {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.featured-image-wrapper:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+.featured-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+.featured-meta {
+  margin-top: 12px;
+  padding-right: 8px;
+}
+.featured-author {
+  font-size: 11px;
+  color: #a86f52;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.featured-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #2d2520;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+/* 左側摘要：只顯示兩行 */
+.featured-content {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+  color: #5c524a;
+  font-size: 14px;
+}
+.featured-content::after {
+  content: '';
+  display: none;
+}
+
+/* 右側文章列表：三項平均分布高度 */
+.right-list {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+.right-list .article-item {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  gap: 14px;
+  cursor: pointer;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.right-list .article-item img {
+  align-self: center;
+}
+.article-item:hover {
+  background: rgba(255,250,243,0.8);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  border-color: rgba(168,111,82,0.12);
+}
+.article-item img {
+  width: 150px;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: box-shadow 0.25s ease;
+}
+.article-item:hover img {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+.article-item-title {
+  font-size: 14px;
+  color: #2d2520;
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+}
+.article-item:hover .article-item-title {
+  color: #a86f52;
+}
+
+/* ===== 手機 (≤640px)：上下排，大圖在上、列表在下 ===== */
+@media (max-width: 640px) {
+  .editors-pick-wrapper {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 4px;
+  }
+  .left-featured,
+  .right-list {
+    width: 100%;
+  }
+  .featured-title {
+    font-size: 15px;
+  }
+  .featured-content {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+  .article-item {
+    padding: 8px 10px;
+    gap: 12px;
+  }
+  .article-item img {
+    width: 100px;
+    height: auto;
+  }
+  .article-item-title {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ===== iPad (641–1024px)：維持左右兩欄，間距略收 ===== */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .editors-pick-wrapper {
+    gap: 14px;
+  }
+  .featured-title {
+    font-size: 16px;
+  }
+  .article-item {
+    padding: 8px 10px;
+    gap: 12px;
+  }
+  .article-item img {
+    width: 100px;
+    height: auto;
+  }
+  .article-item-title {
+    font-size: 12px;
+  }
+}
+
+/* ===== PC (≥1025px)：維持預設兩欄＋較大留白 ===== */
+@media (min-width: 1025px) {
+  .editors-pick-wrapper {
+    gap: 20px;
+  }
+}
+</style>
+
+<div class="editors-pick-wrapper">
+  <!-- 左側 featured 區塊 -->
+  <div class="left-featured">
+    <a href="{$featured_article.url}" title="{$featured_article.title}" class="featured-image-wrapper">
+      <img  loading="lazy" src="{$featured_article.image}" alt="{$featured_article.title}" class="featured-image">
+    </a>
+    <div class="featured-meta">
+      <div class="featured-author">By {$featured_article.author}</div>
+      <div class="featured-title">{$featured_article.title}</div>
+      <div class="featured-content">
+        {$featured_article.brief|truncate:90:"..."}
+      </div>
+    </div>
+  </div>
+
+  <!-- 右側文章列表 -->
+  <div class="right-list">
+    <!--{foreach from=$article_list item=article}-->
+    <a href="{$article.url}" class="article-item" title="{$article.title}">
+      <img  loading="lazy" src="{$article.image}" alt="{$article.title}">
+      <div class="article-item-title">{$article.title}</div>
+    </a>
+    <!--{/foreach}-->
+  </div>
+</div>

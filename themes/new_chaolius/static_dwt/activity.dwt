@@ -1,0 +1,110 @@
+<!-------------------------------------------------------->
+<!--{foreach from=$activity_show_all item=activity_show name=activity_showactivity_show}-->
+         <div class="box-w100">
+                
+<div class="activity-box activity-border_radius">
+                  <div class="activity_titlebgimg">
+    <div class="activity_titleleft" title="{$activity_show.act_name}">{$activity_show.act_name} <!--{if $activity_show.time_online eq 1}-->活動時間：{$activity_show.start_time}~{$activity_show.end_time}<!--{/if}--></div>
+    <div class="activity_titleright"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}"><button class="activity_morebutton">更多&gt;&gt;</button></a></div>
+</div>
+<!--{if $activity_show.favourable_logo}-->
+<div class="activity_bannerimg"><a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" ><img src="https://www.qunmara.com/data/actlogo/{$activity_show.favourable_logo}"></a></div>
+<!--{/if}-->
+<div class="content mt1">
+                    
+			<!--{foreach from=$activity_show.goods_list item=goods_list_img name=goods_list_imgs}--> 		 
+		
+     <div class="box-w25">
+						<div class="product-box">
+							<a href="./activity_son.php?step=show_goods&id={$activity_show.act_id}" class="cover" style="background-image:url(https://www.qunmara.com/{$goods_list_img.goods_thumb}) ;"></a>
+							<div class="content">
+								
+								                    
+                    
+                    <div class="activity_titles">折後{$goods_list_img.min}起</div>
+                                                                                 							</div>
+						</div>
+					</div>
+					<!--{/foreach}--> 
+									  
+									  
+    </div>
+ </div>
+           </div>    
+<!--{/foreach}-->
+<!-------------------------------------------------------->
+<!--{if $promote_goods_list}-->
+<!-------------------------------------------------------->
+         <div class="box-w100">
+                
+<div class="activity-box activity-border_radius">
+                  <div class="activity_titlebgimg">
+    <div class="activity_titleleft" title="限時促銷">限時促銷 活動時間：{$promote_goods_listone.gmt_start_time}~{$promote_goods_listone.gmt_end_time}</div>
+    <div class="activity_titleright"><a href="./promote.php"><button class="activity_morebutton">更多&gt;&gt;</button></a></div>
+</div>
+ <!--{if $cx_image}-->
+<div class="activity_bannerimg"><a href="./promote.php" ><img src="https://www.qunmara.com/{$cx_image}"></a></div>
+<!--{/if}--> 
+
+<div class="content mt1">
+                    
+					 
+		 <!--{foreach from=$promote_goods_list item=promote_goods_list}-->
+     <div class="box-w25">
+						<div class="product-box">
+							<a href="./promote.php" class="cover" style="background-image:url(https://www.qunmara.com/{$promote_goods_list.thumb}) ;"></a>
+							<div class="content">
+								
+								                    
+                    
+                    <div class="activity_titles">折後{$promote_goods_list.promote_price}起</div>
+                                                                                 							</div>
+						</div>
+					</div>
+					<!--{/foreach}-->				  
+									  
+    </div>
+ </div>
+           </div>    
+
+<!-------------------------------------------------------->
+<!--{/if}-->   
+<!--{if $volume_goods_list}-->
+<!-------------------------------------------------------->
+         <div class="box-w100">
+                
+<div class="activity-box activity-border_radius">
+                  <div class="activity_titlebgimg">
+    <div class="activity_titleleft" title="團購件數優惠">團購件數優惠</div>
+    <div class="activity_titleright"><a href="./volume.php"><button class="activity_morebutton">更多&gt;&gt;</button></a></div>
+</div>
+ <!--{if $jsyh_image}-->
+<div class="activity_bannerimg"><a href="./volume.php" ><img src="https://www.qunmara.com/{$jsyh_image}"></a></div>
+<!--{/if}--> 
+
+<div class="content mt1">
+                    
+					<!--{foreach from=$volume_goods_list item=volume_goods_list}--> 
+		
+     <div class="box-w25">
+						<div class="product-box">
+							<a href="./volume.php" class="cover" style="background-image:url(https://www.qunmara.com/{$volume_goods_list.goods_thumb}) ;"></a>
+							<div class="content">
+								
+								                    
+                    
+                    <div class="activity_titles">折後{$volume_goods_list.min}起</div>
+                                                                                 							</div>
+						</div>
+					</div>
+						<!--{/foreach}-->	
+     
+     					  
+									  
+									  
+    </div>
+ </div>
+           </div>    
+
+<!-------------------------------------------------------->
+<!--{/if}-->   

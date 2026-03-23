@@ -1,0 +1,215 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- {if $top_goods} -->
+<div class="ranking-list">
+      <div class="container">
+        <div class="box">
+          <div class="box-w100">
+            <div class="index-title">
+              <i class="iconfont icon-top"></i> 銷量排行
+            </div>
+          </div>
+          <!-- {foreach name=top_goods from=$top_goods item=goods}-->
+           <!-- {if $smarty.foreach.top_goods.iteration eq 1}-->
+          <div class="box-w35">
+            <div class="product-box top">
+              <a href="{$goods.url}" class="cover" style="background-image:url('http://www.qunmara.com/{$goods.thumb}')"></a>
+              <span class="rank"><i class="iconfont icon-top"></i></span>
+              <span class="btn add-shopcart" onClick="addcart_modal({$goods.goods_id})">加入購物車</span>
+              <div class="content">
+                <div class="title">{$goods.short_name}</div>
+                <div class="price">
+
+                  {$goods.rate_price_format}<span class="num">{$goods.min_price}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- {/if} -->
+          <!-- {/foreach} -->
+          <div class="box-w65 nogap">
+          <!-- {foreach name=top_goods from=$top_goods item=goods}-->
+          <!-- {if $smarty.foreach.top_goods.iteration > 1}-->
+            <div class="box-w33 box-mobile-w50">
+              <div class="product-box">
+                <a href="{$goods.url}" class="cover" style="background-image:url('http://www.qunmara.com/{$goods.thumb}')"></a>
+                <div class="info">
+                  <div class="title">{$goods.short_name}</div>
+                  <div class="price">
+
+                    {$goods.rate_price_format}<span class="num">{$goods.min_price}</span>
+                    <!--<span class="original-price">$400</span>-->
+                  </div>
+                </div>
+                <span class="rank"><span>{$smarty.foreach.top_goods.iteration}</span></span>
+                <span class="btn add-shopcart" onClick="addcart_modal({$goods.goods_id})">加入購物車</span>
+              </div>
+            </div>
+           <!-- {/if} -->
+           <!-- {/foreach} -->
+            
+          </div>
+          
+        </div>
+       
+      </div>      
+    </div>
+<!-- {/if} -->
+
+<script language="javascript">
+  //展开弹出框
+  function addcart_modal(obj)
+  {
+	  document.getElementById("goods_id").value=obj;
+	  Ajax.call('goods.php', 'act=show_goods&id=' + obj , show_goodsResponse, 'GET', 'JSON');	
+	  openModal($('.addcart-modal')); 
+  }
+  function show_goodsResponse(res)
+  {   
+	 document.getElementById("show_good").innerHTML = res.result;
+  }
+  
+  function onjian()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	  if(value>=2)
+	  {
+	  	value = value-1;
+	  }
+	  document.getElementById('g_num').value = value;
+  }
+  function onjia()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	 
+	  	value = value+1;
+	  
+	  document.getElementById('g_num').value = value;
+  }
+  
+  
+  
+  /**
+ * 点选可选属性或改变数量时修改商品价格的函数
+ */
+function changePrice(d)
+{
+	 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+  
+  var spec_arr = new Array();
+  var j = 0;
+  var t = 1;
+  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+
+    var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+
+    if (prefix == 'jiushuxing_')
+    {
+      spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+	
+      
+	  if(spec_arr[j] == "")
+		{
+			t = 0;
+		}
+		j++ ;
+    }
+	
+  }
+  if(t == 1)
+  {
+	 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+   
+  }
+}
+  
+ document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+  var goodsId = document.getElementById('goods_id').value;
+  
+Ajax.call('goods.php', 'act=page_list&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr, changePriceResponse, 'GET', 'JSON');
+ $("#ljgm").val("立即購買");
+	  $("#jrgc").val("加入購物車");
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	  
+		document.getElementById("goods_price").innerHTML=res.result;
+	
+	
+		document.getElementById('suxing').innerHTML = res.message_t;
+	if(res.pan==0)
+	{
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}
+	
+	
+  }
+   
+   
+	 // $("#jrgc").val("加入購物車");
+}
+
+function changeP(b, c, v,t,d,lx,jiage) {
+	document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+	var frm=document.forms['ECS_FORMBUY'];
+	var cur_id="";
+	var spec_id="";
+    document.getElementById('spec_value_' + c).checked=true;
+	
+
+	
+var area_rate_code_t = document.getElementById('area_rate_code_t').value;
+	spec_id=b.substr(5);
+	if(jiage.length>3)
+	jiage1 = jiage.substr(3,jiage.length);
+	
+	if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+	{
+		if(jiage1=='$0.00')
+		{
+		v = v;
+		}else
+		{
+			
+		}
+	}else{
+		v = v;
+		}
+	document.getElementById('value_' + spec_id).innerHTML=v;
+	chea_attr_value();
+	changePrice(d);
+
+}
+function chea_attr_value(){
+	var i=0;
+	{foreach from=$specification item=spec key=spec_key}
+		var val = document.getElementById("value_{$spec_key}").innerHTML;
+		val   =   val.replace(/\s+/g,"");  
+		if(val.length == 0){
+			i=1;
+		}
+	{/foreach}
+
+	if(i){
+		
+	
+		document.getElementById("jrgc").disabled = "disabled";
+	}else{
+		
+	
+		document.getElementById("jrgc").disabled = "";
+	}
+}
+</script>

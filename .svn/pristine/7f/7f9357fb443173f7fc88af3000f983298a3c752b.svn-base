@@ -1,0 +1,96 @@
+{insert_scripts files='utils.js,user.js'} 
+  <script type="text/javascript">
+        {foreach from=$lang.flow_login_register item=item key=key}
+          var {$key} = "{$item}";
+        {/foreach}
+
+        {literal}
+        function checkLoginForm(frm) {
+          if (Utils.isEmpty(frm.elements['username'].value)) {
+            alert(username_not_null);
+            return false;
+          }
+
+          if (Utils.isEmpty(frm.elements['password'].value)) {
+            alert(password_not_null);
+            return false;
+          }
+
+          return true;
+        }
+        {/literal}
+        </script>
+  <div class="container"> 
+        <br>
+        <div class="gap login-reg-box">
+          <div class="cover">
+            <a href="#"><img loading="lazy" src="{$ecs_html_path}/img/product/top.jpg"></a>
+          </div>
+          <div class="content">
+            <br>
+            <form action="flow.php?step=login" method="post" name="loginForm" id="loginForm" onsubmit="return checkLoginForm(this)">
+            <table>
+              <tr>
+                <td colspan="2">
+                  <span class="pull-right"><a class="main-color" href="user.php?act=register">{$mfzc}</a></span>
+                  <h3>{$ryzhqad}</h3>
+                </td>
+              </tr>
+              <tr>
+                <td>{$lang.label_username}</td>
+                <td>
+                  <div class="input">
+                    <input type="text"  name="username" id="username" placeholder="{$txyhmh}">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>{$lang.label_password}</td>
+                <td>
+                  <div class="input">
+                    <input type="password" name="password" id="password">
+                  </div>
+                </td>
+              </tr>
+              <!-- 判斷是否啟用驗證碼{if $enabled_login_captcha} -->
+              <tr>
+                <td>{$lang.comment_captcha}</td>
+                <td>
+                  <div class="input">
+                    <input type="text" name="captcha" style="width:68%;">
+                    <img loading="lazy" src="/captcha.php?is_login=1&{$rand}" alt="captcha" style="vertical-align: middle;cursor: pointer;" onClick="this.src='captcha.php?is_login=1&'+Math.random()" />
+                  </div>
+                </td>
+              </tr>
+              <!--{/if}-->
+              <tr>
+                <td>&nbsp;</td>
+                <td>
+                  <input type="checkbox" value="1" name="remember" id="remember"> 
+                  <label for="remember">{$zddl}</label>
+                  <span class="pull-right">
+                    <a href="user.php?act=qpassword_name">{$wtzhmm}</a>
+                    <span class="split">|</span>
+                    <a href="user.php?act=get_password">{$zcyjjm}</a>
+                  </span>
+                </td>
+              </tr>
+              <tr style="display:none">
+                <td class="noinput" >快速登錄</td>
+                <td><a href="{$facebookurl}"><img loading="lazy" src="{$ecs_html_path}/img/facebook-login.png"></a></td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <input type="submit" class="btn btn-md" name="login"  value="{$dlssss}" />
+                  <input type="button" class="btn btn-md" value="{$lang.direct_shopping}" onclick="location.href='flow.php?step=consignee&amp;direct_shopping=1'" />
+                  <input name="act" type="hidden" value="signin" />
+                </td>
+              </tr>
+            </table>
+            </form>
+            <br>
+            
+          </div>
+        </div>
+      </div>

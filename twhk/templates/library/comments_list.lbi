@@ -1,0 +1,175 @@
+{insert_scripts files='transport.js,utils.js'}
+<!--用户评论 START-->
+<div class="comment-list">
+<!-- {if $comments} -->
+	<!-- {foreach from=$comments item=comment} -->
+    	<div class="comment-box">
+            <div class="comment-user">
+                          <div class="cover" style="background-image:url({$ecs_tw_path}/img/product/top.jpg)"></div>
+                          <div class="name"><!-- {if $comment.username} -->{$comment.username|escape:html}<!-- {else} -->{$lang.anonymous}<!-- {/if} --></div>
+             </div>
+             <div class="comment-content">
+             			<div class="star">
+                        		<i class="iconfont icon-xingxing {if $comment.rank>0 } active {/if}" ></i>
+                        		<i class="iconfont icon-xingxing {if $comment.rank>1 } active {/if}"></i>
+                        		<i class="iconfont icon-xingxing {if $comment.rank>2 }active {/if}"></i>
+                        		<i class="iconfont icon-xingxing {if $comment.rank>3 } active {/if}"></i>
+                        		<i class="iconfont icon-xingxing {if $comment.rank>4 } active {/if}"></i>
+                        	</div>
+                    <div class="text">{$comment.content}</div> 
+                    <!-- {if $comment.re_content} -->
+                            <p><font style="color:red;">{$lang.admin_username}</font>{$comment.re_content}</p>
+                             <!-- {/if} -->
+             </div>
+        </div>
+    <!-- {/foreach} -->
+<!--{else}-->
+{$lang.no_comments}
+<!--{/if}-->
+    <div class="comment-box">
+    <form action="javascript:;" onsubmit="submitComment(this)" method="post" name="commentForm" id="commentForm">
+						<div class="name">你的評價</div>
+						<div class="comment-content">
+							<table class="your-review-tab" width="100%">
+								<tbody>
+									<tr>
+										<td>用戶名：</td>
+										<td {if !$enabled_captcha}{/if}><!--{if $smarty.session.user_name}-->{$smarty.session.user_name}<!--{else}-->{$lang.anonymous}<!--{/if}--></td>
+									</tr>
+									<tr>
+										<td>Email：</td>
+										<td><input type="text" name="email" id="email"  value="{$smarty.session.email|escape}" size="20"/></td>
+									</tr>
+                                    <tr>
+                                    <td>評論等級</td>
+                                    <td><div class="star">
+																		<i class="iconfont icon-xingxing active"></i>
+																		<i class="iconfont icon-xingxing active"></i>
+																		<i class="iconfont icon-xingxing active"></i>
+																		<i class="iconfont icon-xingxing active"></i>
+																		<i class="iconfont icon-xingxing active"></i>
+																	</div>
+																	<input type="hidden" name="comment_rank" id="comment_rank" value="5"></td>
+                                    </tr>
+									<tr>
+										<td>評論內容：</td>
+                                        
+										<td>
+                                        <textarea name="content" style="margin: 0px; width: 503px; height: 221px;"></textarea>
+          									<input type="hidden" name="cmt_type" value="{$comment_type}" />
+          									<input type="hidden" name="id" value="{$id}" />
+                                        </td>
+									</tr>
+                                    <!-- 判断是否启用验证码{if $enabled_captcha} -->
+									<tr>
+										<td>驗證碼：</td>
+										<td><input type="text" name="captcha" />
+          <img src="captcha.php?{$rand}" alt="captcha" onClick="this.src='captcha.php?'+Math.random()" class="captcha"></td>
+									</tr>
+                                    <!-- {/if} -->
+									<tr>
+										<td></td>
+										<td><button type="submit" class="btn btn-md">提交評論</button></td>
+									</tr>
+								</tbody>
+							</table>
+							
+						</div>
+						</form>
+    </div>
+</div>
+  <!--用户评论 END-->
+<script type="text/javascript">
+
+
+$(document).on('click','.comment-list form .icon-xingxing',function(){
+													$(this).closest('form').find('.icon-xingxing').removeClass('active');
+													$('input[name=comment_rank]').val($(this).index()+1);
+													for(let i=0;i<$(this).index()+1;i++){
+														$(this).closest('form').find('.icon-xingxing').eq(i).addClass('active');
+													}
+												})
+
+//<![CDATA[
+{foreach from=$lang.cmt_lang item=item key=key}
+var {$key} = "{$item}";
+{/foreach}
+{literal}
+/**
+ * 提交评论信息
+*/
+
+function submitComment(frm)
+{
+  var cmt = new Object;
+
+  //cmt.username        = frm.elements['username'].value;
+  cmt.email           = frm.elements['email'].value;
+  cmt.content         = frm.elements['content'].value;
+  cmt.type            = frm.elements['cmt_type'].value;
+  cmt.id              = frm.elements['id'].value;
+  cmt.enabled_captcha = frm.elements['enabled_captcha'] ? frm.elements['enabled_captcha'].value : '0';
+  cmt.captcha         = frm.elements['captcha'] ? frm.elements['captcha'].value : '';
+   cmt.rank            = frm.elements['comment_rank'].value;
+ 
+  //for (i = 0; i < frm.elements['comment_rank'].length; i++)
+//  {
+//    if (frm.elements['comment_rank'][i].checked)
+//    {
+//       cmt.rank = frm.elements['comment_rank'][i].value;
+//     }
+//  }
+
+//  if (cmt.username.length == 0)
+//  {
+//     alert(cmt_empty_username);
+//     return false;
+//  }
+
+
+
+   if (cmt.content.length == 0)
+   {
+      alert(cmt_empty_content);
+      return false;
+   }
+   
+    if (cmt.rank == 0)
+   {
+      alert("請選擇評論等級");
+      return false;
+   }
+
+   if (cmt.enabled_captcha > 0 && cmt.captcha.length == 0 )
+   {
+      alert(captcha_not_null);
+      return false;
+   }
+
+   Ajax.call('comment.php', 'cmt=' + objToJSONString(cmt), commentResponse, 'POST', 'JSON');
+   return false;
+}
+
+/**
+ * 处理提交评论的反馈信息
+*/
+  function commentResponse(result)
+  {
+    if (result.message)
+    {
+      alert(result.message);
+    }
+
+    if (result.error == 0)
+    {
+      var layer = document.getElementById('ECS_COMMENT');
+
+      if (layer)
+      {
+        layer.innerHTML = result.content;
+      }
+    }
+  }
+{/literal}
+//]]>
+</script>

@@ -1,0 +1,312 @@
+/* CSS Document */
+
+.clothing_size {
+    width: min(100%, 1045px);
+    margin: 0 auto;
+    background-image: url(imaegs/size1.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    aspect-ratio: 1045 / 769;
+    height: auto;
+    position: relative;
+}
+
+/* 視窗不足顯示完整時，交由外層 .size-scroll 橫向捲動查看（寬度由模板 media query 控制為 1045px） */
+.clothing_size img { width:100%; height:auto;}
+.beichang{
+    position: absolute;
+    top: 31.21%;
+    left: 4.50%;
+    padding-left: 0;
+    z-index: 1;
+}
+.jiankuan{
+    position: absolute;
+    top: 26.01%;
+    left: 33.88%;
+    padding-left: 0;
+    z-index: 1;
+}
+.xiongwei{
+    position: absolute;
+    top: 34.33%;
+    left: 33.88%;
+    padding-left: 0;
+    z-index: 1;
+}
+.underbust{
+    position: absolute;
+    /* 跟上胸圍同一水平線 */
+    top: 34.33%;
+    left: 45.14%;
+    padding-left: 0;
+    z-index: 2;
+}
+.underbust input{
+    text-align: center;
+}
+.yaowei{
+    position: absolute;
+    top: 43.31%;
+    left: 34.45%;
+    padding-left: 0;
+    z-index: 1;
+}
+.yaowei input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	width: 98px;
+	border-radius: 3px;
+	font-size: 13px;
+	text-align: center;
+}
+
+.shenwei{
+    position: absolute;
+    top: 52.54%;
+    left: 34.83%;
+    padding-left: 0;
+    z-index: 2;
+}
+.shenwei input,.gushang input,.xichang input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 90px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+
+.lingshen {
+    position: absolute;
+    top: 22.89%;
+    left: 67.08%;
+    padding-left: 0;
+}
+.lingshen input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 90px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.shengao {
+    position: absolute;
+    top: 15.60%;
+    left: 59.33%;
+    padding-left: 0;
+    z-index: 1;
+}
+.shoubi {
+    position: absolute;
+    top: 30.95%;
+    left: 60.86%;
+    padding-left: 0;
+}
+.yaochang {
+    position: absolute;
+    top: 37.58%;
+    left: 60.86%;
+    padding-left: 0;
+    z-index: 2;
+}
+.yaochang input{
+	letter-spacing: 0.021429rem;
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 110px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.gushang {position: absolute;top: 54.36%;left: 56.76%;padding-left:0;z-index: 1;} /* 再向下 2px（以 769px 高換算約 0.26%） */
+.xichang {position: absolute;top: 59.82%;left: 57.32%;padding-left:0;z-index: 2;} /* 再向左移 2px（以 1045px 寬換算約 0.19%） */
+.kuchang {position: absolute;top: 72.17%;left: 59.62%;padding-left:0;z-index: 2;}
+.zhouchang{
+    position: absolute;
+    top: 27.96%;
+    left: 84.40%;
+    padding-left: 0;
+}
+.xiuchang{
+    position: absolute;
+    top: 36.67%;
+    left: 87.46%;
+    padding-left: 0;
+}
+.shengao input,.zhouchang input,.xiuchang input,.shoubi input,.xiongwei input,.jiankuan input,.beichang input,.kuchang input{
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	width: 110px;
+	border-radius: 3px;
+	font-size: 13px;
+	text-align: center;
+}
+.telphone{
+    position: absolute;
+    top: 15.34%;
+    left: 15.79%;
+    padding-left: 0;
+    font-size: 15px;
+    z-index: 2;
+}
+.telphone input{
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 132px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.telphone select{
+	height: 22px;
+	background-color: #fff;
+	border: 1px solid #caaa9a;
+	color: #000;
+	text-rendering: optimizeLegibility;
+	margin-bottom: 0;
+	text-align: center;
+	width: 90px;
+	border-radius: 3px;
+	font-size: 13px;
+}
+.tijiao_btn{
+    position: absolute;
+    top: 15.34%;
+    left: 72.73%;
+    padding-left: 0;
+    font-size: 15px;
+    z-index: 5; /* 避免被其他輸入框覆蓋而無法點擊 */
+}
+.tijiao_btn button{
+	display: inline-block;
+	background: #f26746;
+	border: solid 1px #f26746;
+	color: #fff;
+	border-radius: 10px;
+	cursor: pointer;
+	text-align: center;
+	padding: 0 14px;
+	height: clamp(28px, 3vw, 36px);
+	line-height: 1;
+	min-width: 84px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	white-space: nowrap;
+	user-select: none;
+	}
+
+/* 統一輸入框金色邊框 + focus 效果（跟 LOGO 金色同系） */
+.clothing_size input,
+.clothing_size select{
+  border: 2px solid #c79a6a !important; /* LOGO 金色 */
+  border-color: #c79a6a !important;
+  background-color: #fff2f0 !important; /* 淡粉底：一眼睇到可填區 */
+  color: #2f221c;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  background-clip: padding-box;
+}
+
+/* 去掉 number input 右側上下箭咀（spinner） */
+.clothing_size input[type="number"]::-webkit-outer-spin-button,
+.clothing_size input[type="number"]::-webkit-inner-spin-button{
+  -webkit-appearance: none;
+  margin: 0;
+}
+.clothing_size input[type="number"]{
+  -moz-appearance: textfield; /* Firefox */
+  appearance: textfield;
+}
+
+.clothing_size input:focus,
+.clothing_size select:focus{
+  outline: none;
+  border-color: #b07e50 !important;
+  box-shadow: 0 0 0 3px rgba(199,154,106,0.22);
+}
+
+/* 讓 placeholder 更清晰 */
+.clothing_size input::placeholder{
+  color: rgba(47,34,28,0.65);
+}
+
+/* 讓提示字永久顯示（淡灰色墊底，不會因為有 value 就消失） */
+.clothing_size .field-hint{
+  position: absolute; /* 保持原本定位屬性，並提供 pseudo element 疊層 */
+}
+.clothing_size .field-hint::before{
+  content: attr(data-hint);
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(47,34,28,0.35);
+  font-size: clamp(12px, 1.8vw, 14px);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+.clothing_size .field-hint input{
+  position: relative;
+  z-index: 1;
+  /* 半透明底色，令淡灰提示字可透出少少 */
+  background-color: rgba(255,242,240,0.78) !important;
+}
+
+/* readonly/disabled：仍保留淡金，但稍微更淡，表示不可改 */
+.clothing_size input[readonly],
+.clothing_size select[disabled]{
+  background-color: #fff7f6 !important;
+  color: rgba(47,34,28,0.75);
+  cursor: not-allowed;
+}
+
+/* 輸入框：跟住容器縮放，避免手機太細 */
+.clothing_size input,
+.clothing_size select{
+  height: clamp(24px, 3vw, 32px); /* 整體加高 4px */
+  font-size: clamp(12px, 1.8vw, 14px);
+}
+.shengao input,.zhouchang input,.xiuchang input,.shoubi input,.xiongwei input,.underbust input,.jiankuan input,.beichang input,.kuchang input{
+  /* 讓寬度足夠容納 placeholder（輸入xx尺寸），同時仍可隨畫面縮放 */
+  width: clamp(110px, 14ch, 160px);
+}
+.telphone input{ width: clamp(150px, 20ch, 240px); } /* 輸入您的電話號碼 */
+.telphone select{ width: clamp(60px, 10vw, 90px); }
+.yaowei input{ width: clamp(110px, 14ch, 150px); }
+.shenwei input,.gushang input,.xichang input{ width: clamp(110px, 14ch, 150px); }
+.lingshen input{ width: clamp(110px, 14ch, 150px); }
+.yaochang input{ width: clamp(110px, 14ch, 160px); }

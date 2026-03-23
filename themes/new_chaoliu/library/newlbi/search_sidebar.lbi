@@ -1,0 +1,86 @@
+<!-- 📄 library/search_sidebar.lbi｜左側篩選（引用 _search_filters_only.lbi） -->
+<form id="filtersForm" action="search.php" method="get">
+  <!-- 維持主要狀態，避免提交後遺失 -->
+  <input type="hidden" name="keywords" value="{$search_query|escape}" />
+  <input type="hidden" name="sort"   value="{$sort}" />
+  <input type="hidden" name="sort_new"  id="hiddenSort" value="{$sortnew}" />
+  <input type="hidden" name="tab" id="activeTabField" value="{$tab}" />
+
+  <!-- 篩選內容 -->
+  {include file="library/_search_filters_only.lbi"}
+
+  <!-- 操作列（可選）：重設 / 套用 -->
+  <div class="filters-actions">
+    <button type="button" class="btn ghost" id="btnResetFilters">清除全部</button>
+    <button type="submit" class="btn primary">套用篩選</button>
+  </div>
+</form>
+
+<style>
+#searchFilters form{ display:flex; flex-direction:column; gap:12px; }
+#searchFilters .filters-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:4px; }
+#searchFilters .btn{ cursor:pointer; padding:8px 12px; border-radius:10px; font-size:14px; }
+#searchFilters .btn.ghost{ background:#fff; border:1px solid #e5e7eb; color:#5a2e1f; }
+#searchFilters .btn.ghost:hover{ background:#fff6f0; }
+#searchFilters .btn.primary{ background:#c88b6e; color:#fff; border:0; }
+#searchFilters .btn.primary:hover{ background:#a86f52; }
+
+#searchFilters details{ border:1px solid #f0e6e0; border-radius:8px; padding:6px 8px; background:#fff; }
+#searchFilters details+details{ margin-top:6px; }
+#searchFilters summary{ cursor:pointer; user-select:none; color:#5a2e1f; }
+#searchFilters .filter-group h3{ margin:0 0 6px 0; }
+
+#searchFilters{ scrollbar-gutter: stable; }
+</style>
+
+<script>
+
+// 可靠的同步方案
+document.addEventListener('DOMContentLoaded', function() {
+  const sortSelect = document.getElementById('sortSelect');
+  const hiddenSort = document.getElementById('hiddenSort');
+  
+  if (sortSelect && hiddenSort) {
+    // 初始化
+    hiddenSort.value = sortSelect.value;
+    
+    // 实时同步
+    sortSelect.addEventListener('input', function() {
+      hiddenSort.value = this.value;
+    });
+  }
+});
+
+
+
+// 後備：如果未定義 submitSearchFilters()，提供表單提交
+if (typeof submitSearchFilters !== 'function'){
+  window.submitSearchFilters = function(){
+    var form = document.getElementById('filtersForm');
+    if(form) form.submit();
+  };
+}
+
+// 清除全部：把表單中的 checkbox/radio/select/input 還原
+(function(){
+  var btn = document.getElementById('btnResetFilters');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var form = document.getElementById('filtersForm');
+    if(!form) return;
+    // 清除非隱藏欄位
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (el.type === 'hidden') return; // 保留 keywords/sort/tab
+      if (el.tagName === 'SELECT') {
+        el.selectedIndex = 0;
+      } else if (el.type === 'checkbox' || el.type === 'radio') {
+        el.checked = false;
+      } else if (el.tagName === 'INPUT' && el.type === 'text') {
+        el.value = '';
+      }
+    });
+    // 直接提交或由你決定
+    form.submit();
+  });
+})();
+</script>

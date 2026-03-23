@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+{include file="head.dwt"}
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+  <link  href="{$ecs_html_path}/images/icon.png" rel="icon" type="image/gif">
+  <link  href="{$ecs_html_path}/css/index.css" rel="stylesheet">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/{$bootstrap_type}">
+  <link rel="stylesheet" href="{$ecs_html_path}/css/{$main_type}">
+  <link  href="{$ecs_html_path}/css/iconfont.css" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/smoothproducts.css">
+  <link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/goods/goodSwitch.css">
+  <link rel="stylesheet" type="text/css" href="{$ecs_html_path}/css/syalert.css">
+
+  <!-- Product detail page layout styles (scoped by pd-* classes) -->
+  <style>
+    .pd-page {
+      background-color: #f9f5f3;
+    }
+
+    .pd-hero {
+      padding: 32px 0 24px;
+      border-bottom: 1px solid #f0e3dc;
+    }
+
+    .pd-buybox {
+      max-width: 520px;
+    }
+
+    .pd-promo {
+      padding-top: 8px;
+      border-top: 1px solid #f3e5dd;
+      margin-top: 8px;
+    }
+
+    .pd-service {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #e0cfc6;
+      font-size: 14px;
+      color: #7a5a52;
+    }
+
+    .pd-description,
+    .pd-specs,
+    .pd-size,
+    .pd-review,
+    .pd-recommend {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 24px 20px 28px;
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+    }
+
+    .pd-size-review-tabs {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .pd-size-review-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      padding: 0 20px 24px;
+    }
+
+    .pd-tabs-header {
+      display: flex;
+      gap: 8px;
+      padding: 16px 0 0;
+    }
+
+    .pd-tab-btn {
+      position: relative;
+      padding: 8px 18px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #8f7b70;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, box-shadow .2s ease, transform .1s ease;
+      text-transform: none;
+    }
+
+    .pd-tab-btn.is-active {
+      background: #3e3029;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(62,48,41,0.35);
+      transform: translateY(-1px);
+    }
+
+    .pd-tabs-body {
+      padding-top: 12px;
+    }
+
+    .pd-tab-panel {
+      display: none;
+    }
+
+    .pd-tab-panel.is-active {
+      display: block;
+    }
+
+    .pd-recommend .products-grid {
+      row-gap: 24px;
+    }
+
+    @media (max-width: 992px) {
+      .pd-description,
+      .pd-specs,
+      .pd-size,
+      .pd-review,
+      .pd-recommend {
+        margin: 24px 12px;
+        padding: 20px 16px 22px;
+        border-radius: 14px;
+      }
+
+      .pd-size-review-tabs {
+        margin: 24px 12px;
+      }
+
+      .pd-size-review-card {
+        border-radius: 14px;
+        padding: 0 16px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pd-page {
+        background-color: #ffffff;
+      }
+    }
+  </style>
+
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem --> 
+   <!-- #BeginLibraryItem "/library/breadcrumb.lbi" -->
+{include file="library/breadcrumb.lbi"}
+<!-- #EndLibraryItem -->
+<!--產品列表S-->
+<div class="product_page pd-page">
+    <div class="container1400"> 
+ 
+    <!--產品內容 s-->
+    <div class="p_box pd-hero"> 
+        <!--左側欄目s-->
+        {include file="library/goods_gallery.lbi"}
+        <!--左側欄目e-->
+        
+        <form action="javascript:" method="post" name="ECS_FORMBUY" id="ECS_FORMBUY" >
+        
+        <!--右側產品s-->
+        {include file="library/goods_buybox.lbi"}
+      </form>
+      
+     
+   
+       
+        
+        <!--篩選產品信息e--> 
+        
+        <!-- 模特尺碼參考彈窗S -->
+        <div class="sy-alert sy-alert-model animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="confirm" sy-mask="true" id="alert4"  style="display:none">
+        <div class="model_size"> <img src="/images/chima.png" width="100%" height="auto" alt="{$goods.goods_name|escape:html}"/> 
+            <!--
+                                          <div class="model_box">
+                                               <h2 class="modal__hed mb1" id="modal-hed-8935502100" tabindex="-1">Model Info</h2>
+                                               <p class="mb1">Tailyn 的信息</p>
+                                               <table class="info-popup__table mb1"> 
+                                               <tbody> 
+                                               <tr> <th class="info-popup__block-col" row="scope">胸圍</th> <td class="info-popup__block-col">32"</td> 
+                                               </tr> <tr> <th class="info-popup__block-col" row="scope">臀圍</th> <td class="info-popup__block-col">35"</td> 
+                                               </tr> <tr> <th class="info-popup__block-col" row="scope">腰圍</th> <td class="info-popup__block-col">23.5"</td> 
+                                               </tr> <tr> <th class="info-popup__block-col" row="scope">高度</th> <td class="info-popup__block-col">5'9.5"</td> </tr>
+                                                </tbody> 
+                                               </table>
+                                               <div class="h6 u-margin-b--none u-margin-t--xl">她身穿的這一款式尺碼為 S</div>
+                                          </div>
+                                          --> 
+          </div>
+        <div class="model_close">
+            <button class="model_close_bt" onClick="syalert.syhide('alert4')">X</button>
+          </div>
+      </div>
+        <!-- 模特尺碼參考彈窗E --> 
+        
+        <!-- 提示彈窗s -->
+        <div class="sy-alert sy-alert-tips animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="tips" sy-mask="false" id="alert3" style="display:none">
+        <div class="sy-content">功能正在開發中</div>
+      </div>
+        <!-- 提示彈窗e --> 
+        
+        <!--右側產品e--> 
+        
+      </div>
+      
+     <div class="product_switchingBox">
+           <div><a href="/{$prev_goods.url}">← {$lang.sygsp}:{$prev_goods.goods_name}</a></div>
+           <div><a href="/{$next_goods.url}">{$lang.xygsp}:{$next_goods.goods_name} →</a></div>
+     </div>
+      
+      
+       <!-- #BeginLibraryItem "/library/goods_fittings.lbi" --><!-- #EndLibraryItem --> 
+  </div>
+    
+    {include file="library/goods_detail_sections.lbi"}
+    {include file="library/goods_recommend.lbi"}
+    
+    
+    <!--產品內容 STARTS-->
+    <div class="tabPanel" style="display:none;">
+    <ul>
+        <li class="witdth_100 hit"><a class="selected" >{$twxq}</a></li>
+        <li class="witdth_100"><a class="">{$cmxqt}</a></li>
+        <li class="witdth_100"><a class="">{$sxxq}</a></li>
+        <li class="witdth_100"><a class="">{$sppj}(0)</a></li>
+      </ul>
+    <div class="panes">
+        <div class="pane" style="display:block;"><div id="article-shadow-host"> {$goods.goods_desc|raw} </div></div>
+        <div class="pane"> 
+        <!--{if $goods.cm_img}--> 
+        <img loading="lazy" src="/{$goods.cm_img}" style="width: 100%;" alt="{$goods.goods_name|escape:html}" /> 
+        <!--{else}--> 
+        <img loading="lazy" src="/images/23232.png" style="width: 100%;" alt="{$goods.goods_name|escape:html}"/> 
+        <!--{/if}--> 
+      </div>
+        <div class="pane">
+        <table class="attr-table">
+            <tbody>
+            <!-- {foreach from=$properties1 item=property_group} -->
+            <tr>
+                <th colspan="3">{$property_group.group_name}</th>
+              </tr>
+            
+            <!-- {foreach from=$property_group.spe item=spes} -->
+            <tr>
+                <td class="name"><div class="name-inner"> <span>{$spes.name}</span> </div></td>
+                <td class="val"><!-- {foreach from=$spes.values item=val} -->[{$val.label|escape:html}] <!-- {/foreach}--></td>
+              </tr>
+            <!-- {/foreach}--> 
+            
+            <!-- {/foreach}-->
+          </tbody>
+          </table>
+      </div>
+        <div class="pane"> {insert name='comments' type=$type id=$id} </div>
+      </div>
+  </div>
+    <!--產品內 END--> 
+    
+  </div>
+</div>
+<!--產品列表E-->
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem --> 
+
+<script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script> 
+
+<script>
+// 修复1：使用DOMContentLoaded替代$(document).ready
+document.addEventListener('DOMContentLoaded', function() {
+  // 修复2：解决重复ID问题
+  const shadowHosts = document.querySelectorAll('[id^="article-shadow-host"]');
+  
+  shadowHosts.forEach(host => {
+    // 修复3：移除重复创建的Shadow DOM
+    if (host.shadowRoot) return;
+    
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    
+    const style = document.createElement('style');
+    style.textContent = `
+      /* ========== 修复UEditor核心样式差异 ========== */
+      :host {
+        all: initial;
+        display: block;
+        font-family: sans-serif, "Microsoft YaHei" !important;
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+        color: #333;
+        box-sizing: border-box;
+      }
+      
+      /* ========== 保持UEditor原生段落样式 ========== */
+      p, div {
+        margin: 5px 0 !important;
+        padding: 0 !important;
+        font-size: inherit !important;
+        line-height: inherit !important;
+        font: inherit !important;
+      }
+      
+      /* ========== 标题样式优化 ========== */
+      h1, h2, h3, h4, h5, h6 {
+        font-weight: bold !important;
+        line-height: 1.3 !important;
+        margin: 1em 0 0.5em !important;
+      }
+      
+      h1 { font-size: 1.5em !important; } /* 24px/16px=1.5 */
+      h2 { font-size: 1.25em !important; } /* 20px/16px=1.25 */
+      h3 { font-size: 1.125em !important; } /* 18px/16px=1.125 */
+      h4 { font-size: 1em !important; } 
+      h5 { font-size: 0.875em !important; }
+      h6 { font-size: 0.75em !important; }
+
+      /* ========== 保留重要样式 ========== */
+      img {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        margin: 5px auto !important;
+      }
+      
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin: 10px 0 !important;
+      }
+      
+      table, th, td {
+        border: 1px solid #ddd !important;
+        padding: 8px !important;
+      }
+      
+      ul, ol {
+        margin-left: 25px !important;
+        padding-left: 0 !important;
+      }
+      
+      li {
+        margin: 4px 0 !important;
+        
+      }
+      
+      /* ========== 特殊样式修复 ========== */
+      [style*="text-align"] {
+        text-align: inherit !important;
+      }
+      
+      [style*="float"] {
+        float: none !important;
+      }
+      
+      /* ========== 媒体元素修复 ========== */
+      video {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        margin: 10px auto !important;
+      }
+      
+      iframe {
+        max-width: 100% !important;
+        display: block !important;
+        margin: 10px auto !important;
+      }
+      
+      /* ========== 容器样式 ========== */
+      .article_content, .goods_desc {
+        padding: 15px !important;
+        background-color: #fff !important;
+        border-radius: 4px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+      }
+      
+      /* ========== UEditor内容溢出修复 ========== */
+      div, p, section, article {
+        max-width: 100% !important;
+        overflow: hidden !important;
+      }
+      
+      /* ========== 响应式优化 ========== */
+      @media (max-width: 768px) {
+        table {
+          display: block !important;
+          overflow-x: auto !important;
+        }
+        
+        ul, ol {
+          margin-left: 15px !important;
+        }
+      }
+    `;
+    
+    const contentContainer = document.createElement('div');
+    contentContainer.classList.add('article_content');
+    
+    // 修复4：正确处理模板变量
+    try {
+      // 检查是否是模板变量
+      if (host.innerHTML.includes('{$')) {
+        // 对于模板变量，保持原样
+        contentContainer.innerHTML = host.innerHTML;
+      } else {
+        // 对于静态内容，直接使用
+        contentContainer.innerHTML = host.innerHTML;
+      }
+    } catch(e) {
+      console.error('Error processing content:', e);
+      contentContainer.innerHTML = host.innerHTML;
+    }
+    
+    // 修复5：正确添加CSS链接
+    const ueditorStyleLink = document.createElement('link');
+    ueditorStyleLink.rel = 'stylesheet';
+    ueditorStyleLink.href = '{$ecs_html_path}/ueditor/themes/iframe.css';
+    
+    shadowRoot.appendChild(style);
+    shadowRoot.appendChild(ueditorStyleLink);
+    shadowRoot.appendChild(contentContainer);
+    
+    // 移除原始内容以防止重复
+    host.innerHTML = '';
+  });
+});
+</script>
+
+
+{insert_scripts files='json2.js,common230.js,transport.js'} 
+<script src="{$ecs_html_path}/js/smoothproducts/smoothproducts.min.js" type="text/javascript"></script> 
+<script src="{$ecs_html_path}/js/goods/goodSwitch.js" type="text/javascript"></script> 
+<script src="{$ecs_html_path}/js/goods/goodSwitchID.js" type="text/javascript"></script> 
+<script src="{$ecs_html_path}/js/syalert.min.js" type="text/javascript"></script> 
+<script src="{$ecs_html_path}/js/layer/layer.js"></script> 
+<script type="text/javascript">
+/* wait for images to load */
+
+
+/**彈窗return**/
+function ok(id){
+	syalert.syhide(id);	
+}
+
+</script> 
+<script type="text/javascript">
+var yccjrgwc = '{$yccjrgwc}';
+var tsnr = '{$tsnr}';
+var jsssss = '{$jsssss}';
+var jxgw = '{$jxgw}';
+var goods_id = {$goods_id};
+	var goodsattr_style = {$cfg.goodsattr_style|default:1};
+	var gmt_end_time = {$promote_end_time|default:0};
+	{foreach from=$lang.goods_js item=item key=key}
+	var {$key} = "{$item}";
+	{/foreach}
+	var goodsId = {$goods_id};
+
+onload = function()
+  {
+	  //chea_attr_value();
+      changePrice();
+  }
+/**
+ * 点选可选属性或改变数量时修改商品价格的函数
+ */
+function changePrice(d)
+{
+	
+	 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+  
+  var spec_arr = new Array();
+  var j = 0;
+  var t = 1;
+  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+
+    var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+
+    if (prefix == 'jiushuxing_')
+    {
+      spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+	
+      
+	  if(spec_arr[j] == "")
+		{
+			t = 0;
+		}
+		j++ ;
+    }
+	
+  }
+  if(t == 1)
+  {
+	 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+   
+  }
+}
+  
+ document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+  var rank_xss = document.getElementById('rank_xss').value;
+
+  var lang_s  = document.getElementById('lang_s').value;
+	Ajax.call('/goods.php', 'act=price&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr+'&rank_xss='+rank_xss+'&lang_s='+lang_s, changePriceResponse, 'GET', 'JSON');
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	  
+	 
+	 
+	document.getElementById('tiaoma').innerHTML = res.message_code;
+	 document.getElementById('bianhao').innerHTML = res.message_sn;
+	 document.forms['ECS_FORMBUY'].elements['number'].value = res.qty;
+	if(res.goods_number!=0){
+		var num=res.goods_number;
+	}else{
+		var num="<font color='red'>{$lang.stock_up}</font>";
+	}
+	if(res.qty == 1){
+		if (document.getElementById('goods_price'))
+		document.getElementById("goods_price").innerHTML=res.result;
+		if (document.getElementById('price'))
+		document.getElementById("price").value=res.result_price;
+		//if (document.getElementById('pprice'))
+		
+		//document.getElementById("pprice").innerHTML=res.result_price;
+		//if (document.getElementById('psaving'))
+		//document.getElementById("psaving").innerHTML=res.result_price;
+	}
+	
+	document.getElementById('kc_xs').innerHTML = res.kc_xs;
+	if(res.kc_xs=='</div></div>')
+	{
+		
+		document.getElementById("ljgm").disabled = "disabled";
+		document.getElementById("ljgm").style.background = "#ddd9d8";
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}
+	
+	
+	if(res.p_kc==0 && (res.warn_number>0||res.kc_number>0))
+	{
+		document.getElementById('pd_kc').innerHTML = ' ';
+	}
+	else if(res.js_yd >0){
+		document.getElementById('pd_kc').innerHTML = ' ';
+	}
+	else
+	{
+		document.getElementById('pd_kc').innerHTML = '';
+		
+	}
+	
+	document.getElementById('rank_user').innerHTML = res.result_rank_mes;
+	document.getElementById('kc_xs').innerHTML = res.kc_xs;
+	if (document.getElementById('g_num'))
+	  document.getElementById('g_num').innerHTML = num;
+	  var price_zkpd = document.getElementById('price_zkpd').value;
+    if (document.getElementById('price_zj'))
+	{
+		if(price_zkpd==1)
+		{
+			 document.getElementById("price_zj").innerHTML = res.resultzk_price+'{$rise}';
+			}else
+			{ document.getElementById("price_zj").innerHTML = res.resultzk_price;}
+	 
+	 }
+	 if(res.result_rank_p == 1)
+	 {	
+	 	//document.getElementById("rank_list_price").innerHTML = res.result_rank_mes;
+	 }
+	  if(res.message_pan==1)
+	{
+	document.getElementById('suxing').innerHTML = res.message_t;
+	}
+	
+	
+  }
+   
+   $("#ljgm").val("{$ljgm}");
+	  $("#jrgc").val("{$jrgwc}");
+}
+
+function changeP(b, c, v,t,d,lx,jiage) {
+	document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+	var frm=document.forms['ECS_FORMBUY'];
+	var cur_id="";
+	var spec_id="";
+    document.getElementById('spec_value_' + c).checked=true;
+	
+	
+	
+	for (var i = 0; i < frm.elements[b].length; i++) {
+		cur_id=frm.elements[b][i].id.substr(11);
+       
+		if (frm.elements[b][i].checked)
+		{
+		   
+		}
+    }
+	
+var area_rate_code_t = document.getElementById('area_rate_code_t').value;
+	spec_id=b.substr(5);
+	if(jiage.length>3)
+	jiage1 = jiage.substr(3,jiage.length);
+	
+	if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+	{
+		if(jiage1=='$0.00')
+		{
+		v = v;
+		}else
+		{
+			
+		}
+	}else{
+		v = v;
+		}
+	document.getElementById('value_' + spec_id).innerHTML=v;
+	chea_attr_value();
+	changePrice(d);
+
+}
+function chea_attr_value(){
+	var i=0;
+	{foreach from=$specification item=spec key=spec_key}
+		var val = document.getElementById("value_{$spec_key}").innerHTML;
+		val   =   val.replace(/\s+/g,"");  
+		if(val.length == 0){
+			i=1;
+		}
+	{/foreach}
+
+	if(i){
+		document.getElementById("ljgm").disabled = "disabled";
+		document.getElementById("ljgm").style.background = "#ddd9d8";
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}else{
+		document.getElementById("ljgm").disabled = "";
+		document.getElementById("ljgm").style.background = "#ef441b;";
+		document.getElementById("jrgc").style.background = "#ef441b;";
+		document.getElementById("jrgc").disabled = "";
+	}
+}
+function onjian()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	  if(value>=2)
+	  {
+	  	value = value-1;
+	  }
+	  document.getElementById('g_num').value = value;
+  }
+  function onjia()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	 
+	  	value = value+1;
+	  
+	  document.getElementById('g_num').value = value;
+  }
+  function openModal(modal){
+  $('html').addClass('modal-open');
+  modal.addClass('show');
+}
+function closeModal(){
+  $('html').removeAttr('class');
+  $('.mask-modal').removeClass('show');
+}
+</script> 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tabButtons = document.querySelectorAll('.pd-tab-btn');
+  var tabPanels = document.querySelectorAll('.pd-tab-panel');
+
+  if (!tabButtons.length) return;
+
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-target');
+
+      tabButtons.forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+
+      tabPanels.forEach(function (panel) {
+        panel.classList.toggle('is-active', panel.getAttribute('data-panel') === target);
+      });
+    });
+  });
+});
+</script>
+<script>
+    $(function(){
+        $('ul.nav li.nav-item').hover(function(){
+            $(this).children('div.subMenu').stop().slideToggle(0);
+        })
+    })
+	
+	$(function() {
+	$('.course_item,.course_item1').mouseenter(function() {
+		$(this).find('.course_item_name').hide();
+		$(this).find('.course_item_modal').addClass('active')
+	}).mouseleave(function() {
+		$(this).find('.course_item_name').show();
+		$(this).find('.course_item_modal').removeClass('active')
+	})
+})
+</script> 
+<script type="text/javascript">
+$(function(){	
+	$('.tabPanel ul li').click(function(){
+		$(this).addClass('hit').siblings().removeClass('hit');
+		$('.panes>div:eq('+$(this).index()+')').show().siblings().hide();	
+	})
+})
+</script> 
+<script src="{$ecs_html_path}/js/item.js" type="text/javascript"></script>
+<!-- #BeginLibraryItem "/library/facebook_PageView.lbi" --><!-- #EndLibraryItem -->
+<!-- #BeginLibraryItem "/library/facebook_ViewContent.lbi" --><!-- #EndLibraryItem -->
+</body>
+</html>

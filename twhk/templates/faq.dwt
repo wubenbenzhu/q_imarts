@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge">
+    <meta name="viewport" content="width=1040">
+    
+    <meta name="Keywords" content="{$keywords}" />
+    <meta name="Description" content="{$description}" />
+    
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>{$page_title}</title>
+    <!-- TemplateEndEditable -->
+    <!-- TemplateBeginEditable name="head" -->
+    <!-- TemplateEndEditable -->
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/main.css">
+    <link rel="stylesheet" href="{$ecs_tw_path}/css/font/iconfont.css">    
+    <script src="{$ecs_tw_path}/js/jquery.min.js"></script>
+  
+  </head>
+
+  <body>
+<!-- #BeginLibraryItem "/library/page_header.lbi" --><!-- #EndLibraryItem -->
+<br/>
+<div class="inside-page">
+    <div class="container clearfix">
+      <div class="left-side box-w20">
+        <div class="left-nav">
+          <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>網店信息</a>
+            </dt>
+             <!-- {foreach from=$articles_list item=art name=name} -->
+            <dd>
+              <a href="{$art.url}">{$art.title}</a>
+            </dd>
+            <!--{/foreach}-->
+          </dl>
+          <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>潮流信息</a>
+            </dt>
+            <dd><a class="adda" href="article_cat.php?id=16">潮流生活百貨頻道</a></dd>
+             <!-- {foreach from=$art_cat_left.children item=art} -->
+            <dd>
+              <a href="{$art.url}">{$art.name}</a>
+            </dd>
+            <!--{/foreach}-->
+          </dl>
+          <!--{foreach from=$helps item=help}-->
+            <dl class="side-btm">
+            <dt>
+              <a href="#">
+                <span class="btm"></span>{$help.cat_name}</a>
+            </dt>
+           <!-- {foreach from=$help.article item=item} -->
+                            <dd><a href="{$item.url}">{$item.short_title}</a></dd>
+                            <!-- {/foreach} -->
+          
+           </dl>
+           <!--{/foreach}-->
+        </div>
+      </div>
+      <div class="right-side box-w80">
+        
+        <div class="right-content">
+          <div class="breadcrumbs">
+            <a href="#">網店信息</a> &gt;
+            <span>{$article.title|escape:html}</span>
+          </div>
+        
+           <div class="mod-main">
+            <div class="boxs minHeight">
+              <div class="article-list">
+              <!--{foreach from=$artciles_list item=art_list}-->
+                <div class="item">
+                  <div class="faqitems">
+                    <a href="{$art_list.url}">
+                      <div class="faqimg"><img src="<!-- {if $art_list.img} -->http://www.qunmara.com/{$art_list.img}<!--{else}-->http://www.qunmara.com/themes/chaoliu/images/No-pictures.jpg<!--{/if}-->" alt=""></div>
+                      <p class="faqtext">{$art_list.main}</p>
+                    </a>
+                  </div>
+                </div>
+                <!--{/foreach}-->
+                
+                
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+      <br>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem -->
+
+  </body>
+</html>

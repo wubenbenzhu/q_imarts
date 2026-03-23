@@ -1,0 +1,11 @@
+{if $user_info}
+<div class="mt_5 mb2 head_user"><a href="./user.php"><h3>{$grzx}</h3></a></div>
+<div class="mt_5 mb2 head_user"><a href="./user.php?act=logout"><h3>{$tcdl}</h3></a></div>
+
+
+{else}
+<div class="loginbox mt1"><a href="user.php?act=login"><button class="login_btn cart_button_sty">{$dlssss}</button></a></div>
+<div class="loginbox mt1"><a href="user.php?act=login"><button class="res_btn cart_button_sty">{$zcc}</button></a></div>
+{/if}
+
+											

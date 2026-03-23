@@ -1,0 +1,109 @@
+<!-- $Id: merge_order.htm 14216 2008-03-10 02:27:21Z testyang $ -->
+{include file="pageheader.htm"}
+
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<div class="main-div">
+<table cellspacing="1" cellpadding="3" width="100%">
+  <tr>
+    <td class="label"><a href="javascript:showNotice('noticeOrderSn');" title="{$lang.form_notice}"><img src="images/notice.gif" width="16" height="16" border="0" alt="{$lang.form_notice}"></a>{$lang.to_order_sn}</td>
+    <td><input name="to_order_sn" type="text" id="to_order_sn" onblur="findzhu()">
+	<span id="toselect">
+      <select name="to_list" id="to_list" >
+      <option value="">{$lang.select_please}</option>
+      {foreach from=$order_list item=order}
+      <option value="{$order.order_sn}">{$order.order_sn} {if $order.tel}電話{$order.tel}{else}{$order.mobile}{/if}</option>
+      {/foreach}
+      </select>
+	</span>
+      <span class="notice-span" {if $help_open}style="display:block" {else} style="display:none" {/if} id="noticeOrderSn">{$lang.notice_order_sn}[兩個訂單合併後產生新訂單。兩個訂單信息保留]</span></td>
+  </tr>
+  <tr>
+    <td class="label">{$lang.from_order_sn}</td>
+    <td><input name="from_order_sn" type="text" id="from_order_sn" onblur="findfu()">
+<span id="fromselect">     
+	 <select name="from_list" id="from_list">
+      <option value="">{$lang.select_please}</option>
+      {foreach from=$order_list item=order}
+      <option value="{$order.order_sn}">{$order.order_sn} {if $order.tel}電話{$order.tel}{else}{$order.mobile}{/if}</option>
+      {/foreach}
+      </select>
+	  </span>
+	  </td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input name="merge" type="button" id="merge" value="{$lang.merge}" class="button" onclick="if (confirm(confirm_merge)) merge()" />
+    </div>
+	
+	<div id="order_snmes" align="center"></div>
+	</td>
+	
+    </tr>
+</table>
+</div>
+{literal}
+<script language="JavaScript">
+	function findzhu()
+	{
+		var a = document.getElementById('to_order_sn').value;
+		if(a!='')
+		{
+			Ajax.call('order.php?is_ajax=1&act=ajax_to_merge_order','to_order_sn=' + a , mergeto_order_snResponse, 'POST', 'JSON');
+		}
+		
+	}
+	function findfu()
+	{
+		var a = document.getElementById('from_order_sn').value;
+		if(a!='')
+		{
+			Ajax.call('order.php?is_ajax=1&act=ajax_from_merge_order','from_order_sn=' + a , mergefrom_order_snResponse, 'POST', 'JSON');
+   
+		}
+		
+	}
+	function mergefrom_order_snResponse(result)
+	{
+		
+		document.getElementById('fromselect').innerHTML = result.message;
+	}
+	function mergeto_order_snResponse(result)
+	{
+	
+		document.getElementById('toselect').innerHTML = result.message;
+	  
+	}
+    /**
+     * 合并
+     */
+    function merge()
+    {
+        var fromOrderSn = document.getElementById('from_order_sn').value;
+        var toOrderSn = document.getElementById('to_order_sn').value;
+        Ajax.call('order.php?is_ajax=1&act=ajax_merge_order','from_order_sn=o' + fromOrderSn + '&to_order_sn=o' + toOrderSn, mergeResponse, 'POST', 'JSON');
+    }
+
+    function mergeResponse(result)
+    {
+	document.getElementById('order_snmes').innerHTML = '訂單合併成功，新訂單號為：'+result.message;
+      if (result.message.length > 0)
+      {
+        //alert(result.message);
+      }
+      if (result.error == 0)
+      {
+        //成功则清除用户填写信息
+        document.getElementById('from_order_sn').value = '';
+        document.getElementById('to_order_sn').value = '';
+        //location.reload();
+      }
+    }
+
+    onload = function()
+    {
+        // 开始检查订单
+        startCheckOrder();
+    }
+</script>
+{/literal}
+{include file="pagefooter.htm"}

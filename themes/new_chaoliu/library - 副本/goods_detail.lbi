@@ -1,0 +1,755 @@
+<!--產品列表S-->
+<div class="product_page ">
+    <div class="container1400"> 
+ 
+    <!--產品內容 s-->
+    <div class="p_box"> 
+        <!--左側欄目s-->
+        <div class="left">
+        <div class="bg">
+            <div class="bg_left">
+            <div class="show"> <img loading="lazy" src="/{$pictures.0.img_original}" alt="{$goods.goods_name|escape:html}{if $goods.keywords} - {$goods.keywords}{/if}">
+                <input type="hidden" id="lang_s" name="lang_s" value="{$lang_s}"/>
+                <div class="mask" ></div>
+              </div>
+            <div class="smallshow">
+                <p class="prev prevnone"></p>
+                <div class="middle_box">
+                <ul class="middle" style="width: 592px;">
+                    <!-- {foreach from=$pictures item=picture name=p_foreach}--><!--縮圖開始-->
+                    <li><img loading="lazy" src="/{$picture.img_original}" alt="{$goods.goods_name|escape:html}"></li>
+                    <!--{/foreach}-->
+                    
+                  </ul>
+              </div>
+                <p class="next"></p>
+              </div>
+          </div>
+          </div>
+        
+       
+        
+      </div>
+        <!--左側欄目e-->
+        
+        <form action="javascript:" method="post" name="ECS_FORMBUY" id="ECS_FORMBUY" >
+        
+        <!--右側產品s-->
+        <div class="right">
+        <!--篩選產品信息s-->
+        <h3 class="p_dh3">{$goods.goods_name|escape:html}<!--{if $goods.is_shipping eq 1}--> 
+            <span style="color:red">「{$mysp}」</span><!--{/if}--></h3>
+        <p class="product-desc">{$goods.goods_brief}</p>
+        <div class="mb1 mt1">
+        
+       <span class="product_price-flex">
+       <span class="product_price">
+          <!-- {if $goods.min_price} --> 
+          {$goods.min_price}{$rise}
+          <input type="hidden" id="price_zkpd" value="1"/>
+          <!--{else}--> 
+          {$goods.shop_price_formated}
+          <input type="hidden" id="price_zkpd" value="0"/>
+          <!-- {/if} --> 
+		  </span>
+          <span class="original-price">{$yjjjj}：{if $goods.shop_price_formated_cc} {$goods.shop_price_formated_c}{else}{$goods.shop_price_formated}{/if}</span> 
+          </span>
+          
+          
+          
+          <!-- {foreach from=$promotion item=item key=key name=spec_name} 优惠活动--> 
+          <span class="discount-btn">
+          {if $smarty.foreach.spec_name.first} 
+          
+          <!-- {if $item.type eq "snatch"} --> 
+          
+          <a href="/{$item.url}">{$lang.snatch}</a> 
+          
+          <!-- {elseif $item.type eq "group_buy"} --> 
+          
+          <a href="/{$item.url}">{$lang.group_buy}</a> 
+          
+          <!-- {elseif $item.type eq "auction"} --> 
+          
+          <a href="/{$item.url}">{$lang.auction}</a> 
+          
+          <!-- {elseif $item.type eq "favourable"} --> 
+          
+          <a href="/{$item.url}">{$item.act_name}</a> 
+          
+          <!-- {/if} --> 
+          {/if} 
+          </span>
+          <!--{/foreach}--> 
+          </span>
+            <input type="hidden" id='rank_xss' value="{$rank_xs}" />
+           <p class="vip-flex">
+            <span id="rank_user" class="vip-label" style="display:block;"> 
+          <!--{if $rank_xs ==0 }--> 
+          <!-- {foreach from=$rank_prices item=rank_price key=key} 会员等级对应的价格--> 
+          {if $key == 1}
+          &nbsp;&nbsp;{$rank_price.rank_name}: <!--{if $goods.is_promote and $goods.gmt_end_time and $goods.promote_price_org<=$rank_price.price1 } 促销-->{$goods.shop_price_formated} <!-- {else} -->{$rank_price.price} <!-- {/if} --> 
+          {/if} 
+          <!--{/foreach}--> 
+          <!--{/if}--> 
+          
+          </span> 
+          <span class="vip-tag">{$vipzxj}</span>
+          </p>
+          </div>
+        <div class="proposal_box" {if $attstring}{else} style="display:none" {/if} id="ckiycs">
+            <div class="proposal" >
+            <div class="proposal_title">{$jyx}:</div>
+            <div id="ckjy"> 
+                <!-- {foreach from=$attstring item=attstring } --> 
+                {$attstring.attr} 
+                <!-- {/foreach} --> 
+              </div>
+          </div>
+          </div>
+        <div >
+            {include file="library/goods_detail_card.lbi"}
+            <div class="product-info-text  ">
+            <p>{$spbm}：<span>{$goods.goods_sn}</span><span id="bianhao" style="display:none">{$goods.goods_sn}</span></p>
+            <p> {$sptm}：<span id="tiaoma">{$goods.goods_sn}</span></p>
+            <input type="hidden" id="area_rate_code_t" value="{$area_rate_code_t}"/>
+            <div style="display:none"> 
+                <!-- {foreach from=$specification item=spec key=spec_key} -->
+                <input type="hidden" name="jiushuxing_{$spec_key}"  id="jiushuxing_{$spec_key}" value="">
+                <p>{$spec.name}: <span id="value_{$spec_key}"><!-- {foreach from=$spec.values item=value key=key} -->{if $value.css==1} {$value.label}{/if} <!-- {/foreach} --></span> </p>
+                <!-- {/foreach} --> 
+              </div>
+            <!-- {if $promotion || $volume_price_list} -->
+            <div class="stock-info">
+                <div class="title">{$kcyhd}</div>
+                <!-- {foreach from=$promotion item=item key=key name=names} 优惠活动--> 
+                <!-- {if $item.type eq "snatch"} -->
+                <p class=""><i class="iconfont icon-gift main-color"></i> <a href="/{$item.url}">{$lang.snatch}</a> </p>
+                <!-- {elseif $item.type eq "group_buy"} -->
+                <p class=""><i class="iconfont icon-gift main-color"></i> <a href="/{$item.url}">{$lang.group_buy}</a> </p>
+                <!-- {elseif $item.type eq "auction"} -->
+                <p class=""><i class="iconfont icon-gift main-color"></i> <a href="/{$item.url}">{$lang.auction}</a> </p>
+                <!-- {elseif $item.type eq "favourable"} -->
+                <p class=""><i class="iconfont icon-gift main-color"></i> <a href="/{$item.url}">{$item.act_name}</a> </p>
+                <!-- {/if} --> 
+                <!-- {/foreach} --> 
+                <!-- {foreach from=$volume_price_list item=price_list key=price_key name=name} -->
+                <p class=""><i class="iconfont icon-gift main-color"></i> <a href="/#" >{$mmm}{$price_list.number}{$jlkyh}<span class="main-color">{$price_list.format_price}</span>/{$jjjjjj}</a> </p>
+                <!-- {/foreach} --> 
+              </div>
+            <!-- {/if} -->
+            <div class="stock-info">
+                <div class="title">{$kcqk}</div>
+                <div class="content" id="kc_xs"></div>
+              </div>
+            <p id="pd_kc" class="main-color"></p>
+            <div class=""><span class="product_name">{$xzsl}：</span></div>
+            <div class="num-box"> <a class="minus" onclick="onjian()"><i class="iconfont icon-minus"></i></a>
+                <input type="number" name="number" value="1" min="1" id="g_num">
+                <a class="minus" onclick="onjia()"><i class="iconfont icon-plus"></i></a> </div>
+            <div class="actions">
+                <button class="add-cart" onclick="addToCart({$goods.goods_id})" id="jrgc">{$jrgwc}</button>
+                <button class="buy-now" onclick="addToCart({$goods.goods_id})" id="ljgm">{$ljgm}</button>
+                <!--{if $user_ids>0&&$is_collect==0}-->
+                <button class="Collect" onclick="collect({$goods.goods_id})" id="scan" > <span class="icon-Collect">♡</span>{$sccc}</button>
+                <!--{/if}--> 
+                <!--{if $user_ids>0&&$is_collect==1}-->
+                <button class="Collected"  id="yscan"><span class="icon-Collect">♡</span>{$ysccc}</button>
+                <!--{/if}-->
+                <input type="hidden" id="is_collection" value="{$is_collect}">
+              </div>
+            <div class="kefu"> <span class="product_name iconfont icon-whatsapp"><a href="{$whatsapp}" style="color:#000000">&nbsp;{$lang.zxkf}</a></span>&nbsp;&nbsp;|&nbsp;&nbsp; <span class="product_name iconfont icon-tel">&nbsp;{$lang.kfrx}：{$hotline}</span> </div>
+          </div>
+          </div>
+      </form>
+      
+     
+   
+       
+        
+        <!--篩選產品信息e--> 
+        
+        <!-- 模特尺碼參考彈窗S -->
+        <div class="sy-alert sy-alert-model animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="confirm" sy-mask="true" id="alert4"  style="display:none">
+        <div class="model_size"> <img src="/images/chima.png" width="100%" height="auto" alt="{$goods.goods_name|escape:html}"/> 
+            <!--
+                                          <div class="model_box">
+                                               <h2 class="modal__hed mb1" id="modal-hed-8935502100" tabindex="-1">Model Info</h2>
+                                               <p class="mb1">Tailyn 的信息</p>
+                                               <table class="info-popup__table mb1"> 
+                                               <tbody> 
+                                               <tr> <th class="info-popup__block-col" row="scope">胸圍</th> <td class="info-popup__block-col">32"</td> 
+                                               </tr> <tr> <th class="info-popup__block-col" row="scope">臀圍</th> <td class="info-popup__block-col">35"</td> 
+                                               </tr> <tr> <th class="info-popup__block-col" row="scope">腰圍</th> <td class="info-popup__block-col">23.5"</td> 
+                                               </tr> <tr> <th class="info-popup__block-col" row="scope">高度</th> <td class="info-popup__block-col">5'9.5"</td> </tr>
+                                                </tbody> 
+                                               </table>
+                                               <div class="h6 u-margin-b--none u-margin-t--xl">她身穿的這一款式尺碼為 S</div>
+                                          </div>
+                                          --> 
+          </div>
+        <div class="model_close">
+            <button class="model_close_bt" onClick="syalert.syhide('alert4')">X</button>
+          </div>
+      </div>
+        <!-- 模特尺碼參考彈窗E --> 
+        
+        <!-- 提示彈窗s -->
+        <div class="sy-alert sy-alert-tips animated" sy-enter="zoomIn" sy-leave="zoomOut" sy-type="tips" sy-mask="false" id="alert3" style="display:none">
+        <div class="sy-content">功能正在開發中</div>
+      </div>
+        <!-- 提示彈窗e --> 
+        
+        <!--右側產品e--> 
+        
+      </div>
+      
+     <div class="product_switchingBox">
+           <div><a href="/{$prev_goods.url}">← {$lang.sygsp}:{$prev_goods.goods_name}</a></div>
+           <div><a href="/{$next_goods.url}">{$lang.xygsp}:{$next_goods.goods_name} →</a></div>
+     </div>
+      
+      
+       <!-- #BeginLibraryItem "/library/goods_fittings.lbi" --><!-- #EndLibraryItem --> 
+  </div>
+    
+    <!--新增產品內容starts-->
+    <section>
+    <div class="details-title">{$twxq}</div>
+    <div id="article-shadow-host">{$goods.goods_desc} </div></section>
+    <section>
+    <div class="details-title">{$sxxq}</div>
+    <div class="attributes"> 
+        <!-- {foreach from=$properties1 item=property_group} --> 
+        <!-- {foreach from=$property_group.spe item=spes} --> 
+        • {$spes.name}：<!-- {foreach from=$spes.values item=val} -->[{$val.label|escape:html}] <!-- {/foreach}--><br>
+        <!-- {/foreach}--><!-- {/foreach}--> 
+      </div>
+  </section>
+    <section>
+    <div class="details-title">{$cmxqt}</div>
+    <!--{if $goods.cm_img}--> 
+    <img loading="lazy" src="/{$goods.cm_img}" style="" alt="{$goods.goods_name|escape:html}" /> 
+    <!--{else}--> 
+    <img loading="lazy" src="/images/23232.png" style="" alt="{$goods.goods_name|escape:html}"/> 
+    <!--{/if}--> 
+  </section>
+    <section>
+    <div class="details-title">{$sppj}</div>
+    {insert name='comments' type=$type id=$id} </section>
+    <section class="other_productBOX">
+    <div class="details-title">{$tjqtsp}</div>
+    <div class="products-grid"> 
+        <!--{foreach from=$hot_goods item=goods name=name}-->
+        <div class="product-card"> <a href="/{$goods.url}" class="cover" 
+       style="background-image:url(/{$goods.thumb});" title="{$goods.short_style_name}"></a> <a href="/{$goods.url}" title="{$goods.short_style_name}">
+          <h3>{$goods.short_style_name}</h3>
+          </a> 
+        <!-- {if $goods.promotion_type} -->
+        <p class="price">{$goods.promotion_type.act_price} {$rise}</p>
+        <!--{/if}--> 
+        <!-- {if $goods.shop_price_mes} -->
+        <p class="price">{$goods.shop_price_mes_price} {$rise}</p>
+        <!--{/if}--> 
+        <!-- {if $goods.promotion_type ||$goods.shop_price_mes} --> 
+        <!-- {else}--> 
+        
+        <!-- {if $goods.promote_price neq ""} -->
+        <p class="price"> {$goods.promote_price}</p>
+        <!-- {else}-->
+        <p class="price"> {$goods.shop_price}</p>
+        <!--{/if}--> <!--{/if}--> 
+        <a href="/{$goods.url}" title="{$goods.short_style_name}">
+          <button class="hero-btn" style="margin-top:10px;">{$ljgm}</button>
+          </a> </div>
+        
+        <!--{/foreach}--> 
+        
+      </div>
+  </section>
+    
+    <!--新增產品內容end--> 
+    
+    <!--產品內容 STARTS-->
+    <div class="tabPanel" style="display:none;">
+    <ul>
+        <li class="witdth_100 hit"><a class="selected" >{$twxq}</a></li>
+        <li class="witdth_100"><a class="">{$cmxqt}</a></li>
+        <li class="witdth_100"><a class="">{$sxxq}</a></li>
+        <li class="witdth_100"><a class="">{$sppj}(0)</a></li>
+      </ul>
+    <div class="panes">
+        <div class="pane" style="display:block;"><div id="article-shadow-host"> {$goods.goods_desc} </div></div>
+        <div class="pane"> 
+        <!--{if $goods.cm_img}--> 
+        <img loading="lazy" src="/{$goods.cm_img}" style="width: 100%;" alt="{$goods.goods_name|escape:html}" /> 
+        <!--{else}--> 
+        <img loading="lazy" src="/images/23232.png" style="width: 100%;" alt="{$goods.goods_name|escape:html}"/> 
+        <!--{/if}--> 
+      </div>
+        <div class="pane">
+        <table class="attr-table">
+            <tbody>
+            <!-- {foreach from=$properties1 item=property_group} -->
+            <tr>
+                <th colspan="3">{$property_group.group_name}</th>
+              </tr>
+            
+            <!-- {foreach from=$property_group.spe item=spes} -->
+            <tr>
+                <td class="name"><div class="name-inner"> <span>{$spes.name}</span> </div></td>
+                <td class="val"><!-- {foreach from=$spes.values item=val} -->[{$val.label|escape:html}] <!-- {/foreach}--></td>
+              </tr>
+            <!-- {/foreach}--> 
+            
+            <!-- {/foreach}-->
+          </tbody>
+          </table>
+      </div>
+        <div class="pane"> {insert name='comments' type=$type id=$id} </div>
+      </div>
+  </div>
+    <!--產品內 END--> 
+    
+  </div>
+</div>
+<!--產品列表E-->
+
+<div class="code">盡享9折優惠<span class="code_close">x</span></div>
+<!-- #BeginLibraryItem "/library/page_footer.lbi" --><!-- #EndLibraryItem --> 
+
+<script src="{$ecs_html_path}/js/jquery.min.js" type="text/javascript"></script> 
+
+<script>
+// 修复1：使用DOMContentLoaded替代$(document).ready
+document.addEventListener('DOMContentLoaded', function() {
+  // 修复2：解决重复ID问题
+  const shadowHosts = document.querySelectorAll('[id^="article-shadow-host"]');
+  
+  shadowHosts.forEach(host => {
+    // 修复3：移除重复创建的Shadow DOM
+    if (host.shadowRoot) return;
+    
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    
+    const style = document.createElement('style');
+    style.textContent = `
+      /* ========== 修复UEditor核心样式差异 ========== */
+      :host {
+        all: initial;
+        display: block;
+        font-family: sans-serif, "Microsoft YaHei" !important;
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+        color: #333;
+        box-sizing: border-box;
+      }
+      
+      /* ========== 保持UEditor原生段落样式 ========== */
+      p, div {
+        margin: 5px 0 !important;
+        padding: 0 !important;
+        font-size: inherit !important;
+        line-height: inherit !important;
+        font: inherit !important;
+      }
+      
+      /* ========== 标题样式优化 ========== */
+      h1, h2, h3, h4, h5, h6 {
+        font-weight: bold !important;
+        line-height: 1.3 !important;
+        margin: 1em 0 0.5em !important;
+      }
+      
+      h1 { font-size: 1.5em !important; } /* 24px/16px=1.5 */
+      h2 { font-size: 1.25em !important; } /* 20px/16px=1.25 */
+      h3 { font-size: 1.125em !important; } /* 18px/16px=1.125 */
+      h4 { font-size: 1em !important; } 
+      h5 { font-size: 0.875em !important; }
+      h6 { font-size: 0.75em !important; }
+
+      /* ========== 保留重要样式 ========== */
+      img {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        margin: 5px auto !important;
+      }
+      
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin: 10px 0 !important;
+      }
+      
+      table, th, td {
+        border: 1px solid #ddd !important;
+        padding: 8px !important;
+      }
+      
+      ul, ol {
+        margin-left: 25px !important;
+        padding-left: 0 !important;
+      }
+      
+      li {
+        margin: 4px 0 !important;
+        
+      }
+      
+      /* ========== 特殊样式修复 ========== */
+      [style*="text-align"] {
+        text-align: inherit !important;
+      }
+      
+      [style*="float"] {
+        float: none !important;
+      }
+      
+      /* ========== 媒体元素修复 ========== */
+      video {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        margin: 10px auto !important;
+      }
+      
+      iframe {
+        max-width: 100% !important;
+        display: block !important;
+        margin: 10px auto !important;
+      }
+      
+      /* ========== 容器样式 ========== */
+      .article_content, .goods_desc {
+        padding: 15px !important;
+        background-color: #fff !important;
+        border-radius: 4px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+      }
+      
+      /* ========== UEditor内容溢出修复 ========== */
+      div, p, section, article {
+        max-width: 100% !important;
+        overflow: hidden !important;
+      }
+      
+      /* ========== 响应式优化 ========== */
+      @media (max-width: 768px) {
+        table {
+          display: block !important;
+          overflow-x: auto !important;
+        }
+        
+        ul, ol {
+          margin-left: 15px !important;
+        }
+      }
+    `;
+    
+    const contentContainer = document.createElement('div');
+    contentContainer.classList.add('article_content');
+    
+    // 修复4：正确处理模板变量
+    try {
+      // 检查是否是模板变量
+      if (host.innerHTML.includes('{$')) {
+        // 对于模板变量，保持原样
+        contentContainer.innerHTML = host.innerHTML;
+      } else {
+        // 对于静态内容，直接使用
+        contentContainer.innerHTML = host.innerHTML;
+      }
+    } catch(e) {
+      console.error('Error processing content:', e);
+      contentContainer.innerHTML = host.innerHTML;
+    }
+    
+    // 修复5：正确添加CSS链接
+    const ueditorStyleLink = document.createElement('link');
+    ueditorStyleLink.rel = 'stylesheet';
+    ueditorStyleLink.href = '{$ecs_html_path}/ueditor/themes/iframe.css';
+    
+    shadowRoot.appendChild(style);
+    shadowRoot.appendChild(ueditorStyleLink);
+    shadowRoot.appendChild(contentContainer);
+    
+    // 移除原始内容以防止重复
+    host.innerHTML = '';
+  });
+});
+</script>
+
+<script type="text/javascript">
+/* wait for images to load */
+
+
+/**彈窗return**/
+function ok(id){
+	syalert.syhide(id);	
+}
+
+</script> 
+<script type="text/javascript">
+var yccjrgwc = '{$yccjrgwc}';
+var tsnr = '{$tsnr}';
+var jsssss = '{$jsssss}';
+var jxgw = '{$jxgw}';
+var goods_id = {$goods_id};
+	var goodsattr_style = {$cfg.goodsattr_style|default:1};
+	var gmt_end_time = {$promote_end_time|default:0};
+	{foreach from=$lang.goods_js item=item key=key}
+	var {$key} = "{$item}";
+	{/foreach}
+	var goodsId = {$goods_id};
+
+onload = function()
+  {
+	  //chea_attr_value();
+      changePrice();
+  }
+/**
+ * 点选可选属性或改变数量时修改商品价格的函数
+ */
+function changePrice(d)
+{
+	
+	 var qty = document.forms['ECS_FORMBUY'].elements['number'].value;
+  
+  var spec_arr = new Array();
+  var j = 0;
+  var t = 1;
+  for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+
+    var prefix = document.forms['ECS_FORMBUY'].elements[i].name.substr(0, 11);
+
+    if (prefix == 'jiushuxing_')
+    {
+      spec_arr[j] = document.forms['ECS_FORMBUY'].elements[i].value;
+	
+      
+	  if(spec_arr[j] == "")
+		{
+			t = 0;
+		}
+		j++ ;
+    }
+	
+  }
+  if(t == 1)
+  {
+	 for (i = 0; i < document.forms['ECS_FORMBUY'].elements.length; i ++ )
+  {
+   
+  }
+}
+  
+ document.forms['ECS_FORMBUY'].elements['number'].value = qty;
+  var attr = getSelectedAttributes(document.forms['ECS_FORMBUY']);
+  var rank_xss = document.getElementById('rank_xss').value;
+
+  var lang_s  = document.getElementById('lang_s').value;
+	Ajax.call('/goods.php', 'act=price&id=' + goodsId + '&attr=' + attr + '&number=' + qty + '&xuanze=' + d + '&mxuanze=' + spec_arr+'&rank_xss='+rank_xss+'&lang_s='+lang_s, changePriceResponse, 'GET', 'JSON');
+}
+/**
+ * 接收返回的信息
+ */
+function changePriceResponse(res)
+{
+  if (res.err_msg.length > 0)
+  {
+    alert(res.err_msg);
+  }
+  else
+  {
+	  
+	 
+	 
+	document.getElementById('tiaoma').innerHTML = res.message_code;
+	 document.getElementById('bianhao').innerHTML = res.message_sn;
+	 document.forms['ECS_FORMBUY'].elements['number'].value = res.qty;
+	if(res.goods_number!=0){
+		var num=res.goods_number;
+	}else{
+		var num="<font color='red'>{$lang.stock_up}</font>";
+	}
+	if(res.qty == 1){
+		if (document.getElementById('goods_price'))
+		document.getElementById("goods_price").innerHTML=res.result;
+		if (document.getElementById('price'))
+		document.getElementById("price").value=res.result_price;
+		//if (document.getElementById('pprice'))
+		
+		//document.getElementById("pprice").innerHTML=res.result_price;
+		//if (document.getElementById('psaving'))
+		//document.getElementById("psaving").innerHTML=res.result_price;
+	}
+	
+	document.getElementById('kc_xs').innerHTML = res.kc_xs;
+	if(res.kc_xs=='</div></div>')
+	{
+		
+		document.getElementById("ljgm").disabled = "disabled";
+		document.getElementById("ljgm").style.background = "#ddd9d8";
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}
+	
+	
+	if(res.p_kc==0 && (res.warn_number>0||res.kc_number>0))
+	{
+		document.getElementById('pd_kc').innerHTML = ' ';
+	}
+	else if(res.js_yd >0){
+		document.getElementById('pd_kc').innerHTML = ' ';
+	}
+	else
+	{
+		document.getElementById('pd_kc').innerHTML = '';
+		
+	}
+	
+	document.getElementById('rank_user').innerHTML = res.result_rank_mes;
+	document.getElementById('kc_xs').innerHTML = res.kc_xs;
+	if (document.getElementById('g_num'))
+	  document.getElementById('g_num').innerHTML = num;
+	  var price_zkpd = document.getElementById('price_zkpd').value;
+    if (document.getElementById('price_zj'))
+	{
+		if(price_zkpd==1)
+		{
+			 document.getElementById("price_zj").innerHTML = res.resultzk_price+'{$rise}';
+			}else
+			{ document.getElementById("price_zj").innerHTML = res.resultzk_price;}
+	 
+	 }
+	 if(res.result_rank_p == 1)
+	 {	
+	 	//document.getElementById("rank_list_price").innerHTML = res.result_rank_mes;
+	 }
+	  if(res.message_pan==1)
+	{
+	document.getElementById('suxing').innerHTML = res.message_t;
+	}
+	
+	
+  }
+   
+   $("#ljgm").val("{$ljgm}");
+	  $("#jrgc").val("{$jrgwc}");
+}
+
+function changeP(b, c, v,t,d,lx,jiage) {
+	document.getElementById("jiushuxing_"+lx).value =d+'_'+lx;
+	var frm=document.forms['ECS_FORMBUY'];
+	var cur_id="";
+	var spec_id="";
+    document.getElementById('spec_value_' + c).checked=true;
+	
+	
+	
+	for (var i = 0; i < frm.elements[b].length; i++) {
+		cur_id=frm.elements[b][i].id.substr(11);
+       
+		if (frm.elements[b][i].checked)
+		{
+		   
+		}
+    }
+	
+var area_rate_code_t = document.getElementById('area_rate_code_t').value;
+	spec_id=b.substr(5);
+	if(jiage.length>3)
+	jiage1 = jiage.substr(3,jiage.length);
+	
+	if(jiage!='MOP  $0.00'&&jiage!=0&&jiage1!='0.00'&&jiage1!='$0.00')
+	{
+		if(jiage1=='$0.00')
+		{
+		v = v;
+		}else
+		{
+			
+		}
+	}else{
+		v = v;
+		}
+	document.getElementById('value_' + spec_id).innerHTML=v;
+	chea_attr_value();
+	changePrice(d);
+
+}
+function chea_attr_value(){
+	var i=0;
+	{foreach from=$specification item=spec key=spec_key}
+		var val = document.getElementById("value_{$spec_key}").innerHTML;
+		val   =   val.replace(/\s+/g,"");  
+		if(val.length == 0){
+			i=1;
+		}
+	{/foreach}
+
+	if(i){
+		document.getElementById("ljgm").disabled = "disabled";
+		document.getElementById("ljgm").style.background = "#ddd9d8";
+		document.getElementById("jrgc").style.background = "#ddd9d8";
+		document.getElementById("jrgc").disabled = "disabled";
+	}else{
+		document.getElementById("ljgm").disabled = "";
+		document.getElementById("ljgm").style.background = "#ef441b;";
+		document.getElementById("jrgc").style.background = "#ef441b;";
+		document.getElementById("jrgc").disabled = "";
+	}
+}
+function onjian()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	  if(value>=2)
+	  {
+	  	value = value-1;
+	  }
+	  document.getElementById('g_num').value = value;
+  }
+  function onjia()
+  {
+	  var value = Number(document.getElementById('g_num').value);
+	 
+	  	value = value+1;
+	  
+	  document.getElementById('g_num').value = value;
+  }
+  function openModal(modal){
+  $('html').addClass('modal-open');
+  modal.addClass('show');
+}
+function closeModal(){
+  $('html').removeAttr('class');
+  $('.mask-modal').removeClass('show');
+}
+</script> 
+<script>
+    $(function(){
+        $('ul.nav li.nav-item').hover(function(){
+            $(this).children('div.subMenu').stop().slideToggle(0);
+        })
+    })
+	
+	$(function() {
+	$('.course_item,.course_item1').mouseenter(function() {
+		$(this).find('.course_item_name').hide();
+		$(this).find('.course_item_modal').addClass('active')
+	}).mouseleave(function() {
+		$(this).find('.course_item_name').show();
+		$(this).find('.course_item_modal').removeClass('active')
+	})
+})
+</script> 
+<script type="text/javascript">
+$(function(){	
+	$('.tabPanel ul li').click(function(){
+		$(this).addClass('hit').siblings().removeClass('hit');
+		$('.panes>div:eq('+$(this).index()+')').show().siblings().hide();	
+	})
+})
+</script> 

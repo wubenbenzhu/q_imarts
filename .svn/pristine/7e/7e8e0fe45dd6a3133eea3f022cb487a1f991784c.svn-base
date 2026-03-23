@@ -1,0 +1,339 @@
+<!-- $Id: goods_list.htm 16529 2009-08-12 05:38:57Z wangleisvn $ -->
+
+{if $full_page}
+
+{include file="pageheader.htm"}
+
+
+
+<script type="text/javascript" src="/../js/utils.js"></script>
+<script type="text/javascript" src="/admin/js/listtable.js"></script>
+<script type="text/javascript" src="/admin/js/selectzone.js"></script>
+<script type="text/javascript" src="/admin/js/colorselector.js"></script>
+<script type="text/javascript" src="/admin/js/validator.js"></script>
+<script type="text/javascript" src="/admin/js/tab.js"></script>
+<script type="text/javascript" src="../js/calendar.php?lang={$cfg_lang}"></script>
+<link href="../js/calendar/calendar.css" rel="stylesheet" type="text/css" />
+<!-- 添加货品 -->
+
+<div align="center"><form method="post" action="goods.php" >輸入下圍起始尺寸CM:<input type="text" id="x_start" name="x_start" size="5" value="{$x_start}" />
+輸入下圍或腰圍間隔：<input type="text" id="xwjg" name="xwjg" size="5" value="{$x_end}" />輸入上下圍差：<input type="text" id="sxwc" size="5" name="sxwc" value="{$s_start}" />
+輸入罩杯或臀圍間隔：<input type="text" id="zbjg" size="5" name="zbjg"  value="{$s_end}"/>
+<input type="submit" id="btnSubmit" value="確定 " class="button">
+<input type="hidden" name="act" value="insert_ny" value="{$s_end}" />
+<input type="hidden" name="goods_id" value="{$goods_id}" />
+<input type="hidden" name="page" value="{$page}">
+<input type="button" name="Submit" value="返回上一頁" onclick="javascript:window.location.href='goods.php?act=list&page={$page}';">
+</form></div>
+{/if}
+
+<form method="post" action="goods.php" name="listForm" id="listForm"  >
+<div class="list-div" style="margin-bottom: 5px; margin-top: 10px;" id="listDiv">
+<input type="hidden" name="goods_id" value="{$goods_id}" />
+<input type="hidden" name="is_attr" value="{$attr}" />
+<input type="hidden" name="act" id='act' value="product_add_execute" />
+  <table width="100%" cellpadding="3" cellspacing="1" id="table_list">
+  
+    <tr>
+    <th >
+      <input onclick='listTable.selectAll(this, "checkboxes")' type="checkbox" />
+      <a href="javascript:listTable.sort('goods_id'); ">{$lang.record_id}</a>{$sort_goods_id}
+    </th>
+      <th colspan="20" scope="col">{$goods_name} &nbsp;&nbsp;&nbsp;&nbsp;{$goods_sn}</th>
+    </tr>
+    <tr>
+    <td class="label_2">商品ID</td>
+    <td class="label_2">商品型號</td>
+      <td class="label_2">尺碼</td> 
+      <td class="label_2">款式</td>    
+      <td class="label_2">罩杯</td>
+      <td class="label_2">下圍起始</td>
+      <td class="label_2">下圍終止</td>
+      <td class="label_2">上圍起始</td>
+      <td class="label_2">上圍終止</td>
+     
+    </tr>
+    {foreach from=$attr_list item=attr_list}
+   <tr>
+   <td align="center">{$attr_list.goods_id}</td>
+   <td align="center">{$attr_list.goods_sn}</td>
+   <td align="center">{$attr_list.attr_value_five}</td>
+   <td align="center">{$attr_list.attr_value_four}</td>
+   <td align="center">{$attr_list.attr_value_six}</td>
+   <td align="center"><span onclick="listTable.edit(this, 'edit_x_start_code', '{$attr_list.n_id}')">{$attr_list.x_start}</span></td>
+   <td align="center"><span onclick="listTable.edit(this, 'edit_x_end_code', '{$attr_list.n_id}')">{$attr_list.x_end}</span></td>
+   <td align="center"><span onclick="listTable.edit(this, 'edit_s_start_code', '{$attr_list.n_id}')">{$attr_list.s_start}</span></td>
+   <td align="center"><span onclick="listTable.edit(this, 'edit_s_ends_code', '{$attr_list.n_id}')">{$attr_list.s_ends}</span></td>
+   </tr>
+    {/foreach}
+
+ 
+  </table>
+ 
+</form>
+
+{if $full_page}
+
+<!-- end 添加货品 -->
+
+<script type="text/javascript">
+
+{foreach from=$filter item=item key=key}
+listTable.filter.{$key} = '{$item}';
+{/foreach}
+
+listTable.query = 'product_query';
+
+var _attr = new Array;
+{foreach from=$attribute item=attribute_value key=attribute_key}
+_attr[{$attribute_key}] = '{$attribute_value.attr_id}';
+{/foreach}
+
+{literal}
+onload = function()
+{
+  startCheckOrder(); // 开始检查订单
+}
+function changeAction()
+{
+    var frm = document.forms['listForm'];
+
+    // 切换分类列表的显示
+
+	  //折扣二级显示
+	  document.getElementById('plbjsl').style.display = frm.elements['type'].value == 'volume_price' ? '' : 'none';
+	
+
+
+}
+/**
+ * 鏂板?涓€涓?紭鎯犱环鏍
+ */
+function addVolumePrice(obj)
+{
+  var src      = obj.parentNode.parentNode;
+  var tbl      = document.getElementById('tbody-volume');
+    
+  var validator  = new Validator('listForm');
+  
+  checkVolumeData("0",validator);
+  
+  if (!validator.passed())
+  {
+    return false;
+  }
+
+  var row  = tbl.insertRow(tbl.rows.length);
+  var cell = row.insertCell(-1);
+  cell.innerHTML = src.cells[0].innerHTML.replace(/(.*)(addVolumePrice)(.*)(\[)(\+)/i, "$1removeVolumePrice$3$4-");
+
+  var number_list = document.getElementsByName("volume_number[]");
+  var price_list  = document.getElementsByName("volume_price[]");
+
+  number_list[number_list.length-1].value = "";
+  price_list[price_list.length-1].value   = "";
+}
+
+/**
+ * 鍒犻櫎浼樻儬浠锋牸
+ */
+function removeVolumePrice(obj)
+{
+  var row = rowindex(obj.parentNode.parentNode);
+  var tbl = document.getElementById('tbody-volume');
+
+  tbl.deleteRow(row);
+}
+/**
+ * 鏍￠獙浼樻儬鏁版嵁鏄?惁姝ｇ‘
+ */
+function checkVolumeData(isSubmit,validator)
+{
+  var volumeNum = document.getElementsByName("volume_number[]");
+  var volumePri = document.getElementsByName("volume_price[]");
+  var numErrNum = 0;
+  var priErrNum = 0;
+
+  for (i = 0 ; i < volumePri.length ; i ++)
+  {
+    if ((isSubmit != 1 || volumeNum.length > 1) && numErrNum <= 0 && volumeNum.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_num_not_null);
+      numErrNum++;
+    }
+
+    if (numErrNum <= 0 && Utils.trim(volumeNum.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumeNum.item(i).value)))
+    {
+      validator.addErrorMsg(volume_num_not_number);
+      numErrNum++;
+    }
+
+    if ((isSubmit != 1 || volumePri.length > 1) && priErrNum <= 0 && volumePri.item(i).value == "")
+    {
+      validator.addErrorMsg(volume_price_not_null);
+      priErrNum++;
+    }
+
+    if (priErrNum <= 0 && Utils.trim(volumePri.item(i).value) != "" && ! Utils.isNumber(Utils.trim(volumePri.item(i).value)))
+    {
+      validator.addErrorMsg(volume_price_not_number);
+      priErrNum++;
+    }
+  }
+}
+/**
+ * 追加货品添加表格
+ */
+function add_attr_product()
+{
+  var table_list = document.getElementById('table_list');
+  var new_tr_id = rand_str('t');
+  var attr_row, attr_col, new_row, new_col;
+  var index = table_list.rows.length - 2; //此行号为输入框所在行
+
+  //创建新行
+  attr_row = document.getElementById('attr_row');
+  attr_col = attr_row.getElementsByTagName('td');
+
+  new_row = table_list.insertRow(index);//新增行
+  new_row.setAttribute("id", new_tr_id);
+
+  //创建新行的列
+  for (var i = 0; i < attr_col.length; i++)
+  {
+    new_col = new_row.insertCell(-1);
+    new_col.setAttribute("align", attr_col[i].getAttribute("align"));
+    new_col.setAttribute("class", attr_col[i].getAttribute("class"));
+    new_col.setAttribute("className", attr_col[i].getAttribute("className"));
+
+    if (i + 1 == attr_col.length)
+    {
+      new_col.innerHTML = '<input type="button" class="button" value=" - " onclick="javascript:minus_attr_product(\'' + new_tr_id + '\');"/>';
+    }
+    else
+    {
+      new_col.innerHTML = attr_col[i].innerHTML;
+    }
+  }
+
+  //重置选项
+//  var sel = new_row.getElementsByTagName('select');
+//  if (sel.length > 0)
+//  {
+//    for (var j = 0; j < sel.length; j++)
+//    {
+//      sel[j].value = '';
+//    }
+//  }
+
+  return true;
+}
+function  checkgood_sn1(frm, ext)
+{
+	 var frm = document.forms['listForm'];
+	if (frm.elements['type'].value == 'volume_price')
+	{
+	  if(document.getElementById('v_number').value==''||document.getElementById('v_price').value=='')
+		  {
+		     alert('請填寫完整數據');
+		     return false;
+   		 
+		  }
+		document.getElementById('act').value="check_products_sl";
+	  
+	}
+	else if(frm.elements['type'].value == 'show'){
+		document.getElementById('act').value="batch_product";
+	}
+	else if(frm.elements['type'].value == 'is_show'){
+		document.getElementById('act').value="batch_product";
+	}
+	else if(frm.elements['type'].value == 'one_sale'){
+		document.getElementById('act').value="batch_product";
+	}
+	else if(frm.elements['type'].value == 'is_one_sale'){
+		document.getElementById('act').value="batch_product";
+	}
+	else if(frm.elements['type'].value == 'sale_end'){
+		document.getElementById('act').value="batch_product";
+	}
+	else if(frm.elements['type'].value == 'is_sale_end'){
+		document.getElementById('act').value="batch_product";
+	}else if(frm.elements['type'].value == 'yxbh'){
+		document.getElementById('act').value="batch_product";
+	}
+	else if(frm.elements['type'].value == 'is_yxbh'){
+		document.getElementById('act').value="batch_product";
+	}
+
+//window.location.href="goods.php?act=check_products_sl&goods_sn="+check_sn; 
+var form1 = window.document.getElementById("listForm");//获取form1对象
+		form1.submit(); 
+    
+}
+/**
+ * 删除追加的货品表格
+ */
+function minus_attr_product(tr_number)
+{
+  if (tr_number.length > 0)
+  {
+    if (confirm("确定删除吗？") == false)
+    {
+      return false;
+    }
+
+    var table_list = document.getElementById('table_list');
+
+    for (var i = 0; i < table_list.rows.length; i++)
+    {
+      if (table_list.rows[i].id == tr_number)
+      {
+        table_list.deleteRow(i);
+      }
+    }
+  }
+
+  return true;
+}
+
+function  checkgood_sn()
+{	
+	var is_attr = document.getElementsByName("is_attr").item(0).value;
+	
+	//window.alert(attr_id);
+	
+	var goods_id = document.getElementsByName("goods_id").item(0).value;
+	//window.alert(goods_id);
+    var validator = new Validator('listForm');
+    var volumePri = document.getElementsByName("product_sn[]");
+	var check_sn='';
+    for (i = 0 ; i < volumePri.length ; i ++)
+    {
+        if(volumePri.item(i).value == "")
+        {
+        }
+		else
+		{
+		    check_sn=check_sn+'||'+volumePri.item(i).value;
+		}
+    }
+			var callback = function(res)
+			{
+               if (res.error > 0)
+               {
+                  alert(res.message);
+               }
+			   else
+		       {
+			      document.forms['listForm'].submit();
+		       }
+		   }
+           Ajax.call('goods.php?is_ajax=1&act=check_products_goods_sn', "goods_sn=" + check_sn+"&goods_id="+goods_id+"&is_attr="+is_attr, callback, "GET", "JSON");
+
+}
+{/literal}
+</script>
+{include file="pagefooter.htm"}
+
+{/if}

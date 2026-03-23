@@ -1,0 +1,49 @@
+<footer>
+
+  <div class=" site_footer margin-top">
+    <div class=" container2 footer_bg">
+       <div class="footer_centext"> 
+       
+       
+            
+       
+<div class="tc-accordion-style8 uk-accordion" data-uk-accordion="" style="padding-left:20px;padding-right:12px;">
+
+<div class="acdn-item" style="display:none;">
+<h3 class="acdn-title uk-accordion-title "></h3>
+<div class="acdn-body uk-accordion-content">
+<p></p>
+</div>
+</div>
+
+<!-- {foreach from=$helps item=help_cat name=name} -->
+<div class="acdn-item">
+<h3 class="acdn-title uk-accordion-title">{$help_cat.cat_name}</h3>
+<div class="acdn-body uk-accordion-content">
+<!-- {foreach from=$help_cat.article item=item} -->
+<p><a href="{$item.url}" style="color:#FFFFFF">{$item.short_title}</a></p>
+<!-- {/foreach} -->
+</div>
+</div>
+<!-- {/foreach} -->
+
+
+
+                
+                                
+
+</div>
+</div>
+
+<div style="text-align:left; font-size:14px;" class="mt2 mb2">© Copyright 2023 QUNMARA Limited.版權所有</div>
+
+
+
+       </div>   
+    </div>
+</div>
+</footer>
+
+
+
+
