@@ -1,0 +1,61 @@
+﻿# 图片和媒体文件
+images/*
+upload/*
+data/*
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.webp
+
+# 临时文件
+temp/*
+tmp/*
+*.tmp
+*.temp
+
+# 日志文件
+logs/*
+*.log
+
+# 缓存文件
+cache/*
+*.cache
+
+# 配置文件（包含敏感信息）
+includes/config.php
+includes/init.php
+
+# 第三方库
+vendor/*
+node_modules/*
+
+# IDE和编辑器文件
+.idea/*
+.vscode/*
+*.swp
+*.swo
+
+# 操作系统文件
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# 备份文件
+*.bak
+*.old
+*~
+
+# 编译文件
+*.class
+*.o
+*.so
+
+# 测试文件
+tests/*
+test/*
